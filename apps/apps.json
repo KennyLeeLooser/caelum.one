@@ -6,10 +6,10 @@
       "produkt": "Caelum Creator",
       "titel": "Pixel ↔ Scharf",
       "karte": "p-creator",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "status": "vorschau",
       "einstieg": "creator-mini.js",
-      "hash": "208d22c5f9e1",
+      "hash": "9e3f73021539",
       "vollversion": "#p-creator",
       "liefert": [],
       "nimmt": []

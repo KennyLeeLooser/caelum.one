@@ -4,6 +4,17 @@
     {
       "date": "2026-11-28",
       "product": "Caelum Creator · Web",
+      "version": "0.7.1",
+      "status": "vorschau",
+      "title": "Web-Fassung nachgeführt",
+      "points": [
+        "Gleich wie Caelum Creator 0.7.1"
+      ],
+      "link": "#p-creator"
+    },
+    {
+      "date": "2026-11-28",
+      "product": "Caelum Creator · Web",
       "version": "0.7.0",
       "status": "vorschau",
       "title": "Pixel ↔ Scharf – direkt im Browser",
