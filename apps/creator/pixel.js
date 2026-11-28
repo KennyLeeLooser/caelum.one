@@ -85,10 +85,58 @@ export function palette(klein, art, caelum = []) {
   const px = klein.px, sichtbar = [];
   for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 0) sichtbar.push([px[i], px[i + 1], px[i + 2], px[i + 3]]);
   if (!sichtbar.length) return [];
-  const pal = art === "caelum" ? caelum.map(vonHex) : medianCut(sichtbar, parseInt(art, 10) || 8);
+  const pal = art === "caelum" ? caelum.map(vonHex)
+    : art.startsWith("material:") ? materialPalette(art.slice(9))
+    : medianCut(sichtbar, parseInt(art, 10) || 8);
   for (let i = 0; i < px.length; i += 4)
     if (px[i + 3] > 0) { const n = naechste([px[i], px[i + 1], px[i + 2]], pal); px[i] = n[0]; px[i + 1] = n[1]; px[i + 2] = n[2]; }
   return pal;
+}
+
+// ───────────────────────────── Material (Baustein 4a, Material.cs): LASERPLY aus dem Katalog von Caelum Gravur, Oberfläche / Kern
+let MATERIALIEN = [];
+/** Materialliste aus daten/creator.json setzen: [{ code, name, oberflaeche, kern }]. */
+export function setzeMaterialien(liste) { MATERIALIEN = liste || []; }
+export const findeMaterial = code => MATERIALIEN.find(m => m.code.toLowerCase() === String(code).toLowerCase()) ?? null;
+function materialPalette(code) {
+  const m = findeMaterial(code);
+  if (!m) throw new Error("Unbekanntes Material: " + code);
+  return [vonHex(m.oberflaeche), vonHex(m.kern)];                     // gleich nah = Oberfläche (Reihenfolge wie Palette.Anwenden)
+}
+/** Zelle in Materialfarbe (Material.Farbe): Kern, wenn er strikt näher liegt, sonst Oberfläche; Deckkraft bleibt. */
+export function materialFarbe(c, m) {
+  const o = vonHex(m.oberflaeche), k = vonHex(m.kern);
+  if (c[3] === 0) return [0, 0, 0, 0];                                 // ganz durchsichtig speichert die App als 0,0,0,0 (SKBitmap.SetPixel)
+  const f = abstand(c, k) < abstand(c, o) ? k : o;
+  return [f[0], f[1], f[2], c[3]];
+}
+
+// ───────────────────────────── Felder (Baustein 5a, Felder.cs)
+export const grenze = (n, teile, i) => Math.floor(i * n / teile);
+export const rechteck = (sp, ze, fz, fs, z, s) => ({ x0: grenze(sp, fs, s), y0: grenze(ze, fz, z), x1: grenze(sp, fs, s + 1), y1: grenze(ze, fz, z + 1) });
+/** Lokaler Zeitpunkt eines Feldes bei versetztem Start (Felder.Zeit). */
+export function feldZeit(p, i, n, versatz) {
+  versatz = Math.min(0.9, Math.max(0, versatz));
+  if (n <= 1 || versatz <= 0) return Math.min(1, Math.max(0, p));
+  const start = versatz * i / (n - 1);
+  return Math.min(1, Math.max(0, (p - start) / (1 - versatz)));
+}
+
+/** Material je Feld (Blatt.FelderSetzen + Zone.Material → KleinMitZonen): roh = Zellen vor der Palette; ändert klein. codes[i] = Material von Feld i (null = wie Blatt). */
+export function feldMaterial(klein, roh, fz, fs, codes) {
+  for (let z = 0; z < fz; z++)
+    for (let s = 0; s < fs; s++) {
+      const m = findeMaterial(codes[(z * fs + s)] ?? "");
+      if (!m) continue;
+      const r = rechteck(klein.w, klein.h, fz, fs, z, s);
+      for (let y = r.y0; y < r.y1; y++)
+        for (let x = r.x0; x < r.x1; x++) {
+          const i = (y * klein.w + x) * 4;
+          const f = materialFarbe([roh.px[i], roh.px[i + 1], roh.px[i + 2], roh.px[i + 3]], m);
+          klein.px[i] = f[0]; klein.px[i + 1] = f[1]; klein.px[i + 2] = f[2]; klein.px[i + 3] = f[3];
+        }
+    }
+  return klein;
 }
 
 export const vonHex = s => [parseInt(s.substr(1, 2), 16), parseInt(s.substr(3, 2), 16), parseInt(s.substr(5, 2), 16), s.length >= 9 ? parseInt(s.substr(7, 2), 16) : 255];
@@ -120,12 +168,34 @@ export function schritte(klein, art, p) {
   return liste;
 }
 
+/** Schritte mit Feldern (Animation.SchritteFelder): jedes Feld eine eigene kleine Animation mit eigener Art und versetztem Start.
+ *  lauf = { zeilen, spalten, versatz, arten: [Art je Feld oder null] }. Falz im Feld = { falz: { x0, y0, x1, y1 } }. */
+export function schritteFelder(klein, art, p, lauf) {
+  if (!lauf || lauf.zeilen * lauf.spalten <= 1) return schritte(klein, art, p);
+  const fz = Math.min(8, Math.max(1, lauf.zeilen)), fs = Math.min(6, Math.max(1, lauf.spalten)), n = fz * fs, liste = [];
+  for (let z = 0; z < fz; z++)
+    for (let s = 0; s < fs; s++) {
+      const nr = z * fs + s, r = rechteck(klein.w, klein.h, fz, fs, z, s), tw = r.x1 - r.x0, th = r.y1 - r.y0;
+      if (tw <= 0 || th <= 0) continue;
+      const px = new Uint8ClampedArray(tw * th * 4);
+      for (let y = 0; y < th; y++) px.set(klein.px.subarray(((r.y0 + y) * klein.w + r.x0) * 4, ((r.y0 + y) * klein.w + r.x1) * 4), y * tw * 4);
+      const feldArt = (lauf.arten && nr < lauf.arten.length && lauf.arten[nr]) || art;
+      for (const st of schritte({ w: tw, h: th, px }, feldArt, feldZeit(p, nr, n, lauf.versatz || 0)))
+        liste.push(st === "falz" ? { falz: r } : [st[0] + r.x0, st[1] + r.y0, st[2]]);
+    }
+  return liste;
+}
+
 /** Schritte auf ein Canvas zeichnen, über dem schon das scharfe Bild liegt (w × h = Größe des Canvas). */
 export function zeichnen(g, liste, kw, kh, w, h) {
   for (const s of liste) {
     if (s === "falz") {
       const x = Math.min(w, Math.floor(Math.max(kw, kh) / 2) * w / kw);
       g.fillStyle = "rgba(20,19,18,0.235)"; g.fillRect(x - w * 0.004, 0, w * 0.008, h); continue;
+    }
+    if (s.falz) {                                                     // Falz im Feld (BildZiel mit Schritt.Feld)
+      const f = s.falz, fx = Math.min(f.x1, f.x0 + Math.floor(Math.max(f.x1 - f.x0, f.y1 - f.y0) / 2)) * w / kw;
+      g.fillStyle = "rgba(20,19,18,0.235)"; g.fillRect(fx - w * 0.004, f.y0 * h / kh, w * 0.008, (f.y1 - f.y0) * h / kh); continue;
     }
     const [gx, gy, c] = s;
     const x0 = Math.round(gx * w / kw), x1 = Math.round((gx + 1) * w / kw), y0 = Math.round(gy * h / kh), y1 = Math.round((gy + 1) * h / kh);

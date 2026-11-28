@@ -4,7 +4,7 @@
 // Als PNG speichern. Die App ist Master: Texte und Werte aus daten/creator.json (Web-Export), Regeln in pixel.js (Gleichheitstest).
 // Läuft nur im Browser, das Bild verlässt den Rechner nicht.
 // KI-Beitrag (Claude, GB-7), 28.11.2026 – Freigabe ausstehend (GB-8).
-import { groesse, zellen, palette, schritte, zeichnen } from "./pixel.js";
+import { groesse, zellen, palette, schritte, schritteFelder, zeichnen, grenze, setzeMaterialien } from "./pixel.js";
 
 const VORSCHAU = 720;                                               // wie Verkleinert(original, 720) im Fenster während der Bewegung
 const DAUER = 2.4;                                                  // Sekunden für Aufbau oder Zerfall
@@ -31,10 +31,16 @@ const css = `
   border:1px solid var(--cr-linie); border-radius:8px; background:var(--cr-bg); color:var(--text); cursor:pointer; }
 .cr-knopf input { position:absolute; inset:0; opacity:0; cursor:pointer; }
 .cr select { width:100%; }
+.cr select[hidden] { display:none; }
+.cr-felder { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; }
+.cr .cr-felder select.cr-klein { width:auto; min-width:64px; flex:0 0 auto; }
+.cr label.cr-hinweis { display:block; margin-top:2px; }
 .cr .cw-primary { width:100%; padding:10px 14px; font-size:15px; }
 .cr-status { color:var(--muted); font-size:12.5px; text-align:center; margin:0; min-height:1.4em; font-variant-numeric:tabular-nums; }
 .cr-fuss { color:var(--muted); font-size:12.5px; margin:0; padding:10px 20px 14px; border-top:1px solid var(--cr-linie); }
-@media (max-width: 900px) { .cr-leib { grid-template-columns:minmax(0,1fr); } .cr-rechts { border-left:0; border-top:1px solid var(--cr-linie); } }
+/* Z Fold innen (≈ 750 px) und Tablets: Bild und Bedienung nebeneinander; Handy und Fold aussen (≈ 360 px): untereinander */
+@media (max-width: 900px) { .cr-leib { grid-template-columns:minmax(0,1fr) 250px; } .cr-rechts { padding:10px 12px 12px; } .cr-mitte { padding:10px; } }
+@media (max-width: 680px) { .cr-leib { grid-template-columns:minmax(0,1fr); } .cr-rechts { border-left:0; border-top:1px solid var(--cr-linie); } }
 `;
 
 function h(tag, attr = {}, ...kinder) {
@@ -61,6 +67,7 @@ export async function mount(root, ctx) {
   const hier = new URL("./", import.meta.url);
   const daten = await fetch(new URL("daten/creator.json", hier)).then(r => r.json());
   const caelum = daten.caelum.map(c => c.farbe);
+  setzeMaterialien(daten.materialien);
 
   let original = null, name = "beispiel", vorschau = null, laeuft = 0, richtung = 1, letzte = 0;
   const leinwand = h("canvas", { "aria-label": "Leinwand" });
@@ -71,12 +78,21 @@ export async function mount(root, ctx) {
   const stufe = h("input", { type: "range", min: 0, max: daten.stufen.length - 1, step: 1, value: 2, "aria-label": "Raster" });
   const stufeText = h("p", { class: "cr-hinweis" });
   const marken = h("div", { class: "cr-marken" }, daten.stufen.map(s => h("span", {}, s.zellen === 0 ? "Scharf" : String(s.zellen))));
-  // ── Farbe ──
+  // Felder (Baustein 5a): Zeilen × Spalten wie im Schild-Designer
+  const zahlen = m => Array.from({ length: m }, (_, i) => h("option", { value: i + 1 }, String(i + 1)));
+  const felderZ = h("select", { "aria-label": "Felder Zeilen", class: "cr-klein" }, zahlen(daten.felder.maxZeilen));
+  const felderS = h("select", { "aria-label": "Felder Spalten", class: "cr-klein" }, zahlen(daten.felder.maxSpalten));
+  // ── Farbe ── (Baustein 4a: Material aus dem Katalog von Caelum Gravur)
   const pal = h("select", { "aria-label": "Palette" }, daten.paletten.map(p => h("option", { value: p.id }, p.name)));
-  // ── Bewegung ──
+  const mat = h("select", { "aria-label": "Material", hidden: true }, daten.materialien.map(m => h("option", { value: m.code }, `${m.code} · ${m.name}`)));
+  const palId = () => pal.value === "material" ? "material:" + mat.value : pal.value;
+  // ── Bewegung ── (Baustein 3a: Ziel = Farbwechsel, Versatz zwischen Feldern)
   const art = h("select", { "aria-label": "Bewegungsart" }, daten.arten.map(a => h("option", { value: a.id }, a.name)));
   art.selectedIndex = Math.min(3, daten.arten.length - 1);                     // wie im Fenster: V Wellen
   const zeit = h("input", { type: "range", min: 0, max: 1, step: 0.001, value: 1, "aria-label": "Zeit: Pixel bis scharf" });
+  const ziel = h("select", { "aria-label": "Ziel" }, daten.ziele.map(z => h("option", { value: z.id }, z.name)));
+  const versatz = h("input", { type: "range", min: 0, max: 0.9, step: 0.01, value: 0, "aria-label": "Versatz zwischen Feldern" });
+  const versatzText = h("p", { class: "cr-hinweis" }, "alle Felder zugleich");
   const spiel = h("button", { type: "button", class: "cr-knopf", onclick: () => abspielen() }, "▶ Abspielen");
   const datei = h("input", { type: "file", accept: "image/*", "aria-label": "Bild öffnen", onchange: () => datei.files[0] && laden(datei.files[0]) });
 
@@ -88,20 +104,28 @@ export async function mount(root, ctx) {
       h("div", { class: "cr-rechts" },
         h("div", { class: "cr-knoepfe" }, h("span", { class: "cr-knopf" }, "Bild öffnen …", datei),
           h("button", { type: "button", class: "cr-knopf", onclick: () => beispiel() }, "Beispiel")),
-        h("div", { class: "cr-karte" }, h("h5", {}, "Raster"), stufe, marken, stufeText),
-        h("div", { class: "cr-karte" }, h("h5", {}, "Farbe"), pal),
+        h("div", { class: "cr-karte" }, h("h5", {}, "Raster"), stufe, marken, stufeText,
+          h("div", { class: "cr-felder" }, h("span", {}, "Felder"), felderZ, h("span", {}, "×"), felderS)),
+        h("div", { class: "cr-karte" }, h("h5", {}, "Farbe"), pal, mat),
         h("div", { class: "cr-karte" }, h("h5", {}, "Bewegung"), art, zeit,
           h("div", { class: "cr-marken" }, h("span", {}, "Pixel"), h("span", {}, "scharf")),
+          h("label", { class: "cr-hinweis" }, "Ziel"), ziel,
+          h("label", { class: "cr-hinweis" }, "Versatz zwischen Feldern"), versatz, versatzText,
           h("div", { class: "cr-knoepfe" }, spiel)),
         h("button", { type: "button", class: "cw-primary", onclick: speichern }, "Als PNG speichern"))),
-    h("p", { class: "cr-fuss" }, "Die volle Version kann mehr: Malen, Füllen und Pipette auf den Zellen, Zonen mit eigener Bewegung, ",
-      "Mosaik als SVG für den Laser, GIF, 3D-Modelle als Würfel und das Foto direkt vom Handy (Caelum Vision).")));
+    h("p", { class: "cr-fuss" }, "Die volle Version kann mehr: Malen, Füllen und Pipette auf den Zellen, Zonen und je Feld eigenes Material und eigene Bewegung, ",
+      "jedes Feld als Schild-SVG für den Laser, GIF, 3D-Modelle als Würfel und das Foto direkt vom Handy (Caelum Vision).")));
 
   for (const [ev, an] of [["dragenter", true], ["dragover", true], ["dragleave", false], ["drop", false]])
     mitte.addEventListener(ev, e => { e.preventDefault(); mitte.classList.toggle("ziehen", an); if (ev === "drop" && e.dataTransfer.files[0]) laden(e.dataTransfer.files[0]); });
   stufe.addEventListener("input", neu);
-  pal.addEventListener("change", neu);
+  pal.addEventListener("change", () => { mat.hidden = pal.value !== "material"; zielCache = null; neu(); });
+  mat.addEventListener("change", () => { zielCache = null; neu(); });
   art.addEventListener("change", neu);
+  felderZ.addEventListener("change", neu);
+  felderS.addEventListener("change", neu);
+  ziel.addEventListener("change", () => { zielCache = null; neu(); });
+  versatz.addEventListener("input", () => { versatzText.textContent = +versatz.value < 0.01 ? "alle Felder zugleich" : `${Math.round(versatz.value * 100)} % der Zeit verteilt`; neu(); });
   zeit.addEventListener("input", () => { laeuft = 0; spiel.textContent = "▶ Abspielen"; neu(); });
 
   async function laden(quelle) {
@@ -120,7 +144,29 @@ export async function mount(root, ctx) {
   const n = () => stufeJetzt().zellen > 0 ? stufeJetzt().zellen : 50;
 
   /** Zellbild wie das Blatt im Fenster: Raster → Palette. */
-  function klein(bild, z) { const k = zellen(bild, z); palette(k, pal.value, caelum); return k; }
+  function klein(bild, z, palette_ = palId()) { const k = zellen(bild, z); palette(k, palette_, caelum); return k; }
+  const lauf = () => ({ zeilen: +felderZ.value, spalten: +felderS.value, versatz: +versatz.value, arten: [] });
+
+  /** Ziel des Aufbaus (Baustein 3a): null = scharfes Bild, sonst das Mosaik in der Ziel-Palette (wie Blatt.Bild im Fenster). */
+  let zielCache = null;
+  function zielBild(basis, z) {
+    const zp = ziel.value === "" ? null : ziel.value === "material" ? "material:" + mat.value : ziel.value;
+    if (!zp) return null;
+    if (zielCache && zielCache.basis === basis && zielCache.z === z && zielCache.zp === zp) return zielCache.c;
+    const k = klein(basis, z, zp), c = new OffscreenCanvas(basis.w, basis.h);
+    zeichnen(c.getContext("2d"), schritte(k, "keiner", 0), k.w, k.h, basis.w, basis.h);
+    zielCache = { basis, z, zp, c };
+    return c;
+  }
+
+  /** Feldgrenzen im Akzent über allem (wie die Leinwand im Fenster). */
+  function feldLinien(kw, kh, w, hh) {
+    const fz = +felderZ.value, fs = +felderS.value;
+    if (fz * fs <= 1) return;
+    g.fillStyle = "#D97757"; const d = Math.max(2, Math.round(w / 360));
+    for (let s = 1; s < fs; s++) g.fillRect(Math.round(grenze(kw, fs, s) * w / kw) - d / 2, 0, d, hh);
+    for (let z = 1; z < fz; z++) g.fillRect(0, Math.round(grenze(kh, fz, z) * hh / kh) - d / 2, w, d);
+  }
 
   function neu() {
     const a = daten.arten[art.selectedIndex];
@@ -134,9 +180,10 @@ export async function mount(root, ctx) {
       const k = klein(vorschau, n());
       groesseSetzen(vorschau.w, vorschau.h);
       g.clearRect(0, 0, vorschau.w, vorschau.h);
-      g.drawImage(vorschau.quelle, 0, 0);
-      zeichnen(g, schritte(k, art.value, p), k.w, k.h, vorschau.w, vorschau.h);
-      status.textContent = `${a.name} · ${Math.round(p * 100)} % scharf`;
+      g.drawImage(zielBild(vorschau, n()) ?? vorschau.quelle, 0, 0);
+      zeichnen(g, schritteFelder(k, art.value, p, lauf()), k.w, k.h, vorschau.w, vorschau.h);
+      feldLinien(k.w, k.h, vorschau.w, vorschau.h);
+      status.textContent = `${a.name} · ${Math.round(p * 100)} % ${ziel.value === "" ? "scharf" : "Farbwechsel"}`;
       return;
     }
     // Blatt wie im Fenster (Blatt.Bild): scharf = Original unverändert, sonst nur die Zellen (Durchsichtiges bleibt durchsichtig)
@@ -145,6 +192,7 @@ export async function mount(root, ctx) {
     if (s.zellen > 0 && s.zellen < Math.max(original.w, original.h)) {
       const k = klein(original, s.zellen);
       zeichnen(g, schritte(k, art.value, 0), k.w, k.h, original.w, original.h);   // p = 0 = alle Zellen als Pixel
+      feldLinien(k.w, k.h, original.w, original.h);
     } else g.drawImage(original.quelle, 0, 0);
     status.textContent = `${name} · ${s.zellen === 0 ? "scharf" : `${sp} × ${ze} Zellen`}`;
   }
