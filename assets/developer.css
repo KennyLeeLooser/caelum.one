@@ -57,3 +57,4 @@ body.spiel nav button { background: var(--surface); color: var(--text-soft); bor
   .brand span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .dev-schalter .spur, .dev-schalter .spur i { transition: none; } }
+.demos > .leer { min-height: 560px; }   /* 28.11.2026: Platz der Karte freihalten (CLS 0,24–0,31 → 0) */
