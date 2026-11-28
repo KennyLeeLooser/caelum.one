@@ -17,9 +17,11 @@ const css = `
 .cr-kopf b i { width:10px; height:10px; border-radius:3px; background:var(--cr-farbe); display:inline-block; }
 .cr-kopf span { color:var(--muted); font-size:13px; }
 .cr-leib { display:grid; grid-template-columns:minmax(0,1fr) 316px; min-height:520px; }
-.cr-mitte { padding:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-width:0; background:var(--cr-tief); }
+.cr-mitte { padding:16px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:10px; min-width:0; background:var(--cr-tief); }
 .cr-mitte.ziehen { outline:2px dashed var(--cr-farbe); outline-offset:-10px; }
 .cr-mitte canvas { max-width:100%; max-height:620px; image-rendering:pixelated; display:block; border-radius:6px; }
+/* nebeneinander (ab 681 px, z. B. Z Fold innen): Bild oben festhalten, während rechts die Bedienung rollt */
+@media (min-width: 681px) { .cr-mitte canvas { position:sticky; top:76px; } }
 .cr-rechts { padding:12px 16px 16px; border-left:1px solid var(--cr-linie); display:flex; flex-direction:column; gap:12px; }
 .cr-karte { background:var(--cr-flaeche); border:1px solid var(--cr-linie); border-radius:10px; padding:10px 12px; display:grid; gap:8px; }
 .cr h5 { font-size:14px; font-weight:600; color:var(--text-soft); margin:0; }
