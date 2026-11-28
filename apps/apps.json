@@ -2,6 +2,19 @@
   "_kopf": "Erzeugt mit CAELUM/tools/web-module.mjs aus den caelum.web.json der Apps – nicht von Hand ändern.",
   "apps": [
     {
+      "id": "creator",
+      "produkt": "Caelum Creator",
+      "titel": "Pixel ↔ Scharf",
+      "karte": "p-creator",
+      "version": "0.7.0",
+      "status": "vorschau",
+      "einstieg": "creator-mini.js",
+      "hash": "208d22c5f9e1",
+      "vollversion": "#p-creator",
+      "liefert": [],
+      "nimmt": []
+    },
+    {
       "id": "cut",
       "produkt": "Caelum Cut",
       "titel": "Video fürs Handy",

@@ -2,6 +2,18 @@
   "_hinweis": "Neueste zuerst. Neuer Eintrag = neues Objekt oben einfügen. status: release | vorschau | intern (intern wird nicht angezeigt).",
   "updates": [
     {
+      "date": "2026-11-28",
+      "product": "Caelum Creator · Web",
+      "version": "0.7.0",
+      "status": "vorschau",
+      "title": "Pixel ↔ Scharf – direkt im Browser",
+      "points": [
+        "Pixel ↔ Scharf ohne Installation, nichts wird hochgeladen",
+        "Gleich wie Caelum Creator 0.7.0 (geprüft)"
+      ],
+      "link": "#p-creator"
+    },
+    {
       "date": "2026-11-22",
       "product": "Caelum Cut · Web",
       "version": "0.3.1",
