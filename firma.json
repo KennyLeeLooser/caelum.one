@@ -1,0 +1,19 @@
+{
+  "_hinweis": "Einzige Quelle der Firmendaten der Caelum GmbH (öffentlich, wie im Impressum). Pandora liest sie von https://www.caelum.one/firma.json. Nie Geheimnisse oder Personendaten eintragen.",
+  "schema": 1,
+  "stand": "2026-11-28",
+  "firma": "Caelum GmbH",
+  "rechtsform": "Gesellschaft mit beschränkter Haftung",
+  "strasse": "Ringstrasse",
+  "nr": "1",
+  "plz": "8105",
+  "ort": "Regensdorf",
+  "kanton": "ZH",
+  "land": "Schweiz",
+  "uid": "CHE-364.572.329",
+  "handelsregisterAmt": "Kanton Zürich",
+  "handelsregisterNr": "CH-020.4.075.839-6",
+  "telefon": "",
+  "email": "info@caelum.one",
+  "web": "https://www.caelum.one"
+}
