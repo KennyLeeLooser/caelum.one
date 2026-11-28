@@ -865,5 +865,10 @@
   "Fader": "Fader",
   "Knobs": "旋钮",
   "Drehregler": "旋钮",
-  "Audio": "音频"
+  "Audio": "音频",
+  "Das Gegenstück zum 3D-Viewer: Ein Bild wechselt zwischen scharf und Pixel – als Mosaik, mit Aufbau und Zerfall, als SVG für den Laser oder als 3D-Würfel.": "3D 查看器的搭档：图像在清晰与像素之间切换——可作为马赛克、带有组合与分解动画、作为激光用 SVG 或 3D 方块。",
+  "Raster mit 100, 50 oder 10 Zellen, Farben auf 16, 8 oder die Caelum-Farben": "100、50 或 10 格的网格，颜色减为 16、8 种或 Caelum 颜色",
+  "Aufbau und Zerfall mit den Bewegungen aus Caelum QR": "使用 Caelum QR 的动效进行组合与分解",
+  "Foto direkt vom Handy über Caelum Vision": "通过 Caelum Vision 直接使用手机照片",
+  "Pixel ↔ Scharf": "像素 ↔ 清晰"
 }

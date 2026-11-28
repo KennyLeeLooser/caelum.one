@@ -865,5 +865,10 @@
   "Fader": "Fader",
   "Knobs": "ノブ",
   "Drehregler": "ノブ",
-  "Audio": "オーディオ"
+  "Audio": "オーディオ",
+  "Das Gegenstück zum 3D-Viewer: Ein Bild wechselt zwischen scharf und Pixel – als Mosaik, mit Aufbau und Zerfall, als SVG für den Laser oder als 3D-Würfel.": "3D ビューアーの相棒：画像がくっきりとピクセルの間を行き来します。モザイクとして、組み上がりと崩れのアニメーションで、レーザー用 SVG として、または 3D キューブとして。",
+  "Raster mit 100, 50 oder 10 Zellen, Farben auf 16, 8 oder die Caelum-Farben": "100・50・10 マスのグリッド、色は 16 色・8 色または Caelum カラーに",
+  "Aufbau und Zerfall mit den Bewegungen aus Caelum QR": "Caelum QR の動きで組み上がりと崩れ",
+  "Foto direkt vom Handy über Caelum Vision": "Caelum Vision でスマートフォンから直接写真を取り込み",
+  "Pixel ↔ Scharf": "ピクセル ↔ くっきり"
 }

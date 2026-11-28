@@ -865,5 +865,10 @@
   "Fader": "Fader",
   "Knobs": "Ручки",
   "Drehregler": "Ручка",
-  "Audio": "Аудио"
+  "Audio": "Аудио",
+  "Das Gegenstück zum 3D-Viewer: Ein Bild wechselt zwischen scharf und Pixel – als Mosaik, mit Aufbau und Zerfall, als SVG für den Laser oder als 3D-Würfel.": "Пара к 3D-просмотрщику: изображение переходит от чёткого к пиксельному – мозаикой, со сборкой и распадом, как SVG для лазера или как 3D-кубики.",
+  "Raster mit 100, 50 oder 10 Zellen, Farben auf 16, 8 oder die Caelum-Farben": "Сетка из 100, 50 или 10 ячеек, цвета сводятся к 16, 8 или к цветам Caelum",
+  "Aufbau und Zerfall mit den Bewegungen aus Caelum QR": "Сборка и распад с движениями из Caelum QR",
+  "Foto direkt vom Handy über Caelum Vision": "Фото прямо с телефона через Caelum Vision",
+  "Pixel ↔ Scharf": "Пиксели ↔ Чётко"
 }

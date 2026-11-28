@@ -864,5 +864,10 @@
   "Fader": "Fader",
   "Knobs": "Knobs",
   "Drehregler": "Manopola",
-  "Audio": "Audio"
+  "Audio": "Audio",
+  "Das Gegenstück zum 3D-Viewer: Ein Bild wechselt zwischen scharf und Pixel – als Mosaik, mit Aufbau und Zerfall, als SVG für den Laser oder als 3D-Würfel.": "Il complemento del visualizzatore 3D: un'immagine passa da nitida a pixel – come mosaico, con composizione e dissoluzione, come SVG per il laser o come cubi 3D.",
+  "Raster mit 100, 50 oder 10 Zellen, Farben auf 16, 8 oder die Caelum-Farben": "Griglia di 100, 50 o 10 celle, colori ridotti a 16, 8 o ai colori Caelum",
+  "Aufbau und Zerfall mit den Bewegungen aus Caelum QR": "Composizione e dissoluzione con i movimenti di Caelum QR",
+  "Foto direkt vom Handy über Caelum Vision": "Foto direttamente dal telefono tramite Caelum Vision",
+  "Pixel ↔ Scharf": "Pixel ↔ Nitido"
 }
