@@ -1181,7 +1181,7 @@
     return { stopp: stopp, spielt: function () { return spielt; }, bank: function (b) { mixBankSetzen(b, false); }, beiBank: function (f) { mixBeiBank = f; } };
   }
 
-  function start(platz) {
+  function start(platz, farbe, haeppchen) {   // bereich.js: Abschnitt, Farbe, Warteschlange für spätere Teile
     // 25.11.2026 (Kenny): das Motion-Fenster ist die erste Einstellung – es steht oben im Block „Caelum Motion im Browser“
     // (nach Titel + Text, vor Synth/Datei/Live-Musik); die Module (Sequenzer, TR 808 …) bleiben hier unten.
     var oben = el('div', 'mf-block mf-oben'); oben.id = 'motion-fenster';
@@ -1414,9 +1414,35 @@
     function logZeile(s, immer) { var j = performance.now(); if (!immer && j - logLetzt < 90) return; logLetzt = j; logZ.push(s); if (logZ.length > 4) logZ.shift(); log.textContent = logZ.join('\n'); }
 
     // ---------- Sequenzer (wie die Motion-App 0.9.0: Lauflicht + Matrix, ▶ · BPM · Clock-Punkte · Swing) ----------
-    var seq = sequenzer(modulePlatz, logZeile);
-    seq.beiBank(function (b) { bankWahl(b, true); });   // Bank im Mixer = Bank am Handy
-    function zumSequenzer() { var z = document.getElementById('mf-sequenzer'); if (z) { if (z._klapp) z._klapp.auf(); z.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+    // 28.11.2026 Leistung (gemessen: ohne die Modul-Karten TBT ≈ 300 statt ≈ 1300 ms, CPU 4×): die Karten (Sequenzer, TR 808, Looper, Effekte,
+    // Mixer, EQ ≈ 1500 Knoten + Ersatzschriften für ▤ ▦ ▶ ⌫) werden erst gebaut, wenn man in ihre Nähe scrollt – sofort bei Sprungmarke #mf-…
+    // oder beim Knopf „Sequenzer“. Das Handy-Fenster oben steht gleich da.
+    var seq = null, seqWache = null;
+    function seqBauen() {
+      if (seq) return;
+      if (seqWache) { seqWache.disconnect(); seqWache = null; }
+      modulePlatz.style.minHeight = '';
+      seq = sequenzer(modulePlatz, logZeile);
+      seq.beiBank(function (b) { bankWahl(b, true); });   // Bank im Mixer = Bank am Handy
+      if (seq.bank) seq.bank(bank);
+    }
+    function kartenAnker() { return /^mf-/.test(decodeURIComponent((location.hash || '').slice(1))); }
+    if (kartenAnker() || !('IntersectionObserver' in window)) seqBauen();
+    else {
+      modulePlatz.style.minHeight = '60vh';   // Platzhalter, bis die Karten da sind
+      seqWache = new IntersectionObserver(function (e) {
+        if (!e.some(function (x) { return x.isIntersecting; }) || seq) return;
+        if (seqWache) { seqWache.disconnect(); seqWache = null; }
+        if (haeppchen) haeppchen(seqBauen); else seqBauen();
+      }, { rootMargin: '600px 0px' });
+      seqWache.observe(modulePlatz);
+      window.addEventListener('hashchange', function () {
+        if (!kartenAnker() || seq) return;
+        seqBauen(); ankerAuf();
+        var z = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (z) z.scrollIntoView({ block: 'start' });
+      });
+    }
+    function zumSequenzer() { seqBauen(); var z = document.getElementById('mf-sequenzer'); if (z) { if (z._klapp) z._klapp.auf(); z.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
     seqK.addEventListener('click', zumSequenzer); seqApp.addEventListener('click', zumSequenzer);
 
     // Kippen des Handy-Bilds (Kenny 26.11.2026): erst nach Berühren (Maus/Finger/Sensoren) – im Beispiel bleibt es gerade, die Pads laufen weiter.
