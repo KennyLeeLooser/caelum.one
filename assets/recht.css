@@ -9,7 +9,7 @@ html { scroll-behavior: smooth; }
 [id] { scroll-margin-top: 80px; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font: 16px/1.65 Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  font: 16px/1.65 "Caelum Zeichen", Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
 a:hover { text-decoration: underline; }

@@ -39,7 +39,7 @@
 .mf-unten { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .mf-unten button { text-align: center; padding: 7px 0; background: #5A5A60; border-radius: 6px; font-size: 10.5px; color: #F2EEF5; }
 .mf-unten button[aria-pressed="true"] { background: var(--mf-purpur-tief); }
-.mf-lage { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); margin: 14px 0 0; text-align: center; white-space: pre-wrap; }
+.mf-lage { font: 12px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: var(--muted); margin: 14px 0 0; text-align: center; white-space: pre-wrap; }
 .mf-hilfe { color: var(--muted); font-size: 12.5px; margin: 8px 0 0; text-align: center; line-height: 1.45; }
 @media (hover: none) { .mf-buehne .mf-hilfe { display: none; } }
 @media (max-width: 520px) { .mf-handy { width: min(160px, 50%); } }   /* 25.11.: kleiner (Kenny) */
@@ -69,19 +69,19 @@
 .mf-daten h3 { margin: 0 0 8px; font-size: 15px; color: var(--mf-purpur-text); }
 .mf-daten h3 + .mf-midi { margin-top: 2px; }
 .mf-sens { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; margin: 0 0 16px; }
-.mf-k { color: var(--muted); font: 12px ui-monospace, Consolas, monospace; white-space: nowrap; }
-.mf-sens code { font: 12px ui-monospace, Consolas, monospace; color: var(--text); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.mf-k { color: var(--muted); font: 12px "Caelum Zeichen", ui-monospace, Consolas, monospace; white-space: nowrap; }
+.mf-sens code { font: 12px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: var(--text); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
 .mf-midi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 460px) { .mf-midi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mf-bk { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
 .mf-bk.an { color: var(--mf-purpur-text); font-weight: 600; }
-.mf-z { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 2em; align-items: center; gap: 5px; font: 11.5px ui-monospace, Consolas, monospace; color: var(--muted); height: 19px; }
+.mf-z { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 2em; align-items: center; gap: 5px; font: 11.5px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: var(--muted); height: 19px; }
 .mf-bal { height: 8px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .mf-bal i { display: block; height: 100%; width: 0; background: color-mix(in srgb, var(--mf-purpur) 55%, transparent); }
 .mf-z.frisch .mf-bal i { background: var(--mf-purpur); }
 .mf-z.frisch .mf-w { color: var(--text); }
 .mf-w { text-align: right; }
-.mf-log { font: 11.5px/1.5 ui-monospace, Consolas, monospace; color: var(--muted); background: #141413; border-radius: 10px; padding: 7px 10px;
+.mf-log { font: 11.5px/1.5 "Caelum Zeichen", ui-monospace, Consolas, monospace; color: var(--muted); background: #141413; border-radius: 10px; padding: 7px 10px;
   margin-top: 12px; min-height: 6em; white-space: pre; overflow: hidden; }
 .mf-daten .mf-hilfe { text-align: left; }
 .mf-unten { grid-template-columns: 1fr 1fr 1fr; }
@@ -112,7 +112,7 @@
 .mf-seq-karte h3 { margin: 0 0 10px; font-size: 15px; color: var(--mf-purpur-text); }
 .mf-seq-kopf, .mf-seq-zeile, .mf-seq-bew { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
 .mf-wert { display: inline-flex; align-items: center; gap: 4px; }
-.mf-wert b { min-width: 3.2em; text-align: center; font: 600 14px ui-monospace, Consolas, monospace; color: var(--text); }
+.mf-wert b { min-width: 3.2em; text-align: center; font: 600 14px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: var(--text); }
 .mf-seq-karte .mf-wert button { padding: 6px 11px; }
 .mf-einheit { color: var(--muted); font-size: 12px; }
 /* U4 Kreispunkt-Uhr (v12): 16 Punkte im Kreis, Schläge grösser, Mitte leuchtet bei Klick an */
@@ -133,14 +133,14 @@
   .mf-reihe:not(.gross) { grid-template-columns: 2.6em repeat(8, 1fr); gap: 3px; margin-bottom: 9px; }
   .mf-reihe:not(.gross) .mf-name { grid-row: span 2; justify-content: center; }
   .mf-seq-karte .mf-reihe:not(.gross) .mf-schritt { aspect-ratio: auto; min-height: 26px; } }
-.mf-seq-karte .mf-name { padding: 0; border: 0; background: none; color: #9C93A6; font: 600 11px ui-monospace, Consolas, monospace; display: flex; align-items: center; }
+.mf-seq-karte .mf-name { padding: 0; border: 0; background: none; color: #9C93A6; font: 600 11px "Caelum Zeichen", ui-monospace, Consolas, monospace; display: flex; align-items: center; }
 .mf-seq-karte .mf-schritt { padding: 0; aspect-ratio: 1; border-radius: 4px; border: 0; background: var(--mf-fl); }
 .mf-seq-karte .mf-schritt.takt { background: #2E2737; }
 .mf-seq-karte .mf-schritt[aria-pressed="true"] { background: var(--mf-purpur); }
 .mf-seq-karte .mf-schritt.jetzt { box-shadow: inset 0 0 0 2px var(--c-motion, #E8C547); }
 .mf-reihe.gross .mf-schritt { border-radius: 7px; }
 .mf-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
-.mf-seq-karte .mf-chips button { padding: 5px 10px; font: 600 12px ui-monospace, Consolas, monospace; background: var(--mf-fl); border-color: transparent; color: #F2EEF5; }
+.mf-seq-karte .mf-chips button { padding: 5px 10px; font: 600 12px "Caelum Zeichen", ui-monospace, Consolas, monospace; background: var(--mf-fl); border-color: transparent; color: #F2EEF5; }
 .mf-seq-karte .mf-chips button[aria-pressed="true"] { background: var(--mf-purpur-tief); color: #fff; }
 .mf-bew { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12.5px; }
 .mf-bew .mf-bal { width: 44px; height: 6px; margin-left: 4px; }
@@ -150,7 +150,7 @@
 .mf-kopp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; padding: 7px 12px 7px 7px;
   border-radius: 999px; background: color-mix(in srgb, var(--mf-gelb, #E8C547) 9%, transparent);
   border: 1px solid color-mix(in srgb, var(--mf-gelb, #E8C547) 28%, transparent); }
-.mf-kopp .mf-kopp-k { padding: 5px 12px; border-radius: 999px; font-size: 12.5px; }
+.mf-kopp .mf-kopp-k { padding: 5px 12px; border-radius: 999px; font-family: inherit; font-size: 12.5px; }   /* ausserhalb .mf-block sonst Browser-Schrift (Arial) */
 .mf-kopp button.mf-kopp-k[aria-pressed="true"], .mf-seq-karte .mf-kopp button.mf-kopp-k[aria-pressed="true"]:not(.gross) { background: var(--mf-gelb, #E8C547); border-color: var(--mf-gelb, #E8C547); color: #1A1620; }
 .mf-kopp .mf-bew .mf-bal { position: relative; width: 52px; height: 6px; border-radius: 999px; }
 .mf-kopp .mf-bal-mitte::after { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); opacity: .6; }
@@ -170,7 +170,7 @@
 /* U7: Looper in der App-Farbe Rot (RecSeite.ROT #E5484D), nicht Pink */
 #mf-looper { --mf-purpur: #E5484D; --mf-purpur-text: #F07A7E; --mf-purpur-tief: #C93A3F; border-color: color-mix(in srgb, #E5484D 35%, var(--line)); }
 #mf-looper .mf-loop { color: #F07A7E; }
-.mf-seq-karte button.mf-wahl { padding: 8px 10px; font: 600 13px ui-monospace, Consolas, monospace; }
+.mf-seq-karte button.mf-wahl { padding: 8px 10px; font: 600 13px "Caelum Zeichen", ui-monospace, Consolas, monospace; }
 .mf-seq-karte button.mf-auf[aria-expanded="true"] { background: color-mix(in srgb, var(--mf-gelb) 18%, var(--bg)); border-color: var(--mf-gelb); color: var(--text); }
 .mf-wahlzeile { margin-top: -4px; }
 .mf-seq-karte button.mf-q { display: inline-flex; align-items: center; gap: 6px; }
@@ -185,11 +185,11 @@
 .mf-spurzeile { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 6.5em auto 84px auto; align-items: center; gap: 8px;
   background: var(--mf-app); border-radius: 10px; padding: 5px 8px; color: #F2EEF5; font-size: 12.5px; }
 .mf-spurzeile.live { box-shadow: inset 0 0 0 2px #C0392B; }
-.mf-spurname { font: 600 12px ui-monospace, Consolas, monospace; color: #9C93A6; white-space: nowrap; }
+.mf-spurname { font: 600 12px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: #9C93A6; white-space: nowrap; }
 .mf-welle { width: 100%; height: 24px; display: block; background: var(--mf-fl); border-radius: 4px; }
 .mf-spurstand { color: #9C93A6; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mf-spurzeile.live .mf-spurstand { color: #FF6B5B; }
-.mf-seq-karte .mf-spurzeile button { padding: 4px 9px; background: var(--mf-fl); border-color: transparent; color: #F2EEF5; font: 600 12px ui-monospace, Consolas, monospace; }
+.mf-seq-karte .mf-spurzeile button { padding: 4px 9px; background: var(--mf-fl); border-color: transparent; color: #F2EEF5; font: 600 12px "Caelum Zeichen", ui-monospace, Consolas, monospace; }
 .mf-seq-karte .mf-spurzeile button.mf-m[aria-pressed="true"] { background: var(--mf-gelb); color: #141118; }
 .mf-spurzeile input[type="range"] { width: 100%; accent-color: var(--mf-purpur); }
 @media (max-width: 560px) {
@@ -203,9 +203,9 @@
 .mf-kurve { width: 100%; height: 74px; display: block; background: var(--mf-fl); border-radius: 8px; margin: 0 0 10px; }
 .mf-fader { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
 .mf-band { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
-.mf-band b { font: 600 11.5px ui-monospace, Consolas, monospace; color: var(--mf-gelb); min-height: 1.2em; }
+.mf-band b { font: 600 11.5px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: var(--mf-gelb); min-height: 1.2em; }
 .mf-band input[type="range"] { writing-mode: vertical-lr; direction: rtl; width: 26px; height: 130px; accent-color: var(--mf-gelb); margin: 0; }
-.mf-hz { font: 11px ui-monospace, Consolas, monospace; color: #9C93A6; }
+.mf-hz { font: 11px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: #9C93A6; }
 @media (max-width: 460px) { .mf-band input[type="range"] { height: 104px; width: 22px; } }
 .mf-balance { margin: 10px 0 6px; }
 .mf-balance input[type="range"] { flex: 1 1 120px; min-width: 100px; accent-color: var(--mf-gelb); }
@@ -216,7 +216,7 @@
 .mf-module { display: grid; gap: 14px; margin: 16px 0 0; }
 .mf-module .mf-modul { border-radius: 20px; padding: 16px 18px; scroll-margin-top: 80px; }
 .mf-module .mf-modul h3 { display: flex; align-items: baseline; gap: 8px; }
-.mf-modnr { font: 600 11px ui-monospace, Consolas, monospace; color: var(--muted); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.mf-modnr { font: 600 11px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: var(--muted); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
 .mf-module .mf-modul button { border-radius: 999px; }
 .mf-module .mf-modul .mf-schritt { border-radius: 6px; }
 .mf-module .mf-modul .mf-reihe.gross .mf-schritt { border-radius: 10px; }
@@ -259,7 +259,7 @@
 .tr8-zeilen { display: grid; gap: 6px; margin: 0 0 10px; }
 .mf-module .tr8 .tr8-zeile { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 2em 1fr; align-items: center; gap: 8px;
   padding: 7px 12px; border-radius: 999px; background: var(--t8-geh); border: 1px solid #34312D; }
-.tr8 .tr8-zeile b { font: 700 15px ui-monospace, Consolas, monospace; color: #8F887D; text-align: center; }
+.tr8 .tr8-zeile b { font: 700 15px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: #8F887D; text-align: center; }
 .tr8 .tr8-zeile[aria-pressed="true"] { border-color: var(--t8-or); box-shadow: 0 0 0 1px var(--t8-or) inset; }
 .tr8 .tr8-zeile[aria-pressed="true"] b { color: var(--t8-or); }
 .tr8 .tr8-zeile:focus-visible { outline: 2px solid var(--c-motion, #E8C547); outline-offset: 2px; }
@@ -278,7 +278,7 @@
   box-shadow: 0 2px 0 #111, inset 0 0 0 2px #45413B; }
 .tr8-dreh::after { content: ''; position: absolute; left: 50%; top: 4px; width: 3px; height: 11px; margin-left: -1.5px; border-radius: 2px; background: var(--t8-el);
   transform-origin: 50% 13px; transform: rotate(var(--w, 0deg)); }
-.tr8-knopf b { font: 600 11px ui-monospace, Consolas, monospace; color: #A39B8E; }
+.tr8-knopf b { font: 600 11px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: #A39B8E; }
 .tr8-knopf.hat b { color: #E8E1D4; }
 .tr8-knopf[aria-pressed="true"] .tr8-dreh { box-shadow: 0 2px 0 #111, 0 0 0 3px var(--t8-or); }
 .tr8-knopf[aria-pressed="true"] b { color: var(--t8-or); }
@@ -289,7 +289,7 @@
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 5px;
   box-shadow: 0 3px 0 rgba(0, 0, 0, .55); transition: transform .05s, box-shadow .05s; -webkit-tap-highlight-color: transparent; }
 .tr8-taste.f0 { background: var(--t8-rot); } .tr8-taste.f1 { background: var(--t8-or); } .tr8-taste.f2 { background: var(--t8-ge); } .tr8-taste.f3 { background: var(--t8-el); }
-.tr8-taste span { font: 600 10px ui-monospace, Consolas, monospace; color: rgba(28, 27, 26, .75); }
+.tr8-taste span { font: 600 10px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: rgba(28, 27, 26, .75); }
 .tr8-taste:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .55); }
 .tr8-led { position: absolute; top: 7px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #4A1B14; box-shadow: inset 0 1px 1px rgba(0,0,0,.5); }
 .tr8-taste[aria-pressed="true"] .tr8-led { background: #FF4A2E; box-shadow: 0 0 8px 2px rgba(255, 74, 46, .75); }
@@ -315,15 +315,15 @@
 .mf-mix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; background: var(--mf-app); border-radius: 16px; padding: 12px 10px; margin: 0 0 12px; color: #F2EEF5; }
 .mf-mix-zug { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 8px 4px; border-radius: 12px; background: var(--mf-fl); transition: opacity .15s; }
 .mf-mix-zug.stumm { opacity: .72; }
-.mf-mix-name { font: 600 12px ui-monospace, Consolas, monospace; color: #E07BBE; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mf-mix-name { font: 600 12px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: #E07BBE; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .mf-mix-zug:not(.mf-midi):nth-child(2) .mf-mix-name { color: #F27B7E; }
 .mf-mix-zug:not(.mf-midi):nth-child(3) .mf-mix-name { color: #E8C547; }
 .mf-mix-zug:not(.mf-midi):nth-child(4) .mf-mix-name { color: #F07A7E; }
 .mf-mix-pan { width: 100%; max-width: 92px; height: 24px; accent-color: #9C93A6; margin: 0; }
-.mf-mix-lr { font: 10.5px ui-monospace, Consolas, monospace; color: #A89DAD; margin-top: -6px; }
+.mf-mix-lr { font: 10.5px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: #A89DAD; margin-top: -6px; }
 .mf-mix-k { display: flex; gap: 6px; }
 .mf-seq-karte .mf-mix-k button { width: 32px; height: 32px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-  font: 700 13px ui-monospace, Consolas, monospace; background: #2E2737; border: 1px solid #4A4054; color: #D9D2E0; }
+  font: 700 13px "Caelum Zeichen", ui-monospace, Consolas, monospace; background: #2E2737; border: 1px solid #4A4054; color: #D9D2E0; }
 .mf-seq-karte .mf-mix-k button.mf-mix-m[aria-pressed="true"] { background: var(--mf-mix-or); border-color: var(--mf-mix-or); color: #1A1620; }
 .mf-seq-karte .mf-mix-k button.mf-mix-rec[aria-pressed="true"] { background: #C93A3F; border-color: #E5484D; color: #fff; }
 .mf-mix-rec.leer { width: 32px; height: 32px; display: inline-block; }
@@ -332,20 +332,20 @@
 .mf-mix-led { position: relative; width: 6px; border-radius: 3px; background: #14101A; overflow: hidden; }
 .mf-mix-led i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: 3px; background: linear-gradient(to top, #2FA36B 0%, #2FA36B 65%, #E8C547 85%, #E5484D 100%); background-size: 100% 150px; background-position: bottom; }
 .mf-mix-led i.heiss { box-shadow: 0 0 6px #E5484D; }
-.mf-mix-db { font: 600 11.5px ui-monospace, Consolas, monospace; color: #E8C547; min-height: 1.2em; }
+.mf-mix-db { font: 600 11.5px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: #E8C547; min-height: 1.2em; }
 @media (max-width: 460px) { .mf-mix { gap: 5px; padding: 10px 6px; } .mf-mix-fz { height: 128px; } .mf-mix-name { font-size: 11px; } }
 
 /* ---------- Effekte (24.11.2026, Effekte.java): zwei Reihen wie die Wisch-Seiten der App, Stärke füllt das Pad von unten ---------- */
 .mf-fx { display: grid; gap: 12px; background: var(--mf-app); border-radius: 16px; padding: 12px; margin: 0 0 12px; color: #F2EEF5; }
 .mf-fx-reihe { --fx: #C8479A; --fx-t: #E07BBE; }
 .mf-fx-reihe.r2 { --fx: #3E9E5E; --fx-t: #6FD08C; }
-.mf-fx-titel { display: block; font: 600 11.5px ui-monospace, Consolas, monospace; color: var(--fx-t); margin: 0 0 6px 2px; }
+.mf-fx-titel { display: block; font: 600 11.5px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: var(--fx-t); margin: 0 0 6px 2px; }
 .mf-fx-pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .mf-seq-karte .mf-fx-pads button.mf-fx-pad { position: relative; overflow: hidden; min-height: 72px; padding: 8px 4px; border-radius: 14px; border: 1px solid #3A3442;
   background: var(--mf-fl); color: #F2EEF5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   touch-action: none; user-select: none; -webkit-user-select: none; text-align: center; }
 .mf-fx-pad b { position: relative; font-size: 12.5px; font-weight: 600; line-height: 1.15; }
-.mf-fx-w { position: relative; font: 11px ui-monospace, Consolas, monospace; color: #B8AFC2; }
+.mf-fx-w { position: relative; font: 11px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: #B8AFC2; }
 .mf-fx-bal { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: color-mix(in srgb, var(--fx) 55%, transparent); transition: height .06s; }
 .mf-seq-karte .mf-fx-pads button.mf-fx-pad[aria-pressed="true"] { border-color: var(--fx); }
 .mf-seq-karte .mf-fx-pads button.mf-fx-pad[aria-pressed="true"] .mf-fx-w { color: #fff; }
@@ -380,8 +380,8 @@
 .mf-mix[hidden] { display: none; }
 @container (min-width: 700px) { .mf-mix { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 .mf-mix-zug.mf-midi .mf-mix-name { color: #C9BFD0; }
-.mf-mix-cc { font: 600 11px ui-monospace, Consolas, monospace; color: #A89DAD; height: 24px; display: flex; align-items: center; }
-.mf-mix-midi { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); margin: 0 0 4px; }
+.mf-mix-cc { font: 600 11px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: #A89DAD; height: 24px; display: flex; align-items: center; }
+.mf-mix-midi { font: 12px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: var(--muted); margin: 0 0 4px; }
 .mf-mix-letzt { color: var(--text-soft); min-height: 1.4em; }
 /* Tippen auf das Handy-Bild blitzt sonst blau wie ein Link (Chrome Android, Meldung Kenny 25.11.2026) */
 .mf-buehne, .mf-buehne * { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }

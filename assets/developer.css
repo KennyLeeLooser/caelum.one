@@ -1,7 +1,7 @@
 /* Developer-Bereich /developer/ (Demos aus unseren Spielen) – baut auf recht.css auf, 20.11.2026 */
 body.dev main.wrap { max-width: 1040px; }
 .kopf { margin-bottom: 36px; }
-.kopf .ueber { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; color: color-mix(in srgb, var(--sky) 70%, #fff); font-size: 14px; letter-spacing: .04em; margin: 0 0 6px; }
+.kopf .ueber { font-family: "Caelum Zeichen", ui-monospace, "Cascadia Code", Consolas, monospace; color: color-mix(in srgb, var(--sky) 70%, #fff); font-size: 14px; letter-spacing: .04em; margin: 0 0 6px; }
 .kopf p:last-child { color: var(--text-soft); font-size: 17px; max-width: 44em; }
 
 /* Umschalter Firma ⇄ Developer (gleich wie in index.html) */
@@ -11,7 +11,7 @@ body.dev main.wrap { max-width: 1040px; }
 .dev-schalter .spur i { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--muted); transition: transform .25s, background .25s; }
 .dev-schalter.an .spur { background: color-mix(in srgb, var(--sky) 35%, var(--surface)); border-color: var(--sky); }
 .dev-schalter.an .spur i { transform: translateX(14px); background: var(--sky); }
-.dev-schalter b { font-weight: 500; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+.dev-schalter b { font-weight: 500; font-family: "Caelum Zeichen", ui-monospace, "Cascadia Code", Consolas, monospace; }
 .dev-schalter:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; border-radius: 6px; }
 
 /* Karten */

@@ -15,7 +15,7 @@
 .sb svg { width: 100%; height: auto; display: block; }
 .sb svg.hoch { display: none; }
 @media (max-width: 560px) { .sb svg.breit { display: none; } .sb svg.hoch { display: block; } .sb { padding: 10px; } }
-.sb text { font-family: Inter, "Segoe UI", system-ui, sans-serif; text-anchor: middle; }
+.sb text { font-family: "Caelum Zeichen", Inter, "Segoe UI", system-ui, sans-serif; text-anchor: middle; }
 .sb .lbl { fill: var(--muted); font-size: 11px; letter-spacing: .08em; text-anchor: start; }
 .sb .lbl.r { text-anchor: end; }
 .sb .edge { stroke: var(--line); stroke-width: 2; transition: stroke .3s, opacity .3s; }
@@ -54,8 +54,8 @@
 .term { background: #141413; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-height: 168px; display: flex; flex-direction: column; }
 .term .leiste { display: flex; gap: 6px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .term .leiste i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: inline-block; }
-.term .leiste span { margin-left: 8px; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
-.term pre { margin: 0; padding: 12px 14px; font: 13px/1.55 ui-monospace, "Cascadia Code", Consolas, monospace; color: #C9C6BF; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
+.term .leiste span { margin-left: 8px; font-family: "Caelum Zeichen", ui-monospace, "Cascadia Code", Consolas, monospace; }
+.term pre { margin: 0; padding: 12px 14px; font: 13px/1.55 "Caelum Zeichen", ui-monospace, "Cascadia Code", Consolas, monospace; color: #C9C6BF; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
 .term .p { color: var(--sky); }
 .term .k { color: #8A8882; }   /* 23.11.2026: 4,4 → 5,3 */
 .term .ok { color: var(--ok); }
@@ -93,8 +93,8 @@
 .motion .werte { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--text-soft); }
 .motion .werte .balken { height: 6px; border-radius: 3px; background: var(--bg); overflow: hidden; }
 .motion .werte .balken i { display: block; height: 100%; width: 0; background: var(--c-motion); }
-.motion .werte code { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); min-width: 4.5em; text-align: right; }
-.motion .midi { font: 12px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--muted); background: #141413; border-radius: 10px; padding: 8px 10px; min-height: 5.6em; white-space: pre; overflow: hidden; }
+.motion .werte code { font: 12px "Caelum Zeichen", ui-monospace, Consolas, monospace; color: var(--muted); min-width: 4.5em; text-align: right; }
+.motion .midi { font: 12px/1.5 "Caelum Zeichen", ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--muted); background: #141413; border-radius: 10px; padding: 8px 10px; min-height: 5.6em; white-space: pre; overflow: hidden; }
 .motion .klein { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
 /* Ansichten Synth · Datei · Live-Musik (23.11.2026) */
 .motion-block { touch-action: pan-y; }
