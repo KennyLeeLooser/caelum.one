@@ -407,70 +407,79 @@
   };
 
   // ---- Linux auf dem Handy: Debian ohne Root, vom PC per Tailscale und SSH (KI-Beitrag Claude, GB-7, 29.11.2026 – Wunsch Kenny:
-  //      „unter Labor einen kompletten Testaufbau, wie man aufs Handy verbindet, und eine Anleitung visuell“; Freigabe GB-8 offen) ----
+  //      „unter Labor einen kompletten Testaufbau, wie man aufs Handy verbindet, und eine Anleitung visuell“;
+  //      laienverständlich überarbeitet 29.11.2026; Freigabe Kenny GB-8, 29.11.2026) ----
   var HANDY = {
     anker: 'handy-linux', titel: 'Linux auf dem Handy – vom PC aus programmieren',
-    lead: 'Ein ganzes Linux läuft auf dem Android-Handy, ohne Root. Der PC verbindet sich über Tailscale und SSH – man tippt am PC und arbeitet im Linux auf dem Handy.',
+    lead: 'Auf einem normalen Android-Handy läuft ein vollständiges Linux – ohne das Handy zu verändern. Man schreibt am PC, und das Programm läuft auf dem Handy. Die beiden Geräte sind über eine private, verschlüsselte Leitung verbunden.',
     aria: 'Links der PC mit PowerShell, adb und SSH, rechts das Android-Handy mit Termux, Debian und dem Linux-Desktop. In der Mitte Caelum mit Tailscale.',
     lblLinks: 'PC · WINDOWS', lblRechts: 'HANDY · ANDROID', kreis: 'Tailscale', terminal: 'PowerShell · Termux · bash',
     links: [
       { id: 'ps', t: 'PowerShell', sub: 'PS C:\\…>', c: 'var(--info)', app: true },
-      { id: 'adb', t: 'adb', sub: 'Android Debug Bridge', c: 'var(--info)' },
+      { id: 'adb', t: 'adb', sub: 'Handy vom PC steuern', c: 'var(--info)' },
       { id: 'ssh', t: 'SSH', sub: 'Schlüssel statt Passwort', c: 'var(--sky)' }
     ],
     rechts: [
-      { id: 'termux', t: 'Termux', sub: 'Terminal-App', c: 'var(--ok)', app: true },
-      { id: 'debian', t: 'Debian', sub: 'proot · ohne Root', c: 'var(--ok)' },
+      { id: 'termux', t: 'Termux', sub: 'App für Befehle', c: 'var(--ok)', app: true },
+      { id: 'debian', t: 'Debian', sub: 'Linux ohne Root', c: 'var(--ok)' },
       { id: 'x11', t: 'Linux-Desktop', sub: 'XFCE · Termux:X11', c: 'var(--c-vision)' }
     ],
     schritte: [
       { name: 'Termux', titel: 'Termux installieren', knoten: ['adb', 'termux'], wege: [['adb', 'hin'], ['termux', 'her']],
-        text: 'Termux kommt aus F-Droid oder von GitHub, nie aus dem Play Store. Für Android 7 und neuer nur die Variante apt-android-7. Den Fingerabdruck der Signatur vergleicht man mit dem auf der offiziellen Seite.',
+        text: 'Termux ist eine App, in die man Befehle tippt. Man lädt sie aus F-Droid oder von GitHub – nicht aus dem Play Store, dort ist sie veraltet. Für heutige Handys die Datei mit „apt-android-7“ wählen. Der PC kann die App per Kabel oder WLAN aufs Handy bringen (Werkzeug adb).',
         term: [['p', 'PS> adb devices'], ['o', '100.64.0.10:5555   device'], ['p', 'PS> adb install -r termux-app_…apt-android-7…arm64-v8a.apk'], ['ok', 'Success']] },
       { name: 'Debian', titel: 'Debian einrichten – ohne Root', knoten: ['termux', 'debian'], wege: [['debian', 'hin']],
-        text: 'proot-distro legt ein vollständiges Debian in Termux an. Dazu kommen Compiler, Python, Node und Git.',
+        text: 'Debian ist ein bekanntes Linux. Ein Hilfsprogramm (proot-distro) legt es wie einen Ordner in Termux an – das Handy selbst wird nicht verändert. Dazu kommen die Werkzeuge zum Programmieren: C-Compiler, Python, Node und Git.',
         term: [['p', '~ $ pkg install -y proot-distro'], ['p', '~ $ proot-distro install debian'], ['p', '~ $ proot-distro login debian'], ['ok', 'root@localhost:~#']] },
       { name: 'Desktop', titel: 'Der Linux-Desktop in Termux:X11', knoten: ['debian', 'x11'], wege: [['x11', 'her']],
-        text: 'Die App Termux:X11 zeigt die Oberfläche XFCE. Das Startskript wartet auf den X-Server, startet den Desktop im Hintergrund und lässt das Terminal frei.',
+        text: 'Wer lieber mit Fenstern und Maus arbeitet: Die App Termux:X11 zeigt den Linux-Bildschirm (Oberfläche XFCE). Ein Befehl startet ihn, Termux bleibt dabei frei. Zwei Finger tippen ist ein Rechtsklick, die Zurück-Taste holt die Tastatur. Mit Bildschirm, Maus und Tastatur fühlt es sich fast wie ein PC an.',
         term: [['p', '~ $ ~/linux.sh'], ['ok', 'X-Server bereit · XFCE startet in Termux:X11'], ['p', '~ $']] },
       { name: 'SSH', titel: 'SSH mit Schlüssel einrichten', knoten: ['ps', 'adb', 'termux', 'ssh'], wege: [['adb', 'hin'], ['termux', 'her']],
-        text: 'Der PC erzeugt einen Schlüssel und legt den öffentlichen Teil per adb aufs Handy. Termux startet den SSH-Server auf Port 8022 und schaltet das Passwort ab.',
+        text: 'SSH ist eine verschlüsselte Fernverbindung für Befehle. Statt eines Passworts benutzt man einen Schlüssel: Der PC erzeugt ein Schlüsselpaar und gibt dem Handy nur den öffentlichen Teil. Danach lässt das Handy nur noch diesen PC hinein.',
         term: [['p', 'PS> ssh-keygen -t ed25519'], ['p', 'PS> adb push id_ed25519.pub /sdcard/Download/pc.pub'], ['p', '~ $ pkg install -y openssh && sshd'], ['ok', 'nur Schlüssel · Port 8022']] },
       { name: 'Tailscale', titel: 'Über Tailscale von überall', knoten: ['ssh', 'termux'], wege: [['ssh', 'hin'], ['termux', 'her']],
-        text: 'Mobilfunk gibt meist keine öffentliche Adresse, eine Port-Weiterleitung kommt dann nie an. Tailscale verbindet PC und Handy trotzdem – verschlüsselt und ohne offenen Port.',
+        text: 'Im Mobilfunknetz ist ein Handy von aussen meist nicht direkt erreichbar. Tailscale baut ein privates, verschlüsseltes Netz nur für die eigenen Geräte. So finden sich PC und Handy überall – ohne Einstellungen am Router.',
         term: [['k', '# Adresse aus der Tailscale-App (Beispiel)'], ['p', 'PS> ssh -p 8022 handy@100.64.0.10 "uname -m"'], ['ok', 'aarch64']] },
       { name: 'Programmieren', titel: 'Am PC tippen, im Handy-Linux arbeiten', knoten: ['ps', 'ssh', 'debian'], wege: [['ssh', 'hin'], ['debian', 'her']],
-        text: 'Ein Eintrag in der SSH-Konfiguration führt direkt ins Debian. exit führt zurück nach Windows. Termux muss auf dem Handy offen bleiben.',
+        text: 'Ab jetzt reicht am PC ein einziger Befehl, und man ist im Linux auf dem Handy. Mit exit ist man wieder in Windows. Einzige Bedingung: Termux bleibt auf dem Handy geöffnet. Auch VS Code kann sich so mit dem Handy verbinden.',
         term: [['p', 'PS> ssh handy-linux'], ['ok', 'root@localhost:~#'], ['p', '# python3 --version; gcc --version | head -1'], ['o', 'Python 3.13 · gcc 14.2'], ['p', '# exit'], ['ok', 'PS C:\\Users\\team>']] }
     ]
   };
   function D(c) { return ['deb', c]; }  // Befehl im Debian auf dem Handy
   var HANDY_ANLEITUNG = {
     anker: 'handy-anleitung', titel: 'Handy-Linux Schritt für Schritt',
-    lead: 'Zum Kopieren: zuerst am Handy in Termux, dann am PC in PowerShell. Danach reicht ein einziger Befehl, um im Linux auf dem Handy zu arbeiten.',
+    lead: 'Jeder Befehl hat einen Knopf zum Kopieren. Das Zeichen davor zeigt, wo man ihn einfügt: „$“ am Handy in der App Termux, „PS>“ am PC in PowerShell, „#“ im Linux auf dem Handy. Einfach von oben nach unten vorgehen.',
     alle: 'Ganze Anleitung kopieren', kopieren: 'Kopieren', kopiert: 'Kopiert', fehler: 'Bitte von Hand markieren',
-    einfuegen: 'Einfügen: in Termux lange tippen und Einfügen wählen, in PowerShell mit Strg+V.',
+    einfuegen: 'Einfügen: in Termux lange auf den Bildschirm tippen und „Paste“ wählen, in PowerShell mit Strg+V oder Rechtsklick. Danach Enter drücken.',
     orte: { ps: 'Windows · PowerShell', sh: 'Handy · Termux', deb: 'Linux · bash' },
     schritte: [
-      { name: 'Termux vorbereiten', text: 'Pakete aktualisieren und Zugriff auf den Download-Ordner erlauben (am Handy Zulassen tippen).',
+      { name: 'Termux vorbereiten', text: 'Termux auf den neuesten Stand bringen und erlauben, dass es den Download-Ordner lesen darf (am Handy „Zulassen“ tippen).',
         befehle: [S('pkg update && pkg upgrade -y'), S('termux-setup-storage')] },
-      { name: 'Debian und Werkzeuge', text: 'Debian anlegen und darin Compiler, Python, Node und Git installieren. Das dauert einige Minuten.',
+      { name: 'Debian und Werkzeuge', text: 'Das Linux (Debian) anlegen und die Werkzeuge zum Programmieren dazuholen. Das dauert 5 bis 15 Minuten – Termux dabei offen lassen.',
         befehle: [S('pkg install -y proot-distro && proot-distro install debian'),
                   S('proot-distro login debian -- bash -c "apt update && apt install -y build-essential python3 nodejs git"')] },
-      { name: 'SSH-Server in Termux', text: 'OpenSSH installieren und starten. Er lauscht auf Port 8022.',
+      { name: 'SSH-Server in Termux', text: 'Den Empfänger für die Fernverbindung (SSH) einschalten. Er wartet auf Port 8022 – das ist so etwas wie eine Türnummer.',
         befehle: [S('pkg install -y openssh && sshd')] },
-      { name: 'Schlüssel vom PC', text: 'Am PC einen Schlüssel erzeugen und den öffentlichen Teil per adb in den Download-Ordner des Handys legen.',
+      { name: 'Schlüssel vom PC', text: 'Am PC einen Schlüssel erzeugen (Fragen einfach mit Enter bestätigen) und den öffentlichen Teil aufs Handy kopieren. Dafür ist das Handy per Kabel oder „Kabelloses Debugging“ mit dem PC verbunden.',
         befehle: [P('ssh-keygen -t ed25519'), P('adb push $env:USERPROFILE\\.ssh\\id_ed25519.pub /sdcard/Download/pc.pub')] },
-      { name: 'Schlüssel übernehmen, Passwort aus', text: 'Den Schlüssel eintragen und die Anmeldung mit Passwort abschalten. Danach kommt nur noch dieser PC hinein.',
+      { name: 'Schlüssel übernehmen, Passwort aus', text: 'Den Schlüssel am Handy eintragen und die Anmeldung mit Passwort abschalten. Ab jetzt kommt nur noch dieser PC hinein.',
         befehle: [S('mkdir -p ~/.ssh && cat ~/storage/downloads/pc.pub >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys'),
                   S('echo "PasswordAuthentication no" >> $PREFIX/etc/ssh/sshd_config && pkill sshd; sshd')] },
-      { name: 'Verbinden', text: 'Die Adresse des Handys steht in der Tailscale-App (100.x). Ein Eintrag in der SSH-Konfiguration führt direkt ins Debian.',
+      { name: 'Verbinden', text: 'Die Adresse des Handys steht in der Tailscale-App (beginnt mit 100.). Im Befehl die Beispieladresse 100.64.0.10 durch die eigene ersetzen. Danach genügt „ssh handy-linux“.',
         befehle: [P('Add-Content $env:USERPROFILE\\.ssh\\config "`nHost handy-linux`n  HostName 100.64.0.10`n  Port 8022`n  RequestTTY yes`n  RemoteCommand proot-distro login debian"'),
                   P('ssh handy-linux')] },
-      { name: 'Im Handy-Linux arbeiten', text: 'Prüfen, was da ist, und mit exit zurück nach Windows.',
+      { name: 'Im Handy-Linux arbeiten', text: 'Kurz prüfen, ob alles da ist. Mit exit geht es zurück zu Windows.',
         befehle: [D('uname -m; python3 --version; gcc --version | head -1; node --version'), D('exit')] }
     ],
     spalten: [
+      ['Was ist was?', [
+        'Termux – App für Befehle auf dem Handy.',
+        'Debian – das Linux, das darin läuft.',
+        'PowerShell – das Befehlsfenster von Windows.',
+        'SSH – verschlüsselte Fernverbindung für Befehle.',
+        'Tailscale – privates Netz nur für die eigenen Geräte.',
+        'adb – Werkzeug, mit dem der PC das Handy steuert.'
+      ]],
       ['Woran erkenne ich, wo ich bin?', [
         'PS C:\\…> heisst Windows.',
         '~ $ heisst Termux auf dem Handy.',
@@ -478,8 +487,8 @@
       ]],
       ['Gut zu wissen', [
         'Termux muss offen bleiben, sonst ist die Verbindung weg.',
-        'Kabelloses Debugging nach der Einrichtung wieder ausschalten.',
-        'Kein Bootloader entsperren: Das Linux läuft ohne Root, das Handy bleibt sicher.'
+        'Nach der Einrichtung „Kabelloses Debugging“ in den Entwickleroptionen wieder ausschalten.',
+        'Das Handy muss nicht „gerootet“ oder entsperrt werden – Garantie und Sicherheitsfunktionen bleiben erhalten.'
       ]]
     ]
   };
