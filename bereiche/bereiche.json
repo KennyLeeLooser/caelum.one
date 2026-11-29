@@ -71,9 +71,10 @@
       "karten": [
         { "titel": "Caelum Analyse", "untertitel": "Codes lesen", "text": "QR- und Caelum-Codes lesen, prüfen und entschlüsseln – direkt mit der Kamera.", "status": "Vorschau", "tags": ["Browser", "Kamera"], "link": "/analyse/", "knopf": "Analyse öffnen" },
         { "titel": "Caelum Rorschach", "untertitel": "Codes mit Befehlen", "text": "Ein QR-Code, der mehr kann als eine Adresse: Er trägt Befehle für unsere Apps.", "status": "Vorschau", "tags": ["Browser", "Handy"], "link": "/r/", "knopf": "Ausprobieren" },
-        { "titel": "Good Goose", "untertitel": "Gans mit Wissen", "text": "Unsere Gans antwortet in 9 Sprachen auf Fragen zu Caelum – sie läuft ganz im Browser, ohne Server.", "status": "Live", "tags": ["9 Sprachen", "lokal"], "link": "/#p-goose", "knopf": "Zur Gans" }
+        { "titel": "Good Goose", "untertitel": "Gans mit Wissen", "text": "Unsere Gans antwortet in 9 Sprachen auf Fragen zu Caelum – sie läuft ganz im Browser, ohne Server.", "status": "Live", "tags": ["9 Sprachen", "lokal"], "link": "/#p-goose", "knopf": "Zur Gans" },
+        { "titel": "caelum-knoten", "untertitel": "Linux im PC", "text": "Ein Linux neben Windows misst Strom und Temperatur, sammelt sie und liefert sie als JSON – später auch auf einem Raspberry Pi.", "status": "Vorschau", "tags": ["Linux", "MQTT"], "link": "#linux", "knopf": "Schaubild ansehen" }
       ],
-      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=5"], "skripte": ["/assets/labor-schaubild.js?v=2"],
+      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=6"], "skripte": ["/assets/labor-schaubild.js?v=3"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
       "wie": [
         ["Ausprobieren", "Ein kleiner Versuch im Browser, schnell gebaut."],

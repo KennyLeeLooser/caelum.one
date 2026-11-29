@@ -133,3 +133,12 @@
 .thema .sb { background: var(--bg); }
 @media (max-width: 560px) { .thema { padding: 14px 12px; } .thema-kopf { flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { .thema-huelle, .thema-pfeil { transition: none; } }
+/* Begriffe (Labor, 29.11.2026): Liste + Möglichkeiten/Grenzen */
+.begriffe { display: grid; grid-template-columns: minmax(10em, 14em) 1fr; gap: 8px 18px; margin: 0; }
+.begriffe dt { font-weight: 600; color: var(--text); }
+.begriffe dd { margin: 0; color: var(--text-soft); }
+.begriffe-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+.begriffe-zwei h3 { margin: 0 0 6px; font-size: 16px; }
+.begriffe-zwei ul { margin: 0; padding-left: 1.2em; color: var(--text-soft); }
+.begriffe-zwei li { margin: 0 0 4px; }
+@media (max-width: 560px) { .begriffe, .begriffe-zwei { grid-template-columns: 1fr; } .begriffe dd { margin-bottom: 8px; } }

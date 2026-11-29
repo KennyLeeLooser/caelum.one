@@ -1,6 +1,6 @@
 // Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
 // Labor: Schaubilder „Vom PC aufs Handy“ (WLAN-Debugging, Handy-Schnittstelle) und „Master und Arbeitsplatz“ (CAELUM Pandora, UAC)
-// im Stil des Hydra-Schaubilds der Startseite: Caelum im Kreis in der Mitte, links und rechts je drei Knoten, laufende Linien.
+// Labor: Schaubilder „Vom PC aufs Handy“ (WLAN-Debugging, Handy-Schnittstelle), „Master und Arbeitsplatz“ (CAELUM Pandora, UAC), „Linux im Windows-PC“ (caelum-knoten, 29.11.2026) + Begriffe
 // Darunter ein Schritt-Spieler: Schritt wählen oder abspielen → Linien leuchten, Terminal tippt die echten Befehle, Erklärung daneben.
 // Beispielwerte (Adressen, Codes) sind erfunden; Befehle und Abläufe sind die, die Caelum Vision und Pandora wirklich nutzen.
 // KI-Beitrag (Claude, GB-7), 22.11.2026 – Freigabe durch Kenny Looser ausstehend (GB-8).
@@ -217,7 +217,98 @@
     ]
   };
 
-  function start(platz) { baue(platz, WLAN); baue(platz, MASTER); }
+  // ---- Linux auf dem Windows-PC (KI-Beitrag Claude, GB-7, 29.11.2026 – Wunsch Kenny: VM-Einsatz, Möglichkeiten, Aufbau; Freigabe GB-8 offen) ----
+  var LINUX = {
+    anker: 'linux', titel: 'Linux im Windows-PC – Messen, Sammeln, Zeigen',
+    lead: 'Ein Linux läuft im selben PC neben Windows. Es misst, sammelt und liefert die Daten; Windows und das Handy zeigen sie an. Später übernimmt ein Raspberry Pi dieselbe Aufgabe – mit demselben Programm.',
+    aria: 'Links der Windows-PC mit Fühlern, Anzeige und Google Drive, rechts Linux mit dem Programm caelum-knoten, MQTT und dem Handy als Bedienteil. In der Mitte Caelum mit localhost und Tailscale.',
+    lblLinks: 'PC · WINDOWS', lblRechts: 'LINUX · KNOTEN', kreis: 'localhost · Tailscale', terminal: 'Linux · caelum-knoten',
+    links: [
+      { id: 'fuehler', t: 'Fühler · Akku', sub: 'Windows-Sensoren', c: 'var(--info)' },
+      { id: 'anzeige', t: 'Anzeige', sub: 'Webseite · JSON', c: 'var(--c-pandora)', app: true },
+      { id: 'drive', t: 'Google Drive', sub: 'Archiv', c: 'var(--sky)' }
+    ],
+    rechts: [
+      { id: 'knoten', t: 'caelum-knoten', sub: 'messen · Web', c: 'var(--ok)', app: true },
+      { id: 'mqtt', t: 'MQTT', sub: 'Themen · JSON', c: 'var(--ok)' },
+      { id: 'handy', t: 'Handy', sub: 'Kachel · Ersatz-Pi', c: 'var(--c-vision)' }
+    ],
+    schritte: [
+      { name: 'Messen', titel: 'Linux liest die Fühler', knoten: ['fuehler', 'knoten'], wege: [['fuehler', 'hin'], ['knoten', 'her']],
+        text: 'Jede Minute liest caelum-knoten Temperatur und Strom. Im Windows-PC über die Windows-Sensoren, auf einem Raspberry Pi direkt aus dem System.',
+        term: [['p', '$ caelum-knoten messen'], ['o', 'caelum/werkstatt/temperatur  {"wert":24.8,"einheit":"°C"}'], ['o', 'caelum/werkstatt/leistung    {"wert":38.5,"einheit":"W"}']] },
+      { name: 'Melden', titel: 'Ein Thema je Messwert', knoten: ['knoten', 'mqtt'], wege: [['knoten', 'hin'], ['mqtt', 'her']],
+        text: 'Jeder Wert geht als kleines JSON auf ein MQTT-Thema. Der letzte Wert bleibt stehen, damit jede Anzeige sofort etwas zeigt. Fremde Geräte wie Messsteckdosen senden auf dieselben Themen.',
+        term: [['p', '$ mosquitto_sub -t "caelum/+/+" -v'], ['o', 'caelum/werkstatt/temperatur {"wert":24.8,…}'], ['ok', '✓ letzter Wert bleibt (retained)']] },
+      { name: 'Sammeln', titel: 'Ein Protokoll je Stunde', knoten: ['mqtt', 'knoten'], wege: [['mqtt', 'hin']],
+        text: 'Alles, was auf den Themen ankommt, landet in einer CSV-Datei je Stunde – einfach zu lesen, auch in Excel.',
+        term: [['k', '# zeit;thema;wert;einheit;quelle'], ['o', '2026-11-29T10:00:00;caelum/werkstatt/temperatur;24.8;°C;fühler'], ['ok', '✓ werkstatt_2026-11-29_10.csv']] },
+      { name: 'Archiv', titel: 'Fertige Stunden gehen nach Drive', knoten: ['knoten', 'drive'], wege: [['knoten', 'hin'], ['drive', 'her']],
+        text: 'Ist eine Stunde vorbei, wandert die Datei ins Archiv auf Google Drive. Gelöscht wird nichts.',
+        term: [['p', '$ caelum-knoten abschluss'], ['ok', '→ Drive: werkstatt_2026-11-29_09.csv']] },
+      { name: 'Zeigen', titel: 'Windows liest JSON', knoten: ['knoten', 'anzeige'], wege: [['knoten', 'hin'], ['anzeige', 'her']],
+        text: 'Linux liefert die Werte als JSON und als kleine Webseite. Windows liest sie direkt über localhost – jede Oberfläche kann darauf aufbauen: Webseite, App oder Tabelle.',
+        term: [['p', 'PS> curl http://localhost:8470/api/werte.json'], ['o', '{"werte":{"caelum/werkstatt/temperatur":{"wert":24.8,…}}}'], ['ok', '✓ 200 · nur lesen']] },
+      { name: 'Handy', titel: 'Das Handy als Bedienteil', knoten: ['handy', 'knoten'], wege: [['handy', 'hin'], ['knoten', 'her']],
+        text: 'Eine Kachel auf dem Handy fragt den Knoten über Tailscale ab. Erlaubt sind nur feste Befehle wie Stand, Werte und Protokoll – keine freie Konsole.',
+        term: [['k', '# Kachel „Stand“ antippen'], ['p', '$ ssh knoten stand'], ['ok', 'knoten · läuft seit 25 min · 24.8 °C']] }
+    ]
+  };
+
+  // Begriffe, Möglichkeiten, Grenzen – ausfahrbar wie die Themen
+  var BEGRIFFE = {
+    anker: 'begriffe', titel: 'Begriffe – Linux, VM und Knoten',
+    lead: 'Was hinter den Wörtern steckt, die im Labor vorkommen – kurz erklärt.',
+    liste: [
+      ['Virtuelle Maschine (VM)', 'Ein ganzer Computer als Programm. Er startet ein eigenes Betriebssystem, ohne die Hardware zu teilen.'],
+      ['Hypervisor', 'Die Schicht, die virtuelle Maschinen laufen lässt und ihnen Prozessor und Speicher zuteilt.'],
+      ['WSL', 'Windows-Subsystem für Linux: ein echtes Linux im Windows-PC, schnell und ohne eigenes Fenster für den Desktop.'],
+      ['Hyper-V', 'Der Hypervisor von Windows. Er lässt ganze Linux-Desktops als VM laufen, mit voller Geschwindigkeit.'],
+      ['VirtualBox', 'Ein freier Hypervisor. Läuft schon die Windows-Sicherheit mit eigenem Hypervisor, wird er langsam.'],
+      ['Raspberry Pi', 'Ein kleiner Computer für wenig Strom. Er läuft dauernd und hat Anschlüsse für Fühler und Feldbus.'],
+      ['Ersatz-Pi', 'Ein Linux, das die Rolle eines Raspberry Pi übernimmt, solange keiner da ist – im PC oder auf dem Handy.'],
+      ['caelum-knoten', 'Unser Linux-Programm: misst, meldet, protokolliert und liefert JSON. Gleich auf PC, Pi und Handy.'],
+      ['MQTT', 'Ein schlankes Nachrichtenprotokoll für Geräte: Wer misst, sendet auf ein Thema, wer anzeigt, hört zu.'],
+      ['JSON', 'Ein einfaches Textformat für Daten, das jede Programmiersprache und jeder Browser lesen kann.'],
+      ['Tailscale', 'Ein privates Netz zwischen den eigenen Geräten, verschlüsselt und ohne offenen Port ins Internet.'],
+      ['Termux', 'Eine Linux-Umgebung als Android-App. Damit wird das Handy zum Bedienteil oder selbst zum Knoten.']
+    ],
+    moeglich: [
+      'Haustechnik und Gebäudeautomation entwickeln und testen, bevor Hardware da ist.',
+      'Messwerte wie Strom und Temperatur sammeln und im Archiv auswerten.',
+      'Die Gebäudeleittechnik über das Netz nur lesen, zum Beispiel über BACnet/IP.',
+      'Einen Linux-Desktop im Browser nutzen – nur im eigenen Tailscale-Netz.'
+    ],
+    grenzen: [
+      'Ein PC misst seine eigene Platine, keine Raumluft – echte Werte brauchen Fühler oder Messsteckdosen.',
+      'Linux im PC schläft ein, wenn niemand es braucht; ein Wachhalter hält es wach.',
+      'In die Gebäudeautomation wird nie geschrieben, nur gelesen.'
+    ]
+  };
+
+  function begriffe(platz, spec) {
+    var sec = el('div', 'schaubild-block thema'); sec.id = spec.anker;
+    var kopf = el('div', 'thema-kopf'), kt = el('div', 'thema-text');
+    kt.appendChild(el('h2', null, spec.titel)); kt.appendChild(el('p', 'lead', spec.lead)); kopf.appendChild(kt);
+    var auf = el('button', 'thema-auf'); auf.type = 'button'; auf.setAttribute('aria-expanded', 'false');
+    var aufT = el('span', null, 'Ausfahren'); auf.appendChild(aufT); auf.appendChild(el('i', 'thema-pfeil')); kopf.appendChild(auf);
+    sec.appendChild(kopf);
+    var huelle = el('div', 'thema-huelle'), inhalt = el('div', 'thema-inhalt'); huelle.inert = true;
+    var dl = el('dl', 'begriffe');
+    spec.liste.forEach(function (b) { dl.appendChild(el('dt', null, b[0])); dl.appendChild(el('dd', null, b[1])); });
+    inhalt.appendChild(dl);
+    var zwei = el('div', 'begriffe-zwei');
+    [['Möglichkeiten', spec.moeglich], ['Grenzen', spec.grenzen]].forEach(function (t) {
+      var d = el('div'), ul = el('ul'); d.appendChild(el('h3', null, t[0]));
+      t[1].forEach(function (x) { ul.appendChild(el('li', null, x)); }); d.appendChild(ul); zwei.appendChild(d);
+    });
+    inhalt.appendChild(zwei); huelle.appendChild(inhalt); sec.appendChild(huelle); platz.appendChild(sec);
+    function oeffne(an) { sec.classList.toggle('offen', an); huelle.inert = !an; auf.setAttribute('aria-expanded', an ? 'true' : 'false'); aufT.textContent = an ? 'Einfahren' : 'Ausfahren'; }
+    auf.addEventListener('click', function () { oeffne(!sec.classList.contains('offen')); });
+    if (location.hash === '#' + spec.anker) { oeffne(true); setTimeout(function () { sec.scrollIntoView({ block: 'start' }); }, 60); }
+  }
+
+  function start(platz) { baue(platz, WLAN); baue(platz, MASTER); baue(platz, LINUX); begriffe(platz, BEGRIFFE); }
   (window.CaelumModul = window.CaelumModul || {}).verbindungen = start;
   document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'verbindungen' }));
 })();
