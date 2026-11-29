@@ -262,7 +262,9 @@
     liste: [
       ['Virtuelle Maschine (VM)', 'Ein ganzer Computer als Programm. Er startet ein eigenes Betriebssystem, ohne die Hardware zu teilen.'],
       ['Hypervisor', 'Die Schicht, die virtuelle Maschinen laufen lässt und ihnen Prozessor und Speicher zuteilt.'],
-      ['WSL', 'Windows-Subsystem für Linux: ein echtes Linux im Windows-PC, schnell und ohne eigenes Fenster für den Desktop.'],
+      ['WSL', 'Windows-Subsystem für Linux: ein echtes Linux direkt in Windows 11, ohne VirtualBox und ohne Neustart. Technisch eine kleine, versteckte VM, die Windows selbst verwaltet – schnell und verträglich mit Hyper-V.'],
+      ['Distribution', 'Ein einzelnes Linux in WSL. Gesichert wird es als eine einzige .tar-Datei (wsl --export) und auf einem neuen PC wieder eingelesen.'],
+      ['Linux starten', 'Im Startmenü den Namen des Linux anklicken oder in PowerShell „wsl -d Name“ eingeben. „wsl -l -v“ zeigt, welche es gibt und ob sie laufen.'],
       ['Hyper-V', 'Der Hypervisor von Windows. Er lässt ganze Linux-Desktops als VM laufen, mit voller Geschwindigkeit.'],
       ['VirtualBox', 'Ein freier Hypervisor. Läuft schon die Windows-Sicherheit mit eigenem Hypervisor, wird er langsam.'],
       ['Raspberry Pi', 'Ein kleiner Computer für wenig Strom. Er läuft dauernd und hat Anschlüsse für Fühler und Feldbus.'],
@@ -277,12 +279,14 @@
       'Haustechnik und Gebäudeautomation entwickeln und testen, bevor Hardware da ist.',
       'Messwerte wie Strom und Temperatur sammeln und im Archiv auswerten.',
       'Die Gebäudeleittechnik über das Netz nur lesen, zum Beispiel über BACnet/IP.',
-      'Einen Linux-Desktop im Browser nutzen – nur im eigenen Tailscale-Netz.'
+      'Einen Linux-Desktop im Browser nutzen – nur im eigenen Tailscale-Netz.',
+      'Ein Linux je PC: Desktop im Browser und Knoten in derselben Distribution, höchstens 30 GB.'
     ],
     grenzen: [
       'Ein PC misst seine eigene Platine, keine Raumluft – echte Werte brauchen Fühler oder Messsteckdosen.',
       'Linux im PC schläft ein, wenn niemand es braucht; ein Wachhalter hält es wach.',
-      'In die Gebäudeautomation wird nie geschrieben, nur gelesen.'
+      'In die Gebäudeautomation wird nie geschrieben, nur gelesen.',
+      'Alle Linux eines PCs teilen sich dieselbe versteckte VM und sehen die Platten der anderen – darum ein Linux je PC.'
     ]
   };
 

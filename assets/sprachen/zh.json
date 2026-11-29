@@ -920,7 +920,11 @@
   "Hypervisor": "虚拟机管理程序",
   "Die Schicht, die virtuelle Maschinen laufen lässt und ihnen Prozessor und Speicher zuteilt.": "运行虚拟机并为其分配处理器和内存的层。",
   "WSL": "WSL",
-  "Windows-Subsystem für Linux: ein echtes Linux im Windows-PC, schnell und ohne eigenes Fenster für den Desktop.": "适用于 Linux 的 Windows 子系统：Windows PC 里的真正 Linux，速度快，没有单独的桌面窗口。",
+  "Windows-Subsystem für Linux: ein echtes Linux direkt in Windows 11, ohne VirtualBox und ohne Neustart. Technisch eine kleine, versteckte VM, die Windows selbst verwaltet – schnell und verträglich mit Hyper-V.": "适用于 Linux 的 Windows 子系统：直接在 Windows 11 中运行的真正 Linux，无需 VirtualBox，也无需重启。技术上它是一个由 Windows 自行管理的小型隐藏虚拟机——速度快，并与 Hyper-V 兼容。",
+  "Distribution": "发行版",
+  "Ein einzelnes Linux in WSL. Gesichert wird es als eine einzige .tar-Datei (wsl --export) und auf einem neuen PC wieder eingelesen.": "WSL 中的单个 Linux。它以一个 .tar 文件备份（wsl --export），并可在新电脑上重新导入。",
+  "Linux starten": "启动 Linux",
+  "Im Startmenü den Namen des Linux anklicken oder in PowerShell „wsl -d Name“ eingeben. „wsl -l -v“ zeigt, welche es gibt und ob sie laufen.": "在开始菜单中点击该 Linux 的名称，或在 PowerShell 中输入“wsl -d 名称”。“wsl -l -v”会显示有哪些发行版以及它们是否在运行。",
   "Hyper-V": "Hyper-V",
   "Der Hypervisor von Windows. Er lässt ganze Linux-Desktops als VM laufen, mit voller Geschwindigkeit.": "Windows 的虚拟机管理程序。它以全速将完整的 Linux 桌面作为虚拟机运行。",
   "VirtualBox": "VirtualBox",
@@ -943,7 +947,9 @@
   "Messwerte wie Strom und Temperatur sammeln und im Archiv auswerten.": "收集功率和温度等测量值，并在归档中分析。",
   "Die Gebäudeleittechnik über das Netz nur lesen, zum Beispiel über BACnet/IP.": "通过网络只读访问楼宇管理系统，例如通过 BACnet/IP。",
   "Einen Linux-Desktop im Browser nutzen – nur im eigenen Tailscale-Netz.": "在浏览器中使用 Linux 桌面——仅限自己的 Tailscale 网络内。",
+  "Ein Linux je PC: Desktop im Browser und Knoten in derselben Distribution, höchstens 30 GB.": "每台电脑只装一个 Linux：浏览器桌面和节点放在同一个发行版中，最多 30 GB。",
   "Ein PC misst seine eigene Platine, keine Raumluft – echte Werte brauchen Fühler oder Messsteckdosen.": "PC 测量的是自己的主板，而不是室内空气——真实数值需要传感器或计量插座。",
   "Linux im PC schläft ein, wenn niemand es braucht; ein Wachhalter hält es wach.": "PC 里的 Linux 在无人使用时会休眠；保活进程让它保持运行。",
-  "In die Gebäudeautomation wird nie geschrieben, nur gelesen.": "我们从不向楼宇自动化系统写入，只读取。"
+  "In die Gebäudeautomation wird nie geschrieben, nur gelesen.": "我们从不向楼宇自动化系统写入，只读取。",
+  "Alle Linux eines PCs teilen sich dieselbe versteckte VM und sehen die Platten der anderen – darum ein Linux je PC.": "一台电脑上的所有 Linux 共用同一个隐藏虚拟机，并能看到彼此的磁盘——因此每台电脑只装一个 Linux。"
 }

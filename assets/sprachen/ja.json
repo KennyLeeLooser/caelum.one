@@ -920,7 +920,11 @@
   "Hypervisor": "ハイパーバイザー",
   "Die Schicht, die virtuelle Maschinen laufen lässt und ihnen Prozessor und Speicher zuteilt.": "仮想マシンを動かし、プロセッサーとメモリを割り当てる層です。",
   "WSL": "WSL",
-  "Windows-Subsystem für Linux: ein echtes Linux im Windows-PC, schnell und ohne eigenes Fenster für den Desktop.": "Windows Subsystem for Linux：Windows PCの中の本物のLinux。高速で、専用のデスクトップ画面はありません。",
+  "Windows-Subsystem für Linux: ein echtes Linux direkt in Windows 11, ohne VirtualBox und ohne Neustart. Technisch eine kleine, versteckte VM, die Windows selbst verwaltet – schnell und verträglich mit Hyper-V.": "Windows Subsystem for Linux：Windows 11 の中で直接動く本物の Linux。VirtualBox も再起動も不要です。技術的には Windows が自ら管理する小さな隠れた VM で、高速かつ Hyper-V と共存できます。",
+  "Distribution": "ディストリビューション",
+  "Ein einzelnes Linux in WSL. Gesichert wird es als eine einzige .tar-Datei (wsl --export) und auf einem neuen PC wieder eingelesen.": "WSL 上の 1 つの Linux。1 つの .tar ファイルとしてバックアップし（wsl --export）、新しい PC で読み込み直します。",
+  "Linux starten": "Linux の起動",
+  "Im Startmenü den Namen des Linux anklicken oder in PowerShell „wsl -d Name“ eingeben. „wsl -l -v“ zeigt, welche es gibt und ob sie laufen.": "スタートメニューで Linux の名前をクリックするか、PowerShell で「wsl -d 名前」と入力します。「wsl -l -v」でどれがあり、動いているかがわかります。",
   "Hyper-V": "Hyper-V",
   "Der Hypervisor von Windows. Er lässt ganze Linux-Desktops als VM laufen, mit voller Geschwindigkeit.": "Windowsのハイパーバイザー。Linuxデスクトップ全体をVMとして全速で動かします。",
   "VirtualBox": "VirtualBox",
@@ -943,7 +947,9 @@
   "Messwerte wie Strom und Temperatur sammeln und im Archiv auswerten.": "電力や温度などの測定値を集め、アーカイブで分析できます。",
   "Die Gebäudeleittechnik über das Netz nur lesen, zum Beispiel über BACnet/IP.": "ビル管理システムをネットワーク経由で読み取り専用で読む。例えばBACnet/IPで。",
   "Einen Linux-Desktop im Browser nutzen – nur im eigenen Tailscale-Netz.": "ブラウザでLinuxデスクトップを使う。自分のTailscaleネットワーク内だけで。",
+  "Ein Linux je PC: Desktop im Browser und Knoten in derselben Distribution, höchstens 30 GB.": "PC ごとに Linux は 1 つ：ブラウザーのデスクトップとノードを同じディストリビューションに、最大 30 GB。",
   "Ein PC misst seine eigene Platine, keine Raumluft – echte Werte brauchen Fühler oder Messsteckdosen.": "PCが測るのは自分の基板で、部屋の空気ではありません。本当の値にはセンサーや計測コンセントが必要です。",
   "Linux im PC schläft ein, wenn niemand es braucht; ein Wachhalter hält es wach.": "PCの中のLinuxは誰も使わないと眠ってしまいます。キープアライブで起こしておきます。",
-  "In die Gebäudeautomation wird nie geschrieben, nur gelesen.": "ビルオートメーションには決して書き込まず、読むだけです。"
+  "In die Gebäudeautomation wird nie geschrieben, nur gelesen.": "ビルオートメーションには決して書き込まず、読むだけです。",
+  "Alle Linux eines PCs teilen sich dieselbe versteckte VM und sehen die Platten der anderen – darum ein Linux je PC.": "1 台の PC 上の Linux はすべて同じ隠れた VM を共有し、互いのディスクが見えます。だから PC ごとに Linux は 1 つです。"
 }

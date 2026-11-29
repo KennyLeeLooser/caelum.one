@@ -919,7 +919,11 @@
   "Hypervisor": "Hypervisor",
   "Die Schicht, die virtuelle Maschinen laufen lässt und ihnen Prozessor und Speicher zuteilt.": "Lo strato che fa girare le macchine virtuali e assegna loro processore e memoria.",
   "WSL": "WSL",
-  "Windows-Subsystem für Linux: ein echtes Linux im Windows-PC, schnell und ohne eigenes Fenster für den Desktop.": "Sottosistema Windows per Linux: un vero Linux nel PC Windows, veloce e senza una finestra desktop propria.",
+  "Windows-Subsystem für Linux: ein echtes Linux direkt in Windows 11, ohne VirtualBox und ohne Neustart. Technisch eine kleine, versteckte VM, die Windows selbst verwaltet – schnell und verträglich mit Hyper-V.": "Sottosistema Windows per Linux: un vero Linux direttamente in Windows 11, senza VirtualBox e senza riavvio. Tecnicamente una piccola VM nascosta gestita da Windows stesso – veloce e compatibile con Hyper-V.",
+  "Distribution": "Distribuzione",
+  "Ein einzelnes Linux in WSL. Gesichert wird es als eine einzige .tar-Datei (wsl --export) und auf einem neuen PC wieder eingelesen.": "Un singolo Linux in WSL. Si salva come un unico file .tar (wsl --export) e si reimporta su un nuovo PC.",
+  "Linux starten": "Avviare Linux",
+  "Im Startmenü den Namen des Linux anklicken oder in PowerShell „wsl -d Name“ eingeben. „wsl -l -v“ zeigt, welche es gibt und ob sie laufen.": "Fare clic sul nome del Linux nel menu Start oppure digitare «wsl -d Nome» in PowerShell. «wsl -l -v» mostra quali esistono e se sono in esecuzione.",
   "Hyper-V": "Hyper-V",
   "Der Hypervisor von Windows. Er lässt ganze Linux-Desktops als VM laufen, mit voller Geschwindigkeit.": "L’hypervisor di Windows. Fa girare interi desktop Linux come VM, a piena velocità.",
   "VirtualBox": "VirtualBox",
@@ -942,7 +946,9 @@
   "Messwerte wie Strom und Temperatur sammeln und im Archiv auswerten.": "Raccogliere misure come potenza e temperatura e analizzarle nell’archivio.",
   "Die Gebäudeleittechnik über das Netz nur lesen, zum Beispiel über BACnet/IP.": "Leggere il sistema di supervisione dell’edificio via rete, in sola lettura – ad esempio tramite BACnet/IP.",
   "Einen Linux-Desktop im Browser nutzen – nur im eigenen Tailscale-Netz.": "Usare un desktop Linux nel browser – solo nella propria rete Tailscale.",
+  "Ein Linux je PC: Desktop im Browser und Knoten in derselben Distribution, höchstens 30 GB.": "Un Linux per PC: desktop nel browser e nodo nella stessa distribuzione, al massimo 30 GB.",
   "Ein PC misst seine eigene Platine, keine Raumluft – echte Werte brauchen Fühler oder Messsteckdosen.": "Un PC misura la propria scheda, non l’aria della stanza – valori reali richiedono sensori o prese di misura.",
   "Linux im PC schläft ein, wenn niemand es braucht; ein Wachhalter hält es wach.": "Il Linux nel PC si addormenta quando nessuno lo usa; un processo di veglia lo tiene sveglio.",
-  "In die Gebäudeautomation wird nie geschrieben, nur gelesen.": "Nell’automazione dell’edificio non si scrive mai, si legge soltanto."
+  "In die Gebäudeautomation wird nie geschrieben, nur gelesen.": "Nell’automazione dell’edificio non si scrive mai, si legge soltanto.",
+  "Alle Linux eines PCs teilen sich dieselbe versteckte VM und sehen die Platten der anderen – darum ein Linux je PC.": "Tutti i Linux di un PC condividono la stessa VM nascosta e vedono i dischi degli altri – per questo un Linux per PC."
 }
