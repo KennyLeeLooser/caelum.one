@@ -406,8 +406,86 @@
     ]
   };
 
+  // ---- Linux auf dem Handy: Debian ohne Root, vom PC per Tailscale und SSH (KI-Beitrag Claude, GB-7, 29.11.2026 – Wunsch Kenny:
+  //      „unter Labor einen kompletten Testaufbau, wie man aufs Handy verbindet, und eine Anleitung visuell“; Freigabe GB-8 offen) ----
+  var HANDY = {
+    anker: 'handy-linux', titel: 'Linux auf dem Handy – vom PC aus programmieren',
+    lead: 'Ein ganzes Linux läuft auf dem Android-Handy, ohne Root. Der PC verbindet sich über Tailscale und SSH – man tippt am PC und arbeitet im Linux auf dem Handy.',
+    aria: 'Links der PC mit PowerShell, adb und SSH, rechts das Android-Handy mit Termux, Debian und dem Linux-Desktop. In der Mitte Caelum mit Tailscale.',
+    lblLinks: 'PC · WINDOWS', lblRechts: 'HANDY · ANDROID', kreis: 'Tailscale', terminal: 'PowerShell · Termux · bash',
+    links: [
+      { id: 'ps', t: 'PowerShell', sub: 'PS C:\\…>', c: 'var(--info)', app: true },
+      { id: 'adb', t: 'adb', sub: 'Android Debug Bridge', c: 'var(--info)' },
+      { id: 'ssh', t: 'SSH', sub: 'Schlüssel statt Passwort', c: 'var(--sky)' }
+    ],
+    rechts: [
+      { id: 'termux', t: 'Termux', sub: 'Terminal-App', c: 'var(--ok)', app: true },
+      { id: 'debian', t: 'Debian', sub: 'proot · ohne Root', c: 'var(--ok)' },
+      { id: 'x11', t: 'Linux-Desktop', sub: 'XFCE · Termux:X11', c: 'var(--c-vision)' }
+    ],
+    schritte: [
+      { name: 'Termux', titel: 'Termux installieren', knoten: ['adb', 'termux'], wege: [['adb', 'hin'], ['termux', 'her']],
+        text: 'Termux kommt aus F-Droid oder von GitHub, nie aus dem Play Store. Für Android 7 und neuer nur die Variante apt-android-7. Den Fingerabdruck der Signatur vergleicht man mit dem auf der offiziellen Seite.',
+        term: [['p', 'PS> adb devices'], ['o', '100.64.0.10:5555   device'], ['p', 'PS> adb install -r termux-app_…apt-android-7…arm64-v8a.apk'], ['ok', 'Success']] },
+      { name: 'Debian', titel: 'Debian einrichten – ohne Root', knoten: ['termux', 'debian'], wege: [['debian', 'hin']],
+        text: 'proot-distro legt ein vollständiges Debian in Termux an. Dazu kommen Compiler, Python, Node und Git.',
+        term: [['p', '~ $ pkg install -y proot-distro'], ['p', '~ $ proot-distro install debian'], ['p', '~ $ proot-distro login debian'], ['ok', 'root@localhost:~#']] },
+      { name: 'Desktop', titel: 'Der Linux-Desktop in Termux:X11', knoten: ['debian', 'x11'], wege: [['x11', 'her']],
+        text: 'Die App Termux:X11 zeigt die Oberfläche XFCE. Das Startskript wartet auf den X-Server, startet den Desktop im Hintergrund und lässt das Terminal frei.',
+        term: [['p', '~ $ ~/linux.sh'], ['ok', 'X-Server bereit · XFCE startet in Termux:X11'], ['p', '~ $']] },
+      { name: 'SSH', titel: 'SSH mit Schlüssel einrichten', knoten: ['ps', 'adb', 'termux', 'ssh'], wege: [['adb', 'hin'], ['termux', 'her']],
+        text: 'Der PC erzeugt einen Schlüssel und legt den öffentlichen Teil per adb aufs Handy. Termux startet den SSH-Server auf Port 8022 und schaltet das Passwort ab.',
+        term: [['p', 'PS> ssh-keygen -t ed25519'], ['p', 'PS> adb push id_ed25519.pub /sdcard/Download/pc.pub'], ['p', '~ $ pkg install -y openssh && sshd'], ['ok', 'nur Schlüssel · Port 8022']] },
+      { name: 'Tailscale', titel: 'Über Tailscale von überall', knoten: ['ssh', 'termux'], wege: [['ssh', 'hin'], ['termux', 'her']],
+        text: 'Mobilfunk gibt meist keine öffentliche Adresse, eine Port-Weiterleitung kommt dann nie an. Tailscale verbindet PC und Handy trotzdem – verschlüsselt und ohne offenen Port.',
+        term: [['k', '# Adresse aus der Tailscale-App (Beispiel)'], ['p', 'PS> ssh -p 8022 handy@100.64.0.10 "uname -m"'], ['ok', 'aarch64']] },
+      { name: 'Programmieren', titel: 'Am PC tippen, im Handy-Linux arbeiten', knoten: ['ps', 'ssh', 'debian'], wege: [['ssh', 'hin'], ['debian', 'her']],
+        text: 'Ein Eintrag in der SSH-Konfiguration führt direkt ins Debian. exit führt zurück nach Windows. Termux muss auf dem Handy offen bleiben.',
+        term: [['p', 'PS> ssh handy-linux'], ['ok', 'root@localhost:~#'], ['p', '# python3 --version; gcc --version | head -1'], ['o', 'Python 3.13 · gcc 14.2'], ['p', '# exit'], ['ok', 'PS C:\\Users\\team>']] }
+    ]
+  };
+  function D(c) { return ['deb', c]; }  // Befehl im Debian auf dem Handy
+  var HANDY_ANLEITUNG = {
+    anker: 'handy-anleitung', titel: 'Handy-Linux Schritt für Schritt',
+    lead: 'Zum Kopieren: zuerst am Handy in Termux, dann am PC in PowerShell. Danach reicht ein einziger Befehl, um im Linux auf dem Handy zu arbeiten.',
+    alle: 'Ganze Anleitung kopieren', kopieren: 'Kopieren', kopiert: 'Kopiert', fehler: 'Bitte von Hand markieren',
+    einfuegen: 'Einfügen: in Termux lange tippen und Einfügen wählen, in PowerShell mit Strg+V.',
+    orte: { ps: 'Windows · PowerShell', sh: 'Handy · Termux', deb: 'Linux · bash' },
+    schritte: [
+      { name: 'Termux vorbereiten', text: 'Pakete aktualisieren und Zugriff auf den Download-Ordner erlauben (am Handy Zulassen tippen).',
+        befehle: [S('pkg update && pkg upgrade -y'), S('termux-setup-storage')] },
+      { name: 'Debian und Werkzeuge', text: 'Debian anlegen und darin Compiler, Python, Node und Git installieren. Das dauert einige Minuten.',
+        befehle: [S('pkg install -y proot-distro && proot-distro install debian'),
+                  S('proot-distro login debian -- bash -c "apt update && apt install -y build-essential python3 nodejs git"')] },
+      { name: 'SSH-Server in Termux', text: 'OpenSSH installieren und starten. Er lauscht auf Port 8022.',
+        befehle: [S('pkg install -y openssh && sshd')] },
+      { name: 'Schlüssel vom PC', text: 'Am PC einen Schlüssel erzeugen und den öffentlichen Teil per adb in den Download-Ordner des Handys legen.',
+        befehle: [P('ssh-keygen -t ed25519'), P('adb push $env:USERPROFILE\\.ssh\\id_ed25519.pub /sdcard/Download/pc.pub')] },
+      { name: 'Schlüssel übernehmen, Passwort aus', text: 'Den Schlüssel eintragen und die Anmeldung mit Passwort abschalten. Danach kommt nur noch dieser PC hinein.',
+        befehle: [S('mkdir -p ~/.ssh && cat ~/storage/downloads/pc.pub >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys'),
+                  S('echo "PasswordAuthentication no" >> $PREFIX/etc/ssh/sshd_config && pkill sshd; sshd')] },
+      { name: 'Verbinden', text: 'Die Adresse des Handys steht in der Tailscale-App (100.x). Ein Eintrag in der SSH-Konfiguration führt direkt ins Debian.',
+        befehle: [P('Add-Content $env:USERPROFILE\\.ssh\\config "`nHost handy-linux`n  HostName 100.64.0.10`n  Port 8022`n  RequestTTY yes`n  RemoteCommand proot-distro login debian"'),
+                  P('ssh handy-linux')] },
+      { name: 'Im Handy-Linux arbeiten', text: 'Prüfen, was da ist, und mit exit zurück nach Windows.',
+        befehle: [D('uname -m; python3 --version; gcc --version | head -1; node --version'), D('exit')] }
+    ],
+    spalten: [
+      ['Woran erkenne ich, wo ich bin?', [
+        'PS C:\\…> heisst Windows.',
+        '~ $ heisst Termux auf dem Handy.',
+        'root@localhost:~# heisst Debian auf dem Handy.'
+      ]],
+      ['Gut zu wissen', [
+        'Termux muss offen bleiben, sonst ist die Verbindung weg.',
+        'Kabelloses Debugging nach der Einrichtung wieder ausschalten.',
+        'Kein Bootloader entsperren: Das Linux läuft ohne Root, das Handy bleibt sicher.'
+      ]]
+    ]
+  };
+
   function tr(de) { return window.CaelumSprache && window.CaelumSprache.t ? window.CaelumSprache.t(de) : de; }
-  var ZUSTAND = { 'true': 'ok', 'false': 'fehl' }, SPRACHE = { ps: 'powershell', sh: 'bash' };
+  var ZUSTAND = { 'true': 'ok', 'false': 'fehl' }, SPRACHE = { ps: 'powershell', sh: 'bash', deb: 'bash' };
   function inAblage(text, knopf, spec) {
     function zeige(ok) {
       var alt = knopf.dataset.text || knopf.textContent; knopf.dataset.text = alt;
@@ -433,7 +511,7 @@
       z.push(Z, '');
     });
     spec.spalten.forEach(function (t) { z.push('## ' + tr(t[0]), ''); t[1].forEach(function (x) { z.push('- ' + tr(x)); }); z.push(''); });
-    z.push('www.caelum.one/labor/#basics');
+    z.push('www.caelum.one/labor/#' + spec.anker);
     return z.join('\n');
   }
   function anleitung(platz, spec) {
@@ -472,7 +550,7 @@
     if (location.hash === '#' + spec.anker) { oeffne(true); setTimeout(function () { sec.scrollIntoView({ block: 'start' }); }, 60); }
   }
 
-  function start(platz) { baue(platz, WLAN); baue(platz, MASTER); baue(platz, LINUX); baue(platz, AUSSEN_INNEN); begriffe(platz, BEGRIFFE); anleitung(platz, SCHREIBSPRACHE); }
+  function start(platz) { baue(platz, WLAN); baue(platz, MASTER); baue(platz, LINUX); baue(platz, AUSSEN_INNEN); begriffe(platz, BEGRIFFE); anleitung(platz, SCHREIBSPRACHE); baue(platz, HANDY); anleitung(platz, HANDY_ANLEITUNG); }
   (window.CaelumModul = window.CaelumModul || {}).verbindungen = start;
   document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'verbindungen' }));
 })();
