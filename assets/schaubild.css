@@ -149,3 +149,23 @@
 .begriffe.befehle code { font: 13px/1.5 "Caelum Zeichen", ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--sky);
   background: #141413; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .begriffe.befehle { grid-template-columns: 1fr; } .begriffe.befehle dd { margin-bottom: 8px; } }
+/* Anleitung zum Kopieren + Tagebuch (Labor #basics, 29.11.2026) */
+.anleitung-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 14px; }
+.anleitung-hinweis { margin: 0; color: var(--text-soft); font-size: 14px; }
+.anleitung { margin: 0; padding-left: 1.6em; display: grid; gap: 16px; }
+.anleitung-schritt h3 { margin: 0 0 4px; font-size: 16px; }
+.anleitung-schritt p { margin: 0 0 8px; color: var(--text-soft); }
+.befehl-zeile { display: flex; align-items: stretch; gap: 8px; margin: 0 0 6px; }
+.befehl { flex: 1; min-width: 0; margin: 0; padding: 8px 10px; background: #141413; border: 1px solid var(--line); border-radius: 6px;
+  font: 13px/1.5 "Caelum Zeichen", ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--sky); white-space: pre-wrap; overflow-wrap: anywhere; }
+.befehl::before { color: var(--text-soft); margin-right: .6em; user-select: none; }
+.befehl.ps::before { content: "PS>"; }
+.befehl.sh::before { content: "$"; color: var(--ok); }
+.kopier, .kopier-alle { font: inherit; font-size: 13px; cursor: pointer; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--text); padding: 6px 12px; }
+.kopier-alle { border-color: var(--c-labor, #7BC47F); font-weight: 600; }
+.kopier:hover, .kopier-alle:hover { background: color-mix(in srgb, var(--c-labor, #7BC47F) 18%, transparent); }
+.kopier:focus-visible, .kopier-alle:focus-visible { outline: 2px solid var(--c-labor, #7BC47F); outline-offset: 2px; }
+.kopier.ok, .kopier-alle.ok { border-color: var(--ok); color: var(--ok); }
+.kopier.fehl, .kopier-alle.fehl { border-color: var(--warn, #E0A84F); }
+.ablage-notweg { position: fixed; left: -9999px; top: 0; opacity: 0; }
+@media (max-width: 560px) { .befehl-zeile { flex-direction: column; } .kopier { align-self: flex-start; } }

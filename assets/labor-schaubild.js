@@ -361,27 +361,36 @@
         term: [['p', 'PS> wsl --terminate Caelum-Linux'], ['ok', 'Der Vorgang wurde erfolgreich beendet.']] }
     ]
   };
-
+  // ---- Schreibsprache und Basics als saubere Anleitung zum Kopieren + Tagebuch im Linux (KI-Beitrag Claude, GB-7, 29.11.2026 –
+  //      Wunsch Kenny: „direkt aus Linux als Tagebuch nutzen und kopieren für Einfügen – eine saubere Anleitung“; Freigabe GB-8 offen) ----
+  function P(c) { return ['ps', c]; }   // Befehl draussen (PowerShell)
+  function S(c) { return ['sh', c]; }   // Befehl drinnen (bash)
   var SCHREIBSPRACHE = {
     anker: 'basics', titel: 'Schreibsprache und Basics',
-    lead: 'Die wichtigsten Befehle für draussen und drinnen – zum Nachschlagen.',
-    gruppen: [
-      { titel: 'Von aussen · Windows (PowerShell)', code: true, liste: [
-        ['wsl -l -v', 'Welche Linux gibt es, laufen sie, welche Version.'],
-        ['wsl -d <Name>', 'In dieses Linux hinein.'],
-        ['wsl -d <Name> -- <Befehl>', 'Einen einzelnen Befehl im Linux ausführen und draussen bleiben.'],
-        ['wsl --terminate <Name>', 'Dieses Linux anhalten.'],
-        ['wsl --shutdown', 'Alle Linux anhalten.'],
-        ['curl.exe http://127.0.0.1:<Port>/…', 'Einen Dienst im Linux von Windows aus abfragen.']
-      ] },
-      { titel: 'Von innen · Linux (bash)', code: true, liste: [
-        ['pwd · ls · cd <Ordner> · cd ~', 'Wo bin ich, was liegt hier, Ordner wechseln, nach Hause.'],
-        ['cat <Datei> · less <Datei>', 'Datei ausgeben oder seitenweise lesen (q beendet).'],
-        ['nano <Datei>', 'Datei bearbeiten (Strg+O speichert, Strg+X beendet).'],
-        ['claude · codex', 'Die KI im Terminal starten.'],
-        ['systemctl --user status', 'Laufen die eigenen Dienste?'],
-        ['exit', 'Zurück nach Windows.']
-      ] }
+    lead: 'Eine saubere Anleitung zum Kopieren: Befehl kopieren, ins Terminal einfügen, Eingabetaste. Das Tagebuch im Linux hält fest, was man getan hat.',
+    alle: 'Ganze Anleitung kopieren', kopieren: 'Kopieren', kopiert: 'Kopiert', fehler: 'Bitte von Hand markieren',
+    einfuegen: 'Einfügen: im Windows-Terminal mit Strg+V, im Terminal des Linux-Desktops mit Strg+Umschalt+V.',
+    orte: { ps: 'Windows · PowerShell', sh: 'Linux · bash' },
+    schritte: [
+      { name: 'Linux öffnen', text: 'In PowerShell nachsehen, welches Linux es gibt, und hineingehen.',
+        befehle: [P('wsl -l -v'), P('wsl -d Caelum-Linux --cd ~')] },
+      { name: 'Umsehen', text: 'Wo bin ich, und was liegt hier?',
+        befehle: [S('pwd'), S('ls -la')] },
+      { name: 'Tagebuch anlegen (einmal)', text: 'Legt die Datei tagebuch.md im eigenen Ordner an, falls es sie noch nicht gibt, und den Befehl notiz für neue Einträge. Zweimal ausführen schadet nicht.',
+        befehle: [S('[ -f ~/tagebuch.md ] || printf \'# Tagebuch %s\\n\\n\' "$(hostname)" > ~/tagebuch.md'),
+                  S('grep -q \'^notiz()\' ~/.bashrc || echo \'notiz() { echo "- $(date "+%F %R") $*" >> ~/tagebuch.md; }\' >> ~/.bashrc; source ~/.bashrc')] },
+      { name: 'Eintrag schreiben', text: 'notiz und ein kurzer Satz – Datum und Uhrzeit kommen von selbst dazu.',
+        befehle: [S('notiz Linux gestartet und Dienste geprüft')] },
+      { name: 'Tagebuch lesen', text: 'Alles ausgeben, nur die letzten 20 Einträge zeigen oder die Datei bearbeiten (Strg+O speichert, Strg+X beendet).',
+        befehle: [S('cat ~/tagebuch.md'), S('tail -n 20 ~/tagebuch.md'), S('nano ~/tagebuch.md')] },
+      { name: 'Dienste prüfen', text: 'Laufen die eigenen Dienste, und antwortet der Knoten?',
+        befehle: [S('systemctl --user status'), S('curl -s http://127.0.0.1:8470/api/werte.json')] },
+      { name: 'KI dazunehmen', text: 'Claude oder Codex im Terminal starten. Die KI kann das Tagebuch lesen und weiterführen.',
+        befehle: [S('claude'), S('codex')] },
+      { name: 'Von Windows aus lesen', text: 'Das Tagebuch lesen, ohne hineinzugehen.',
+        befehle: [P('wsl -d Caelum-Linux --cd ~ -- cat tagebuch.md')] },
+      { name: 'Hinaus und anhalten', text: 'exit führt zurück nach Windows. Wer das Linux ganz anhalten will, tut das draussen.',
+        befehle: [S('exit'), P('wsl --terminate Caelum-Linux')] }
     ],
     spalten: [
       ['Woran erkenne ich, wo ich bin?', [
@@ -397,7 +406,73 @@
     ]
   };
 
-  function start(platz) { baue(platz, WLAN); baue(platz, MASTER); baue(platz, LINUX); baue(platz, AUSSEN_INNEN); begriffe(platz, BEGRIFFE); begriffe(platz, SCHREIBSPRACHE); }
+  function tr(de) { return window.CaelumSprache && window.CaelumSprache.t ? window.CaelumSprache.t(de) : de; }
+  var ZUSTAND = { 'true': 'ok', 'false': 'fehl' }, SPRACHE = { ps: 'powershell', sh: 'bash' };
+  function inAblage(text, knopf, spec) {
+    function zeige(ok) {
+      var alt = knopf.dataset.text || knopf.textContent; knopf.dataset.text = alt;
+      knopf.textContent = ok ? spec.kopiert : spec.fehler; knopf.classList.add(ZUSTAND[ok]);
+      setTimeout(function () { knopf.textContent = alt; knopf.classList.remove('ok', 'fehl'); }, 1600);
+    }
+    function notweg() {
+      var ta = el('textarea', 'ablage-notweg'); ta.value = text; ta.setAttribute('readonly', ''); document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); zeige(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { zeige(true); }, notweg); else notweg();
+  }
+  // Ganze Anleitung als Markdown (in der gewählten Sprache) – zum Einfügen z. B. in nano ~/tagebuch.md oder eine Notiz
+  function alsText(spec) {
+    var Z = '\u0060\u0060\u0060', z = ['# ' + tr(spec.titel), '', tr(spec.lead), '', tr(spec.einfuegen), ''];
+    spec.schritte.forEach(function (s, i) {
+      z.push('## ' + (i + 1) + '. ' + tr(s.name), '', tr(s.text), '');
+      var ort = null;
+      s.befehle.forEach(function (b) {
+        if (b[0] !== ort) { if (ort) z.push(Z, ''); z.push(tr(spec.orte[b[0]]) + ':', Z + SPRACHE[b[0]]); ort = b[0]; }
+        z.push(b[1]);
+      });
+      z.push(Z, '');
+    });
+    spec.spalten.forEach(function (t) { z.push('## ' + tr(t[0]), ''); t[1].forEach(function (x) { z.push('- ' + tr(x)); }); z.push(''); });
+    z.push('www.caelum.one/labor/#basics');
+    return z.join('\n');
+  }
+  function anleitung(platz, spec) {
+    var sec = el('div', 'schaubild-block thema'); sec.id = spec.anker;
+    var kopf = el('div', 'thema-kopf'), kt = el('div', 'thema-text');
+    kt.appendChild(el('h2', null, spec.titel)); kt.appendChild(el('p', 'lead', spec.lead)); kopf.appendChild(kt);
+    var auf = el('button', 'thema-auf'); auf.type = 'button'; auf.setAttribute('aria-expanded', 'false');
+    var aufT = el('span', null, 'Ausfahren'); auf.appendChild(aufT); auf.appendChild(el('i', 'thema-pfeil')); kopf.appendChild(auf);
+    sec.appendChild(kopf);
+    var huelle = el('div', 'thema-huelle'), inhalt = el('div', 'thema-inhalt'); huelle.inert = true;
+    var leiste = el('div', 'anleitung-leiste'), alle = el('button', 'kopier-alle', spec.alle); alle.type = 'button';
+    alle.addEventListener('click', function () { inAblage(alsText(spec), alle, spec); });
+    leiste.appendChild(alle); leiste.appendChild(el('p', 'anleitung-hinweis', spec.einfuegen)); inhalt.appendChild(leiste);
+    var ol = el('ol', 'anleitung');
+    spec.schritte.forEach(function (s) {
+      var li = el('li', 'anleitung-schritt');
+      li.appendChild(el('h3', null, s.name)); li.appendChild(el('p', null, s.text));
+      s.befehle.forEach(function (b) {
+        var zeile = el('div', 'befehl-zeile'), pre = el('pre', 'befehl ' + b[0]), code = el('code', null, b[1]);
+        code.setAttribute('translate', 'no'); pre.setAttribute('title', spec.orte[b[0]]); pre.appendChild(code); zeile.appendChild(pre);
+        var k = el('button', 'kopier', spec.kopieren); k.type = 'button'; k.setAttribute('aria-label', 'Befehl kopieren');
+        k.addEventListener('click', function () { inAblage(b[1], k, spec); });
+        zeile.appendChild(k); li.appendChild(zeile);
+      });
+      ol.appendChild(li);
+    });
+    inhalt.appendChild(ol);
+    var zwei = el('div', 'begriffe-zwei');
+    spec.spalten.forEach(function (t) {
+      var d = el('div'), ul = el('ul'); d.appendChild(el('h3', null, t[0]));
+      t[1].forEach(function (x) { ul.appendChild(el('li', null, x)); }); d.appendChild(ul); zwei.appendChild(d);
+    });
+    inhalt.appendChild(zwei); huelle.appendChild(inhalt); sec.appendChild(huelle); platz.appendChild(sec);
+    function oeffne(an) { sec.classList.toggle('offen', an); huelle.inert = !an; auf.setAttribute('aria-expanded', an ? 'true' : 'false'); aufT.textContent = an ? 'Einfahren' : 'Ausfahren'; }
+    auf.addEventListener('click', function () { oeffne(!sec.classList.contains('offen')); });
+    if (location.hash === '#' + spec.anker) { oeffne(true); setTimeout(function () { sec.scrollIntoView({ block: 'start' }); }, 60); }
+  }
+
+  function start(platz) { baue(platz, WLAN); baue(platz, MASTER); baue(platz, LINUX); baue(platz, AUSSEN_INNEN); begriffe(platz, BEGRIFFE); anleitung(platz, SCHREIBSPRACHE); }
   (window.CaelumModul = window.CaelumModul || {}).verbindungen = start;
   document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'verbindungen' }));
 })();
