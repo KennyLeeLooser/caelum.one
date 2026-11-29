@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Caelum GmbH · Updates</title>
+    <link>https://www.caelum.one/#updates</link>
+    <description>Neue Versionen der Programme der Caelum GmbH</description>
+    <language>de</language>
+    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Caelum Creator · Web 0.8.0 (Vorschau) – Web-Fassung nachgeführt</title>
+      <link>https://www.caelum.one/#p-creator</link>
+      <description>Web-Fassung nachgeführt · Gleich wie Caelum Creator 0.8.0</description>
+      <guid isPermaLink="false">caelum-creator-web-0.8.0</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum Creator · Web 0.7.1 (Vorschau) – Web-Fassung nachgeführt</title>
+      <link>https://www.caelum.one/#p-creator</link>
+      <description>Web-Fassung nachgeführt · Gleich wie Caelum Creator 0.7.1</description>
+      <guid isPermaLink="false">caelum-creator-web-0.7.1</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum Creator · Web 0.7.0 (Vorschau) – Pixel ↔ Scharf – direkt im Browser</title>
+      <link>https://www.caelum.one/#p-creator</link>
+      <description>Pixel ↔ Scharf – direkt im Browser · Pixel ↔ Scharf ohne Installation, nichts wird hochgeladen · Gleich wie Caelum Creator 0.7.0 (geprüft)</description>
+      <guid isPermaLink="false">caelum-creator-web-0.7.0</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum Cut · Web 0.3.1 (Vorschau) – Web-Fassung nachgeführt</title>
+      <link>https://www.caelum.one/#p-cut</link>
+      <description>Web-Fassung nachgeführt · Gleich wie Caelum Cut 0.3.1</description>
+      <guid isPermaLink="false">caelum-cut-web-0.3.1</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum Cut · Web 0.3.0 (Vorschau) – Farbblöcke, Farbrad und Griffe im Editor</title>
+      <link>https://www.caelum.one/#p-cut</link>
+      <description>Farbblöcke, Farbrad und Griffe im Editor · Deckkraft 0–100 % per Schieber für Video, Bild, Text und Farbblock · RGB-Farbrad für Textfarbe und Text-Hintergrund · Farbblöcke mit Dauer und Übergängen auf der Zeitleiste · In der Vorschau verschieben und an den Ecken skalieren · Gleich wie Caelum Cut 0.3.0</description>
+      <guid isPermaLink="false">caelum-cut-web-0.3.0</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum Cut · Web 0.2.0 (Vorschau) – Editor im Browser</title>
+      <link>https://www.caelum.one/#p-cut</link>
+      <description>Editor im Browser · Spuren für Video, Ton und Text, Ziehen und Kürzen mit Maus und Finger · 34 Übergänge: sanft, hart und Formen; Zuschnitt, Effekte, Lautstärke, Titel · Projekt als .caelumcut – öffnet auch die App; Export bleibt auf deinem Gerät</description>
+      <guid isPermaLink="false">caelum-cut-web-0.2.0</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Kundenportal Gravurschilder 1.0 – Gravurschilder online gestalten und bestellen</title>
+      <link>https://www.caelum.one/gravur/</link>
+      <description>Gravurschilder online gestalten und bestellen · Anmeldung mit Baustellen-Code oder Google, Schilder in echten Materialfarben · Montageort je Schild, Punkte im Stockwerksplan, unverbindlicher Richtpreis · Auftrag als ZIP per E-Mail – gleiches Format wie Caelum Gravur</description>
+      <guid isPermaLink="false">caelum-kundenportal-gravurschilder-1.0</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum QR · Web 0.1.0 (Vorschau) – QR-Code gestalten – direkt im Browser</title>
+      <link>https://www.caelum.one/#p-qr</link>
+      <description>QR-Code gestalten – direkt im Browser · QR-Code gestalten ohne Installation, nichts wird hochgeladen · Gleich wie Caelum QR 0.1.0 (geprüft)</description>
+      <guid isPermaLink="false">caelum-qr-web-0.1.0</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum Cut · Web 0.1.0 (Vorschau) – Video fürs Handy – direkt im Browser</title>
+      <link>https://www.caelum.one/#p-cut</link>
+      <description>Video fürs Handy – direkt im Browser · Video fürs Handy ohne Installation, nichts wird hochgeladen · Gleich wie Caelum Cut 0.1.0 (geprüft)</description>
+      <guid isPermaLink="false">caelum-cut-web-0.1.0</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum Gravur · Web 0.9.0 (Vorschau) – Web-Fassung nachgeführt</title>
+      <link>https://www.caelum.one/#p-gravur</link>
+      <description>Web-Fassung nachgeführt · Gleich wie Caelum Gravur 0.9.0</description>
+      <guid isPermaLink="false">caelum-gravur-web-0.9.0</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum 3D-Viewer · Web 1.3.0 (Vorschau) – 3D-Datei ansehen – direkt im Browser</title>
+      <link>https://www.caelum.one/#p-viewer</link>
+      <description>3D-Datei ansehen – direkt im Browser · 3D-Datei ansehen ohne Installation, nichts wird hochgeladen · Gleich wie Caelum 3D-Viewer 1.3.0 (geprüft)</description>
+      <guid isPermaLink="false">caelum-3d-viewer-web-1.3.0</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum Gravur · Web 0.8.0 (Vorschau) – Schild gestalten – direkt im Browser</title>
+      <link>https://www.caelum.one/#p-gravur</link>
+      <description>Schild gestalten – direkt im Browser · Schild gestalten ohne Installation, nichts wird hochgeladen · Gleich wie Caelum Gravur 0.8.0 (geprüft)</description>
+      <guid isPermaLink="false">caelum-gravur-web-0.8.0</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum Gravur 0.7.0 (Vorschau) – Startbild, Umriss-Schrift und Abstände mit Schiebern</title>
+      <link>https://www.caelum.one/#updates</link>
+      <description>Startbild, Umriss-Schrift und Abstände mit Schiebern · Schrift gefüllt oder nur als Umriss, auch je Zeile, mit eigener SVG-Ebene · Abstände visuell mit Schiebern und Hilfslinien einstellen · Neues Programmsymbol</description>
+      <guid isPermaLink="false">caelum-gravur-0.7.0</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum Gravur 0.6.0 (Vorschau) – Eigener Stil je Schild, Datentabelle und Bestellformular</title>
+      <link>https://www.caelum.one/#updates</link>
+      <description>Eigener Stil je Schild, Datentabelle und Bestellformular · Änderungen gelten nur für die ausgewählten Schilder · Eigene Vorlagen speichern, Kategorien einklappbar · Druckfertiges Bestellformular mit Lieferant und Kunde</description>
+      <guid isPermaLink="false">caelum-gravur-0.6.0</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Caelum 3D-Viewer 1.3.0 – Echte 3D-Ansicht im Chat</title>
+      <link>https://github.com/KennyLeeLooser/caelum-viewer-plugin/releases/tag/v1.3.0</link>
+      <description>Echte 3D-Ansicht im Chat · Modelle in ChatGPT und claude.ai drehen, zoomen und als GIF ausgeben · Connector-Adresse https://api.caelum.one/viewer/mcp</description>
+      <guid isPermaLink="false">caelum-3d-viewer-1.3.0</guid>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Good Goose 0.4.2 – Aktuelle Version für Windows</title>
+      <link>https://github.com/KennyLeeLooser/good-goose-plugin/releases/tag/v0.4.2</link>
+      <description>Aktuelle Version für Windows · Notizen, Aufgaben und Roadmaps aus dem Chat · Plugin für Claude Code und Codex</description>
+      <guid isPermaLink="false">caelum-good-goose-0.4.2</guid>
+      <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
