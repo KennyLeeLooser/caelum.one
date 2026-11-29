@@ -142,3 +142,10 @@
 .begriffe-zwei ul { margin: 0; padding-left: 1.2em; color: var(--text-soft); }
 .begriffe-zwei li { margin: 0 0 4px; }
 @media (max-width: 560px) { .begriffe, .begriffe-zwei { grid-template-columns: 1fr; } .begriffe dd { margin-bottom: 8px; } }
+/* Schreibsprache (Labor, 29.11.2026): Befehlsgruppen */
+.begriffe-gruppe { margin: 18px 0 8px; font-size: 16px; }
+.begriffe-gruppe:first-child { margin-top: 0; }
+.begriffe.befehle { grid-template-columns: minmax(12em, 20em) 1fr; }
+.begriffe.befehle code { font: 13px/1.5 "Caelum Zeichen", ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--sky);
+  background: #141413; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .begriffe.befehle { grid-template-columns: 1fr; } .begriffe.befehle dd { margin-bottom: 8px; } }

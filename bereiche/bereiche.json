@@ -74,7 +74,7 @@
         { "titel": "Good Goose", "untertitel": "Gans mit Wissen", "text": "Unsere Gans antwortet in 9 Sprachen auf Fragen zu Caelum – sie läuft ganz im Browser, ohne Server.", "status": "Live", "tags": ["9 Sprachen", "lokal"], "link": "/#p-goose", "knopf": "Zur Gans" },
         { "titel": "caelum-knoten", "untertitel": "Linux im PC", "text": "Ein Linux neben Windows misst Strom und Temperatur, sammelt sie und liefert sie als JSON – später auch auf einem Raspberry Pi.", "status": "Vorschau", "tags": ["Linux", "MQTT"], "link": "#linux", "knopf": "Schaubild ansehen" }
       ],
-      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=6"], "skripte": ["/assets/labor-schaubild.js?v=3"],
+      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=7"], "skripte": ["/assets/labor-schaubild.js?v=5"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
       "wie": [
         ["Ausprobieren", "Ein kleiner Versuch im Browser, schnell gebaut."],

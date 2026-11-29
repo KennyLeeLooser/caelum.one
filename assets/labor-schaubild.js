@@ -298,11 +298,19 @@
     var aufT = el('span', null, 'Ausfahren'); auf.appendChild(aufT); auf.appendChild(el('i', 'thema-pfeil')); kopf.appendChild(auf);
     sec.appendChild(kopf);
     var huelle = el('div', 'thema-huelle'), inhalt = el('div', 'thema-inhalt'); huelle.inert = true;
-    var dl = el('dl', 'begriffe');
-    spec.liste.forEach(function (b) { dl.appendChild(el('dt', null, b[0])); dl.appendChild(el('dd', null, b[1])); });
-    inhalt.appendChild(dl);
+    // Gruppen (Schreibsprache: Befehle als Code, nicht übersetzt) oder eine einfache Begriffsliste
+    (spec.gruppen || [{ liste: spec.liste }]).forEach(function (g) {
+      if (g.titel) inhalt.appendChild(el('h3', 'begriffe-gruppe', g.titel));
+      var dl = el('dl', 'begriffe' + (g.code ? ' befehle' : ''));
+      g.liste.forEach(function (b) {
+        var dt = el('dt');
+        if (g.code) { var c = el('code', null, b[0]); c.setAttribute('translate', 'no'); dt.appendChild(c); } else dt.textContent = b[0];
+        dl.appendChild(dt); dl.appendChild(el('dd', null, b[1]));
+      });
+      inhalt.appendChild(dl);
+    });
     var zwei = el('div', 'begriffe-zwei');
-    [['Möglichkeiten', spec.moeglich], ['Grenzen', spec.grenzen]].forEach(function (t) {
+    (spec.spalten || [['Möglichkeiten', spec.moeglich], ['Grenzen', spec.grenzen]]).forEach(function (t) {
       var d = el('div'), ul = el('ul'); d.appendChild(el('h3', null, t[0]));
       t[1].forEach(function (x) { ul.appendChild(el('li', null, x)); }); d.appendChild(ul); zwei.appendChild(d);
     });
@@ -312,7 +320,84 @@
     if (location.hash === '#' + spec.anker) { oeffne(true); setTimeout(function () { sec.scrollIntoView({ block: 'start' }); }, 60); }
   }
 
-  function start(platz) { baue(platz, WLAN); baue(platz, MASTER); baue(platz, LINUX); begriffe(platz, BEGRIFFE); }
+  // ---- Windows und Linux: von aussen und von innen (KI-Beitrag Claude, GB-7, 29.11.2026 – Wunsch Kenny: „visuell zeigen, was Windows
+  //      über Terminal/WSL macht, von aussen wie von innen“, „die Schreibsprache und Basics auf die Seite“; Freigabe GB-8 offen) ----
+  var AUSSEN_INNEN = {
+    anker: 'wsl', titel: 'Windows und Linux – von aussen und von innen',
+    lead: 'Ein Terminal, zwei Welten: In PowerShell ist man draussen in Windows, nach wsl drinnen im Linux. Die Eingabezeile zeigt immer, wo man gerade ist.',
+    aria: 'Links Windows mit PowerShell, wsl.exe und dem Browser, rechts Linux mit bash, den KI-Programmen und den Diensten. In der Mitte Caelum mit WSL2 und dem Hypervisor von Windows.',
+    lblLinks: 'WINDOWS · AUSSEN', lblRechts: 'LINUX · INNEN', kreis: 'WSL2 · Hypervisor', terminal: 'Terminal · PowerShell und bash',
+    links: [
+      { id: 'ps', t: 'PowerShell', sub: 'PS C:\\…>', c: 'var(--info)', app: true },
+      { id: 'wslexe', t: 'wsl.exe', sub: 'Tür nach innen', c: 'var(--sky)' },
+      { id: 'browser', t: 'Browser', sub: '127.0.0.1', c: 'var(--c-pandora)' }
+    ],
+    rechts: [
+      { id: 'bash', t: 'bash', sub: 'caelum@…:~$', c: 'var(--ok)', app: true },
+      { id: 'ki', t: 'Claude · Codex', sub: 'KI im Terminal', c: 'var(--c-vision)' },
+      { id: 'dienste', t: 'Dienste', sub: 'systemd', c: 'var(--ok)' }
+    ],
+    schritte: [
+      { name: 'Wo bin ich?', titel: 'Die Eingabezeile verrät es', knoten: ['ps', 'bash'], wege: [],
+        text: 'Beginnt die Zeile mit PS und einem Laufwerk, ist man in Windows. Steht dort Name@Rechner und ein $, ist man im Linux. Der Befehl wsl funktioniert nur draussen.',
+        term: [['k', '# draussen'], ['p', 'PS C:\\Users\\team>'], ['k', '# drinnen'], ['ok', 'caelum@werkstatt:~$']] },
+      { name: 'Hinein', titel: 'Mit wsl durch die Tür', knoten: ['ps', 'wslexe', 'bash'], wege: [['wslexe', 'hin'], ['bash', 'her']],
+        text: 'wsl -l -v zeigt, welche Linux es gibt. wsl -d und der Name öffnet eines davon – im selben Fenster, nur jetzt mit bash.',
+        term: [['p', 'PS> wsl -l -v'], ['o', '  NAME           STATE     VERSION'], ['o', '* Caelum-Linux   Running   2'], ['p', 'PS> wsl -d Caelum-Linux --cd ~'], ['ok', 'caelum@werkstatt:~$']] },
+      { name: 'Drinnen', titel: 'Grundbefehle im Linux', knoten: ['bash'], wege: [],
+        text: 'pwd sagt, wo man ist, ls zeigt, was hier liegt, cd wechselt den Ordner. Mit cat oder less liest man Dateien.',
+        term: [['p', '$ pwd'], ['o', '/home/caelum'], ['p', '$ ls'], ['o', 'caelum-daten  caelum-sammeln'], ['p', '$ cd caelum-daten && ls'], ['o', 'werkstatt_2026-11-29_10.csv']] },
+      { name: 'KI', titel: 'Claude und Codex starten', knoten: ['bash', 'ki'], wege: [['ki', 'hin']],
+        text: 'Im Linux startet man die KI mit claude oder codex. Beim ersten Mal zeigen sie eine Adresse zum Anmelden – die öffnet man im Windows-Browser.',
+        term: [['p', '$ codex'], ['o', 'Sign in with ChatGPT → Adresse im Browser öffnen'], ['p', '$ claude'], ['ok', '✓ angemeldet · bereit']] },
+      { name: 'Von aussen', titel: 'Windows fragt das Linux', knoten: ['ps', 'browser', 'dienste'], wege: [['browser', 'hin'], ['dienste', 'her']],
+        text: 'Windows muss nicht hinein, um Daten zu bekommen: Die Dienste im Linux antworten auf 127.0.0.1. Ein einzelner Befehl geht auch mit wsl -d … -- befehl.',
+        term: [['p', 'PS> curl.exe http://127.0.0.1:8470/api/werte.json'], ['o', '{"werte":{…}}'], ['p', 'PS> wsl -d Caelum-Linux -- uptime'], ['o', ' 10:02:11 up 2:14']] },
+      { name: 'Hinaus', titel: 'exit führt zurück', knoten: ['bash', 'ps'], wege: [['bash', 'hin'], ['ps', 'her']],
+        text: 'exit verlässt das Linux, die Eingabezeile zeigt wieder PS. Das Linux und seine Dienste laufen im Hintergrund weiter.',
+        term: [['p', '$ exit'], ['ok', 'PS C:\\Users\\team>']] },
+      { name: 'Stoppen', titel: 'Linux anhalten', knoten: ['ps', 'wslexe', 'dienste'], wege: [['wslexe', 'hin']],
+        text: 'wsl --terminate hält ein Linux an, wsl --shutdown alle. Danach startet es beim nächsten Aufruf neu – Dateien bleiben erhalten.',
+        term: [['p', 'PS> wsl --terminate Caelum-Linux'], ['ok', 'Der Vorgang wurde erfolgreich beendet.']] }
+    ]
+  };
+
+  var SCHREIBSPRACHE = {
+    anker: 'basics', titel: 'Schreibsprache und Basics',
+    lead: 'Die wichtigsten Befehle für draussen und drinnen – zum Nachschlagen.',
+    gruppen: [
+      { titel: 'Von aussen · Windows (PowerShell)', code: true, liste: [
+        ['wsl -l -v', 'Welche Linux gibt es, laufen sie, welche Version.'],
+        ['wsl -d <Name>', 'In dieses Linux hinein.'],
+        ['wsl -d <Name> -- <Befehl>', 'Einen einzelnen Befehl im Linux ausführen und draussen bleiben.'],
+        ['wsl --terminate <Name>', 'Dieses Linux anhalten.'],
+        ['wsl --shutdown', 'Alle Linux anhalten.'],
+        ['curl.exe http://127.0.0.1:<Port>/…', 'Einen Dienst im Linux von Windows aus abfragen.']
+      ] },
+      { titel: 'Von innen · Linux (bash)', code: true, liste: [
+        ['pwd · ls · cd <Ordner> · cd ~', 'Wo bin ich, was liegt hier, Ordner wechseln, nach Hause.'],
+        ['cat <Datei> · less <Datei>', 'Datei ausgeben oder seitenweise lesen (q beendet).'],
+        ['nano <Datei>', 'Datei bearbeiten (Strg+O speichert, Strg+X beendet).'],
+        ['claude · codex', 'Die KI im Terminal starten.'],
+        ['systemctl --user status', 'Laufen die eigenen Dienste?'],
+        ['exit', 'Zurück nach Windows.']
+      ] }
+    ],
+    spalten: [
+      ['Woran erkenne ich, wo ich bin?', [
+        'PS C:\\…> heisst Windows – hier gibt es wsl.',
+        'name@rechner:~$ heisst Linux – hier gibt es kein wsl.',
+        'Kommt „Befehl nicht gefunden“, ist man oft einfach auf der falschen Seite.'
+      ]],
+      ['Gut zu wissen', [
+        'Grossschreibung zählt im Linux: Datei und datei sind zwei verschiedene.',
+        'Mit der Taste Tab ergänzt das Terminal Namen, mit Pfeil hoch kommt der letzte Befehl.',
+        'Passwörter tippt man nur selbst – sie erscheinen beim Tippen nicht.'
+      ]]
+    ]
+  };
+
+  function start(platz) { baue(platz, WLAN); baue(platz, MASTER); baue(platz, LINUX); baue(platz, AUSSEN_INNEN); begriffe(platz, BEGRIFFE); begriffe(platz, SCHREIBSPRACHE); }
   (window.CaelumModul = window.CaelumModul || {}).verbindungen = start;
   document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'verbindungen' }));
 })();

@@ -1,3 +1,6 @@
 # GitHub Pages: Ordner mit Punkt werden sonst weggelassen (security.txt nach RFC 9116)
 include:
   - .well-known
+# Anweisungen für Codex (AGENTS.md) gehören ins Repo, nicht auf die Webseite (29.11.2026)
+exclude:
+  - AGENTS.md
