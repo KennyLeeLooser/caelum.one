@@ -389,6 +389,9 @@
         befehle: [S('claude'), S('codex')] },
       { name: 'Von Windows aus lesen', text: 'Das Tagebuch lesen, ohne hineinzugehen.',
         befehle: [P('wsl -d Caelum-Linux --cd ~ -- cat tagebuch.md')] },
+      // KI-Beitrag (Claude, GB-7), 30.11.2026 – Wunsch Kenny: „ssh -t …-Befehle ins Glossar für Linux“. Name linux-vm = Beispiel.
+      { name: 'Linux in einer VM – per SSH', text: 'Läuft das Linux in einer virtuellen Maschine statt in WSL, geht man mit SSH hinein. „-t“ gibt Tastatur und Bildschirm mit – nötig für das sudo-Passwort, Anmeldelinks und die KI. linux-vm ist ein Beispielname aus der eigenen SSH-Konfiguration.',
+        befehle: [P('ssh linux-vm'), P('ssh -t linux-vm "bash -lc claude"'), P('ssh -t linux-vm "bash -lc codex"'), P('ssh -t linux-vm "sudo apt update && sudo apt upgrade -y"')] },
       { name: 'Hinaus und anhalten', text: 'exit führt zurück nach Windows. Wer das Linux ganz anhalten will, tut das draussen.',
         befehle: [S('exit'), P('wsl --terminate Caelum-Linux')] }
     ],
@@ -401,6 +404,7 @@
       ['Gut zu wissen', [
         'Grossschreibung zählt im Linux: Datei und datei sind zwei verschiedene.',
         'Mit der Taste Tab ergänzt das Terminal Namen, mit Pfeil hoch kommt der letzte Befehl.',
+        'ssh -t startet ein Programm im Linux und kehrt danach von selbst nach Windows zurück.',
         'Passwörter tippt man nur selbst – sie erscheinen beim Tippen nicht.'
       ]]
     ]
