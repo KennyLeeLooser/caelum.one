@@ -1,0 +1,33 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /pandora/zugang/ – Knopf „Pandora öffnen“ je gemerkter Station, mit Ampel. KI-Beitrag (Claude, GB-7), 30.11.2026 – Freigabe offen (GB-8). */
+body.pandora main.wrap { max-width: 720px; }
+#zugang section { margin: 0 0 28px; }
+.zg-frage { background: var(--surface); border: 1px solid var(--accent); border-radius: 14px; padding: 16px; }
+.zg-frage p { margin: 0 0 10px; }
+.zg-frage code { color: var(--text-soft); overflow-wrap: anywhere; }
+.zg-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; }
+.zg-meldung:empty { display: none; }
+.zg-meldung { color: var(--text-soft); border-left: 2px solid var(--accent); padding: 4px 0 4px 12px; margin: 0 0 24px; }
+.zg-liste { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.zg-station { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; }
+.zg-station.an { border-color: #4cc38a; }
+.zg-name { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.zg-zustand { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+.zg-ampel { width: 11px; height: 11px; border-radius: 50%; background: var(--faint); flex: none; }
+.zg-station.an .zg-ampel { background: #4cc38a; }
+.zg-station.aus .zg-ampel { background: #f0a04b; }
+.zg-station.pruefe .zg-ampel { animation: zg-puls 1s ease-in-out infinite alternate; }
+@keyframes zg-puls { from { opacity: .3; } to { opacity: 1; } }
+#zugang .zg-station .zg-weg { grid-column: 1 / -1; justify-self: start; }
+#zugang .zg-knopf { all: unset; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 10px; background: var(--accent); color: #1F1E1D; font-weight: 600; }
+#zugang .zg-station.aus .zg-knopf, #zugang .zg-station.pruefe .zg-knopf { background: var(--line); color: var(--text); }
+#zugang .zg-leise { all: unset; cursor: pointer; color: var(--text-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 16px; font-size: 15px; }
+#zugang .zg-klein { font-size: 13px; padding: 4px 10px; color: var(--muted); }
+#zugang .zg-knopf:focus-visible, #zugang .zg-leise:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#zugang .zg-leise:hover { color: var(--text); border-color: var(--accent); }
+.zg-leer { color: var(--text-soft); }
+.zg-hilfe h2 { font-size: 18px; margin: 0 0 10px; }
+.zg-hilfe ul { margin: 0; padding-left: 20px; color: var(--text-soft); }
+.zg-hilfe li { margin: 0 0 6px; }
+@media (prefers-reduced-motion: reduce) { .zg-station.pruefe .zg-ampel { animation: none; } }
+#zugang [hidden] { display: none !important; }

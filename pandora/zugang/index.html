@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.ts.net; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pandora öffnen · Caelum GmbH</title>
+<meta name="description" content="Öffnet deine Pandora, wenn dein Handy im eigenen Netz angemeldet ist. Die Adresse steht nur auf deinem Handy.">
+<link rel="icon" type="image/svg+xml" href="/assets/pandora/logo-aussen.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css">
+<link rel="stylesheet" href="/assets/developer.css">
+<link rel="stylesheet" href="/assets/pandora/zugang.css?v=1">
+</head>
+<body class="dev pandora">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. Zugang zu Pandora Web vom Handy (Kenny 30.11.2026:
+     „auch in caelum.one zugänglich machen wenn die handys aktiv sind“). Öffentlich, aber ohne Inhalt: Die Adresse steht nur im
+     Handy (localStorage), übergeben von Pandora Web über den #-Teil, der nie zum Server geht. Kein Schlüssel, keine Daten.
+     KI-Beitrag (Claude, GB-7), 30.11.2026 – Freigabe durch Kenny Looser offen (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a class="dev-schalter an" href="/pandora/" aria-label="Zurück zu Pandora" title="Zurück zu Pandora"><span class="spur"><i></i></span><b>Pandora</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="zugang">
+  <section class="kopf">
+    <p class="ueber">/pandora/zugang</p>
+    <h1>Pandora öffnen</h1>
+    <p>Diese Seite öffnet deine Pandora, wenn dein Handy im eigenen Netz der Firma angemeldet ist. Die Adresse steht nur auf diesem Handy, nie auf der Webseite.</p>
+  </section>
+
+  <section class="zg-frage" hidden aria-live="polite">
+    <p><b>Diese Adresse auf diesem Handy merken?</b></p>
+    <p><code class="zg-neu"></code></p>
+    <div class="zg-knoepfe">
+      <button type="button" class="zg-knopf zg-ja">Merken</button>
+      <button type="button" class="zg-leise zg-nein">Nein</button>
+    </div>
+  </section>
+
+  <p class="zg-meldung" aria-live="polite"></p>
+
+  <section class="zg-liste-ort">
+    <ul class="zg-liste"></ul>
+    <p class="zg-leer" hidden>Auf diesem Handy ist noch keine Pandora gemerkt. Öffne Pandora einmal im eigenen Netz und tippe unten auf „Auf caelum.one merken“.</p>
+    <button type="button" class="zg-leise zg-pruefen" hidden>Nochmal prüfen</button>
+  </section>
+
+  <section class="zg-hilfe">
+    <h2>Wenn es nicht geht</h2>
+    <ul>
+      <li>Tailscale am Handy einschalten. Eine andere VPN-App darf nicht gleichzeitig laufen.</li>
+      <li>Der Rechner mit Pandora muss eingeschaltet sein.</li>
+      <li>Fremde Geräte kommen nie hinein. So ist es gewollt.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=9" defer></script>
+<script src="/assets/pandora/zugang.js?v=1" defer></script>
+</body>
+</html>
