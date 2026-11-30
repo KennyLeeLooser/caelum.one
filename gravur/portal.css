@@ -22,7 +22,7 @@ header.top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; 
 header.top .brand { font-weight: 700; letter-spacing: .12em; font-size: 14px; }
 header.top .title { color: var(--soft); font-size: 14px; }
 header.top .site { margin-left: auto; font-size: 13px; color: var(--muted); text-align: right; min-width: 0; }
-/* Schmale Handys (Z Fold zugeklappt 360 px): Baustelle als eigene Zeile, Kopf scrollt mit */
+/* Schmale Handys (Z Fold zugeklappt 360 px): Baustelle als eigene Zeile, Kopf scrollt mit (live seit Webseite b60bda2, 28.11.2026) */
 @media (max-width: 560px) {
   header.top { flex-wrap: wrap; gap: 4px 10px; padding: 10px 16px; position: static; }
   header.top .site { flex-basis: 100%; margin-left: 0; text-align: left; font-size: 12px; line-height: 1.35; }
@@ -122,3 +122,10 @@ header.top .back { color: var(--soft); text-decoration: none; font-size: 14px; b
 header.top .back:hover { color: var(--text); border-color: var(--muted); }
 .thanks { display: block; font-size: 16px; font-weight: 600; margin-bottom: 2px; }
 .hidden { display: none !important; }
+/* Bestellweg „Nur PDF hochladen“ (Kenny 21.11.2026): Schildtypen und Pläne aus, PDF-Auswahl an */
+#app.pdfmode .nopdf, #app:not(.pdfmode) .onlypdf { display: none !important; }
+.pdfdrop { border: 2px dashed var(--line, #ccc); border-radius: 10px; padding: 16px; text-align: center; margin: 8px 0 14px; }
+.pdfdrop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.pdflist { list-style: none; padding: 0; margin: 8px 0 0; text-align: left; }
+.pdflist li { display: flex; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent); overflow-wrap: anywhere; }
+.pdflist li span { flex: 1; min-width: 0; }

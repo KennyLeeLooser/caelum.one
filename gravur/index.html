@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caelum Gravurschilder</title>
 <meta name="description" content="Gravurschilder aus Gravierkunststoff selbst gestalten und bestellen – Caelum GmbH">
-<link rel="stylesheet" href="portal.css?v=4f35eb41aa">
+<link rel="stylesheet" href="portal.css?v=1776827f20">
 </head>
 <body>
 <header class="top">
@@ -32,9 +32,13 @@
 
   <section id="app" class="hidden">
     <div id="siteInfo" class="hint"></div>
-    <div class="positions" id="positions"></div>
+    <div class="seg" id="modeSeg" style="margin:10px 0">
+      <button data-mode="schilder" class="on">Schilder hier zusammenstellen</button>
+      <button data-mode="pdf">Nur PDF hochladen (Liste oder Plan)</button>
+    </div>
+    <div class="positions nopdf" id="positions"></div>
 
-    <div class="grid">
+    <div class="grid nopdf">
       <!-- Einstellungen -->
       <div class="card">
         <h2>Schildtyp <span id="posLabel"></span></h2>
@@ -117,7 +121,7 @@
     </div>
 
     <!-- Pläne -->
-    <div class="card section" id="planCard">
+    <div class="card section nopdf" id="planCard">
       <h2>Pläne und Stockwerke <span class="hint">freiwillig</span></h2>
       <p class="hint">Grundriss oder Schema als Bild laden (Foto, Screenshot oder PNG/JPG aus dem PDF), dann die nummerierten Punkte unter dem Plan auf das Gerät bzw. die Anlage ziehen (oder Schild wählen und in den Plan tippen). Gesetzte Punkte bleiben in der Leiste als leerer Ring – so sehen Sie, ob noch eines fehlt. Die Nummer erscheint im Plan und im Montageverzeichnis, so weiss der Monteur, welches Schild wohin gehört.</p>
       <div class="positions" id="planTabs"></div>
@@ -137,6 +141,15 @@
     <!-- Auftrag -->
     <div class="card section" id="orderCard">
       <h2>Auftrag</h2>
+      <div class="onlypdf">
+        <p class="hint">Sie haben schon eine Liste oder einen Plan als PDF (Datenpunktliste, Elektroschema, Grundriss)? Laden Sie die PDF hier hoch – Caelum erfasst die Schilder daraus und schickt Ihnen einen Gut zum Druck. Zusammen höchstens 18 MB.</p>
+        <div class="pdfdrop" id="pdfDrop">
+          <button id="pdfPick">PDF auswählen …</button>
+          <div class="hint" style="margin-top:6px">oder PDF-Dateien hierher ziehen</div>
+          <ul class="pdflist" id="pdfList"></ul>
+        </div>
+        <input type="file" id="pdfFile" accept="application/pdf,.pdf" multiple class="hidden">
+      </div>
       <div class="grid order2">
         <div>
           <label class="f">Name * <input id="cName" autocomplete="name"></label>
@@ -150,7 +163,7 @@
           <label class="f">Bemerkung <textarea id="cNote" rows="2"></textarea></label>
         </div>
       </div>
-      <div class="totals" id="orderTotals"></div>
+      <div class="totals nopdf" id="orderTotals"></div>
       <div class="err" id="orderErr"></div>
       <div class="actions">
         <button class="primary" id="sendBtn">Auftrag an Caelum senden</button>
@@ -158,10 +171,10 @@
       </div>
       <div class="actions">
         <button id="zipBtn">Auftrag herunterladen (.zip)</button>
-        <button id="pdfBtn" title="Übersicht des Auftrags als PDF speichern – nach dem Senden mit Eingangsnummer">Als PDF speichern</button>
-        <button id="shareBtn" class="hidden">Teilen …</button>
+        <button id="pdfBtn" class="nopdf" title="Übersicht des Auftrags als PDF speichern – nach dem Senden mit Eingangsnummer">Als PDF speichern</button>
+        <button id="shareBtn" class="hidden nopdf">Teilen …</button>
       </div>
-      <div class="actions">
+      <div class="actions nopdf">
         <button id="dirBtn">Montageverzeichnis ansehen</button>
         <button id="dirDlBtn">Montageverzeichnis herunterladen</button>
       </div>
@@ -182,6 +195,6 @@
 <script src="katalog.js?v=71cbee4626"></script>
 <script src="preise.js?v=12b7851caf"></script>
 <script src="baustellen.js?v=dd9811a36b"></script>
-<script src="portal.js?v=9f4eb7f49c"></script>
+<script src="portal.js?v=44b3c10fdc"></script>
 </body>
 </html>

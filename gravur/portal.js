@@ -96,6 +96,7 @@ async function enter() {
     $("siteHead").innerHTML = esc(site.baustelle) + "<br>" + esc(site.kunde || "");
     $("siteInfo").innerHTML = `<b>${esc(site.baustelle)}</b>${site.projekt ? " · Projekt " + esc(site.projekt) : ""}${site.hinweis ? "<br>" + esc(site.hinweis) : ""}`;
     fillContact(); renderAll();
+    pdfFiles = []; renderPdfs(); setMode(state.mode);
   } catch (e) { $("codeErr").textContent = e.message || String(e); }
   $("codeBtn").disabled = false;
 }
@@ -916,15 +917,87 @@ function buildOrder() {
   });
   return { o, name: base + ".zip", blob: makeZip(files) };
 }
+// ───────── Bestellweg „Nur PDF hochladen“ ─────────
+// Gleicher Weg wie der Auftrag (ZIP → Apps Script → Drive-Eingang), nur mit auftrag-pdf.json statt auftrag.json.
+// Caelum Gravur erkennt die ZIP daran (OrderInbox.PdfOrder) und legt daraus ein Projekt mit den PDFs in pdf\ an.
+const PDF_MAX = 18 * 1024 * 1024;
+let pdfFiles = []; // { name, bytes } – nur im Speicher (zu gross für localStorage)
+const pdfMode = () => state.mode === "pdf";
+function setMode(m) {
+  state.mode = m === "pdf" ? "pdf" : "schilder"; save();
+  $("app").classList.toggle("pdfmode", pdfMode());
+  $("modeSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.mode === state.mode));
+  $("orderErr").innerHTML = "";
+}
+$("modeSeg").querySelectorAll("button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+const kb = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+function renderPdfs() {
+  const total = pdfFiles.reduce((a, f) => a + f.bytes.length, 0);
+  $("pdfList").innerHTML = pdfFiles.map((f, i) => `<li><span>${esc(f.name)}</span><span class="hint" style="flex:none">${kb(f.bytes.length)}</span><button class="link" data-del="${i}">entfernen</button></li>`).join("")
+    + (pdfFiles.length > 1 ? `<li class="hint"><span>${pdfFiles.length} PDF zusammen</span><span style="flex:none">${kb(total)}</span></li>` : "");
+  $("pdfList").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { pdfFiles.splice(+b.dataset.del, 1); renderPdfs(); });
+}
+async function addPdfs(list) {
+  const errs = [];
+  for (const f of list) {
+    if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") { errs.push(`${f.name}: keine PDF.`); continue; }
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    if (String.fromCharCode(...bytes.subarray(0, 5)) !== "%PDF-") { errs.push(`${f.name}: keine gültige PDF.`); continue; }
+    if (pdfFiles.reduce((a, x) => a + x.bytes.length, 0) + bytes.length > PDF_MAX) { errs.push(`${f.name}: zusammen mehr als 18 MB – bitte per E-Mail senden.`); continue; }
+    if (!pdfFiles.some(x => x.name === f.name && x.bytes.length === bytes.length)) pdfFiles.push({ name: f.name, bytes });
+  }
+  renderPdfs();
+  $("orderErr").innerHTML = errs.map(esc).join("<br>");
+}
+$("pdfPick").onclick = () => $("pdfFile").click();
+$("pdfFile").onchange = e => { addPdfs([...e.target.files]); e.target.value = ""; };
+const drop = $("pdfDrop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => addPdfs([...(e.dataTransfer?.files || [])]));
+function validatePdfOrder() {
+  const errs = [];
+  if (!state.contact.name?.trim()) errs.push("Name fehlt.");
+  if (!/^\S+@\S+\.\S+$/.test(state.contact.email || "")) errs.push("E-Mail fehlt oder ist ungültig.");
+  if (!pdfFiles.length) errs.push("Bitte mindestens eine PDF auswählen.");
+  return errs;
+}
+function pdfOrderJson(created) {
+  return {
+    format: "caelum-gravur-pdfauftrag", version: 1, portal: PORTAL_VERSION, erstellt: created.toISOString(),
+    baustelle: { name: site.baustelle, kunde: site.kunde || "", projekt: site.projekt || "" },
+    kontakt: state.contact,
+    dateien: pdfFiles.map((f, i) => ({ name: f.name, datei: `PDF/${pad2(i + 1)}_${safe(f.name.replace(/\.pdf$/i, "")) || "Liste"}.pdf`, groesse: f.bytes.length })),
+  };
+}
+function pdfOrderText(o) {
+  const L = [`Caelum Gravur · PDF-Auftrag aus dem Kundenportal · ${new Date(o.erstellt).toLocaleString("de-CH")}`, "─".repeat(64),
+    `Baustelle:  ${o.baustelle.name}`, `Kunde:      ${o.baustelle.kunde}${o.baustelle.projekt ? " · Projekt " + o.baustelle.projekt : ""}`,
+    `Besteller:  ${o.kontakt.name || ""}${o.kontakt.firma ? ", " + o.kontakt.firma : ""}`, `E-Mail:     ${o.kontakt.email || ""}   Tel. ${o.kontakt.telefon || "–"}`,
+    `Lieferung:  ${o.kontakt.lieferung || "–"}   Wunschtermin ${o.kontakt.termin || "–"}`];
+  if (o.kontakt.bemerkung) L.push(`Bemerkung:  ${o.kontakt.bemerkung}`);
+  L.push("", "PDF (Caelum erfasst die Schilder daraus):");
+  o.dateien.forEach(d => L.push(`  ${d.name} (${kb(d.groesse)})  → ${d.datei}`));
+  L.push("", "In Caelum Gravur: Admin → Eingang → Öffnen (legt ein Projekt mit den PDF an).");
+  return "﻿" + L.join("\r\n") + "\r\n";
+}
+function buildPdfOrder() {
+  const created = new Date(), o = pdfOrderJson(created);
+  const files = [{ name: "auftrag-pdf.json", data: JSON.stringify(o, null, 2) }, { name: "Auftrag.txt", data: pdfOrderText(o) }];
+  o.dateien.forEach((d, i) => files.push({ name: d.datei, data: pdfFiles[i].bytes }));
+  return { o, pdf: true, name: `Auftrag-PDF_${safe(site.projekt || site.baustelle) || "Baustelle"}_${stamp(created)}.zip`, blob: makeZip(files) };
+}
+const currentOrder = () => pdfMode() ? buildPdfOrder() : buildOrder();
+
 function guarded() {
-  const errs = validateOrder();
+  const errs = pdfMode() ? validatePdfOrder() : validateOrder();
   $("orderErr").innerHTML = errs.map(esc).join("<br>");
   return errs.length === 0;
 }
 let lastZip = null;
 $("zipBtn").onclick = () => {
   if (!guarded()) return;
-  lastZip = buildOrder();
+  lastZip = currentOrder();
   const a = document.createElement("a"); a.href = URL.createObjectURL(lastZip.blob); a.download = lastZip.name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   $("orderErr").innerHTML = `<span class="ok">Gespeichert: ${esc(lastZip.name)} – jetzt per E-Mail senden und die Datei anhängen.</span>`;
@@ -936,19 +1009,24 @@ $("sendBtn").onclick = async () => {
   btn.disabled = true;
   $("orderErr").innerHTML = `<span class="ok">Wird gesendet …</span>`;
   try {
-    lastZip = buildOrder();
+    lastZip = currentOrder();
     const buf = new Uint8Array(await lastZip.blob.arrayBuffer());
     let bin = ""; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
     const codeId = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("caelum-gravur:" + siteCode)));
     const o = lastZip.o, c = o.kontakt || {};
+    // PDF-Auftrag: keine Stückzahl, „Richtpreis“ sagt in Mail und Eingang, dass es ein PDF-Auftrag ist (Kunden.gs bleibt gleich)
     const meta = { baustelle: o.baustelle.name, kunde: o.baustelle.kunde, projekt: o.baustelle.projekt, name: c.name || "", firma: c.firma || "", email: c.email || "",
-      stueck: o.positionen.reduce((a, p) => a + p.stueck, 0), positionen: o.positionen.length,
-      richtpreis: `${chf(o.richtpreis.netto)}${o.richtpreis.platzhalter ? " (Platzhalter)" : ""}` };
+      stueck: lastZip.pdf ? 0 : o.positionen.reduce((a, p) => a + p.stueck, 0), positionen: lastZip.pdf ? 0 : o.positionen.length,
+      richtpreis: lastZip.pdf ? `PDF-Auftrag (${o.dateien.length} PDF)` : `${chf(o.richtpreis.netto)}${o.richtpreis.platzhalter ? " (Platzhalter)" : ""}` };
     const r = await fetch(EINGANG_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ auftrag: { codeId, name: lastZip.name, zip: btoa(bin), meta } }) });
     const a = await r.json();
     if (!a.ok) throw new Error(a.fehler || "Senden fehlgeschlagen");
     lastEingang = String(a.eingang || "");
+    if (lastZip.pdf) {
+      $("orderErr").innerHTML = `<span class="ok"><span class="thanks">Danke für Ihren Auftrag!</span>Die PDF ist bei Caelum angekommen (Eingang ${esc(a.eingang)}). Caelum erfasst die Schilder daraus und schickt Ihnen eine Offerte mit Gut zum Druck per E-Mail.</span>`;
+      return;
+    }
     $("orderErr").innerHTML = `<span class="ok"><span class="thanks">Danke für Ihre Bestellung!</span>Der Auftrag ist bei Caelum angekommen (Eingang ${esc(a.eingang)}). Caelum prüft ihn und meldet sich mit einer Offerte per E-Mail.</span>`
       + `<br><button class="primary" id="pdfDoneBtn" style="margin-top:8px">Bestätigung als PDF speichern</button>`;
     $("pdfDoneBtn").onclick = () => savePdf(lastEingang);
@@ -960,6 +1038,13 @@ $("sendBtn").onclick = async () => {
 $("pdfBtn").onclick = () => { if (lastEingang || guarded()) savePdf(lastEingang); };
 $("mailBtn").onclick = () => {
   if (!guarded()) return;
+  if (pdfMode()) {
+    const o = lastZip?.pdf ? lastZip.o : pdfOrderJson(new Date());
+    const body = pdfOrderText(o).replace("﻿", "").split("\r\n").join("\n")
+      + `\n\nBitte die PDF-Dateien anhängen${lastZip?.pdf ? " (oder die Datei " + lastZip.name + ")" : ""}.\n`;
+    location.href = `mailto:info@caelum.one?subject=${encodeURIComponent("Gravurschilder (PDF) · " + site.baustelle)}&body=${encodeURIComponent(body)}`;
+    return;
+  }
   const o = lastZip?.o || orderJson(new Date());
   const body = orderText(o).replace("﻿", "").split("\r\n").slice(0, 40).join("\n")
     + `\n\nAuftragsdatei im Anhang: ${lastZip?.name || "(bitte zuerst „Auftrag herunterladen“ und die ZIP-Datei anhängen)"}\n`;
@@ -1011,4 +1096,4 @@ $("codeIn").addEventListener("keydown", e => { if (e.key === "Enter") enter(); }
 // Zurück: Code vergessen, sonst springt /gravur/ beim nächsten Besuch gleich wieder in die Baustelle
 $("backBtn").addEventListener("click", () => { try { sessionStorage.removeItem("caelum-gravur-code"); } catch {} });
 // Prüfhilfe für Tests: window.caelumPortal
-window.caelumPortal = { get state() { return state; }, buildOrder, layout, check, directoryHtml, orderJson };
+window.caelumPortal = { get state() { return state; }, buildOrder, buildPdfOrder, addPdfs, setMode, layout, check, directoryHtml, orderJson };
