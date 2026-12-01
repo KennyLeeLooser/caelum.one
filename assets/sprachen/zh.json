@@ -1124,5 +1124,18 @@
   "Diese Adresse wurde nicht gemerkt. Erlaubt sind nur Adressen im eigenen Netz der Firma.": "此地址未被记住。只允许公司自己网络中的地址。",
   "Schon gemerkt.": "已经记住。",
   "Gemerkt. Ab jetzt reicht diese Seite.": "已记住。以后只需这个页面即可。",
-  "Dieser Browser kann nichts speichern.": "此浏览器无法保存任何内容。"
+  "Dieser Browser kann nichts speichern.": "此浏览器无法保存任何内容。",
+  "Physik-Labor": "物理实验室",
+  "Unser erstes Spiel, gebaut aus unseren eigenen Unity-Modulen CaelumPhysics und CaelumMaster: ein Labor, in dem Kisten, Fässer und Glas so reagieren, wie man es erwartet – sie rollen, stossen aneinander und zerbrechen. Daran testen wir, was später in Kundenprojekte geht.": "我们的第一款游戏，由我们自己的 Unity 模块 CaelumPhysics 和 CaelumMaster 构建：一个实验室，箱子、木桶和玻璃的反应符合预期——它们会滚动、相互碰撞并碎裂。我们在这里测试日后用于客户项目的内容。",
+  "Weltkarte für One United Flower": "One United Flower 的世界地图",
+  "Eine Weltkarte zum Hineinzoomen: von der ganzen Kugel über ein Land bis hinunter in die Strasse. Darauf wachsen die Blumen aus One United Flower an echten Orten. Im Browser zeichnen wir die Welt mit CesiumJS, im Spiel entstehen daraus kleine Miniaturwelten.": "一张可以放大的世界地图：从整个地球到一个国家，一直到街道。One United Flower 的花朵在真实的地点生长。在浏览器中我们用 CesiumJS 绘制世界，在游戏中则变成小小的微缩世界。",
+  "Im Browser spielen": "在浏览器中玩",
+  "Web-Demo folgt": "网页演示即将推出",
+  "Noch keine Demos veröffentlicht.": "尚未发布演示。",
+  "Die Demos konnten nicht geladen werden.": "无法加载演示。",
+  "Diese Demo gibt es nicht.": "此演示不存在。",
+  "Dieser Browser kann keine WebGL-Spiele abspielen (WebAssembly fehlt).": "此浏览器无法运行 WebGL 游戏（缺少 WebAssembly）。",
+  "Die Demo konnte nicht geladen werden.": "无法加载演示。",
+  "Die Demo konnte nicht gestartet werden.": "无法启动演示。",
+  "Die Demo-Liste konnte nicht geladen werden.": "无法加载演示列表。"
 }

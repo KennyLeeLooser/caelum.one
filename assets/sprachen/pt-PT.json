@@ -1123,5 +1123,18 @@
   "Diese Adresse wurde nicht gemerkt. Erlaubt sind nur Adressen im eigenen Netz der Firma.": "Este endereço não foi guardado. Só são permitidos endereços da rede própria da empresa.",
   "Schon gemerkt.": "Já guardado.",
   "Gemerkt. Ab jetzt reicht diese Seite.": "Guardado. A partir de agora basta esta página.",
-  "Dieser Browser kann nichts speichern.": "Este navegador não consegue guardar nada."
+  "Dieser Browser kann nichts speichern.": "Este navegador não consegue guardar nada.",
+  "Physik-Labor": "Laboratório de física",
+  "Unser erstes Spiel, gebaut aus unseren eigenen Unity-Modulen CaelumPhysics und CaelumMaster: ein Labor, in dem Kisten, Fässer und Glas so reagieren, wie man es erwartet – sie rollen, stossen aneinander und zerbrechen. Daran testen wir, was später in Kundenprojekte geht.": "O nosso primeiro jogo, feito com os nossos próprios módulos Unity CaelumPhysics e CaelumMaster: um laboratório onde caixas, barris e vidro reagem como se espera – rolam, chocam entre si e partem-se. É aqui que testamos o que depois entra nos projetos dos clientes.",
+  "Weltkarte für One United Flower": "Mapa-múndi para One United Flower",
+  "Eine Weltkarte zum Hineinzoomen: von der ganzen Kugel über ein Land bis hinunter in die Strasse. Darauf wachsen die Blumen aus One United Flower an echten Orten. Im Browser zeichnen wir die Welt mit CesiumJS, im Spiel entstehen daraus kleine Miniaturwelten.": "Um mapa-múndi para aproximar: do globo inteiro a um país e até à rua. Nele crescem as flores de One United Flower em lugares reais. No navegador desenhamos o mundo com CesiumJS; no jogo surgem daí pequenos mundos em miniatura.",
+  "Im Browser spielen": "Jogar no navegador",
+  "Web-Demo folgt": "Demonstração web em breve",
+  "Noch keine Demos veröffentlicht.": "Ainda não há demonstrações publicadas.",
+  "Die Demos konnten nicht geladen werden.": "Não foi possível carregar as demonstrações.",
+  "Diese Demo gibt es nicht.": "Esta demonstração não existe.",
+  "Dieser Browser kann keine WebGL-Spiele abspielen (WebAssembly fehlt).": "Este navegador não consegue executar jogos WebGL (falta o WebAssembly).",
+  "Die Demo konnte nicht geladen werden.": "Não foi possível carregar a demonstração.",
+  "Die Demo konnte nicht gestartet werden.": "Não foi possível iniciar a demonstração.",
+  "Die Demo-Liste konnte nicht geladen werden.": "Não foi possível carregar a lista de demonstrações."
 }

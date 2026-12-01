@@ -1124,5 +1124,18 @@
   "Diese Adresse wurde nicht gemerkt. Erlaubt sind nur Adressen im eigenen Netz der Firma.": "Этот адрес не сохранён. Разрешены только адреса собственной сети компании.",
   "Schon gemerkt.": "Уже сохранено.",
   "Gemerkt. Ab jetzt reicht diese Seite.": "Сохранено. Теперь достаточно этой страницы.",
-  "Dieser Browser kann nichts speichern.": "Этот браузер не может ничего сохранить."
+  "Dieser Browser kann nichts speichern.": "Этот браузер не может ничего сохранить.",
+  "Physik-Labor": "Физическая лаборатория",
+  "Unser erstes Spiel, gebaut aus unseren eigenen Unity-Modulen CaelumPhysics und CaelumMaster: ein Labor, in dem Kisten, Fässer und Glas so reagieren, wie man es erwartet – sie rollen, stossen aneinander und zerbrechen. Daran testen wir, was später in Kundenprojekte geht.": "Наша первая игра, собранная из наших собственных модулей Unity CaelumPhysics и CaelumMaster: лаборатория, где ящики, бочки и стекло ведут себя так, как ожидаешь, — катятся, сталкиваются и разбиваются. Здесь мы проверяем то, что потом попадёт в проекты клиентов.",
+  "Weltkarte für One United Flower": "Карта мира для One United Flower",
+  "Eine Weltkarte zum Hineinzoomen: von der ganzen Kugel über ein Land bis hinunter in die Strasse. Darauf wachsen die Blumen aus One United Flower an echten Orten. Im Browser zeichnen wir die Welt mit CesiumJS, im Spiel entstehen daraus kleine Miniaturwelten.": "Карта мира, которую можно приближать: от всего земного шара к стране и до самой улицы. На ней в настоящих местах растут цветы из One United Flower. В браузере мы рисуем мир с помощью CesiumJS, в игре из него получаются маленькие миниатюрные миры.",
+  "Im Browser spielen": "Играть в браузере",
+  "Web-Demo folgt": "Веб-демо скоро",
+  "Noch keine Demos veröffentlicht.": "Демо пока не опубликованы.",
+  "Die Demos konnten nicht geladen werden.": "Не удалось загрузить демо.",
+  "Diese Demo gibt es nicht.": "Такого демо нет.",
+  "Dieser Browser kann keine WebGL-Spiele abspielen (WebAssembly fehlt).": "Этот браузер не может запускать WebGL-игры (нет WebAssembly).",
+  "Die Demo konnte nicht geladen werden.": "Не удалось загрузить демо.",
+  "Die Demo konnte nicht gestartet werden.": "Не удалось запустить демо.",
+  "Die Demo-Liste konnte nicht geladen werden.": "Не удалось загрузить список демо."
 }

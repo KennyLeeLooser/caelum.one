@@ -1124,5 +1124,18 @@
   "Diese Adresse wurde nicht gemerkt. Erlaubt sind nur Adressen im eigenen Netz der Firma.": "このアドレスは保存されませんでした。会社専用ネットワークのアドレスのみ使用できます。",
   "Schon gemerkt.": "すでに保存されています。",
   "Gemerkt. Ab jetzt reicht diese Seite.": "保存しました。これからはこのページだけで大丈夫です。",
-  "Dieser Browser kann nichts speichern.": "このブラウザでは保存できません。"
+  "Dieser Browser kann nichts speichern.": "このブラウザでは保存できません。",
+  "Physik-Labor": "物理ラボ",
+  "Unser erstes Spiel, gebaut aus unseren eigenen Unity-Modulen CaelumPhysics und CaelumMaster: ein Labor, in dem Kisten, Fässer und Glas so reagieren, wie man es erwartet – sie rollen, stossen aneinander und zerbrechen. Daran testen wir, was später in Kundenprojekte geht.": "自社の Unity モジュール CaelumPhysics と CaelumMaster で作った最初のゲーム。箱や樽、ガラスが思いどおりに反応するラボです――転がり、ぶつかり合い、割れます。ここで、後にお客様のプロジェクトに使うものを試しています。",
+  "Weltkarte für One United Flower": "One United Flower のための世界地図",
+  "Eine Weltkarte zum Hineinzoomen: von der ganzen Kugel über ein Land bis hinunter in die Strasse. Darauf wachsen die Blumen aus One United Flower an echten Orten. Im Browser zeichnen wir die Welt mit CesiumJS, im Spiel entstehen daraus kleine Miniaturwelten.": "ズームできる世界地図：地球全体から国へ、そして通りまで。そこに One United Flower の花が実在の場所で育ちます。ブラウザでは CesiumJS で世界を描き、ゲームでは小さなミニチュアの世界になります。",
+  "Im Browser spielen": "ブラウザでプレイ",
+  "Web-Demo folgt": "Web デモ準備中",
+  "Noch keine Demos veröffentlicht.": "まだデモは公開されていません。",
+  "Die Demos konnten nicht geladen werden.": "デモを読み込めませんでした。",
+  "Diese Demo gibt es nicht.": "このデモはありません。",
+  "Dieser Browser kann keine WebGL-Spiele abspielen (WebAssembly fehlt).": "このブラウザでは WebGL ゲームを再生できません（WebAssembly がありません）。",
+  "Die Demo konnte nicht geladen werden.": "デモを読み込めませんでした。",
+  "Die Demo konnte nicht gestartet werden.": "デモを開始できませんでした。",
+  "Die Demo-Liste konnte nicht geladen werden.": "デモ一覧を読み込めませんでした。"
 }

@@ -1125,5 +1125,18 @@
   "Diese Adresse wurde nicht gemerkt. Erlaubt sind nur Adressen im eigenen Netz der Firma.": "This address was not saved. Only addresses in the company’s own network are allowed.",
   "Schon gemerkt.": "Already saved.",
   "Gemerkt. Ab jetzt reicht diese Seite.": "Saved. From now on, this page is all you need.",
-  "Dieser Browser kann nichts speichern.": "This browser cannot save anything."
+  "Dieser Browser kann nichts speichern.": "This browser cannot save anything.",
+  "Physik-Labor": "Physics lab",
+  "Unser erstes Spiel, gebaut aus unseren eigenen Unity-Modulen CaelumPhysics und CaelumMaster: ein Labor, in dem Kisten, Fässer und Glas so reagieren, wie man es erwartet – sie rollen, stossen aneinander und zerbrechen. Daran testen wir, was später in Kundenprojekte geht.": "Our first game, built from our own Unity modules CaelumPhysics and CaelumMaster: a lab where crates, barrels and glass behave the way you expect – they roll, bump into each other and break. This is where we test what later goes into client projects.",
+  "Weltkarte für One United Flower": "World map for One United Flower",
+  "Eine Weltkarte zum Hineinzoomen: von der ganzen Kugel über ein Land bis hinunter in die Strasse. Darauf wachsen die Blumen aus One United Flower an echten Orten. Im Browser zeichnen wir die Welt mit CesiumJS, im Spiel entstehen daraus kleine Miniaturwelten.": "A world map to zoom into: from the whole globe to a country and all the way down to the street. On it, the flowers from One United Flower grow at real places. In the browser we draw the world with CesiumJS; in the game it becomes small miniature worlds.",
+  "Im Browser spielen": "Play in the browser",
+  "Web-Demo folgt": "Web demo coming",
+  "Noch keine Demos veröffentlicht.": "No demos published yet.",
+  "Die Demos konnten nicht geladen werden.": "The demos could not be loaded.",
+  "Diese Demo gibt es nicht.": "This demo does not exist.",
+  "Dieser Browser kann keine WebGL-Spiele abspielen (WebAssembly fehlt).": "This browser cannot play WebGL games (WebAssembly is missing).",
+  "Die Demo konnte nicht geladen werden.": "The demo could not be loaded.",
+  "Die Demo konnte nicht gestartet werden.": "The demo could not be started.",
+  "Die Demo-Liste konnte nicht geladen werden.": "The demo list could not be loaded."
 }
