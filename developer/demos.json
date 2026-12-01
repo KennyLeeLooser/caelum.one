@@ -20,6 +20,20 @@
         "endung": ".unityweb",
         "version": "2026-11-20"
       }
+    },
+    {
+      "id": "atlas",
+      "titel": "Atlas",
+      "untertitel": "Weltkarte für One United Flower",
+      "text": "Eine Weltkarte zum Hineinzoomen: von der ganzen Kugel über ein Land bis hinunter in die Strasse. Darauf wachsen die Blumen aus One United Flower an echten Orten. Im Browser zeichnen wir die Welt mit CesiumJS, im Spiel entstehen daraus kleine Miniaturwelten.",
+      "engine": "Unity 6 · CesiumJS",
+      "plattformen": [
+        "Windows",
+        "Android",
+        "Web"
+      ],
+      "status": "In Entwicklung",
+      "farbe": "#2F7FA8"
     }
   ]
 }
