@@ -1133,7 +1133,7 @@
   "Noch keine Demos veröffentlicht.": "Aucune démo publiée pour l’instant.",
   "Die Demos konnten nicht geladen werden.": "Les démos n’ont pas pu être chargées.",
   "Diese Demo gibt es nicht.": "Cette démo n’existe pas.",
-  "Dieser Browser kann keine WebGL-Spiele abspielen (WebAssembly fehlt).": "Ce navigateur ne peut pas lancer de jeux WebGL (WebAssembly manque).",
+  "Dieser Browser kann keine WebGL-Spiele abspielen (WebAssembly fehlt).": "Ce navigateur ne peut pas lancer de jeux WebGL (WebAssembly n’est pas disponible).",
   "Die Demo konnte nicht geladen werden.": "La démo n’a pas pu être chargée.",
   "Die Demo konnte nicht gestartet werden.": "La démo n’a pas pu démarrer.",
   "Die Demo-Liste konnte nicht geladen werden.": "La liste des démos n’a pas pu être chargée.",
