@@ -1138,5 +1138,6 @@
   "Die Demo konnte nicht geladen werden.": "Не удалось загрузить демо.",
   "Die Demo konnte nicht gestartet werden.": "Не удалось запустить демо.",
   "Die Demo-Liste konnte nicht geladen werden.": "Не удалось загрузить список демо.",
-  "RSS": "RSS"
+  "RSS": "RSS",
+  "Für {name} gibt es noch keine Web-Fassung.": "Для {name} пока нет веб-версии."
 }

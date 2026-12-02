@@ -1138,5 +1138,6 @@
   "Die Demo konnte nicht geladen werden.": "无法加载演示。",
   "Die Demo konnte nicht gestartet werden.": "无法启动演示。",
   "Die Demo-Liste konnte nicht geladen werden.": "无法加载演示列表。",
-  "RSS": "RSS"
+  "RSS": "RSS",
+  "Für {name} gibt es noch keine Web-Fassung.": "{name} 暂无网页版。"
 }

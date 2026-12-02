@@ -1138,5 +1138,6 @@
   "Die Demo konnte nicht geladen werden.": "デモを読み込めませんでした。",
   "Die Demo konnte nicht gestartet werden.": "デモを開始できませんでした。",
   "Die Demo-Liste konnte nicht geladen werden.": "デモ一覧を読み込めませんでした。",
-  "RSS": "RSS"
+  "RSS": "RSS",
+  "Für {name} gibt es noch keine Web-Fassung.": "{name} の Web 版はまだありません。"
 }

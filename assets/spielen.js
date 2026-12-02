@@ -7,7 +7,12 @@
   var id = new URLSearchParams(location.search).get('id') || '';
   var meldung = document.getElementById('meldung'), balken = document.getElementById('balken'), laden = document.getElementById('laden');
   var canvas = document.getElementById('unity-canvas'), vollbild = document.getElementById('vollbild');
-  function fehler(text) { meldung.textContent = text; balken.parentNode.hidden = true; }
+  // Sätze mit Platzhalter über CaelumSprache.t (02.12.2026), sonst Deutsch
+  function T(de, w) { return window.CaelumSprache ? window.CaelumSprache.t(de, w) : de.replace(/\{(\w+)\}/g, function (m, k) { return w && k in w ? w[k] : m; }); }
+  // fehler(text) oder fehler(function) – eine Funktion baut den Satz bei jedem Sprachwechsel neu (Wörterbuch lädt parallel)
+  var satz = null;
+  function fehler(text) { satz = typeof text === 'function' ? text : null; meldung.textContent = satz ? satz() : text; balken.parentNode.hidden = true; }
+  document.addEventListener('caelum-sprache', function () { if (satz) meldung.textContent = satz(); });
   if (!/^[a-z0-9-]{1,40}$/.test(id)) { fehler('Diese Demo gibt es nicht.'); return; }
 
   fetch('/developer/demos.json', { cache: 'no-cache' })
@@ -19,7 +24,7 @@
       document.getElementById('titel').textContent = d.titel;
       var w = d.webgl;
       if (!w || !/^[a-z0-9-]{1,40}$/.test(w.ordner || '') || !/^[A-Za-z0-9_.-]{1,60}$/.test(w.name || ''))
-        return fehler('Für ' + d.titel + ' gibt es noch keine Web-Fassung.');
+        return fehler(function () { return T('Für {name} gibt es noch keine Web-Fassung.', { name: T(d.titel) }); });
       if (!window.WebAssembly) return fehler('Dieser Browser kann keine WebGL-Spiele abspielen (WebAssembly fehlt).');
       var basis = '/developer/' + w.ordner + '/Build/' + w.name, endung = w.endung || '';   // endung z. B. '.unityweb' oder ''
       var s = document.createElement('script');

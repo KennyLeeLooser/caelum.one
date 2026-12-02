@@ -1139,5 +1139,6 @@
   "Die Demo konnte nicht geladen werden.": "The demo could not be loaded.",
   "Die Demo konnte nicht gestartet werden.": "The demo could not be started.",
   "Die Demo-Liste konnte nicht geladen werden.": "The demo list could not be loaded.",
-  "RSS": "RSS"
+  "RSS": "RSS",
+  "Für {name} gibt es noch keine Web-Fassung.": "There is no web version of {name} yet."
 }

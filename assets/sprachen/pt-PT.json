@@ -1137,5 +1137,6 @@
   "Die Demo konnte nicht geladen werden.": "Não foi possível carregar a demonstração.",
   "Die Demo konnte nicht gestartet werden.": "Não foi possível iniciar a demonstração.",
   "Die Demo-Liste konnte nicht geladen werden.": "Não foi possível carregar a lista de demonstrações.",
-  "RSS": "RSS"
+  "RSS": "RSS",
+  "Für {name} gibt es noch keine Web-Fassung.": "Ainda não existe versão web de {name}."
 }

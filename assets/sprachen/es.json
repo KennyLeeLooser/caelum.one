@@ -1137,5 +1137,6 @@
   "Die Demo konnte nicht geladen werden.": "No se pudo cargar la demo.",
   "Die Demo konnte nicht gestartet werden.": "No se pudo iniciar la demo.",
   "Die Demo-Liste konnte nicht geladen werden.": "No se pudo cargar la lista de demos.",
-  "RSS": "RSS"
+  "RSS": "RSS",
+  "Für {name} gibt es noch keine Web-Fassung.": "Todavía no hay versión web de {name}."
 }
