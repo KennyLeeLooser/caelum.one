@@ -1137,5 +1137,6 @@
   "Dieser Browser kann keine WebGL-Spiele abspielen (WebAssembly fehlt).": "此浏览器无法运行 WebGL 游戏（缺少 WebAssembly）。",
   "Die Demo konnte nicht geladen werden.": "无法加载演示。",
   "Die Demo konnte nicht gestartet werden.": "无法启动演示。",
-  "Die Demo-Liste konnte nicht geladen werden.": "无法加载演示列表。"
+  "Die Demo-Liste konnte nicht geladen werden.": "无法加载演示列表。",
+  "RSS": "RSS"
 }

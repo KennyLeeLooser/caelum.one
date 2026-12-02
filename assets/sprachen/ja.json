@@ -1137,5 +1137,6 @@
   "Dieser Browser kann keine WebGL-Spiele abspielen (WebAssembly fehlt).": "このブラウザでは WebGL ゲームを再生できません（WebAssembly がありません）。",
   "Die Demo konnte nicht geladen werden.": "デモを読み込めませんでした。",
   "Die Demo konnte nicht gestartet werden.": "デモを開始できませんでした。",
-  "Die Demo-Liste konnte nicht geladen werden.": "デモ一覧を読み込めませんでした。"
+  "Die Demo-Liste konnte nicht geladen werden.": "デモ一覧を読み込めませんでした。",
+  "RSS": "RSS"
 }

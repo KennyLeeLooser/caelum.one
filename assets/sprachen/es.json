@@ -1136,5 +1136,6 @@
   "Dieser Browser kann keine WebGL-Spiele abspielen (WebAssembly fehlt).": "Este navegador no puede ejecutar juegos WebGL (falta WebAssembly).",
   "Die Demo konnte nicht geladen werden.": "No se pudo cargar la demo.",
   "Die Demo konnte nicht gestartet werden.": "No se pudo iniciar la demo.",
-  "Die Demo-Liste konnte nicht geladen werden.": "No se pudo cargar la lista de demos."
+  "Die Demo-Liste konnte nicht geladen werden.": "No se pudo cargar la lista de demos.",
+  "RSS": "RSS"
 }

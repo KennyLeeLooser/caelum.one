@@ -15,6 +15,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="alternate" type="application/rss+xml" title="Caelum Updates" href="updates.xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_CH">
 <meta property="og:site_name" content="Caelum GmbH">
@@ -164,6 +165,7 @@
   .upd-band { display: block !important; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
   .upd-band h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 8px; letter-spacing: .02em; }
   .upd-band h2 small { font-weight: 400; color: var(--faint); margin-left: 8px; font-size: 12px; }
+  .upd-band h2 .upd-rss { margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--faint); }
   .updates { list-style: none; margin: 0; padding: 0; }
   .upd { display: grid; grid-template-columns: 82px 210px 1fr auto; gap: 12px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.4; }
   .upd:last-child { border-bottom: 0; }
@@ -692,7 +694,7 @@
     <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a></span>
   </div>
   <div class="wrap upd-band" id="updates">
-    <h2>Updates <small>Pandora führt die Liste beim Veröffentlichen selbst nach</small></h2>
+    <h2>Updates <small>Pandora führt die Liste beim Veröffentlichen selbst nach</small> <a class="upd-rss" href="updates.xml" type="application/rss+xml">RSS</a></h2>
     <ol class="updates" id="upd-list"><li class="upd leer">Updates werden geladen …</li></ol>
     <details class="upd-alt" id="upd-alt-box" hidden><summary>Ältere Updates</summary><ol class="updates" id="upd-alt"></ol></details>
   </div>
