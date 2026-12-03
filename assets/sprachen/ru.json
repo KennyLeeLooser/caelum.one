@@ -1185,5 +1185,8 @@
   "Linux-Desktop per RDP": "Рабочий стол Linux через RDP",
   "Fernzugriff vom PC und Handy": "Удалённый доступ с ПК и телефона",
   "Ein Ubuntu in der virtuellen Maschine, bedient mit dem Remotedesktop von Windows – nur über das private Tailscale-Netz.": "Ubuntu в виртуальной машине, управляемый через удалённый рабочий стол Windows, — только через частную сеть Tailscale.",
-  "RDP": "RDP"
+  "RDP": "RDP",
+  "Hier findest du die Schaubilder und Anleitungen zu Linux auf dem PC und dem Handy.": "Здесь собраны схемы и инструкции по Linux на компьютере и телефоне.",
+  "Alle Linux-Schaubilder": "Все схемы Linux",
+  "Zur Linux-Kachel": "Назад к карточке Linux"
 }

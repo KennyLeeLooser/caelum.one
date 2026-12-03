@@ -1185,5 +1185,8 @@
   "Linux-Desktop per RDP": "RDP で使う Linux デスクトップ",
   "Fernzugriff vom PC und Handy": "PC とスマートフォンからリモートアクセス",
   "Ein Ubuntu in der virtuellen Maschine, bedient mit dem Remotedesktop von Windows – nur über das private Tailscale-Netz.": "仮想マシン上の Ubuntu を Windows のリモートデスクトップで操作。接続はプライベートな Tailscale ネットワーク経由のみ。",
-  "RDP": "RDP"
+  "RDP": "RDP",
+  "Hier findest du die Schaubilder und Anleitungen zu Linux auf dem PC und dem Handy.": "PC とスマートフォンで使う Linux の図解と手順を掲載しています。",
+  "Alle Linux-Schaubilder": "すべての Linux 図解",
+  "Zur Linux-Kachel": "Linux カードに戻る"
 }

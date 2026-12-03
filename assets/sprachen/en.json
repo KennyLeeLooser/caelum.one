@@ -1186,5 +1186,8 @@
   "Linux-Desktop per RDP": "Linux desktop via RDP",
   "Fernzugriff vom PC und Handy": "Remote access from PC and phone",
   "Ein Ubuntu in der virtuellen Maschine, bedient mit dem Remotedesktop von Windows – nur über das private Tailscale-Netz.": "An Ubuntu in a virtual machine, used with Windows Remote Desktop – only through the private Tailscale network.",
-  "RDP": "RDP"
+  "RDP": "RDP",
+  "Hier findest du die Schaubilder und Anleitungen zu Linux auf dem PC und dem Handy.": "Find diagrams and guides for Linux on computers and phones here.",
+  "Alle Linux-Schaubilder": "All Linux diagrams",
+  "Zur Linux-Kachel": "Back to the Linux card"
 }

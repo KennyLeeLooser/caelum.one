@@ -1184,5 +1184,8 @@
   "Linux-Desktop per RDP": "Bureau Linux via RDP",
   "Fernzugriff vom PC und Handy": "Accès à distance depuis PC et téléphone",
   "Ein Ubuntu in der virtuellen Maschine, bedient mit dem Remotedesktop von Windows – nur über das private Tailscale-Netz.": "Un Ubuntu dans une machine virtuelle, piloté avec le Bureau à distance de Windows – uniquement via le réseau privé Tailscale.",
-  "RDP": "RDP"
+  "RDP": "RDP",
+  "Hier findest du die Schaubilder und Anleitungen zu Linux auf dem PC und dem Handy.": "Retrouvez ici les schémas et guides sur Linux sur ordinateur et sur téléphone.",
+  "Alle Linux-Schaubilder": "Tous les schémas Linux",
+  "Zur Linux-Kachel": "Retour à la carte Linux"
 }

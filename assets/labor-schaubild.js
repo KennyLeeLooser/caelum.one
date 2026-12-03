@@ -1,4 +1,5 @@
 // Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+// KI-Beitrag (Codex, GB-7), 03.12.2026 – Linux-Schaubilder (L3b); Freigabe durch Kenny Looser (GB-8).
 // Labor: Schaubilder „Vom PC aufs Handy“ (WLAN-Debugging, Handy-Schnittstelle) und „Master und Arbeitsplatz“ (CAELUM Pandora, UAC)
 // Labor: Schaubilder „Vom PC aufs Handy“ (WLAN-Debugging, Handy-Schnittstelle), „Master und Arbeitsplatz“ (CAELUM Pandora, UAC), „Linux im Windows-PC“ (caelum-knoten, 29.11.2026) + Begriffe
 // Darunter ein Schritt-Spieler: Schritt wählen oder abspielen → Linien leuchten, Terminal tippt die echten Befehle, Erklärung daneben.
@@ -50,12 +51,14 @@
     return { svg: s, teile: teile };
   }
 
-  function baue(platz, spec) {
+  var standardTitel = 'h2';
+
+  function baue(platz, spec, titelTag) {
     // Thema per Klick ausfahren (Wunsch Kenny 23.11.2026: nicht alles offen → keine Informationsflut). Kopf = Titel + Kurztext + Knopf,
     // Schaubild und Spieler fahren darunter aus; Abspielen startet erst, wenn das Thema offen und zu sehen ist. #anker öffnet direkt.
     var sec = el('div', 'schaubild-block thema'); if (spec.anker) sec.id = spec.anker;
     var kopf = el('div', 'thema-kopf'), kt = el('div', 'thema-text');
-    kt.appendChild(el('h2', null, spec.titel)); kt.appendChild(el('p', 'lead', spec.lead)); kopf.appendChild(kt);
+    kt.appendChild(el(titelTag || standardTitel, null, spec.titel)); kt.appendChild(el('p', 'lead', spec.lead)); kopf.appendChild(kt);
     var auf = el('button', 'thema-auf'); auf.type = 'button'; auf.setAttribute('aria-expanded', 'false');
     var aufT = el('span', null, 'Ausfahren'); auf.appendChild(aufT); auf.appendChild(el('i', 'thema-pfeil')); kopf.appendChild(auf);
     sec.appendChild(kopf);
@@ -290,10 +293,10 @@
     ]
   };
 
-  function begriffe(platz, spec) {
+  function begriffe(platz, spec, titelTag) {
     var sec = el('div', 'schaubild-block thema'); sec.id = spec.anker;
     var kopf = el('div', 'thema-kopf'), kt = el('div', 'thema-text');
-    kt.appendChild(el('h2', null, spec.titel)); kt.appendChild(el('p', 'lead', spec.lead)); kopf.appendChild(kt);
+    kt.appendChild(el(titelTag || standardTitel, null, spec.titel)); kt.appendChild(el('p', 'lead', spec.lead)); kopf.appendChild(kt);
     var auf = el('button', 'thema-auf'); auf.type = 'button'; auf.setAttribute('aria-expanded', 'false');
     var aufT = el('span', null, 'Ausfahren'); auf.appendChild(aufT); auf.appendChild(el('i', 'thema-pfeil')); kopf.appendChild(auf);
     sec.appendChild(kopf);
@@ -577,10 +580,10 @@
     z.push('www.caelum.one/labor/#' + spec.anker);
     return z.join('\n');
   }
-  function anleitung(platz, spec) {
+  function anleitung(platz, spec, titelTag) {
     var sec = el('div', 'schaubild-block thema'); sec.id = spec.anker;
     var kopf = el('div', 'thema-kopf'), kt = el('div', 'thema-text');
-    kt.appendChild(el('h2', null, spec.titel)); kt.appendChild(el('p', 'lead', spec.lead)); kopf.appendChild(kt);
+    kt.appendChild(el(titelTag || standardTitel, null, spec.titel)); kt.appendChild(el('p', 'lead', spec.lead)); kopf.appendChild(kt);
     var auf = el('button', 'thema-auf'); auf.type = 'button'; auf.setAttribute('aria-expanded', 'false');
     var aufT = el('span', null, 'Ausfahren'); auf.appendChild(aufT); auf.appendChild(el('i', 'thema-pfeil')); kopf.appendChild(auf);
     sec.appendChild(kopf);
@@ -613,7 +616,52 @@
     if (location.hash === '#' + spec.anker) { oeffne(true); setTimeout(function () { sec.scrollIntoView({ block: 'start' }); }, 60); }
   }
 
-  function start(platz) { baue(platz, WLAN); baue(platz, MASTER); baue(platz, LINUX); baue(platz, AUSSEN_INNEN); begriffe(platz, BEGRIFFE); anleitung(platz, SCHREIBSPRACHE); baue(platz, HANDY); anleitung(platz, HANDY_ANLEITUNG); anleitung(platz, RDP_ANLEITUNG); }
+  function start(platz) {
+    baue(platz, WLAN);
+    baue(platz, MASTER);
+
+    var linux = el('section', 'modul');
+    linux.id = 'linux-schaubilder';
+    var titel = el('h2', null, 'Linux');
+    titel.id = 'linux-schaubilder-titel';
+    linux.setAttribute('aria-labelledby', titel.id);
+    linux.appendChild(titel);
+    linux.appendChild(el('p', 'lead', 'Hier findest du die Schaubilder und Anleitungen zu Linux auf dem PC und dem Handy.'));
+    // Wörterbuch-Texte (fehlend.mjs): x.textContent = 'Zur Linux-Kachel'; x.textContent = 'Hier findest du die Schaubilder und Anleitungen zu Linux auf dem PC und dem Handy.'
+    var rueck = el('a', null, 'Zur Linux-Kachel');
+    rueck.href = '#linux-projekte';
+    var navigation = el('p', 'lead');
+    navigation.appendChild(rueck);
+    linux.appendChild(navigation);
+    platz.appendChild(linux);
+
+    var themen = [
+      [begriffe, BEGRIFFE], [baue, LINUX], [baue, AUSSEN_INNEN],
+      [anleitung, SCHREIBSPRACHE], [baue, HANDY], [anleitung, HANDY_ANLEITUNG]
+    ];
+    var index = el('ul', 'linux-sprungliste');
+    themen.forEach(function (eintrag) {
+      var spec = eintrag[1], zeile = el('li'), link = el('a', null, spec.titel);
+      link.href = '#' + spec.anker;
+      zeile.appendChild(link); index.appendChild(zeile);
+    });
+    linux.appendChild(index);
+    themen.forEach(function (eintrag) { eintrag[0](linux, eintrag[1], 'h3'); });
+
+    anleitung(platz, RDP_ANLEITUNG);
+
+    // Erstaufbau öffnet die Treffer schon in den drei Bausteinen.
+    // Spätere Sprünge müssen ein bereits gebautes Thema ebenfalls öffnen.
+    window.addEventListener('hashchange', function () {
+      var id = location.hash.slice(1);
+      if (id !== RDP_ANLEITUNG.anker && !themen.some(function (eintrag) { return eintrag[1].anker === id; })) return;
+      var ziel = document.getElementById(id);
+      if (!ziel || !platz.contains(ziel)) return;
+      var schalter = ziel.querySelector('.thema-auf');
+      if (schalter && schalter.getAttribute('aria-expanded') === 'false') schalter.click();
+      ziel.scrollIntoView({ block: 'start' });
+    });
+  }
   (window.CaelumModul = window.CaelumModul || {}).verbindungen = start;
   document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'verbindungen' }));
 })();

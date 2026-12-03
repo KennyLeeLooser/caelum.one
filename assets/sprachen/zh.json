@@ -1185,5 +1185,8 @@
   "Linux-Desktop per RDP": "通过 RDP 使用 Linux 桌面",
   "Fernzugriff vom PC und Handy": "从电脑和手机远程访问",
   "Ein Ubuntu in der virtuellen Maschine, bedient mit dem Remotedesktop von Windows – nur über das private Tailscale-Netz.": "虚拟机中的 Ubuntu，用 Windows 远程桌面操作——仅通过私有的 Tailscale 网络。",
-  "RDP": "RDP"
+  "RDP": "RDP",
+  "Hier findest du die Schaubilder und Anleitungen zu Linux auf dem PC und dem Handy.": "这里汇集了电脑和手机上的 Linux 示意图与指南。",
+  "Alle Linux-Schaubilder": "全部 Linux 示意图",
+  "Zur Linux-Kachel": "返回 Linux 卡片"
 }

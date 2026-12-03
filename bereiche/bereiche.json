@@ -72,7 +72,7 @@
         { "titel": "Caelum Analyse", "untertitel": "Codes lesen", "text": "QR- und Caelum-Codes lesen, prüfen und entschlüsseln – direkt mit der Kamera.", "status": "Vorschau", "tags": ["Browser", "Kamera"], "link": "/analyse/", "knopf": "Analyse öffnen" },
         { "titel": "Caelum Rorschach", "untertitel": "Codes mit Befehlen", "text": "Ein QR-Code, der mehr kann als eine Adresse: Er trägt Befehle für unsere Apps.", "status": "Vorschau", "tags": ["Browser", "Handy"], "link": "/r/", "knopf": "Ausprobieren" },
         { "titel": "Good Goose", "untertitel": "Gans mit Wissen", "text": "Unsere Gans antwortet in 9 Sprachen auf Fragen zu Caelum – sie läuft ganz im Browser, ohne Server.", "status": "Live", "tags": ["9 Sprachen", "lokal"], "link": "/#p-goose", "knopf": "Zur Gans" },
-        { "id": "linux-projekte", "titel": "Linux", "untertitel": "Caelum auf Linux", "text": "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.", "status": "Vorschau", "tags": ["Linux"], "karten": [
+        { "id": "linux-projekte", "titel": "Linux", "untertitel": "Caelum auf Linux", "text": "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.", "status": "Vorschau", "tags": ["Linux"], "link": "#linux-schaubilder", "knopf": "Alle Linux-Schaubilder", "karten": [
           { "titel": "caelum-knoten", "untertitel": "Linux im PC", "text": "Ein Linux neben Windows misst Strom und Temperatur, sammelt sie und liefert sie als JSON – später auch auf einem Raspberry Pi.", "status": "Vorschau", "tags": ["Linux", "MQTT"], "link": "#linux", "knopf": "Schaubild ansehen" },
           { "titel": "Linux auf dem Handy", "untertitel": "Programmieren vom PC", "text": "Ein vollständiges Linux auf dem Android-Handy, ohne Eingriff ins System – am PC schreiben, auf dem Handy ausführen.", "status": "Vorschau", "tags": ["Linux", "Handy"], "link": "#handy-linux", "knopf": "Anleitung ansehen" },
           { "titel": "Linux-Desktop per RDP", "untertitel": "Fernzugriff vom PC und Handy", "text": "Ein Ubuntu in der virtuellen Maschine, bedient mit dem Remotedesktop von Windows – nur über das private Tailscale-Netz.", "status": "Vorschau", "tags": ["Linux", "RDP"], "link": "#rdp-anleitung", "knopf": "Anleitung ansehen" },
@@ -81,7 +81,7 @@
           { "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.", "status": "Folgt bald", "tags": ["Linux", "Raspberry Pi"], "knopf": "Folgt bald" }
         ] }
       ],
-      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=9"], "skripte": ["/assets/labor-schaubild.js?v=10"],
+      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=9"], "skripte": ["/assets/labor-schaubild.js?v=11"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
       "wie": [
         ["Ausprobieren", "Ein kleiner Versuch im Browser, schnell gebaut."],

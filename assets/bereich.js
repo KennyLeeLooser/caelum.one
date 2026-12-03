@@ -1,4 +1,5 @@
 // KI-Beitrag (Codex, GB-7), 03.12.2026 – L1; Freigabe Kenny (GB-8) offen.
+// KI-Beitrag (Codex, GB-7), 03.12.2026 – Link aus der Hauptkachel (L3c); Freigabe durch Kenny Looser (GB-8).
 // Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
 // Baukasten der Bereiche (Webdesign, Studio, Labor, Partner, Community): eine Hülle je Ordner (<body data-bereich="…">),
 // Inhalt aus /bereiche/bereiche.json. Regler oben wie bei /developer/, in der Farbe des gemalten Zeichens.
@@ -133,7 +134,14 @@
     if (perMarke) setTimeout(function () { a.scrollIntoView({ block: 'start' }); }, 50);
     // spätere Sprünge (Link auf #linux-projekte innerhalb der Seite) öffnen die Kachel ebenfalls
     if (k.id) window.addEventListener('hashchange', function () { if (location.hash === '#' + k.id) { setzen(true); a.scrollIntoView({ block: 'start' }); } });
-    kn.appendChild(auf); inhalt.appendChild(kn);
+    kn.appendChild(auf);
+    if (k.link) {
+      var l = el('a', 'btn', k.knopf || 'Öffnen');
+      l.href = k.link;
+      kn.appendChild(document.createTextNode(' '));
+      kn.appendChild(l);
+    }
+    inhalt.appendChild(kn);
     a.appendChild(inhalt); a.appendChild(liste);
     return a;
   }
