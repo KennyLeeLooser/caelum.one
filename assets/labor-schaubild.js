@@ -591,6 +591,83 @@
     ]
   };
 
+  // ---- Wichtige WSL-Befehle und KasmVNC im Browser (KI-Beitrag Claude, GB-7, 03.12.2026 – Wunsch Kenny: „wichtige WSL-Befehle
+  //      wie nautilus visuell; KasmVNC animiert zeigen, wie man im Webbrowser dazu stösst, inkl. Port-Adresse und Passwort-Reset“).
+  //      Port 8444 = Standard von KasmVNC (Beispiel); der eigene steht in ~/.vnc/kasmvnc.yaml. Freigabe Kenny GB-8 ----
+  var WSL_BEFEHLE = {
+    anker: 'wsl-befehle', titel: 'Wichtige WSL-Befehle – sehen, was passiert',
+    lead: 'Die Befehle für jeden Tag: hinein ins Linux, Programme mit Fenster öffnen, Dateien zwischen Windows und Linux teilen und WSL neu starten. Jeder Schritt zeigt, wo der Befehl hingehört und was danach erscheint.',
+    aria: 'Links Windows mit PowerShell, Explorer und Neustart, rechts Linux mit Dateimanager, Editor und Paketen. In der Mitte Caelum mit WSL 2.',
+    lblLinks: 'PC · WINDOWS', lblRechts: 'LINUX · WSL', kreis: 'WSL 2', terminal: 'PowerShell · Linux-Terminal',
+    links: [
+      { id: 'ps', t: 'PowerShell', sub: 'wsl · wsl -l -v', c: 'var(--c-pandora)', app: true },
+      { id: 'explorer', t: 'Explorer', sub: '\\\\wsl.localhost', c: 'var(--info)' },
+      { id: 'neu', t: 'Neustart', sub: 'wsl --shutdown', c: 'var(--sky)' }
+    ],
+    rechts: [
+      { id: 'nautilus', t: 'Dateimanager', sub: 'nautilus', c: 'var(--ok)', app: true },
+      { id: 'editor', t: 'Editor · Bilder', sub: 'gedit · xdg-open', c: 'var(--ok)' },
+      { id: 'apt', t: 'Pakete', sub: 'apt install', c: 'var(--c-vision)' }
+    ],
+    schritte: [
+      { name: 'Hinein', titel: 'Ins Linux und wieder hinaus', knoten: ['ps'], wege: [['ps', 'hin']],
+        text: '„wsl“ öffnet das Standard-Linux, „-d“ wählt ein bestimmtes, „-u root“ kommt als Administrator hinein. „exit“ führt zurück nach Windows.',
+        term: [['p', 'PS> wsl -l -v'], ['o', '  NAME      STATE     VERSION'], ['o', '* Ubuntu    Running   2'], ['p', 'PS> wsl -d Ubuntu -u root'], ['o', 'root@rechner:~# exit']] },
+      { name: 'Dateimanager', titel: 'nautilus – Ordner mit Fenster', knoten: ['nautilus', 'ps'], wege: [['nautilus', 'hin'], ['ps', 'her']],
+        text: 'nautilus öffnet einen Ordner als Fenster unter Windows. Der Punkt heisst „hier“, ~ ist der eigene Linux-Ordner. Das & lässt das Terminal frei.',
+        term: [['p', '$ nautilus . &'], ['p', '$ nautilus ~/Projekte &'], ['ok', '✓ Dateimanager-Fenster in der Windows-Taskleiste']] },
+      { name: 'Texte und Bilder', titel: 'gedit und xdg-open', knoten: ['editor', 'ps'], wege: [['editor', 'hin'], ['ps', 'her']],
+        text: 'gedit bearbeitet Texte mit Fenster. xdg-open öffnet jede Datei mit dem passenden Linux-Programm – Bild, PDF oder Webseite.',
+        term: [['p', '$ gedit notiz.txt &'], ['p', '$ xdg-open bild.png'], ['ok', '✓ beide als eigene Fenster']] },
+      { name: 'Programme', titel: 'Neue Programme mit apt', knoten: ['apt', 'editor'], wege: [['apt', 'hin']],
+        text: 'apt installiert Programme aus den Ubuntu-Quellen. Danach stehen sie auch im Windows-Startmenü unter dem Namen des Linux.',
+        term: [['p', '$ apt search gimp'], ['p', '$ sudo apt install -y gimp'], ['p', '$ gimp &'], ['ok', '✓ Startmenü › Ubuntu › GIMP']] },
+      { name: 'Dateien teilen', titel: 'Windows sieht Linux, Linux sieht Windows', knoten: ['explorer', 'nautilus'], wege: [['explorer', 'hin'], ['nautilus', 'her']],
+        text: 'Im Linux liegt Laufwerk C: unter /mnt/c. Im Windows-Explorer liegt Linux unter \\\\wsl.localhost. So wandern Dateien in beide Richtungen.',
+        term: [['p', '$ cd /mnt/c/Users'], ['p', 'PS> explorer.exe \\\\wsl.localhost\\Ubuntu\\home'], ['ok', '✓ Explorer zeigt den Linux-Ordner']] },
+      { name: 'Neu starten', titel: 'Hängt etwas? WSL neu starten', knoten: ['neu'], wege: [['neu', 'hin']],
+        text: 'wsl --shutdown hält alle Linux an, --terminate nur eines. Beim nächsten „wsl“ startet alles frisch – Fenster und Desktop inklusive.',
+        term: [['p', 'PS> wsl --shutdown'], ['p', 'PS> wsl --terminate Ubuntu'], ['ok', '✓ beim nächsten wsl frisch gestartet']] }
+    ]
+  };
+
+  var KASM = {
+    anker: 'kasmvnc-browser', titel: 'KasmVNC – der Linux-Desktop im Browser',
+    lead: 'Mit KasmVNC öffnet man den ganzen Xfce-Desktop in einem Browser-Tab, ohne Zusatzprogramm. So findet man Adresse und Port, meldet sich an und setzt ein vergessenes Passwort zurück.',
+    aria: 'Links der Browser mit Adresse, Anmeldung und Desktop-Tab, rechts Linux mit dem KasmVNC-Dienst, der Einstellungsdatei und der Passwort-Datei. In der Mitte Caelum mit localhost.',
+    lblLinks: 'PC · BROWSER', lblRechts: 'LINUX · KASMVNC', kreis: 'localhost · Port', terminal: 'Linux-Terminal · KasmVNC',
+    links: [
+      { id: 'adresse', t: 'Adresse', sub: 'localhost:8444', c: 'var(--sky)' },
+      { id: 'anmeldung', t: 'Anmeldung', sub: 'Name · Passwort', c: '#E8C547' },
+      { id: 'tab', t: 'Desktop-Tab', sub: 'Xfce im Browser', c: 'var(--info)', app: true }
+    ],
+    rechts: [
+      { id: 'dienst', t: 'KasmVNC', sub: 'Dienst · Xvnc', c: 'var(--ok)', app: true },
+      { id: 'yaml', t: 'kasmvnc.yaml', sub: 'Port · Einstellungen', c: 'var(--ok)' },
+      { id: 'pw', t: '.kasmpasswd', sub: 'Benutzer · Passwort', c: 'var(--c-vision)' }
+    ],
+    schritte: [
+      { name: 'Läuft er?', titel: 'Der KasmVNC-Dienst läuft im Linux', knoten: ['dienst'], wege: [],
+        text: 'KasmVNC startet mit dem Linux als Dienst und hält den Desktop bereit – auch wenn gerade kein Browser zusieht.',
+        term: [['p', '$ systemctl --user status kasmvnc'], ['ok', '● kasmvnc.service – active (running)'], ['p', '$ vncserver -list'], ['o', ':1   Xvnc läuft']] },
+      { name: 'Port finden', titel: 'Welche Adresse, welcher Port?', knoten: ['yaml', 'adresse'], wege: [['yaml', 'hin'], ['adresse', 'her']],
+        text: 'Der Port steht in der Einstellungsdatei, Standard ist 8444. Mit require_ssl: false reicht http statt https. Erreichbar ist er nur vom eigenen PC (127.0.0.1).',
+        term: [['p', '$ grep -A3 network ~/.vnc/kasmvnc.yaml'], ['o', '  interface: 127.0.0.1'], ['o', '  websocket_port: 8444'], ['ok', '→ https://localhost:8444']] },
+      { name: 'Browser öffnen', titel: 'Adresse in den Browser tippen', knoten: ['adresse', 'dienst'], wege: [['adresse', 'hin'], ['dienst', 'her']],
+        text: 'In Edge, Chrome oder Firefox die Adresse eingeben. Bei https mit eigenem Zertifikat warnt der Browser einmal – „Weiter zu localhost“ ist hier in Ordnung, die Verbindung bleibt im eigenen PC.',
+        term: [['k', '# Browser-Adresszeile'], ['p', 'https://localhost:8444'], ['o', 'Zertifikat nicht vertrauenswürdig › Erweitert › Weiter zu localhost']] },
+      { name: 'Anmelden', titel: 'Name und KasmVNC-Passwort', knoten: ['anmeldung', 'pw'], wege: [['anmeldung', 'hin'], ['pw', 'her']],
+        text: 'Der Browser fragt nach Name und Passwort. Gemeint ist das KasmVNC-Passwort aus ~/.kasmpasswd – nicht das Linux-Passwort.',
+        term: [['k', '# Anmeldefenster im Browser'], ['o', 'Benutzername: mein-name'], ['o', 'Passwort:     ••••••••'], ['ok', '✓ angemeldet']] },
+      { name: 'Desktop', titel: 'Der Xfce-Desktop im Tab', knoten: ['tab', 'dienst'], wege: [['dienst', 'hin'], ['tab', 'her']],
+        text: 'Der ganze Desktop erscheint im Tab: Leiste, Menü, Fenster. Die Seitenleiste von KasmVNC bietet Vollbild und Zwischenablage. Tab zu – der Desktop läuft weiter.',
+        term: [['ok', '✓ Xfce im Browser-Tab'], ['p', '$ nautilus &'], ['o', '→ öffnet sich im Browser-Desktop']] },
+      { name: 'Passwort vergessen', titel: 'Passwort zurücksetzen', knoten: ['pw', 'dienst'], wege: [['pw', 'hin'], ['dienst', 'her']],
+        text: 'Passwort vergessen? Im Linux-Terminal neu setzen – „-w“ heisst: darf bedienen, nicht nur zusehen. Danach den Dienst neu starten und im Browser neu anmelden.',
+        term: [['p', '$ vncpasswd -u mein-name -w'], ['o', 'Password: ••••••••'], ['o', 'Verify:   ••••••••'], ['p', '$ systemctl --user restart kasmvnc'], ['ok', '✓ neues Passwort gilt']] }
+    ]
+  };
+
   var WSL_ANLEITUNG = {
     anker: 'wsl-desktop-anleitung', titel: 'Anleitung: Linux-Desktop in WSL einrichten',
     lead: 'Schritt für Schritt, erprobt mit Ubuntu 24.04 in WSL 2: einzelne Fenster mit WSLg, dann Xfce mit xrdp für den Remotedesktop – auch neben einem Desktop im Browser (KasmVNC).',
@@ -620,7 +697,7 @@
       { name: 'Verbinden', text: 'Remotedesktop öffnen, bei Session „Xorg“ wählen und mit Linux-Name und Passwort anmelden. Strg+Alt+Pause schaltet das Vollbild um.',
         befehle: [P('mstsc /v:localhost:3390')] },
       { name: 'Desktop im Browser', text: 'Ist KasmVNC eingerichtet, öffnet man den Desktop im Browser. Den Port nennt die Einstellungsdatei. Das Passwort setzt man einmal selbst – mit -w darf man auch bedienen, nicht nur zusehen.',
-        befehle: [S('grep websocket_port ~/.vnc/kasmvnc.yaml'), S('vncpasswd -u mein-name -w')] },
+        befehle: [S('grep websocket_port ~/.vnc/kasmvnc.yaml'), S('vncpasswd -u mein-name -w'), S('systemctl --user restart kasmvnc')] },
       { name: 'Board an Linux', text: 'In PowerShell als Administrator das Board einmal freigeben, danach an Linux anhängen. Die Bus-Nummer zeigt usbipd list.',
         befehle: [P('usbipd list'), P('usbipd bind --busid 2-3'), P('usbipd attach --wsl --busid 2-3'), S('ls -l /dev/ttyUSB*')] }
     ],
@@ -739,7 +816,7 @@
     var themen = [
       [begriffe, BEGRIFFE], [baue, LINUX], [baue, AUSSEN_INNEN],
       [anleitung, SCHREIBSPRACHE], [baue, HANDY], [anleitung, HANDY_ANLEITUNG],
-      [baue, WSL_DESKTOP], [anleitung, WSL_ANLEITUNG]
+      [baue, WSL_DESKTOP], [baue, WSL_BEFEHLE], [baue, KASM], [anleitung, WSL_ANLEITUNG]
     ];
     var index = el('ul', 'linux-sprungliste');
     themen.forEach(function (eintrag) {
