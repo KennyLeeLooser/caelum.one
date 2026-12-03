@@ -170,3 +170,7 @@
 .kopier.fehl, .kopier-alle.fehl { border-color: var(--warn, #E0A84F); }
 .ablage-notweg { position: fixed; left: -9999px; top: 0; opacity: 0; }
 @media (max-width: 560px) { .befehl-zeile { flex-direction: column; } .kopier { align-self: flex-start; } }
+/* Bildschirmfoto in einer Anleitung („So sieht Xfce aus“, Claude 03.12.2026) */
+.anleitung-bild { margin: 0 0 16px; }
+.anleitung-bild img { display: block; width: 100%; max-width: 760px; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.anleitung-bild figcaption { margin-top: 6px; color: var(--text-soft); font-size: 14px; }

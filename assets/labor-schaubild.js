@@ -1,5 +1,6 @@
 // Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
 // KI-Beitrag (Codex, GB-7), 03.12.2026 – Linux-Schaubilder (L3b); Freigabe durch Kenny Looser (GB-8).
+// KI-Beitrag (Claude, GB-7), 03.12.2026 – „Linux-Desktop in WSL“ (Schaubild + Anleitung mit Bild); Freigabe durch Kenny Looser (GB-8).
 // Labor: Schaubilder „Vom PC aufs Handy“ (WLAN-Debugging, Handy-Schnittstelle) und „Master und Arbeitsplatz“ (CAELUM Pandora, UAC)
 // Labor: Schaubilder „Vom PC aufs Handy“ (WLAN-Debugging, Handy-Schnittstelle), „Master und Arbeitsplatz“ (CAELUM Pandora, UAC), „Linux im Windows-PC“ (caelum-knoten, 29.11.2026) + Begriffe
 // Darunter ein Schritt-Spieler: Schritt wählen oder abspielen → Linien leuchten, Terminal tippt die echten Befehle, Erklärung daneben.
@@ -550,6 +551,100 @@
     ]
   };
 
+  // ---- Linux-Desktop in WSL: WSLg-Fenster, Xfce im Browser (KasmVNC) und per Remotedesktop (xrdp), USB-Board an Linux
+  //      (KI-Beitrag Claude, GB-7, 03.12.2026 – Wunsch Kenny: „was die Befehle nautilus und die wichtigsten Befehle anzeigen …
+  //      animiert, um zu verstehen, was Xfce und xrdp sind und aussehen“; erprobt mit Ubuntu 24.04 in WSL 2; Freigabe Kenny GB-8) ----
+  var WSL_DESKTOP = {
+    anker: 'linux-desktop-wsl', titel: 'Linux-Desktop in WSL – drei Wege zum Bild',
+    lead: 'Ein Ubuntu läuft in WSL direkt im Windows-PC. Seine Programme zeigen sich auf drei Arten: als einzelne Fenster in Windows, als ganzer Desktop im Browser oder im Remotedesktop von Windows. Über USB erreicht es auch kleine Rechner wie Mikrocontroller.',
+    aria: 'Links Windows mit WSLg-Fenstern, Browser und Remotedesktop, rechts Linux mit Programmen, dem Xfce-Desktop und einem USB-Board. In der Mitte Caelum mit WSL 2 und localhost.',
+    lblLinks: 'PC · WINDOWS', lblRechts: 'LINUX · WSL', kreis: 'WSL 2 · localhost', terminal: 'PowerShell · Linux-Terminal',
+    links: [
+      { id: 'fenster', t: 'WSLg', sub: 'einzelne Fenster', c: 'var(--info)' },
+      { id: 'browser', t: 'Browser', sub: 'KasmVNC', c: 'var(--sky)' },
+      { id: 'mstsc', t: 'Remotedesktop', sub: 'mstsc · RDP', c: 'var(--c-pandora)', app: true }
+    ],
+    rechts: [
+      { id: 'apps', t: 'Programme', sub: 'nautilus · gedit', c: 'var(--ok)' },
+      { id: 'xfce', t: 'Xfce', sub: 'ganzer Desktop', c: 'var(--ok)', app: true },
+      { id: 'board', t: 'USB-Board', sub: 'usbipd · ttyUSB0', c: 'var(--c-vision)' }
+    ],
+    schritte: [
+      { name: 'Wo bin ich?', titel: 'Zwei Konsolen, zwei Welten', knoten: ['apps'], wege: [],
+        text: 'PS C:\\…> ist PowerShell in Windows, name@rechner:~$ ist Linux. Mit „wsl“ geht man hinein, mit „exit“ wieder hinaus. Linux-Befehle wie sudo apt gehören nur ins Linux.',
+        term: [['p', 'PS> wsl'], ['o', 'name@rechner:~$ exit'], ['k', '# PS> sudo apt … → das ist das sudo von Windows, nicht von Linux']] },
+      { name: 'Einzelne Fenster', titel: 'WSLg: Linux-Programme als Windows-Fenster', knoten: ['apps', 'fenster'], wege: [['apps', 'hin'], ['fenster', 'her']],
+        text: 'WSLg ist in WSL schon eingebaut. Jedes grafische Linux-Programm erscheint als normales Fenster mit eigenem Symbol in der Taskleiste – ohne Desktop drumherum.',
+        term: [['p', '$ nautilus &'], ['ok', '✓ Dateimanager öffnet sich als Windows-Fenster'], ['p', '$ gedit notiz.txt &']] },
+      { name: 'Im Browser', titel: 'KasmVNC: der ganze Desktop im Browser-Tab', knoten: ['xfce', 'browser'], wege: [['xfce', 'hin'], ['browser', 'her']],
+        text: 'KasmVNC zeigt den Xfce-Desktop in einem Browser-Tab. Er läuft weiter, auch wenn der Tab zu ist – beim nächsten Öffnen ist alles noch da.',
+        term: [['k', '# Browser → https://localhost:8444'], ['o', 'Anmeldung: Linux-Name · KasmVNC-Passwort'], ['ok', '✓ Xfce-Desktop im Tab']] },
+      { name: 'Remotedesktop', titel: 'xrdp: der Desktop im Remotedesktop von Windows', knoten: ['xfce', 'mstsc'], wege: [['xfce', 'hin'], ['mstsc', 'her']],
+        text: 'xrdp spricht RDP – die Sprache des Remotedesktops, der in Windows eingebaut ist. Port 3390 statt 3389, denn 3389 gehört schon Windows.',
+        term: [['p', 'PS> mstsc /v:localhost:3390'], ['o', 'xrdp-Anmeldung · Session: Xorg'], ['ok', '✓ eigene Xfce-Sitzung im Fenster']] },
+      { name: 'Beide zugleich', titel: 'Zwei Desktops, ein Benutzer', knoten: ['xfce', 'browser', 'mstsc'], wege: [['browser', 'her'], ['mstsc', 'her']],
+        text: 'Läuft schon ein Xfce im Browser, bleibt die xrdp-Sitzung schwarz: Xfce findet die alte Leiste und startet keine neue. Ein eigener D-Bus für xrdp trennt die beiden.',
+        term: [['k', '# xfce4-panel: There is already a running instance'], ['p', '$ exec dbus-run-session -- startxfce4'], ['ok', '✓ Browser und Remotedesktop nebeneinander']] },
+      { name: 'USB-Board', titel: 'Mikrocontroller direkt aus Linux', knoten: ['board'], wege: [['board', 'hin']],
+        text: 'usbipd reicht ein USB-Gerät von Windows an Linux weiter. Dort erscheint das Board als /dev/ttyUSB0 – bereit zum Lesen und Flashen.',
+        term: [['p', 'PS> usbipd attach --wsl --busid 2-3'], ['p', '$ ls /dev/ttyUSB*'], ['ok', '/dev/ttyUSB0']] }
+    ]
+  };
+
+  var WSL_ANLEITUNG = {
+    anker: 'wsl-desktop-anleitung', titel: 'Anleitung: Linux-Desktop in WSL einrichten',
+    lead: 'Schritt für Schritt, erprobt mit Ubuntu 24.04 in WSL 2: einzelne Fenster mit WSLg, dann Xfce mit xrdp für den Remotedesktop – auch neben einem Desktop im Browser (KasmVNC).',
+    alle: 'Ganze Anleitung kopieren', kopieren: 'Kopieren', kopiert: 'Kopiert', fehler: 'Bitte von Hand markieren',
+    einfuegen: 'Befehle mit „$“ gehören ins Terminal des Linux, Befehle mit „PS>“ in PowerShell am Windows-PC. Im Linux-Terminal fügt man mit Strg+Umschalt+V ein, in PowerShell mit Strg+V. Danach Enter drücken.',
+    orte: { ps: 'Windows · PowerShell', sh: 'Linux · Terminal' },
+    bild: { src: '/assets/linux-xfce-desktop.jpg', breite: 1200, hoehe: 750,
+      alt: 'Der Xfce-Desktop: oben die Leiste mit Menü und Uhr, unten ein Dock mit Terminal, Dateimanager und Browser.',
+      text: 'So sieht Xfce aus – hier in einer xrdp-Sitzung.' },
+    schritte: [
+      { name: 'WSLg prüfen', text: 'In PowerShell die WSL-Version zeigen lassen. Steht dort eine WSLg-Version, sind grafische Fenster schon möglich. Im Linux zeigt DISPLAY dann :0.',
+        befehle: [P('wsl --version'), S('echo $DISPLAY')] },
+      { name: 'sudo freischalten', text: '„Sudo ist auf diesem Computer deaktiviert“ heisst: Der Befehl lief in PowerShell. „not in the sudoers file“ heisst: Der Linux-Name hat keine Adminrechte. Das behebt man einmal als root von PowerShell aus.',
+        befehle: [P('wsl -u root -- usermod -aG sudo mein-name'), P('wsl -u root -- passwd mein-name')] },
+      { name: 'Fenster-Programme', text: 'Ein paar grafische Programme installieren und starten. Das „&“ am Ende hält das Terminal frei.',
+        befehle: [S('sudo apt update'), S('sudo apt install -y x11-apps nautilus gedit'), S('xeyes'), S('nautilus &')] },
+      { name: 'Xfce und xrdp', text: 'Xfce ist ein leichter, schneller Desktop. xrdp macht ihn über den Remotedesktop von Windows erreichbar. WSL braucht dafür systemd: In /etc/wsl.conf steht unter [boot] systemd=true.',
+        befehle: [S('sudo apt install -y xfce4 xfce4-terminal xrdp dbus-x11'), S('grep systemd /etc/wsl.conf')] },
+      { name: 'Eigener Port, nur lokal', text: 'Port 3389 gehört schon dem Remotedesktop von Windows. xrdp bekommt 3390 und hört nur auf 127.0.0.1 – erreichbar nur vom eigenen PC. Nur die erste port-Zeile ändern, die anderen gehören zu den Sitzungsarten.',
+        befehle: [S("sudo sed -i '0,/^port=/s|^port=.*|port=tcp://127.0.0.1:3390|' /etc/xrdp/xrdp.ini"), S("grep -n '^port=' /etc/xrdp/xrdp.ini")] },
+      { name: 'Xfce als Sitzung', text: 'Diese Startdatei öffnet Xfce mit eigenem D-Bus und eigenem Laufzeitordner. So stört sie keinen anderen Desktop desselben Benutzers – sonst bleibt das Bild schwarz.',
+        befehle: [S("sudo tee /etc/xrdp/startwm.sh >/dev/null <<'EOF'\n#!/bin/sh\nunset WAYLAND_DISPLAY DBUS_SESSION_BUS_ADDRESS SESSION_MANAGER\nexport XDG_RUNTIME_DIR=\"/tmp/xrdp-run-$(id -u)\"\nmkdir -p \"$XDG_RUNTIME_DIR\" && chmod 700 \"$XDG_RUNTIME_DIR\"\n. /etc/profile\nexec dbus-run-session -- startxfce4\nEOF")] },
+      { name: 'Schreibrecht für X', text: 'WSLg hängt den Ordner /tmp/.X11-unix schreibgeschützt ein. xrdp braucht dort einen eigenen Bildschirm – diese Ergänzung schaltet vor jedem Start das Schreibrecht frei.',
+        befehle: [S('sudo mkdir -p /etc/systemd/system/xrdp-sesman.service.d'),
+                  S("printf '[Service]\\nExecStartPre=-/bin/mount -o remount,rw /tmp/.X11-unix\\n' | sudo tee /etc/systemd/system/xrdp-sesman.service.d/x11.conf"),
+                  S('sudo systemctl daemon-reload'), S('sudo systemctl enable --now xrdp'), S('sudo systemctl restart xrdp-sesman xrdp')] },
+      { name: 'Verbinden', text: 'Remotedesktop öffnen, bei Session „Xorg“ wählen und mit Linux-Name und Passwort anmelden. Strg+Alt+Pause schaltet das Vollbild um.',
+        befehle: [P('mstsc /v:localhost:3390')] },
+      { name: 'Desktop im Browser', text: 'Ist KasmVNC eingerichtet, öffnet man den Desktop im Browser. Den Port nennt die Einstellungsdatei. Das Passwort setzt man einmal selbst – mit -w darf man auch bedienen, nicht nur zusehen.',
+        befehle: [S('grep websocket_port ~/.vnc/kasmvnc.yaml'), S('vncpasswd -u mein-name -w')] },
+      { name: 'Board an Linux', text: 'In PowerShell als Administrator das Board einmal freigeben, danach an Linux anhängen. Die Bus-Nummer zeigt usbipd list.',
+        befehle: [P('usbipd list'), P('usbipd bind --busid 2-3'), P('usbipd attach --wsl --busid 2-3'), S('ls -l /dev/ttyUSB*')] }
+    ],
+    spalten: [
+      ['Was ist was?', [
+        'WSL – Linux direkt im Windows-PC.',
+        'WSLg – zeigt Linux-Programme als Windows-Fenster.',
+        'Xfce – ein leichter Linux-Desktop mit Leiste und Menü.',
+        'xrdp – bringt den Desktop in den Remotedesktop von Windows.',
+        'KasmVNC – bringt den Desktop in den Browser.',
+        'usbipd – reicht USB-Geräte von Windows an Linux weiter.'
+      ]],
+      ['Woran erkenne ich, wo ich bin?', [
+        'PS C:\\…> heisst Windows.',
+        'name@rechner:~$ heisst Linux.'
+      ]],
+      ['Gut zu wissen', [
+        'Schwarzes Bild bei xrdp? Dann läuft derselbe Benutzer schon in einem anderen Xfce – Schritt 6 trennt die beiden.',
+        '„Address already in use“ heisst: Ein älteres Programm hält den Port noch. ss -ltnp zeigt, welches.',
+        'In WSL läuft Xfce mit X11 – dort funktioniert xrdp, anders als unter Wayland.'
+      ]]
+    ]
+  };
+
   function tr(de) { return window.CaelumSprache && window.CaelumSprache.t ? window.CaelumSprache.t(de) : de; }
   var ZUSTAND = { 'true': 'ok', 'false': 'fehl' }, SPRACHE = { ps: 'powershell', sh: 'bash', deb: 'bash' };
   function inAblage(text, knopf, spec) {
@@ -591,6 +686,12 @@
     var leiste = el('div', 'anleitung-leiste'), alle = el('button', 'kopier-alle', spec.alle); alle.type = 'button';
     alle.addEventListener('click', function () { inAblage(alsText(spec), alle, spec); });
     leiste.appendChild(alle); leiste.appendChild(el('p', 'anleitung-hinweis', spec.einfuegen)); inhalt.appendChild(leiste);
+    if (spec.bild) {   // Bildschirmfoto „so sieht es aus“ (Claude, 03.12.2026); lädt erst beim Ausfahren
+      var fig = el('figure', 'anleitung-bild'), img = el('img');
+      img.src = spec.bild.src; img.alt = spec.bild.alt; img.loading = 'lazy'; img.decoding = 'async';
+      img.width = spec.bild.breite; img.height = spec.bild.hoehe;
+      fig.appendChild(img); fig.appendChild(el('figcaption', null, spec.bild.text)); inhalt.appendChild(fig);
+    }
     var ol = el('ol', 'anleitung');
     spec.schritte.forEach(function (s) {
       var li = el('li', 'anleitung-schritt');
@@ -637,7 +738,8 @@
 
     var themen = [
       [begriffe, BEGRIFFE], [baue, LINUX], [baue, AUSSEN_INNEN],
-      [anleitung, SCHREIBSPRACHE], [baue, HANDY], [anleitung, HANDY_ANLEITUNG]
+      [anleitung, SCHREIBSPRACHE], [baue, HANDY], [anleitung, HANDY_ANLEITUNG],
+      [baue, WSL_DESKTOP], [anleitung, WSL_ANLEITUNG]
     ];
     var index = el('ul', 'linux-sprungliste');
     themen.forEach(function (eintrag) {
