@@ -1146,5 +1146,13 @@
   "Projekte ausblenden": "隐藏项目",
   "PC neben Windows": "与 Windows 共存的电脑",
   "Später jeder Team-PC": "未来覆盖团队每台电脑",
-  "Linux-Orte": "Linux 环境"
+  "Linux-Orte": "Linux 环境",
+  "Linux-Desktop je PC": "每台电脑的 Linux 桌面",
+  "Eigenes Linux im Browser": "浏览器中的专属 Linux",
+  "Jeder Rechner im Team soll ein eigenes Linux bekommen. Der Desktop lässt sich direkt im Browser öffnen.": "团队的每台电脑都将拥有自己的 Linux，可直接在浏览器中打开桌面。",
+  "Messwerte im Verbund": "共享测量数据",
+  "Strom und Temperatur im Überblick": "功率与温度一目了然",
+  "Der Linux-Knoten soll Strom- und Temperaturwerte zur gemeinsamen Übersicht des Teams beitragen.": "Linux 节点将为团队的共享概览提供功率和温度读数。",
+  "Linux auf kleinem Rechner": "小型电脑上的 Linux",
+  "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.": "Raspberry Pi 也将加入我们的 Linux 项目。更多介绍即将推出。"
 }

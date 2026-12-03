@@ -1146,5 +1146,13 @@
   "Projekte ausblenden": "Скрыть проекты",
   "PC neben Windows": "ПК рядом с Windows",
   "Später jeder Team-PC": "Позже — каждый ПК команды",
-  "Linux-Orte": "Среды Linux"
+  "Linux-Orte": "Среды Linux",
+  "Linux-Desktop je PC": "Рабочий стол Linux для каждого ПК",
+  "Eigenes Linux im Browser": "Свой Linux в браузере",
+  "Jeder Rechner im Team soll ein eigenes Linux bekommen. Der Desktop lässt sich direkt im Browser öffnen.": "Каждый компьютер команды получит свой Linux. Рабочий стол можно будет открыть прямо в браузере.",
+  "Messwerte im Verbund": "Общие измерения",
+  "Strom und Temperatur im Überblick": "Мощность и температура на одном экране",
+  "Der Linux-Knoten soll Strom- und Temperaturwerte zur gemeinsamen Übersicht des Teams beitragen.": "Узел Linux будет передавать показания мощности и температуры в общий обзор команды.",
+  "Linux auf kleinem Rechner": "Linux на небольшом компьютере",
+  "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.": "Raspberry Pi тоже станет частью наших Linux-проектов. Скоро расскажем подробнее."
 }

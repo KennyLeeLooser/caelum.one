@@ -1146,5 +1146,13 @@
   "Projekte ausblenden": "プロジェクトを隠す",
   "PC neben Windows": "Windows と共存する PC",
   "Später jeder Team-PC": "将来はチームの全 PC",
-  "Linux-Orte": "Linux の利用環境"
+  "Linux-Orte": "Linux の利用環境",
+  "Linux-Desktop je PC": "各 PC の Linux デスクトップ",
+  "Eigenes Linux im Browser": "ブラウザで使う自分の Linux",
+  "Jeder Rechner im Team soll ein eigenes Linux bekommen. Der Desktop lässt sich direkt im Browser öffnen.": "チームの各コンピューターに専用の Linux を用意する予定です。デスクトップはブラウザで直接開けます。",
+  "Messwerte im Verbund": "共有する測定値",
+  "Strom und Temperatur im Überblick": "電力と温度をひと目で確認",
+  "Der Linux-Knoten soll Strom- und Temperaturwerte zur gemeinsamen Übersicht des Teams beitragen.": "Linux ノードの電力と温度の測定値を、チーム共通の一覧に表示する予定です。",
+  "Linux auf kleinem Rechner": "小さなコンピューターで動く Linux",
+  "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.": "Raspberry Pi も Linux プロジェクトに加わる予定です。詳しい紹介は近日公開します。"
 }

@@ -1147,5 +1147,13 @@
   "Projekte ausblenden": "Hide projects",
   "PC neben Windows": "PC alongside Windows",
   "Später jeder Team-PC": "Later, every team PC",
-  "Linux-Orte": "Linux environments"
+  "Linux-Orte": "Linux environments",
+  "Linux-Desktop je PC": "Linux desktop per PC",
+  "Eigenes Linux im Browser": "Your own Linux in the browser",
+  "Jeder Rechner im Team soll ein eigenes Linux bekommen. Der Desktop lässt sich direkt im Browser öffnen.": "Each computer in the team is to get its own Linux. The desktop can be opened directly in the browser.",
+  "Messwerte im Verbund": "Shared measurements",
+  "Strom und Temperatur im Überblick": "Power and temperature at a glance",
+  "Der Linux-Knoten soll Strom- und Temperaturwerte zur gemeinsamen Übersicht des Teams beitragen.": "The Linux node is to contribute power and temperature readings to the team’s shared overview.",
+  "Linux auf kleinem Rechner": "Linux on a small computer",
+  "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.": "A Raspberry Pi is also to become part of our Linux projects. More insights are coming soon."
 }

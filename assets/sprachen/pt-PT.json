@@ -1145,5 +1145,13 @@
   "Projekte ausblenden": "Ocultar projetos",
   "PC neben Windows": "PC ao lado do Windows",
   "Später jeder Team-PC": "Mais tarde, cada PC da equipa",
-  "Linux-Orte": "Ambientes Linux"
+  "Linux-Orte": "Ambientes Linux",
+  "Linux-Desktop je PC": "Ambiente de trabalho Linux por PC",
+  "Eigenes Linux im Browser": "O teu Linux no navegador",
+  "Jeder Rechner im Team soll ein eigenes Linux bekommen. Der Desktop lässt sich direkt im Browser öffnen.": "Cada computador da equipa terá o seu próprio Linux. O ambiente de trabalho poderá ser aberto diretamente no navegador.",
+  "Messwerte im Verbund": "Medições partilhadas",
+  "Strom und Temperatur im Überblick": "Potência e temperatura num relance",
+  "Der Linux-Knoten soll Strom- und Temperaturwerte zur gemeinsamen Übersicht des Teams beitragen.": "O nó Linux fornecerá os valores de potência e temperatura à visão geral partilhada da equipa.",
+  "Linux auf kleinem Rechner": "Linux num computador pequeno",
+  "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.": "Um Raspberry Pi também fará parte dos nossos projetos Linux. Em breve partilharemos mais detalhes."
 }
