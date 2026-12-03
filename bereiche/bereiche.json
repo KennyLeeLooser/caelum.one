@@ -78,10 +78,17 @@
           { "titel": "Linux-Desktop per RDP", "untertitel": "Fernzugriff vom PC und Handy", "text": "Ein Ubuntu in der virtuellen Maschine, bedient mit dem Remotedesktop von Windows – nur über das private Tailscale-Netz.", "status": "Vorschau", "tags": ["Linux", "RDP"], "link": "#rdp-anleitung", "knopf": "Anleitung ansehen" },
           { "titel": "Linux-Desktop je PC", "untertitel": "Eigenes Linux im Browser", "text": "Jeder Rechner im Team soll ein eigenes Linux bekommen. Der Desktop lässt sich direkt im Browser öffnen.", "status": "Vorschau", "tags": ["Linux", "Browser"], "knopf": "Folgt bald" },
           { "titel": "Messwerte im Verbund", "untertitel": "Strom und Temperatur im Überblick", "text": "Der Linux-Knoten soll Strom- und Temperaturwerte zur gemeinsamen Übersicht des Teams beitragen.", "status": "Vorschau", "tags": ["Linux"], "knopf": "Folgt bald" },
-          { "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.", "status": "Folgt bald", "tags": ["Linux", "Raspberry Pi"], "knopf": "Folgt bald" }
+          { "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.", "status": "Folgt bald", "tags": ["Linux", "Raspberry Pi"], "knopf": "Folgt bald" },
+          { "titel": "ESP und Mikrocontroller", "untertitel": "Boards aus Linux flashen", "status": "Vorschau", "link": "#mikrokontroller", "knopf": "Boards aus Linux flashen" }
+        ] },
+        { "id": "mikrokontroller", "titel": "ESP und Mikrocontroller", "untertitel": "Boards aus Linux flashen", "text": "Die Vorschau zeigt den Weg vom Windows-PC über Linux zum Board. Am echten BW15-Kit wurde der Ablauf noch nicht getestet.", "status": "Vorschau", "tags": ["ESP32","Linux"], "karten": [
+          { "titel": "Boards aus Linux flashen", "text": "Die Vorschau zeigt den Weg vom Windows-PC über Linux zum Board. Am echten BW15-Kit wurde der Ablauf noch nicht getestet.", "status": "Vorschau", "tags": ["Linux","USB"], "link": "#bw15-kit", "knopf": "Board ansehen" },
+          { "titel": "BW15 – Realtek statt ESP", "text": "Das BW15-Kit verwendet einen Realtek RTL8720CF, keinen ESP-Chip.", "status": "Vorschau", "tags": ["Realtek","RTL8720CF"], "link": "#bw15-kit", "knopf": "Board ansehen" },
+          { "titel": "ESP32 und ESP8266", "status": "Folgt bald", "knopf": "Folgt bald" },
+          { "titel": "Flashen übers Netz", "status": "Folgt bald", "knopf": "Folgt bald" }
         ] }
       ],
-      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=9"], "skripte": ["/assets/labor-schaubild.js?v=11"],
+      "module": ["verbindungen", "mikro"], "stile": ["/assets/schaubild.css?v=9"], "skripte": ["/assets/labor-schaubild.js?v=11", "/assets/labor-mikro.js?v=1"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
       "wie": [
         ["Ausprobieren", "Ein kleiner Versuch im Browser, schnell gebaut."],

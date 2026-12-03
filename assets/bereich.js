@@ -84,11 +84,25 @@
     bild.appendChild(raster); return bild;
   }
 
+  function mikroKette() {
+    var bild = el('figure', 'linux-orte mikro-kette');
+    bild.appendChild(el('figcaption', null, 'Boards aus Linux flashen'));
+    var kette = el('ol');
+    ['Windows', 'USB an Linux durchreichen', 'Linux', 'BW15-Kit'].forEach(function (label) {
+      var li = el('li');
+      li.appendChild(el('span', null, label)); kette.appendChild(li);
+    });
+    bild.appendChild(kette);
+    bild.appendChild(el('small', null, 'Download-Modus'));
+    return bild;
+  }
+
   function gruppe(k, f) {
     var a = el('article', 'demo gruppe');
     if (k.id) a.id = k.id;
     var streif = el('div', 'streif'); streif.style.background = f; a.appendChild(streif);
     if (k.id === 'linux-projekte') a.appendChild(linuxOrte());
+    if (k.id === 'mikrokontroller') a.appendChild(mikroKette());
     var inhalt = el('div', 'inhalt');
     var h = el('h2', null, k.titel);
     if (k.untertitel) h.appendChild(el('small', null, k.untertitel));

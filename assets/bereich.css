@@ -70,3 +70,38 @@ body.bereich main.wrap { max-width: 1040px; min-height: calc(100vh - 64px); }   
 .linux-ort svg { width: 120px; max-width: 100%; height: 96px; fill: none; stroke: var(--sky); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .demo.gruppe .unter { overflow: hidden; box-sizing: border-box; }
 @media (max-width: 640px) { .linux-orte-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* KI-Beitrag (Codex, GB-7), 03.12.2026 – BW15-Vorschau. */
+.mikro-kette ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mikro-kette li { display: flex; align-items: center; gap: 8px; }
+.mikro-kette li + li::before { content: "→"; color: var(--sky); }
+.mikro-kette li span { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--surface); }
+.mikro-kette small { display: block; margin-top: 10px; color: var(--text-soft); }
+.bw15 { min-width: 0; overflow-wrap: anywhere; }
+.bw15-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.bw15 button, .bw15 select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; max-width: 100%; }
+.bw15 button { cursor: pointer; }
+.bw15 button[aria-selected="true"], .bw15 button[aria-pressed="true"] { border-color: var(--sky); }
+.bw15 button:focus-visible, .bw15 select:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.bw15-panel { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+.bw15-status { color: var(--text-soft); }
+.bw15-model { position: relative; margin: 12px 0; width: min(100%, 560px); height: clamp(240px, 62vw, 420px); background: var(--bg-deep); border-radius: 9px; overflow: hidden; }
+.bw15-model canvas { position: absolute; display: block; width: 100%; height: 100%; inset: 0; }
+.bw15-model canvas:last-child { cursor: grab; touch-action: pan-y; }
+.bw15-model canvas:last-child:active { cursor: grabbing; }
+.bw15 .leiterplatte { display: block; width: min(100%, 360px); height: auto; margin: 12px auto; background: var(--surface); border-radius: 8px; }
+.bw15 .pcb { fill: #1e2522; }
+.bw15 .antenne, .bw15 .ring { fill: none; stroke: #d4a84b; stroke-width: .45px; }
+.bw15 .umriss { fill: none; stroke: #eee; stroke-width: .15px; }
+.bw15 .teilname { fill: #eee; font: .8px sans-serif; text-anchor: middle; }
+.bw15 .bohrung, .bw15 .loch { fill: #f4f1ea; }
+.bw15 .pin { cursor: pointer; }
+.bw15 .pin rect, .bw15 .pin circle:not(.loch) { fill: #d4a84b; }
+.bw15 .pin text { fill: #eee; font: .95px monospace; }
+.bw15 .pin.strom circle:not(.loch), .bw15 .pin.strom rect { fill: #e05252; }
+.bw15 .pin.masse circle:not(.loch) { fill: #888; }
+.bw15 .pin.uart circle:not(.loch) { fill: #4aa3ff; }
+.bw15 .pin.steuer circle:not(.loch) { fill: #f0a030; }
+.bw15 .pin.frei circle:not(.loch) { fill: #555; }
+.bw15 .pin-aktiv circle:not(.loch), .bw15 .pin-aktiv rect, .bw15 .pin:focus-visible circle:not(.loch), .bw15 .pin:focus-visible rect { stroke: white; stroke-width: .35px; }
+.bw15 .bw15-hidden { display: none; }

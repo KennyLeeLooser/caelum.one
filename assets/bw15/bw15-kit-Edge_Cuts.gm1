@@ -1,0 +1,12 @@
+%FSLAX46Y46*%
+%MOMM*%
+G04 Caelum CaelumFlash - BW15-Kit nachgezeichnet, keine Hersteller-Daten*
+%TF.FileFunction,Profile,NP*%
+%ADD10C,0.150*%
+D10*
+X0Y48000000D02*
+X25400000Y48000000D01*
+X25400000Y0D01*
+X0Y0D01*
+X0Y48000000D01*
+M02*
