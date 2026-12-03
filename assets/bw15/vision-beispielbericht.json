@@ -1,0 +1,92 @@
+{
+  "schema": "caelum-vision/messanalyse/1",
+  "bild": "BW15 \u00B7 synthetic example",
+  "geometrie": "draufsicht",
+  "massstab": {
+    "status": "geschaetzt",
+    "mm_pro_pixel": 0.10002832726697264,
+    "abweichung_prozent": 0.28,
+    "referenzen": [
+      {
+        "name": "Nominal reference A",
+        "von": {
+          "x": 140,
+          "y": 130
+        },
+        "bis": {
+          "x": 140,
+          "y": 485
+        },
+        "mm": 35.56,
+        "art": "nominell",
+        "quelle": "Synthetic nominal pin pitch",
+        "gleiche_ebene": true
+      },
+      {
+        "name": "Nominal reference B",
+        "von": {
+          "x": 500,
+          "y": 130
+        },
+        "bis": {
+          "x": 500,
+          "y": 486
+        },
+        "mm": 35.56,
+        "art": "nominell",
+        "quelle": "Synthetic nominal pin pitch",
+        "gleiche_ebene": true
+      }
+    ]
+  },
+  "bildwerte": [
+    {
+      "name": "PCB length",
+      "von": {
+        "x": 200,
+        "y": 60
+      },
+      "bis": {
+        "x": 200,
+        "y": 540
+      },
+      "pixel": 480,
+      "mm": 48,
+      "status": "geschaetzt"
+    },
+    {
+      "name": "PCB width",
+      "von": {
+        "x": 120,
+        "y": 300
+      },
+      "bis": {
+        "x": 370,
+        "y": 300
+      },
+      "pixel": 250,
+      "mm": 25,
+      "status": "geschaetzt"
+    }
+  ],
+  "datenblatt": [
+    {
+      "name": "PCB length",
+      "mm": 48,
+      "art": "zeichnung-geschaetzt",
+      "quelle": "Public demo drawing reference",
+      "seite": null
+    },
+    {
+      "name": "PCB width",
+      "mm": 25.4,
+      "art": "zeichnung-geschaetzt",
+      "quelle": "Public demo drawing reference",
+      "seite": null
+    }
+  ],
+  "warnungen": [
+    "Nur Bildsch\u00E4tzung. F\u00FCr Kalibrierung: entzerrte Aufnahme und zwei gemessene Referenzen in ann\u00E4hernd senkrechten Richtungen.",
+    "Aus einer Datenblattzeichnung abgeleitete Werte sind keine Herstellerma\u00DFe."
+  ]
+}

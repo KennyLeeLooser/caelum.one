@@ -105,3 +105,10 @@ body.bereich main.wrap { max-width: 1040px; min-height: calc(100vh - 64px); }   
 .bw15 .pin.frei circle:not(.loch) { fill: #555; }
 .bw15 .pin-aktiv circle:not(.loch), .bw15 .pin-aktiv rect, .bw15 .pin:focus-visible circle:not(.loch), .bw15 .pin:focus-visible rect { stroke: white; stroke-width: .35px; }
 .bw15 .bw15-hidden { display: none; }
+
+/* KI-Beitrag (Codex, GB-7), 03.12.2026 · Freigabe GB-8. */
+#bw15-pandora { scroll-margin-top: 5rem; overflow-wrap: anywhere; }
+#bw15-pandora pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#bw15-pandora input[type="file"] { font: inherit; color: inherit; max-width: 100%; }
+#bw15-pandora dt { font-weight: 650; }
+#bw15-pandora dd { margin: 0 0 .65rem; }

@@ -262,6 +262,110 @@ function steps(place) {
   bar.append(...controls);
   place.append(el('h3', 'Boards aus Linux flashen'), bar, result);
 }
+
+const visionLabels = new Map([
+  ['geschaetzt', 'Bildschätzung'], ['kalibriert', 'Kalibrierter Bildwert'],
+  ['kein-massstab', 'Kein gültiger Maßstab, nur Pixel'],
+  ['zeichnung-geschaetzt', 'Aus Zeichnung abgeleitet'], ['spezifikation', 'Herstellerangabe']
+]);
+const visionExample = asset + 'vision-beispielauftrag.json';
+const visionMaxBytes = 512 * 1024;
+function visionBericht(raw) {
+  if (raw?.schema !== 'caelum-vision/messanalyse/1') throw new Error('schema');
+  const status = raw.massstab?.status;
+  const hasMm = status === 'geschaetzt' || status === 'kalibriert';
+  const positive = n => Number.isFinite(n) && n > 0;
+  const knownGeometry = ['draufsicht', 'entzerrt', 'unbekannt'].includes(raw.geometrie);
+  const nameOk = v => typeof v === 'string' && v.trim().length > 0 && v.length <= 240;
+  const mmOk = v => Number.isFinite(v) && v >= 0 && v <= 1000000;
+  if ((!hasMm && status !== 'kein-massstab') || !knownGeometry ||
+      (hasMm && (raw.geometrie === 'unbekannt' || !positive(raw.massstab.mm_pro_pixel))) ||
+      (!hasMm && raw.massstab.mm_pro_pixel !== null) ||
+      (status === 'kalibriert' && raw.geometrie !== 'entzerrt')) throw new Error('scale');
+  if (!Array.isArray(raw.bildwerte) || !raw.bildwerte.length || raw.bildwerte.length > 128 ||
+      !Array.isArray(raw.datenblatt) || raw.datenblatt.length > 128 ||
+      raw.bildwerte.some(v => !nameOk(v?.name) || !Number.isFinite(v.pixel) || v.pixel < 0 ||
+        v.status !== status || (hasMm ? !mmOk(v.mm) : v.mm !== null)) ||
+      raw.datenblatt.some(v => !nameOk(v?.name) || !positive(v.mm) || !mmOk(v.mm) ||
+        !['zeichnung-geschaetzt', 'spezifikation'].includes(v.art))) throw new Error('values');
+  return {
+    status,
+    image: raw.bildwerte.map(({ name, pixel, mm }) => ({ name, pixel, mm })),
+    document: raw.datenblatt.map(({ name, mm, art }) => ({ name, mm, art }))
+  };
+}
+
+function pandoraIntegration(place) {
+  const box = styled('section', null, 'bw15-panel'), h = el('h3', 'Am eigenen PC mit Pandora');
+  box.id = 'bw15-pandora'; h.id = 'bw15-pandora-titel';
+  box.setAttribute('aria-labelledby', h.id);
+  const list = el('ol');
+  const setup = el('li');
+  setup.append(el('span', 'Pandora auf dem eigenen PC einrichten und Caelum Vision mit Messanalyse bereitstellen.'),
+    document.createTextNode(' '), downloaded('/pandora/', 'Pandora'), document.createTextNode(' · '), downloaded('/produkte/vision/', 'Caelum Vision'));
+  list.append(setup,
+    el('li', 'BW15 am eigenen Windows-PC per USB anschließen. Für die Flash-Vorschau wird USB an Linux (WSL) weitergereicht.'),
+    el('li', 'Vision wertet markierte Bildstrecken lokal aus. Die JSON-Datei kannst du hier öffnen, ohne sie hochzuladen.'));
+  const cmd = el('pre');
+  cmd.append(el('code', '& (Read-Host "CaelumVision.exe") analyse vision-beispielauftrag.json | Out-File -Encoding utf8 vision-bericht.json'));
+  cmd.tabIndex = 0;
+  const downloadInput = downloaded(visionExample, 'Beispielauftrag herunterladen');
+  downloadInput.download = 'vision-beispielauftrag.json';
+  const example = el('details');
+  example.append(el('summary', 'Beispielauftrag herunterladen'), el('p', 'Befehl im Ordner mit dem Beispielauftrag ausführen.'), cmd, downloadInput);
+  const bar = styled('div', null, 'bw15-tools');
+  const file = el('input'); file.type = 'file'; file.id = 'bw15-vision-datei'; file.accept = '.json,application/json';
+  const label = el('label', 'Vision-Bericht öffnen (JSON)'); label.htmlFor = file.id;
+  const report = el('div'), status = styled('p', null, 'bw15-status');
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  let seq = 0;
+  function render(raw, isExample) {
+    const data = visionBericht(raw);
+    const result = document.createDocumentFragment();
+    result.append(el('h4', 'Bildwerte'));
+    const img = el('dl');
+    const number = n => new Intl.NumberFormat(document.documentElement.lang || 'de', { maximumFractionDigits: 2 }).format(n);
+    for (const v of data.image) {
+      img.append(el('dt', v.name), el('dd', v.mm === null ? number(v.pixel) + ' px' : number(v.mm) + ' mm (' + number(v.pixel) + ' px)'));
+    }
+    result.append(img);
+    if (data.document.length) {
+      const docs = el('dl');
+      for (const v of data.document) {
+        const row = el('dd');
+        row.append(el('span', number(v.mm) + ' mm · '), el('span', visionLabels.get(v.art)));
+        docs.append(el('dt', v.name), row);
+      }
+      result.append(el('h4', 'Datenblattwerte'), docs);
+    }
+    status.replaceChildren(el('span', visionLabels.get(data.status)));
+    if (isExample) status.append(el('br'), el('span', 'Beispiel mit konstruierten Bildpunkten, kein Hardware-Test.'));
+    report.replaceChildren(result);
+  }
+  const bad = () => { report.replaceChildren(); status.textContent = 'Die Datei ist kein gültiger Vision-Messbericht.'; };
+  file.addEventListener('change', async () => {
+    const item = file.files?.[0]; file.value = '';
+    if (!item) return;
+    const id = ++seq;
+    try {
+      if (item.size > visionMaxBytes) throw new Error('size');
+      const raw = JSON.parse(await item.text());
+      if (seq === id) render(raw, false);
+    } catch { if (seq === id) bad(); }
+  });
+  bar.append(button('Beispielbericht anzeigen', async () => {
+    const id = ++seq;
+    try {
+      const raw = await (await load(asset + 'vision-beispielbericht.json')).json();
+      if (seq === id) render(raw, true);
+    } catch { if (seq === id) bad(); }
+  }), button('Bericht leeren', () => { ++seq; report.replaceChildren(); status.replaceChildren(); }));
+  box.append(h, el('p', 'Die Webseite zeigt und prüft Berichte. Sie verbindet sich nicht mit dem Board und startet keinen Flash-Vorgang.'),
+    list, el('p', 'Dicke nicht am Board gemessen. 1,0–1,5 mm sind eine Vermutung und kein Ergebnis der Bildanalyse.'), example, bar, label, el('br'), file, status, report);
+  place.append(box);
+}
+
 function mount(place) {
   place.id = 'bw15-kit';
   place.classList.add('bw15');
@@ -311,8 +415,9 @@ function mount(place) {
   // Leiterplatte ist die leichte Standardansicht; WebGL startet erst auf Anforderung.
   activate(1, false);
   const source = downloaded('https://docs.libretiny.eu/boards/bw15/', 'LibreTiny · BW15');
-  place.append(source);
+  place.append(source, document.createTextNode(' · '), downloaded('#bw15-pandora', 'Am eigenen PC mit Pandora'));
   steps(place);
+  pandoraIntegration(place);
 }
 (window.CaelumModul = window.CaelumModul || {}).mikro = mount;
 document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'mikro' }));

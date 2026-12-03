@@ -1,0 +1,78 @@
+{
+  "bild": "BW15 · synthetic example",
+  "breite_px": 800,
+  "hoehe_px": 660,
+  "geometrie": "draufsicht",
+  "referenzen": [
+    {
+      "name": "Nominal reference A",
+      "von": {
+        "x": 140,
+        "y": 130
+      },
+      "bis": {
+        "x": 140,
+        "y": 485
+      },
+      "mm": 35.56,
+      "art": "nominell",
+      "quelle": "Synthetic nominal pin pitch",
+      "gleiche_ebene": true
+    },
+    {
+      "name": "Nominal reference B",
+      "von": {
+        "x": 500,
+        "y": 130
+      },
+      "bis": {
+        "x": 500,
+        "y": 486
+      },
+      "mm": 35.56,
+      "art": "nominell",
+      "quelle": "Synthetic nominal pin pitch",
+      "gleiche_ebene": true
+    }
+  ],
+  "strecken": [
+    {
+      "name": "PCB length",
+      "von": {
+        "x": 200,
+        "y": 60
+      },
+      "bis": {
+        "x": 200,
+        "y": 540
+      }
+    },
+    {
+      "name": "PCB width",
+      "von": {
+        "x": 120,
+        "y": 300
+      },
+      "bis": {
+        "x": 370,
+        "y": 300
+      }
+    }
+  ],
+  "datenblatt": [
+    {
+      "name": "PCB length",
+      "mm": 48,
+      "art": "zeichnung-geschaetzt",
+      "quelle": "Public demo drawing reference",
+      "seite": null
+    },
+    {
+      "name": "PCB width",
+      "mm": 25.4,
+      "art": "zeichnung-geschaetzt",
+      "quelle": "Public demo drawing reference",
+      "seite": null
+    }
+  ]
+}
