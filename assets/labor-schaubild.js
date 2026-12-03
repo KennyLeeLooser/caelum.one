@@ -497,6 +497,56 @@
     ]
   };
 
+  // ---- Linux-Desktop per RDP: Ubuntu in der VM, bedient mit Windows-Remotedesktop, nur über Tailscale
+  //      (KI-Beitrag Claude, GB-7, 03.12.2026 – Wunsch Kenny: „diese Anleitung RDP und Schritte auch auf Linux caelum.one eintragen“;
+  //      am eigenen Aufbau erprobt (Caelum Desk Schritt 1); Freigabe Kenny GB-8) ----
+  var GRD = '/var/lib/gnome-remote-desktop/';
+  var RDP_ANLEITUNG = {
+    anker: 'rdp-anleitung', titel: 'Linux-Desktop per Fernzugriff (RDP)',
+    lead: 'Ein Ubuntu in einer virtuellen Maschine lässt sich vom Windows-PC oder vom Handy aus mit Maus und Tastatur bedienen – über Remotedesktop (RDP), das in Windows schon eingebaut ist. Erreichbar ist es nur über das private Tailscale-Netz.',
+    alle: 'Ganze Anleitung kopieren', kopieren: 'Kopieren', kopiert: 'Kopiert', fehler: 'Bitte von Hand markieren',
+    einfuegen: 'Befehle mit „$“ gehören ins Terminal des Linux, Befehle mit „PS>“ in PowerShell am Windows-PC. Im Linux-Terminal fügt man mit Strg+Umschalt+V ein, in PowerShell mit Strg+V. Danach Enter drücken.',
+    orte: { ps: 'Windows · PowerShell', sh: 'Linux · Terminal' },
+    schritte: [
+      { name: 'Zustand prüfen', text: 'Im Linux nachsehen, ob die Oberfläche Wayland nutzt und ob der Fernzugriff schon an ist. Ab Ubuntu 24.04 ist GNOME Remote Desktop dabei – xrdp braucht man nicht, es läuft unter Wayland nicht.',
+        befehle: [S('echo $XDG_SESSION_TYPE'), S('sudo grdctl --system status')] },
+      { name: 'Zertifikat erzeugen', text: 'RDP verschlüsselt die Verbindung. Dafür braucht der Dienst ein eigenes Zertifikat – der erste Befehl erzeugt es für 10 Jahre, die beiden anderen melden es dem Dienst.',
+        befehle: [S('sudo -u gnome-remote-desktop openssl req -new -newkey rsa:3072 -days 3650 -nodes -x509 -subj "/CN=mein-linux" -keyout ' + GRD + 'rdp-tls.key -out ' + GRD + 'rdp-tls.crt'),
+                  S('sudo grdctl --system rdp set-tls-key ' + GRD + 'rdp-tls.key'), S('sudo grdctl --system rdp set-tls-cert ' + GRD + 'rdp-tls.crt')] },
+      { name: 'Zugang festlegen', text: 'Einen eigenen Namen und ein eigenes Passwort nur für RDP wählen. Das Passwort fragt das Programm verdeckt ab, es landet in keiner Datei. Am besten gleich im Passwort-Tresor ablegen.',
+        befehle: [S('sudo grdctl --system rdp set-credentials mein-name')] },
+      { name: 'Firewall: nur über Tailscale', text: 'Port 3389 ist die Tür für RDP. Sie soll nur im privaten Tailscale-Netz offen sein, nicht im Heim- oder Firmennetz. SSH bleibt erlaubt, damit man sich nicht selbst aussperrt.',
+        befehle: [S('sudo ufw allow 22/tcp'), S('sudo ufw allow in on tailscale0 to any port 3389 proto tcp'), S('sudo ufw deny 3389/tcp'), S('sudo ufw enable')] },
+      { name: 'Fernzugriff einschalten', text: 'Den Dienst einschalten und so einrichten, dass er nach jedem Neustart von selbst läuft. Der letzte Befehl zeigt den Stand.',
+        befehle: [S('sudo grdctl --system rdp enable'), S('sudo systemctl enable --now gnome-remote-desktop'), S('sudo grdctl --system status')] },
+      { name: 'Bildschirm bleibt an', text: 'Damit der Desktop nicht schwarz wird oder sich sperrt: Leerlauf, Sperre und Ruhezustand ausschalten.',
+        befehle: [S('gsettings set org.gnome.desktop.session idle-delay 0'), S('gsettings set org.gnome.desktop.screensaver lock-enabled false'),
+                  S("gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'nothing'")] },
+      { name: 'Vom PC verbinden', text: 'Die Adresse des Linux steht in der Tailscale-App (beginnt mit 100.). Im Befehl die Beispieladresse durch die eigene ersetzen. Zuerst erscheint die Anmeldung von GNOME, danach der Desktop.',
+        befehle: [P('mstsc /v:100.64.0.20')] },
+      { name: 'Vom Handy verbinden', text: 'Auf dem Handy die App „Windows App“ von Microsoft installieren, Tailscale einschalten und dieselbe Adresse mit Name und Passwort aus Schritt 3 eintragen.',
+        befehle: [] }
+    ],
+    spalten: [
+      ['Was ist was?', [
+        'RDP – Remotedesktop, in Windows eingebaut.',
+        'GNOME Remote Desktop – der RDP-Dienst von Ubuntu.',
+        'grdctl – der Befehl, mit dem man ihn einstellt.',
+        'ufw – die Firewall von Ubuntu.',
+        'Tailscale – privates Netz nur für die eigenen Geräte.'
+      ]],
+      ['Woran erkenne ich, wo ich bin?', [
+        'PS C:\\…> heisst Windows.',
+        'name@rechner:~$ heisst Linux.'
+      ]],
+      ['Gut zu wissen', [
+        'xrdp funktioniert unter Wayland nicht – GNOME Remote Desktop schon.',
+        'Passwörter tippt man nur selbst – sie erscheinen beim Tippen nicht.',
+        'Ist Port 3389 nur über Tailscale offen, kommt aus dem Heimnetz niemand an den Desktop.'
+      ]]
+    ]
+  };
+
   function tr(de) { return window.CaelumSprache && window.CaelumSprache.t ? window.CaelumSprache.t(de) : de; }
   var ZUSTAND = { 'true': 'ok', 'false': 'fehl' }, SPRACHE = { ps: 'powershell', sh: 'bash', deb: 'bash' };
   function inAblage(text, knopf, spec) {
@@ -563,7 +613,7 @@
     if (location.hash === '#' + spec.anker) { oeffne(true); setTimeout(function () { sec.scrollIntoView({ block: 'start' }); }, 60); }
   }
 
-  function start(platz) { baue(platz, WLAN); baue(platz, MASTER); baue(platz, LINUX); baue(platz, AUSSEN_INNEN); begriffe(platz, BEGRIFFE); anleitung(platz, SCHREIBSPRACHE); baue(platz, HANDY); anleitung(platz, HANDY_ANLEITUNG); }
+  function start(platz) { baue(platz, WLAN); baue(platz, MASTER); baue(platz, LINUX); baue(platz, AUSSEN_INNEN); begriffe(platz, BEGRIFFE); anleitung(platz, SCHREIBSPRACHE); baue(platz, HANDY); anleitung(platz, HANDY_ANLEITUNG); anleitung(platz, RDP_ANLEITUNG); }
   (window.CaelumModul = window.CaelumModul || {}).verbindungen = start;
   document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'verbindungen' }));
 })();
