@@ -59,6 +59,48 @@
     return a;
   }
 
+  // 03.12.2026 Hauptkachel: eine Karte mit eigenen „karten“ fährt aus und zeigt sie (zuerst Labor · Linux, Wunsch Kenny).
+  // Feld „id“ = Sprungmarke; steht sie in der Adresse (#linux-projekte), ist die Kachel gleich offen.
+  function gruppe(k, f) {
+    var a = el('article', 'demo gruppe');
+    if (k.id) a.id = k.id;
+    var streif = el('div', 'streif'); streif.style.background = f; a.appendChild(streif);
+    var inhalt = el('div', 'inhalt');
+    var h = el('h2', null, k.titel);
+    if (k.untertitel) h.appendChild(el('small', null, k.untertitel));
+    inhalt.appendChild(h);
+    if (k.text) inhalt.appendChild(el('p', null, k.text));
+    var tags = el('div', 'tags');
+    if (k.status) tags.appendChild(el('span', 'status', k.status));
+    (k.tags || []).forEach(function (t) { tags.appendChild(el('span', null, t)); });
+    inhalt.appendChild(tags);
+    var liste = el('div', 'demos unter');
+    liste.id = (k.id ? k.id : 'gruppe') + '-liste';
+    k.karten.forEach(function (u) { liste.appendChild(karte(u, f)); });
+    var kn = el('div', 'knopf');
+    var auf = el('button', 'btn auf');
+    auf.appendChild(el('span', 'wort', 'Projekte zeigen'));
+    auf.type = 'button'; auf.setAttribute('aria-controls', liste.id);
+    auf.appendChild(el('span', 'zahl', String(k.karten.length)));
+    function setzen(offen) {
+      liste.hidden = !offen; a.classList.toggle('offen', offen);
+      auf.setAttribute('aria-expanded', String(offen));
+      // neuer Knoten je Wechsel, damit sprache.js ihn übersetzt (MutationObserver sieht nur neue Knoten)
+      auf.replaceChild(el('span', 'wort', offen ? 'Projekte ausblenden' : 'Projekte zeigen'), auf.firstChild);
+    }
+    // Wörterbuch-Texte (fehlend.mjs liest diese Zeile): x.textContent = 'Projekte ausblenden'
+    auf.addEventListener('click', function () { setzen(liste.hidden); });
+    var perMarke = !!k.id && location.hash === '#' + k.id;
+    setzen(perMarke);
+    // die Kachel entsteht erst nach dem Laden – der Browser ist an der Sprungmarke schon vorbei
+    if (perMarke) setTimeout(function () { a.scrollIntoView({ block: 'start' }); }, 50);
+    // spätere Sprünge (Link auf #linux-projekte innerhalb der Seite) öffnen die Kachel ebenfalls
+    if (k.id) window.addEventListener('hashchange', function () { if (location.hash === '#' + k.id) { setzen(true); a.scrollIntoView({ block: 'start' }); } });
+    kn.appendChild(auf); inhalt.appendChild(kn);
+    a.appendChild(inhalt); a.appendChild(liste);
+    return a;
+  }
+
   function zeigen(b) {
     var f = farbe(b);
     document.documentElement.style.setProperty('--sky', f);
@@ -82,7 +124,7 @@
       var s = el('section'); s.setAttribute('aria-label', b.kartenTitel || b.titel);
       if (b.kartenTitel) s.appendChild(el('h2', 'abschnitt', b.kartenTitel));
       var g = el('div', 'demos');
-      b.karten.forEach(function (k) { g.appendChild(karte(k, f)); });
+      b.karten.forEach(function (k) { g.appendChild(k.karten && k.karten.length ? gruppe(k, f) : karte(k, f)); });
       s.appendChild(g); main.appendChild(s);
     }
 

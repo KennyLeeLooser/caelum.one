@@ -1139,5 +1139,9 @@
   "Die Demo konnte nicht gestartet werden.": "Не удалось запустить демо.",
   "Die Demo-Liste konnte nicht geladen werden.": "Не удалось загрузить список демо.",
   "RSS": "RSS",
-  "Für {name} gibt es noch keine Web-Fassung.": "Для {name} пока нет веб-версии."
+  "Für {name} gibt es noch keine Web-Fassung.": "Для {name} пока нет веб-версии.",
+  "Caelum auf Linux": "Caelum на Linux",
+  "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.": "Всё, что мы строим на Linux, в одном месте: на ПК рядом с Windows, на телефоне и скоро на каждом компьютере команды.",
+  "Projekte zeigen": "Показать проекты",
+  "Projekte ausblenden": "Скрыть проекты"
 }

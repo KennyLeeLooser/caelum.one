@@ -14,7 +14,8 @@ Dieses Repo ist **öffentlich** und wird als Webseite www.caelum.one ausgeliefer
 - 9 Sprachen: Deutsch ist die Quelle, die Übersetzungen stehen in `assets/sprachen/<sprache>.json` (Schlüssel = deutscher Text).
   Jeder neue sichtbare Text braucht einen Eintrag in allen 8 Wörterbüchern.
 - Eigenen Code im Dateikopf als **KI-Beitrag (Codex, GB-7)** markieren; Freigabe durch Kenny (GB-8).
-- **Push nur mit Kennys OK** – ein Push ist sofort live.
+- **Push:** Kenny hat Codex am 03.12.2026 die Webseite zum Ausbau übergeben – Codex darf nach grüner Prüfung selbst committen
+  und pushen. Ein Push ist sofort live. Nie `--force`, keine DNS-/Pages-/Konto-Einstellungen. Arbeitsplan und Prüfkette stehen in den internen Notizen.
 
 ## Prüfen vor dem Push
 - Lokal ansehen (Desktop und Handybreite 375 px), Browser-Konsole ohne Fehler.

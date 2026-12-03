@@ -1139,5 +1139,9 @@
   "Die Demo konnte nicht gestartet werden.": "デモを開始できませんでした。",
   "Die Demo-Liste konnte nicht geladen werden.": "デモ一覧を読み込めませんでした。",
   "RSS": "RSS",
-  "Für {name} gibt es noch keine Web-Fassung.": "{name} の Web 版はまだありません。"
+  "Für {name} gibt es noch keine Web-Fassung.": "{name} の Web 版はまだありません。",
+  "Caelum auf Linux": "Linux で動く Caelum",
+  "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.": "Linux で作るものをひとつにまとめました。PC では Windows と並べて、スマホでも、そしてまもなくチームのすべての PC で。",
+  "Projekte zeigen": "プロジェクトを表示",
+  "Projekte ausblenden": "プロジェクトを隠す"
 }

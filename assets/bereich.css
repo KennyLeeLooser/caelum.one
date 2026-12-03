@@ -42,3 +42,17 @@ body.bereich main.wrap { max-width: 1040px; min-height: calc(100vh - 64px); }   
   .chat .raeume button { white-space: nowrap; flex: none; padding: 6px 10px; }
   .chat .liste { max-height: 55vh; }
 }
+
+/* Hauptkachel (Karte mit eigenen Karten, z. B. Labor · Linux), 03.12.2026 – fährt aus, ganze Breite */
+.demo.gruppe { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--sky) 45%, var(--line)); }
+.demo.gruppe h2 { font-size: 24px; }
+.demo.gruppe .btn.auf { border: 0; cursor: pointer; font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; }
+.demo.gruppe .btn.auf::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.demo.gruppe.offen .btn.auf::after { transform: translateY(2px) rotate(-135deg); }
+.demo.gruppe .btn.auf:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.demo.gruppe .zahl { font-size: 12px; background: rgba(31, 30, 29, .18); border-radius: 999px; padding: 1px 8px; }
+.demo.gruppe .unter { padding: 0 20px 20px; }
+.demo.gruppe .unter[hidden] { display: none; }   /* .demos setzt display: grid und würde hidden sonst aufheben (Codex-Befund 03.12.) */
+.demo.gruppe .unter .demo { background: var(--bg); }
+@media (max-width: 640px) { .demo.gruppe .unter { padding: 0 10px 12px; } .demo.gruppe .unter .inhalt { padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { .demo.gruppe .btn.auf::after { transition: none; } }

@@ -1139,5 +1139,9 @@
   "Die Demo konnte nicht gestartet werden.": "无法启动演示。",
   "Die Demo-Liste konnte nicht geladen werden.": "无法加载演示列表。",
   "RSS": "RSS",
-  "Für {name} gibt es noch keine Web-Fassung.": "{name} 暂无网页版。"
+  "Für {name} gibt es noch keine Web-Fassung.": "{name} 暂无网页版。",
+  "Caelum auf Linux": "Linux 上的 Caelum",
+  "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.": "我们用 Linux 构建的一切都在这里：电脑上与 Windows 并行、手机上，很快还会在团队的每台电脑上。",
+  "Projekte zeigen": "显示项目",
+  "Projekte ausblenden": "隐藏项目"
 }

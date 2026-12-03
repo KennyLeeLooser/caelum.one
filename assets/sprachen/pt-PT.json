@@ -1138,5 +1138,9 @@
   "Die Demo konnte nicht gestartet werden.": "Não foi possível iniciar a demonstração.",
   "Die Demo-Liste konnte nicht geladen werden.": "Não foi possível carregar a lista de demonstrações.",
   "RSS": "RSS",
-  "Für {name} gibt es noch keine Web-Fassung.": "Ainda não existe versão web de {name}."
+  "Für {name} gibt es noch keine Web-Fassung.": "Ainda não existe versão web de {name}.",
+  "Caelum auf Linux": "Caelum em Linux",
+  "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.": "Tudo o que construímos com Linux, num só lugar: no PC ao lado do Windows, no telemóvel e em breve em cada computador da equipa.",
+  "Projekte zeigen": "Mostrar projetos",
+  "Projekte ausblenden": "Ocultar projetos"
 }
