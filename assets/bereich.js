@@ -1,3 +1,4 @@
+// KI-Beitrag (Codex, GB-7), 03.12.2026 – L1; Freigabe Kenny (GB-8) offen.
 // Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
 // Baukasten der Bereiche (Webdesign, Studio, Labor, Partner, Community): eine Hülle je Ordner (<body data-bereich="…">),
 // Inhalt aus /bereiche/bereiche.json. Regler oben wie bei /developer/, in der Farbe des gemalten Zeichens.
@@ -61,10 +62,32 @@
 
   // 03.12.2026 Hauptkachel: eine Karte mit eigenen „karten“ fährt aus und zeigt sie (zuerst Labor · Linux, Wunsch Kenny).
   // Feld „id“ = Sprungmarke; steht sie in der Adresse (#linux-projekte), ist die Kachel gleich offen.
+  // Wörterbuch-Texte (fehlend.mjs): x.textContent = 'PC neben Windows'; x.textContent = 'Später jeder Team-PC'; x.textContent = 'Linux-Orte'
+  function linuxOrte() {
+    var bild = el('figure', 'linux-orte');
+    bild.appendChild(el('figcaption', null, 'Linux-Orte'));
+    var raster = el('div', 'linux-orte-raster');
+    var formen = [
+      '<rect x="12" y="12" width="96" height="58" rx="5"/><path d="M60 70v16m-24 0h48M60 12v58M25 28h20v25H25zM73 31l8 8-8 8m13 0h10"/>',
+      '<rect x="38" y="5" width="44" height="84" rx="8"/><path d="M51 15h18M54 79h12M49 38l8 8-8 8m14 0h10"/>',
+      '<rect x="22" y="20" width="76" height="56" rx="7"/><rect x="47" y="35" width="26" height="26" rx="3"/><path d="M32 13v14m10-14v14m10-14v14m10-14v14m10-14v14m10-14v14M15 34h14m-14 17h14m62-17h14m-14 17h14M35 69v14m12-14v14m12-14v14m12-14v14m12-14v14"/>',
+      '<rect x="8" y="13" width="47" height="38" rx="4"/><rect x="65" y="31" width="47" height="38" rx="4"/><path d="M31 51v12M20 63h22m46 6v12M77 81h22M24 26h14m-7-7v14m50 12h14m-7-7v14"/>'
+    ];
+    ['PC neben Windows', 'Handy', 'Raspberry Pi', 'Später jeder Team-PC'].forEach(function (text, i) {
+      var ort = el('div', 'linux-ort');
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 120 96'); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = formen[i];
+      ort.appendChild(svg); ort.appendChild(el('span', null, text)); raster.appendChild(ort);
+    });
+    bild.appendChild(raster); return bild;
+  }
+
   function gruppe(k, f) {
     var a = el('article', 'demo gruppe');
     if (k.id) a.id = k.id;
     var streif = el('div', 'streif'); streif.style.background = f; a.appendChild(streif);
+    if (k.id === 'linux-projekte') a.appendChild(linuxOrte());
     var inhalt = el('div', 'inhalt');
     var h = el('h2', null, k.titel);
     if (k.untertitel) h.appendChild(el('small', null, k.untertitel));
@@ -82,16 +105,30 @@
     auf.appendChild(el('span', 'wort', 'Projekte zeigen'));
     auf.type = 'button'; auf.setAttribute('aria-controls', liste.id);
     auf.appendChild(el('span', 'zahl', String(k.karten.length)));
-    function setzen(offen) {
-      liste.hidden = !offen; a.classList.toggle('offen', offen);
+    var istOffen = false, animation;
+    function setzen(offen, sofort) {
+      var hoehe = liste.hidden ? 0 : liste.getBoundingClientRect().height;
+      if (animation) { animation.cancel(); animation = null; }
+      istOffen = offen; liste.inert = !offen;
+      a.classList.toggle('offen', offen);
       auf.setAttribute('aria-expanded', String(offen));
-      // neuer Knoten je Wechsel, damit sprache.js ihn übersetzt (MutationObserver sieht nur neue Knoten)
       auf.replaceChild(el('span', 'wort', offen ? 'Projekte ausblenden' : 'Projekte zeigen'), auf.firstChild);
+      if (sofort || matchMedia('(prefers-reduced-motion: reduce)').matches || !liste.animate) {
+        liste.hidden = !offen; return;
+      }
+      liste.hidden = false;
+      var ziel = offen ? liste.getBoundingClientRect().height : 0;
+      var anim = animation = liste.animate([{ height: hoehe + 'px' }, { height: ziel + 'px' }], {
+        duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards'
+      });
+      // Abschluss auch ohne „finish“ (Tab im Hintergrund hält Animationen an) – Claude 03.12.2026 nach Browser-Prüfung
+      var fertig = function () { if (animation !== anim) return; liste.hidden = !istOffen; anim.cancel(); animation = null; };
+      anim.onfinish = fertig; setTimeout(fertig, 400);
     }
     // Wörterbuch-Texte (fehlend.mjs liest diese Zeile): x.textContent = 'Projekte ausblenden'
-    auf.addEventListener('click', function () { setzen(liste.hidden); });
+    auf.addEventListener('click', function () { setzen(!istOffen); });
     var perMarke = !!k.id && location.hash === '#' + k.id;
-    setzen(perMarke);
+    setzen(perMarke, true);
     // die Kachel entsteht erst nach dem Laden – der Browser ist an der Sprungmarke schon vorbei
     if (perMarke) setTimeout(function () { a.scrollIntoView({ block: 'start' }); }, 50);
     // spätere Sprünge (Link auf #linux-projekte innerhalb der Seite) öffnen die Kachel ebenfalls

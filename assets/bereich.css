@@ -1,3 +1,4 @@
+/* KI-Beitrag (Codex, GB-7), 03.12.2026 – L1; Freigabe Kenny (GB-8) offen. */
 /* Caelum Zeichen – Anfang (erzeugt von CAELUM/tools/zeichen-schrift.mjs, nicht von Hand ändern) */
 @font-face { font-family: "Caelum Zeichen"; src: url(/assets/caelum-zeichen.ttf?h=7fa13788e8) format("truetype");
   unicode-range: U+2194, U+2195, U+232B, U+25A4, U+25A6, U+25B6; font-display: block; }
@@ -56,3 +57,11 @@ body.bereich main.wrap { max-width: 1040px; min-height: calc(100vh - 64px); }   
 .demo.gruppe .unter .demo { background: var(--bg); }
 @media (max-width: 640px) { .demo.gruppe .unter { padding: 0 10px 12px; } .demo.gruppe .unter .inhalt { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .demo.gruppe .btn.auf::after { transition: none; } }
+
+.linux-orte { margin: 0; padding: 24px 20px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--sky) 8%, var(--surface)); }
+.linux-orte figcaption { color: var(--sky); font-size: 13px; letter-spacing: .08em; margin-bottom: 20px; }
+.linux-orte-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.linux-ort { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; text-align: center; font-size: 14px; overflow-wrap: anywhere; }
+.linux-ort svg { width: 120px; max-width: 100%; height: 96px; fill: none; stroke: var(--sky); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.demo.gruppe .unter { overflow: hidden; box-sizing: border-box; }
+@media (max-width: 640px) { .linux-orte-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
