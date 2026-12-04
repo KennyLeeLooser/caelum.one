@@ -204,7 +204,7 @@
         { "pikto": "messen", "titel": "Grenzen des Boards", "untertitel": "Wie viel Spiel passt hinein?", "text": "Wir messen Rechenzeit, Speicher und Bildrate, um zu sehen, wie gross ein Spiel auf dem Board sein darf.", "status": "Folgt bald", "tags": ["Messung"], "knopf": "Folgt bald" },
         { "pikto": "netz", "titel": "Flashen übers Netz", "status": "Folgt bald", "tags": ["Linux"], "knopf": "Folgt bald" }
       ],
-      "module": ["flash", "mikro"], "stile": ["/assets/labor-seiten.css?v=3"], "skripte": ["/assets/labor-flash.js?v=2", "/assets/labor-mikro.js?v=3"],
+      "module": ["flash", "mikro"], "stile": ["/assets/labor-seiten.css?v=5"], "skripte": ["/assets/labor-flash.js?v=4", "/assets/labor-mikro.js?v=3"],
       "wieTitel": "Jedes Board als Fallstudie",
       "wie": [
         ["Verstehen", "Chip, Pins und Unterschiede zum letzten Board."],
