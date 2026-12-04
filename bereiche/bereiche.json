@@ -75,7 +75,7 @@
         { "pikto": "terminal", "titel": "Linux", "untertitel": "Caelum auf Linux", "text": "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.", "status": "Vorschau", "tags": ["Linux"], "link": "/labor/linux/", "knopf": "Zur Linux-Seite" },
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["ESP32", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
       ],
-      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=1"], "skripte": ["/assets/labor-schaubild.js?v=15"],
+      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=2"], "skripte": ["/assets/labor-schaubild.js?v=16"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
       "wie": [
         ["Ausprobieren", "Ein kleiner Versuch im Browser, schnell gebaut."],
@@ -176,7 +176,7 @@
         { "pikto": "chip", "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.", "status": "Folgt bald", "tags": ["Linux", "Raspberry Pi"], "knopf": "Folgt bald" },
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["Linux", "USB"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
       ],
-      "module": ["linux"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=1"], "skripte": ["/assets/labor-schaubild.js?v=15"]
+      "module": ["linux"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=2"], "skripte": ["/assets/labor-schaubild.js?v=16"]
     },
     {
       "id": "labor/mikrocomputer",
@@ -192,11 +192,11 @@
       "kartenTitel": "Boards und Projekte",
       "kartenId": "boards",
       "karten": [
-        { "zwischen": "Boards" },
-        { "pikto": "chip", "titel": "BW15-Kit", "untertitel": "Realtek RTL8720CF", "text": "WLAN und Bluetooth auf kleinem Raum. Der Download-Modus ist am Board erreicht, das erste eigene Programm folgt.", "status": "Vorschau", "tags": ["Realtek", "WLAN"], "link": "#bw15-kit", "knopf": "Board ansehen" },
-        { "pikto": "funk", "titel": "AFM201T-EVAL", "untertitel": "Zweites Realtek-Board", "text": "Ein Evaluationsboard mit Jumper für Download und Betrieb und einer RGB-LED. Die Fallstudie vergleicht es mit dem BW15.", "status": "Folgt bald", "tags": ["Realtek", "Fallstudie"], "knopf": "Folgt bald" },
-        { "pikto": "mesh", "titel": "TB-04-KIT", "untertitel": "Bluetooth-Mesh", "text": "Ein Telink-Board nur mit Bluetooth 5.0 Mesh, ohne WLAN. Es braucht eine eigene Flash-Kette.", "status": "Folgt bald", "tags": ["Telink", "BLE Mesh"], "knopf": "Folgt bald" },
-        { "pikto": "chip", "titel": "ESP32 und ESP8266", "status": "Folgt bald", "tags": ["ESP32"], "knopf": "Folgt bald" },
+        { "zwischen": "Boards", "segment": true, "id": "boards-segment" },
+        { "pikto": "chip", "board": "bw15-kit", "titel": "BW15-Kit", "untertitel": "Realtek RTL8720CF", "text": "WLAN und Bluetooth auf kleinem Raum. Der Download-Modus ist am Board erreicht, das erste eigene Programm folgt.", "status": "Vorschau", "tags": ["Realtek", "WLAN"], "link": "#bw15-kit", "knopf": "Board ansehen" },
+        { "pikto": "funk", "board": "afm201t-eval", "titel": "AFM201T-EVAL", "untertitel": "Zweites Realtek-Board", "text": "Ein Evaluationsboard mit Jumper für Download und Betrieb und einer RGB-LED. Die Fallstudie vergleicht es mit dem BW15.", "status": "Folgt bald", "tags": ["Realtek", "Fallstudie"], "knopf": "Folgt bald" },
+        { "pikto": "mesh", "board": "tb-04-kit", "titel": "TB-04-KIT", "untertitel": "Bluetooth-Mesh", "text": "Ein Telink-Board nur mit Bluetooth 5.0 Mesh, ohne WLAN. Es braucht eine eigene Flash-Kette.", "status": "Folgt bald", "tags": ["Telink", "BLE Mesh"], "knopf": "Folgt bald" },
+        { "pikto": "chip", "board": "esp32", "titel": "ESP32 und ESP8266", "status": "Folgt bald", "tags": ["ESP32"], "knopf": "Folgt bald" },
         { "zwischen": "Projekte" },
         { "pikto": "pixel", "titel": "Pixel-Fenster", "untertitel": "Bild vom Board am PC", "text": "Das Board rechnet ein kleines Kachel-Spiel und schickt das Bild in ein Fenster unter Linux.", "status": "Folgt bald", "tags": ["BW15", "Grafik"], "knopf": "Folgt bald" },
         { "pikto": "licht", "titel": "Statuslicht", "untertitel": "RGB-LED als Anzeige", "text": "Ein eigenes Programm färbt die LED des Boards nach dem Zustand am PC.", "status": "Folgt bald", "tags": ["BW15", "LED"], "knopf": "Folgt bald" },
@@ -204,7 +204,7 @@
         { "pikto": "messen", "titel": "Grenzen des Boards", "untertitel": "Wie viel Spiel passt hinein?", "text": "Wir messen Rechenzeit, Speicher und Bildrate, um zu sehen, wie gross ein Spiel auf dem Board sein darf.", "status": "Folgt bald", "tags": ["Messung"], "knopf": "Folgt bald" },
         { "pikto": "netz", "titel": "Flashen übers Netz", "status": "Folgt bald", "tags": ["Linux"], "knopf": "Folgt bald" }
       ],
-      "module": ["mikro"], "stile": ["/assets/labor-seiten.css?v=1"], "skripte": ["/assets/labor-mikro.js?v=2"],
+      "module": ["flash", "mikro"], "stile": ["/assets/labor-seiten.css?v=2"], "skripte": ["/assets/labor-flash.js?v=1", "/assets/labor-mikro.js?v=2"],
       "wieTitel": "Jedes Board als Fallstudie",
       "wie": [
         ["Verstehen", "Chip, Pins und Unterschiede zum letzten Board."],

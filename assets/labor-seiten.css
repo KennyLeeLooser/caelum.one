@@ -74,3 +74,112 @@
   [data-bereich="labor/mikrocomputer"] .demo::after { right: -4px; }
 }
 @media (prefers-reduced-motion: reduce) { .labor-seite .linux-sprungliste a { transition: none; } }
+
+/* ---- Pop-up-Segment mit kleinen Kacheln (Claude 04.12.2026, Wunsch Kenny: „Boards als Pop-up, alle auf einer Breite,
+        wenn es reicht, sonst 2×2 – auf Fold oder quer flüssig“). Container-Abfrage: misst die Spalte, nicht das Gerät. ---- */
+.labor-seite .segment { grid-column: 1 / -1; }
+.labor-seite h3.segment-kopf { margin: 18px 0 2px; }
+.segment-knopf { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; font: inherit; letter-spacing: inherit;
+  text-transform: inherit; color: var(--sky); padding: 6px 12px 6px 0; border-radius: 8px; }
+.segment-knopf:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.segment-zahl { min-width: 1.6em; padding: 1px 7px; border-radius: 999px; font-size: 11px; letter-spacing: 0; text-align: center;
+  background: color-mix(in srgb, var(--sky) 16%, transparent); border: 1px solid color-mix(in srgb, var(--sky) 35%, transparent); }
+.segment.offen .thema-pfeil { transform: rotate(-135deg) translateY(-2px); }
+.segment-huelle { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s ease, opacity .25s ease; container-type: inline-size; }
+.segment.offen .segment-huelle { grid-template-rows: 1fr; opacity: 1; }
+.segment-raster { min-height: 0; overflow: hidden; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.segment.offen .segment-raster { padding: 10px 0 4px; }
+@container (min-width: 600px) { .segment-raster { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } }
+@container (max-width: 260px) { .segment-raster { grid-template-columns: 1fr; } }
+.kachel { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: center; gap: 4px 10px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); text-decoration: none; min-width: 0;
+  transition: border-color .2s, background .2s, transform .2s; }
+.kachel .pikto { grid-row: 1 / 3; width: 32px; height: 32px; padding: 6px; box-sizing: border-box; border-radius: 9px; color: var(--sky);
+  background: color-mix(in srgb, var(--sky) 12%, transparent); }
+.kachel-text { display: flex; flex-direction: column; min-width: 0; }
+.kachel-text b { font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+.kachel-text small { font-size: 12px; color: var(--text-soft); font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; overflow-wrap: anywhere; }
+.kachel .status { justify-self: start; font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-soft); }
+.kachel.bald { opacity: .8; }
+a.kachel:hover, a.kachel:focus-visible, .kachel.gewaehlt { border-color: color-mix(in srgb, var(--sky) 65%, var(--line)); background: color-mix(in srgb, var(--sky) 9%, var(--surface)); }
+a.kachel:hover { transform: translateY(-1px); }
+a.kachel:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .segment-huelle, .kachel { transition: none; } }
+
+/* ---- CaelumFlash · Board in Aktion (Theorie | Live) ---- */
+.flash-live { container-type: inline-size; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 28px 0; background: var(--surface); }
+.flash-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.flash-kopf-text { display: flex; align-items: center; gap: 10px; }
+.flash-kopf-text .pikto { color: var(--sky); }
+.flash-kopf h2 { margin: 0; font-size: 20px; }
+.flash-live > .lead { margin: 8px 0 12px; font-size: 14px; color: var(--text-soft); }
+.flash-reiter { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg, #1F1E1D); }
+.flash-reiter button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px; font-size: 14px; color: var(--text-soft); }
+.flash-reiter button[aria-selected="true"] { background: color-mix(in srgb, var(--sky) 20%, transparent); color: var(--text); }
+.flash-reiter button:focus-visible { outline: 2px solid var(--sky); outline-offset: 1px; }
+.flash-punkt { width: 8px; height: 8px; border-radius: 50%; background: #e05252; box-shadow: 0 0 0 0 rgba(224, 82, 82, .6); animation: flash-puls 1.6s infinite; }
+@keyframes flash-puls { 70% { box-shadow: 0 0 0 7px rgba(224, 82, 82, 0); } 100% { box-shadow: 0 0 0 0 rgba(224, 82, 82, 0); } }
+.flash-wahl { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.flash-wahl button { font: inherit; font-size: 13px; cursor: pointer; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text-soft); }
+.flash-wahl button[aria-pressed="true"] { border-color: var(--sky); color: var(--text); background: color-mix(in srgb, var(--sky) 12%, transparent); }
+.flash-buehne { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@container (min-width: 560px) { .flash-buehne { grid-template-columns: minmax(220px, 1fr) minmax(0, 1.25fr); align-items: start; } }
+.flash-platte { display: flex; justify-content: center; }
+.flash-svg { display: block; width: min(100%, 320px); height: auto; max-height: 70vh; background: var(--bg, #1F1E1D); border-radius: 10px; }
+.flash-svg .pcb { fill: #1e2522; }
+.flash-svg .antenne, .flash-svg .ring { fill: none; stroke: #d4a84b; stroke-width: .45px; }
+.flash-svg .umriss { fill: none; stroke: #9aa39e; stroke-width: .15px; transition: stroke .3s, fill .3s; }
+.flash-svg .umriss.an { stroke: var(--sky); stroke-width: .3px; fill: color-mix(in srgb, var(--sky) 18%, transparent); }
+.flash-svg .umriss.chip-an { fill: rgba(191, 233, 207, .35); }
+.flash-svg .umriss.chip-wartet { fill: rgba(255, 217, 154, .4); }
+.flash-svg .umriss.chip-aus { fill: rgba(74, 79, 87, .6); }
+.flash-svg .umriss.leuchtet { fill: rgba(123, 196, 127, .75); }
+.flash-svg .teilname { fill: #eee; font: .8px sans-serif; text-anchor: middle; pointer-events: none; }
+.flash-svg .bohrung, .flash-svg .loch { fill: #f4f1ea; }
+.flash-svg .pin rect, .flash-svg .pin circle:not(.loch) { fill: #d4a84b; transition: r .2s; }
+.flash-svg .pin text { fill: #cfcfcf; font: .95px monospace; }
+.flash-svg .pin.strom circle:not(.loch), .flash-svg .pin.strom rect { fill: #e05252; }
+.flash-svg .pin.masse circle:not(.loch) { fill: #888; }
+.flash-svg .pin.uart circle:not(.loch) { fill: #4aa3ff; }
+.flash-svg .pin.an text { fill: #fff; font-weight: 700; }
+.flash-svg .pin.an circle:not(.loch), .flash-svg .pin.an rect { stroke: #fff; stroke-width: .3px; }
+.flash-svg .hinweis { fill: #8A8882; font: .9px sans-serif; }
+.flash-fluss { fill: none; stroke: transparent; stroke-width: .55px; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .9 1.1; }
+.flash-fluss.an.strom { stroke: #e05252; animation: flash-fliessen .9s linear infinite; }
+.flash-fluss.an.uart { stroke: #4aa3ff; animation: flash-fliessen .9s linear infinite; }
+@keyframes flash-fliessen { to { stroke-dashoffset: -4; } }
+.flash-finger circle { fill: rgba(232, 197, 71, .35); stroke: #E8C547; stroke-width: .25px; animation: flash-druck 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes flash-druck { 50% { transform: scale(.75); } }
+.flash-seite { display: grid; gap: 10px; min-width: 0; }
+.flash-szenen { display: flex; flex-wrap: wrap; gap: 6px; }
+.flash-szenen button { font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; padding: 5px 10px;
+  border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text-soft); }
+.flash-szenen button b { color: var(--sky); font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.flash-szenen button[aria-current="step"] { border-color: var(--sky); color: var(--text); background: color-mix(in srgb, var(--sky) 12%, transparent); }
+.flash-szenen .play { margin-left: auto; color: var(--text); }
+.flash-stand { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.flash-kachel { border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; display: flex; flex-direction: column; }
+.flash-kachel small { font-size: 11px; color: var(--text-soft); text-transform: uppercase; letter-spacing: .08em; }
+.flash-kachel b { font-size: 15px; font-family: ui-monospace, Consolas, monospace; }
+.flash-kachel .z-an { color: var(--ok); } .flash-kachel .z-wartet { color: #E8C547; } .flash-kachel .z-aus { color: #8A8882; }
+.flash-text { margin: 0; min-height: 3em; color: var(--text); }
+.flash-balken { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.flash-balken i { display: block; height: 100%; width: 0; background: #4aa3ff; animation: flash-fuellen 2.6s linear forwards; }
+@keyframes flash-fuellen { to { width: 100%; } }
+.flash-term pre { min-height: 9.5em; max-height: 14em; overflow: hidden; }
+.flash-hinweis { margin: 10px 0 0; font-size: 13px; color: var(--text-soft); }
+.flash-leer { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 28px 16px; width: 100%;
+  border: 1px dashed var(--line); border-radius: 12px; }
+.flash-leer .pikto { width: 40px; height: 40px; color: var(--sky); }
+.flash-leer small { color: var(--text-soft); font-family: ui-monospace, Consolas, monospace; }
+.flash-leer p { margin: 4px 0 0; color: var(--text-soft); font-size: 14px; }
+.flash-live-teil > p { color: var(--text-soft); }
+.flash-live-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0; }
+.flash-live-zeile code { font-family: ui-monospace, Consolas, monospace; color: var(--sky); }
+.flash-wege { margin: 0; padding-left: 1.2em; }
+.flash-wege li { margin: 4px 0; }
+.flash-wege a { color: var(--sky); }
+@media (prefers-reduced-motion: reduce) { .flash-fluss.an, .flash-finger circle, .flash-punkt { animation: none; } .flash-balken i { animation: none; width: 100%; } }
+.flash-svg .pin.steuer circle:not(.loch) { fill: #f0a030; }
+.flash-svg .pin.frei circle:not(.loch) { fill: #555; }
+.flash-live [hidden] { display: none !important; }

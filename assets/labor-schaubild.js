@@ -575,6 +575,8 @@
         hinweis: 'Öffnet den Xfce-Desktop in einem neuen Tab. Standard von KasmVNC wäre 8444.' },
       { name: 'xrdp · Remotedesktop', adresse: 'localhost:3390', href: '/assets/caelum-linux.rdp', laden: 'caelum-linux.rdp',
         hinweis: 'Lädt eine .rdp-Datei – öffnen startet den Remotedesktop, dort Session „Xorg“ wählen.' },
+      { name: 'CaelumFlash Live', adresse: 'http://127.0.0.1:8735', href: 'http://127.0.0.1:8735/', neu: true,
+        hinweis: 'Live-Zentrale fürs Board: Zustand, Meldungen, Sichern, Flashen.', mehr: ['Theorie ansehen', '/labor/mikrocomputer/#live'] },
       { name: 'Windows-Remotedesktop', adresse: 'localhost:3389',
         hinweis: 'Gehört Windows selbst – darum bekommt xrdp 3390.' },
       { name: 'IP-Adresse', adresse: '127.0.0.1',
@@ -598,7 +600,9 @@
       } else td.appendChild(el('span', null, z.name));
       tr0.appendChild(td);
       var tdA = el('td'), code = el('code', null, z.adresse); code.setAttribute('translate', 'no'); tdA.appendChild(code); tr0.appendChild(tdA);
-      tr0.appendChild(el('td', null, z.hinweis)); tb.appendChild(tr0);
+      var tdH = el('td', null, z.hinweis);
+      if (z.mehr) { var m = el('a', null, z.mehr[0]); m.href = z.mehr[1]; tdH.appendChild(document.createTextNode(' ')); tdH.appendChild(m); }
+      tr0.appendChild(tdH); tb.appendChild(tr0);
     });
     tab.appendChild(tb); box.appendChild(tab); ort.appendChild(box);
   }

@@ -65,6 +65,34 @@
     return a;
   }
 
+  // ---- Pop-up-Segment mit kleinen Kacheln (Claude, 04.12.2026) ----
+  // Kachel: Zeichen, Name, Chip, Status. Karten mit „board“ springen in die Live-Ansicht (#live-<board>, Modul „flash“).
+  function kachel(k) {
+    var ziel = k.board ? '#live-' + k.board : k.link;
+    var a = el(ziel ? 'a' : 'div', 'kachel' + (k.status === 'Folgt bald' ? ' bald' : ''));
+    if (ziel) a.href = ziel;
+    if (k.board) a.setAttribute('data-board', k.board);
+    var pk = k.pikto && window.CaelumPikto && window.CaelumPikto(k.pikto); if (pk) a.appendChild(pk);
+    var t = el('span', 'kachel-text'); t.appendChild(el('b', null, k.titel));
+    if (k.untertitel) t.appendChild(el('small', null, k.untertitel));
+    a.appendChild(t);
+    if (k.status) a.appendChild(el('span', 'status', k.status));
+    return a;
+  }
+  function segment(k) {
+    var box = el('div', 'segment'), kopf = el('h3', 'zwischen segment-kopf'), knopf = el('button', 'segment-knopf');
+    knopf.type = 'button'; knopf.setAttribute('aria-expanded', 'false');
+    knopf.appendChild(el('span', null, k.zwischen)); knopf.appendChild(el('span', 'segment-zahl', '0')); knopf.appendChild(el('i', 'thema-pfeil'));
+    kopf.appendChild(knopf); box.appendChild(kopf);
+    var huelle = el('div', 'segment-huelle'), raster = el('div', 'segment-raster');
+    huelle.appendChild(raster); huelle.inert = true; box.appendChild(huelle);
+    if (k.id) box.id = k.id;
+    function auf(an) { box.classList.toggle('offen', an); huelle.inert = !an; knopf.setAttribute('aria-expanded', an ? 'true' : 'false'); }
+    knopf.addEventListener('click', function () { auf(!box.classList.contains('offen')); });
+    if (k.offen || (k.id && location.hash === '#' + k.id)) auf(true);
+    return { box: box, raster: raster };
+  }
+
   // 03.12.2026 Hauptkachel: eine Karte mit eigenen „karten“ fährt aus und zeigt sie (zuerst Labor · Linux, Wunsch Kenny).
   // Feld „id“ = Sprungmarke; steht sie in der Adresse (#linux-projekte), ist die Kachel gleich offen.
   // Wörterbuch-Texte (fehlend.mjs): x.textContent = 'PC neben Windows'; x.textContent = 'Später jeder Team-PC'; x.textContent = 'Linux-Orte'
@@ -186,15 +214,25 @@
       else document.addEventListener('caelum-chat-bereit', function () { window.CaelumChat.start(c, b.chat); }, { once: true });
     }
 
+    window.CaelumBereich = b;   // Module (z. B. „flash“) lesen dieselben Karten – eine Quelle
     if (b.karten && b.karten.length) {
       var s = el('section'); s.setAttribute('aria-label', b.kartenTitel || b.titel);
       if (b.kartenId) s.id = b.kartenId;
       if (b.kartenTitel) s.appendChild(el('h2', 'abschnitt', b.kartenTitel));
-      var g = el('div', 'demos');
+      var g = el('div', 'demos'), raster = null;
       b.karten.forEach(function (k) {
-        if (k.zwischen) { g.appendChild(el('h3', 'zwischen', k.zwischen)); return; }   // Zwischentitel im Raster (Unterseiten)
+        // 04.12.2026 (Wunsch Kenny „Boards als Pop-up, klein, alle auf einer Breite oder 2×2“): Zwischentitel mit „segment“
+        // klappt auf und zeigt die folgenden Karten als kleine Kacheln, bis zum nächsten Zwischentitel. KI-Beitrag Claude (GB-7).
+        if (k.zwischen) {
+          raster = null;
+          if (k.segment) { var sg = segment(k); g.appendChild(sg.box); raster = sg.raster; }
+          else g.appendChild(el('h3', 'zwischen', k.zwischen));   // Zwischentitel im Raster (Unterseiten)
+          return;
+        }
+        if (raster) { raster.appendChild(kachel(k)); return; }
         g.appendChild(k.karten && k.karten.length ? gruppe(k, f) : karte(k, f));
       });
+      g.querySelectorAll('.segment').forEach(function (sg) { sg.querySelector('.segment-zahl').textContent = sg.querySelectorAll('.kachel').length; });
       s.appendChild(g); main.appendChild(s);
     }
 
