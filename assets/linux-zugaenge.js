@@ -6,6 +6,8 @@
 // /labor/mikrocomputer/, Zentrale von CaelumFlash). Ein Eintrag hier = überall neu. Alles läuft nur auf dem eigenen PC (127.0.0.1).
 // Die Links caelum-linux:… öffnet der Caelum-Starter unter Windows (CaelumFlash, windows/caelum-linux-start.ps1); ohne ihn passiert nichts.
 // Nutzung in einem Modul: if (window.CaelumZugaenge) ort.appendChild(window.CaelumZugaenge.leiste());
+// 04.12.2026 abends (Freigabe Kenny: „hinweis immer zeigen dezent und schön“): Nach dem Tippen auf einen Starter-Knopf erscheint
+// nach 1,5 s leise „Nichts passiert?“ – manche Browser (z. B. eingebaute) öffnen caelum-linux:-Links nicht und melden auch nichts.
 (function () {
   'use strict';
   function T(t) { return t; }   // markiert Texte für die Wörterbuch-Prüfung (fehlend.mjs); übersetzt wird im Browser (sprache.js)
@@ -38,8 +40,52 @@
     r.href = '/assets/caelum-linux.rdp'; r.setAttribute('download', 'caelum-linux.rdp');
     ohne.appendChild(el('span', null, 'Ohne Starter:')); ohne.appendChild(document.createTextNode(' ')); ohne.appendChild(r);
     box.appendChild(ohne);
+    box.appendChild(nichtsPassiert(p));
     return box;
   }
+
+  // Leiser Hinweis unter den Knöpfen: Adresse für Edge/Chrome kopieren · Starter einrichten · .rdp-Datei
+  function nichtsPassiert(anleitung) {
+    var h = el('div', 'linux-zugaenge-nichts'), uhr = 0;
+    h.hidden = true; h.setAttribute('role', 'status');
+    h.appendChild(el('strong', null, 'Nichts passiert?'));
+    h.appendChild(document.createTextNode(' '));
+    h.appendChild(el('span', null, 'Manche Browser öffnen keine Starter-Links und melden auch nichts.'));
+    var wege = el('div', 'linux-zugaenge-nichts-wege');
+    var kopie = el('button', null, 'Adresse für Edge/Chrome kopieren'); kopie.type = 'button';
+    kopie.addEventListener('click', function () {
+      var url = location.href;
+      function zeig(ok) {
+        kopie.textContent = ok ? 'Kopiert – in Edge oder Chrome einfügen' : 'Kopieren ging nicht – Adresse:';
+        if (!ok && !h.querySelector('.linux-zugaenge-url')) { var u = el('code', 'linux-zugaenge-url', url); wege.appendChild(u); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { zeig(true); }, function () { zeig(false); });
+      else zeig(false);
+    });
+    var einr = el('button', null, 'Starter einrichten'); einr.type = 'button';
+    einr.addEventListener('click', function () {
+      anleitung.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      anleitung.classList.remove('leuchtet'); void anleitung.offsetWidth; anleitung.classList.add('leuchtet');
+    });
+    var rdp = el('a', null, '.rdp-Datei laden'); rdp.href = '/assets/caelum-linux.rdp'; rdp.setAttribute('download', 'caelum-linux.rdp');
+    var zu = el('button', 'linux-zugaenge-nichts-zu', '×'); zu.type = 'button';
+    zu.setAttribute('aria-label', 'Hinweis schließen'); zu.title = 'Hinweis schließen';
+    zu.addEventListener('click', function () { h.classList.remove('da'); h.hidden = true; });
+    [kopie, einr, rdp].forEach(function (k, i) { if (i) wege.appendChild(el('span', 'trenner', '·')); wege.appendChild(k); });
+    h.appendChild(wege); h.appendChild(zu);
+    // Immer zeigen (Wunsch Kenny), aber erst nach 1,5 s – öffnet sich etwas, ist der Hinweis bis dahin kaum zu sehen
+    h.zeigen = function () {
+      clearTimeout(uhr);
+      kopie.textContent = 'Adresse für Edge/Chrome kopieren'; var alt = h.querySelector('.linux-zugaenge-url'); if (alt) alt.remove();
+      uhr = setTimeout(function () { h.hidden = false; requestAnimationFrame(function () { h.classList.add('da'); }); }, 1500);
+    };
+    return h;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.linux-zugang.starter'); if (!a) return;
+    var box = a.closest('.linux-zugaenge'), h = box && box.querySelector('.linux-zugaenge-nichts');
+    if (h) h.zeigen();
+  });
 
   window.CaelumZugaenge = { leiste: leiste, wege: WEGE };
 })();

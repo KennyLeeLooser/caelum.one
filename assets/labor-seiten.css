@@ -251,3 +251,20 @@ a.kachel:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 .linux-zugaenge-hinweis { margin: 10px 0 0; font-size: 13px; color: var(--text-soft); }
 .linux-zugaenge-hinweis a { color: var(--sky); }
 @media (max-width: 480px) { .linux-zugang { flex: 1 1 100%; } }
+/* „Nichts passiert?“ – leise unter den Knöpfen, blendet weich ein (04.12.2026 abends) */
+.linux-zugaenge-nichts { position: relative; margin: 10px 0 0; padding: 10px 36px 10px 12px; border-left: 3px solid var(--sky); border-radius: 8px;
+  background: color-mix(in srgb, var(--sky) 7%, transparent); font-size: 13px; color: var(--text-soft);
+  opacity: 0; transform: translateY(-4px); transition: opacity .35s ease, transform .35s ease; }
+.linux-zugaenge-nichts.da { opacity: 1; transform: none; }
+.linux-zugaenge-nichts strong { color: var(--text); }
+.linux-zugaenge-nichts-wege { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 6px; }
+.linux-zugaenge-nichts-wege button, .linux-zugaenge-nichts-wege a { font: inherit; color: var(--sky); background: none; border: 0; padding: 4px 0;
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.linux-zugaenge-nichts-wege .trenner { color: var(--text-soft); }
+.linux-zugaenge-url { font-size: 12px; word-break: break-all; }
+.linux-zugaenge-nichts-zu { position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: none;
+  color: var(--text-soft); font-size: 18px; line-height: 1; cursor: pointer; }
+.linux-zugaenge-nichts-zu:hover, .linux-zugaenge-nichts-zu:focus-visible { color: var(--text); background: color-mix(in srgb, var(--sky) 12%, transparent); }
+.linux-zugaenge-hinweis.leuchtet { animation: zugang-leuchten 1.6s ease; }
+@keyframes zugang-leuchten { 0%, 40% { color: var(--text); background: color-mix(in srgb, var(--sky) 14%, transparent); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .linux-zugaenge-nichts { transition: none; } .linux-zugaenge-hinweis.leuchtet { animation: none; } }
