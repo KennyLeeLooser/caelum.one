@@ -776,6 +776,48 @@
     ]
   };
 
+  // ---- Claude und Codex: zwei KIs, ein Projekt (KI-Beitrag Claude, GB-7, 04.12.2026 – Wunsch Kenny: „beschreibe in Labor die
+  //      Kommunikation mit Codex und codex -C … – weshalb und was -C bedeutet“). Hintergrund STOLPERSTEINE S249. Freigabe Kenny GB-8 ----
+  var KI_CODEX = {
+    anker: 'claude-codex', titel: 'Claude und Codex – zwei KIs, ein Projekt',
+    lead: 'Bei uns baut Claude, und Codex prüft als zweites Augenpaar. Die beiden sprechen nicht direkt miteinander, sondern über Dateien im Git-Repo: Auftrag hin, Befund zurück. Ein Mensch gibt frei.',
+    aria: 'Links Claude mit Prüfauftrag und Schlüssel, rechts Codex mit Arbeitsordner und Befund. In der Mitte das gemeinsame Git-Repo.',
+    lblLinks: 'CLAUDE · BAUT', lblRechts: 'CODEX · PRÜFT', kreis: 'Git · ein Repo', terminal: 'PowerShell · Git',
+    links: [
+      { id: 'claude', t: 'Claude Code', sub: 'baut · repariert', c: 'var(--c-pandora)', app: true },
+      { id: 'auftrag', t: 'Prüfauftrag', sub: 'Datei im Repo', c: 'var(--info)' },
+      { id: 'schluessel', t: 'Schlüssel', sub: 'ROADMAP · Anhänger', c: '#E8C547' }
+    ],
+    rechts: [
+      { id: 'codex', t: 'Codex', sub: 'prüft · zweites Augenpaar', c: 'var(--ok)', app: true },
+      { id: 'ordner', t: 'Arbeitsordner', sub: 'codex -C …', c: 'var(--sky)' },
+      { id: 'befund', t: 'Befund', sub: '✓ / ✗ je Punkt', c: 'var(--c-vision)' }
+    ],
+    schritte: [
+      { name: 'Rollen', titel: 'Wer macht was?', knoten: ['claude', 'codex'], wege: [['claude', 'hin'], ['codex', 'her']],
+        text: 'Claude schreibt Code, testet und baut. Codex liest denselben Stand und prüft ihn unabhängig. Was einer findet, wird aufgeschrieben, bevor der andere es repariert.',
+        term: [['k', '# ein Repo, zwei KIs'], ['o', 'Claude: Code · Tests · Build'], ['o', 'Codex:  lesen · testen · Befund'], ['ok', '✓ zweites Augenpaar']] },
+      { name: 'Auftrag', titel: 'Der Prüfauftrag als Datei', knoten: ['auftrag', 'claude'], wege: [['auftrag', 'hin']],
+        text: 'Claude legt fest, was Codex testen und lesen soll – und was nicht: nicht ausliefern, nicht installieren, nichts verteilen. Die Datei liegt im Repo, so findet Codex sie auf jedem PC.',
+        term: [['p', '$ git add docs/RESUME-PRUEFUNG.md'], ['p', '$ git commit -m "Prüfauftrag für Codex"'], ['p', '$ git push'], ['ok', '✓ Auftrag liegt im Repo']] },
+      { name: 'Ordner wählen', titel: 'codex -C: im richtigen Ordner starten', knoten: ['ordner', 'codex'], wege: [['ordner', 'hin'], ['codex', 'her']],
+        text: '„-C“ ist die Kurzform von „--cd“: Codex startet in diesem Ordner und nimmt ihn als Arbeitsordner. Nur dort gibt sich die Sandbox Schreibrecht. $env:USERPROFILE ist in PowerShell der eigene Benutzerordner.',
+        term: [['p', 'PS> codex -C "$env:USERPROFILE\\Caelum Pandora"'], ['o', 'Ordner: C:\\Users\\…\\Caelum Pandora'], ['ok', '✓ Befehle laufen in der Sandbox']] },
+      { name: 'Falle System32', titel: 'Warum es ohne -C oft scheitert', knoten: ['ordner'], wege: [],
+        text: 'Ein Terminal als Administrator startet in C:\\Windows\\system32. Dort verweigert Windows das Schreibrecht – Codex kann dann keinen einzigen Befehl starten, nicht einmal eine Datei lesen. Abhilfe: Codex beenden und mit -C neu starten.',
+        term: [['p', 'PS C:\\Windows\\system32> codex'], ['o', 'write ACE failed on C:\\Windows\\System32'], ['o', 'Zugriff verweigert (os error 5)'], ['k', '# jeder Befehl: exit -1']] },
+      { name: 'Prüfen', titel: 'Codex prüft im eigenen Worktree', knoten: ['codex', 'auftrag'], wege: [['auftrag', 'hin'], ['codex', 'her']],
+        text: 'Codex arbeitet in einer eigenen Kopie des Repos und stört so keine andere Sitzung. Es baut zur Probe, lässt die Tests laufen und liest den geänderten Code Zeile für Zeile.',
+        term: [['p', '$ git worktree add ../codex-pruefung origin/main'], ['p', '$ dotnet build -c Release'], ['p', '$ dotnet run --project tests/Caelum.SmokeTest'], ['ok', '✓ ALLE PRUEFUNGEN BESTANDEN']] },
+      { name: 'Befund', titel: 'Der Befund geht zurück', knoten: ['befund', 'claude'], wege: [['befund', 'hin'], ['claude', 'her']],
+        text: 'Codex schreibt je Punkt ✓, ✗ oder „nicht geprüft“ mit Datei und Zeile in eine Befund-Datei und committet nur diese. Claude liest sie, repariert und baut. Ausgeliefert wird erst, wenn ein Mensch freigibt.',
+        term: [['o', 'A1 ✓  A2 ✓  B2 ✓  B3 ✗ Datei.cs:42'], ['p', '$ git commit -m "Codex-Befund"'], ['ok', '→ Claude repariert, Mensch gibt frei']] },
+      { name: 'Übergabe', titel: 'Der Schlüssel für den nächsten Chat', knoten: ['schluessel', 'claude', 'codex'], wege: [['schluessel', 'hin'], ['codex', 'her']],
+        text: 'Der Stand steht oben in der ROADMAP – dem Schlüssel. Ein Anhänger von höchstens drei Sätzen führt den nächsten Chat dorthin, egal ob Claude oder Codex weitermacht.',
+        term: [['k', '# Anhänger in den neuen Chat'], ['o', 'Chat „…“ · To-do: In ROADMAP.md steht oben …'], ['ok', '✓ Claude und Codex finden dieselbe Tür']] }
+    ]
+  };
+
   function tr(de) { return window.CaelumSprache && window.CaelumSprache.t ? window.CaelumSprache.t(de) : de; }
   var ZUSTAND = { 'true': 'ok', 'false': 'fehl' }, SPRACHE = { ps: 'powershell', sh: 'bash', deb: 'bash' };
   function inAblage(text, knopf, spec) {
@@ -852,6 +894,7 @@
   function start(platz) {
     baue(platz, WLAN);
     baue(platz, MASTER);
+    baue(platz, KI_CODEX);
   }
 
   // Seite /labor/linux/: alle Linux-Schaubilder und Anleitungen, oben eine Sprungleiste mit Piktogrammen
@@ -928,7 +971,7 @@
     // Spätere Sprünge müssen ein bereits gebautes Thema ebenfalls öffnen.
     window.addEventListener('hashchange', function () {
       var id = location.hash.slice(1);
-      if (id !== RDP_ANLEITUNG.anker && !themen.some(function (eintrag) { return eintrag[1].anker === id; })) return;
+      if (id !== RDP_ANLEITUNG.anker && id !== KI_CODEX.anker && !themen.some(function (eintrag) { return eintrag[1].anker === id; })) return;
       var ziel = document.getElementById(id);
       if (!ziel || !platz.contains(ziel)) return;
       var schalter = ziel.querySelector('.thema-auf');
