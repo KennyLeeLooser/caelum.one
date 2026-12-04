@@ -1510,5 +1510,21 @@
   "NC": "NC",
   "ltchiptool": "ltchiptool",
   "CH340C": "CH340C",
-  "usbipd": "usbipd"
+  "usbipd": "usbipd",
+  "So startest du die Zentrale": "ハブの起動方法",
+  "Board einstecken und unter Windows an Linux reichen:": "ボードを接続し、Windows から Linux に渡します:",
+  "Linux-Desktop öffnen – KasmVNC im Browser:": "Linux デスクトップを開く – ブラウザで KasmVNC:",
+  "Zentrale starten – ein Befehl, drei Wege:": "ハブを起動 – 1 つのコマンド、3 つの方法:",
+  "Für Sichern und Flashen: Download-Modus.": "バックアップと書き込みには: ダウンロードモード。",
+  "PROG halten, RST tippen, PROG los": "PROG を押したまま RST を押し、PROG を離す",
+  "Wo du tippst": "入力する場所",
+  "Befehl": "コマンド",
+  "Wo das Fenster erscheint": "ウィンドウが表示される場所",
+  "Windows (CMD oder PowerShell)": "Windows（CMD または PowerShell）",
+  "Terminal im Linux-Desktop": "Linux デスクトップのターミナル",
+  "Browser unter Windows": "Windows のブラウザ",
+  "im Linux-Desktop (KasmVNC)": "Linux デスクトップ内（KasmVNC）",
+  "im Linux-Desktop": "Linux デスクトップ内",
+  "direkt in Windows": "Windows に直接",
+  "Läuft die Zentrale schon, öffnet der Befehl nur ein neues Fenster. Nach einem USB-Unterbruch das Board neu an Linux reichen.": "ハブが既に動いている場合、コマンドは新しいウィンドウを開くだけです。USB が切れたら、ボードをもう一度 Linux に渡してください。"
 }

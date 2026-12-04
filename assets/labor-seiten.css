@@ -180,6 +180,15 @@ a.kachel:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 .flash-wege { margin: 0; padding-left: 1.2em; }
 .flash-wege li { margin: 4px 0; }
 .flash-wege a { color: var(--sky); }
+.flash-start { margin-top: 18px; }
+.flash-start h4 { margin: 0 0 8px; }
+.flash-start ol { margin: 0 0 12px; padding-left: 1.3em; }
+.flash-start li { margin: 5px 0; }
+.flash-start li span { font-weight: 600; }
+.flash-start code { font-family: ui-monospace, Consolas, monospace; color: var(--sky); overflow-wrap: anywhere; }
+.flash-wege-tafel { width: 100%; border-collapse: collapse; font-size: .92em; }
+.flash-wege-tafel th, .flash-wege-tafel td { text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,.12); vertical-align: top; }
+.flash-wege-tafel th { font-weight: 600; opacity: .8; }
 @media (prefers-reduced-motion: reduce) { .flash-fluss.an, .flash-finger circle, .flash-punkt { animation: none; } .flash-balken i { animation: none; width: 100%; } }
 .flash-svg .pin.steuer circle:not(.loch) { fill: #f0a030; }
 .flash-svg .pin.frei circle:not(.loch) { fill: #555; }

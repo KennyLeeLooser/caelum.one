@@ -1510,5 +1510,21 @@
   "NC": "NC",
   "ltchiptool": "ltchiptool",
   "CH340C": "CH340C",
-  "usbipd": "usbipd"
+  "usbipd": "usbipd",
+  "So startest du die Zentrale": "Как запустить центр",
+  "Board einstecken und unter Windows an Linux reichen:": "Подключите плату и передайте её в Linux из Windows:",
+  "Linux-Desktop öffnen – KasmVNC im Browser:": "Откройте рабочий стол Linux – KasmVNC в браузере:",
+  "Zentrale starten – ein Befehl, drei Wege:": "Запустите центр – одна команда, три способа:",
+  "Für Sichern und Flashen: Download-Modus.": "Для резервной копии и прошивки: режим загрузки.",
+  "PROG halten, RST tippen, PROG los": "держите PROG, нажмите RST, отпустите PROG",
+  "Wo du tippst": "Где вводить",
+  "Befehl": "Команда",
+  "Wo das Fenster erscheint": "Где появится окно",
+  "Windows (CMD oder PowerShell)": "Windows (CMD или PowerShell)",
+  "Terminal im Linux-Desktop": "Терминал на рабочем столе Linux",
+  "Browser unter Windows": "Браузер в Windows",
+  "im Linux-Desktop (KasmVNC)": "на рабочем столе Linux (KasmVNC)",
+  "im Linux-Desktop": "на рабочем столе Linux",
+  "direkt in Windows": "прямо в Windows",
+  "Läuft die Zentrale schon, öffnet der Befehl nur ein neues Fenster. Nach einem USB-Unterbruch das Board neu an Linux reichen.": "Если центр уже запущен, команда только открывает новое окно. После обрыва USB снова передайте плату в Linux."
 }

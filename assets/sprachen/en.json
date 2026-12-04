@@ -1511,5 +1511,21 @@
   "NC": "NC",
   "ltchiptool": "ltchiptool",
   "CH340C": "CH340C",
-  "usbipd": "usbipd"
+  "usbipd": "usbipd",
+  "So startest du die Zentrale": "How to start the hub",
+  "Board einstecken und unter Windows an Linux reichen:": "Plug in the board and pass it to Linux under Windows:",
+  "Linux-Desktop öffnen – KasmVNC im Browser:": "Open the Linux desktop – KasmVNC in the browser:",
+  "Zentrale starten – ein Befehl, drei Wege:": "Start the hub – one command, three ways:",
+  "Für Sichern und Flashen: Download-Modus.": "For backup and flashing: download mode.",
+  "PROG halten, RST tippen, PROG los": "hold PROG, tap RST, release PROG",
+  "Wo du tippst": "Where you type",
+  "Befehl": "Command",
+  "Wo das Fenster erscheint": "Where the window appears",
+  "Windows (CMD oder PowerShell)": "Windows (CMD or PowerShell)",
+  "Terminal im Linux-Desktop": "Terminal in the Linux desktop",
+  "Browser unter Windows": "Browser on Windows",
+  "im Linux-Desktop (KasmVNC)": "in the Linux desktop (KasmVNC)",
+  "im Linux-Desktop": "in the Linux desktop",
+  "direkt in Windows": "directly in Windows",
+  "Läuft die Zentrale schon, öffnet der Befehl nur ein neues Fenster. Nach einem USB-Unterbruch das Board neu an Linux reichen.": "If the hub is already running, the command only opens a new window. After a USB interruption, pass the board to Linux again."
 }

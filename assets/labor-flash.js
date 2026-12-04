@@ -164,6 +164,33 @@
       var li = el('li'), a = el('a', null, w[0]); a.href = w[1]; li.appendChild(a); ul.appendChild(li);
     });
     live.appendChild(ul);
+
+    // Starten (Wunsch Kenny 04.12.2026: „genau diese Infos unter Mikrocomputer“) – ein Befehl, drei Wege
+    var st = el('div', 'flash-start');
+    st.appendChild(el('h4', null, 'So startest du die Zentrale'));
+    var ol = el('ol');
+    [['Board einstecken und unter Windows an Linux reichen:', 'board-an-wsl.ps1'],
+     ['Linux-Desktop öffnen – KasmVNC im Browser:', 'http://127.0.0.1:8445'],
+     ['Zentrale starten – ein Befehl, drei Wege:', null],
+     ['Für Sichern und Flashen: Download-Modus.', null]].forEach(function (z) {
+      var li = el('li', null, z[0] + ' ');
+      if (z[1]) { var c = el('code', null, z[1]); c.setAttribute('translate', 'no'); li.appendChild(c); }
+      ol.appendChild(li);
+    });
+    ol.lastChild.appendChild(el('span', null, 'PROG halten, RST tippen, PROG los'));
+    st.appendChild(ol);
+    var tab = el('table', 'flash-wege-tafel'), kopf = el('tr');
+    ['Wo du tippst', 'Befehl', 'Wo das Fenster erscheint'].forEach(function (t) { kopf.appendChild(el('th', null, t)); });
+    tab.appendChild(kopf);
+    [['Windows (CMD oder PowerShell)', 'wsl caelumflash', 'im Linux-Desktop (KasmVNC)'],
+     ['Terminal im Linux-Desktop', 'caelumflash', 'im Linux-Desktop'],
+     ['Browser unter Windows', 'http://127.0.0.1:8735', 'direkt in Windows']].forEach(function (r) {
+      var tr = el('tr'), b = el('td'), c = el('code', null, r[1]); c.setAttribute('translate', 'no'); b.appendChild(c);
+      tr.appendChild(el('td', null, r[0])); tr.appendChild(b); tr.appendChild(el('td', null, r[2])); tab.appendChild(tr);
+    });
+    st.appendChild(tab);
+    st.appendChild(el('p', 'flash-hinweis', 'Läuft die Zentrale schon, öffnet der Befehl nur ein neues Fenster. Nach einem USB-Unterbruch das Board neu an Linux reichen.'));
+    live.appendChild(st);
     live.appendChild(el('p', 'flash-hinweis', 'Läuft die Live-Zentrale nicht, bleibt das Fenster leer. Ohne Board zeigt Theorie, was passieren würde.'));
     platz.appendChild(live);
 

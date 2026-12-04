@@ -1509,5 +1509,21 @@
   "NC": "NC",
   "ltchiptool": "ltchiptool",
   "CH340C": "CH340C",
-  "usbipd": "usbipd"
+  "usbipd": "usbipd",
+  "So startest du die Zentrale": "Como iniciar a central",
+  "Board einstecken und unter Windows an Linux reichen:": "Liga a placa e passa-a ao Linux no Windows:",
+  "Linux-Desktop öffnen – KasmVNC im Browser:": "Abre o ambiente de trabalho Linux – KasmVNC no navegador:",
+  "Zentrale starten – ein Befehl, drei Wege:": "Inicia a central – um comando, três caminhos:",
+  "Für Sichern und Flashen: Download-Modus.": "Para cópia de segurança e flash: modo de download.",
+  "PROG halten, RST tippen, PROG los": "mantém PROG, toca em RST, solta PROG",
+  "Wo du tippst": "Onde escreves",
+  "Befehl": "Comando",
+  "Wo das Fenster erscheint": "Onde a janela aparece",
+  "Windows (CMD oder PowerShell)": "Windows (CMD ou PowerShell)",
+  "Terminal im Linux-Desktop": "Terminal no ambiente de trabalho Linux",
+  "Browser unter Windows": "Navegador no Windows",
+  "im Linux-Desktop (KasmVNC)": "no ambiente de trabalho Linux (KasmVNC)",
+  "im Linux-Desktop": "no ambiente de trabalho Linux",
+  "direkt in Windows": "diretamente no Windows",
+  "Läuft die Zentrale schon, öffnet der Befehl nur ein neues Fenster. Nach einem USB-Unterbruch das Board neu an Linux reichen.": "Se a central já estiver a correr, o comando só abre uma nova janela. Após uma interrupção USB, passa novamente a placa ao Linux."
 }

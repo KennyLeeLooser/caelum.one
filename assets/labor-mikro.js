@@ -146,7 +146,7 @@ async function layout(panel) {
   panel.replaceChildren(layers, select, svg, status, legende, files);
 }
 async function model(panel) {
-  const url = asset + 'bw15-kit.glb';
+  const url = asset + 'bw15-kit.glb?v=2'; // v2: RST/PROG wie am Board (Claude 04.12.2026)
   const dl = downloaded(url, 'BW15-Kit (GLB)');
   dl.download = 'bw15-kit.glb';
   panel.append(dl);

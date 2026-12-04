@@ -1510,5 +1510,21 @@
   "NC": "NC",
   "ltchiptool": "ltchiptool",
   "CH340C": "CH340C",
-  "usbipd": "usbipd"
+  "usbipd": "usbipd",
+  "So startest du die Zentrale": "如何启动中心",
+  "Board einstecken und unter Windows an Linux reichen:": "插入开发板，并在 Windows 下将其交给 Linux：",
+  "Linux-Desktop öffnen – KasmVNC im Browser:": "打开 Linux 桌面 – 浏览器中的 KasmVNC：",
+  "Zentrale starten – ein Befehl, drei Wege:": "启动中心 – 一条命令，三种方式：",
+  "Für Sichern und Flashen: Download-Modus.": "备份和烧录需要：下载模式。",
+  "PROG halten, RST tippen, PROG los": "按住 PROG，按一下 RST，松开 PROG",
+  "Wo du tippst": "在哪里输入",
+  "Befehl": "命令",
+  "Wo das Fenster erscheint": "窗口出现在哪里",
+  "Windows (CMD oder PowerShell)": "Windows（CMD 或 PowerShell）",
+  "Terminal im Linux-Desktop": "Linux 桌面中的终端",
+  "Browser unter Windows": "Windows 中的浏览器",
+  "im Linux-Desktop (KasmVNC)": "在 Linux 桌面中（KasmVNC）",
+  "im Linux-Desktop": "在 Linux 桌面中",
+  "direkt in Windows": "直接在 Windows 中",
+  "Läuft die Zentrale schon, öffnet der Befehl nur ein neues Fenster. Nach einem USB-Unterbruch das Board neu an Linux reichen.": "如果中心已在运行，命令只会打开一个新窗口。USB 中断后，请重新将开发板交给 Linux。"
 }
