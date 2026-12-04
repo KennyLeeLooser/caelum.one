@@ -1643,5 +1643,11 @@
   "Nach oben": "上へ",
   "Nach unten": "下へ",
   "Spielbild 256 × 224 Pixel, 16 Farben": "ゲーム画面 256 × 224 ピクセル、16色",
-  "Im Browser ansehen": "ブラウザーで見る"
+  "Im Browser ansehen": "ブラウザーで見る",
+  "Messen statt raten": "推測せずに測る",
+  "Lighthouse prüft jede Seite auf Handy und Desktop in vier Bereichen: Leistung, Barrierefreiheit, gute Praxis und Auffindbarkeit (SEO), je bis 100 Punkte. Im Labor messen wir auf dem Handy 91–100 und auf dem Desktop viermal 100. Wir halten das ohne Tracker, fremde Schriften oder schwere Bibliotheken, und jede Änderung wird vor dem Hochladen nachgemessen.": "Lighthouse はスマートフォンとデスクトップで各ページを四つの観点から調べます：パフォーマンス、アクセシビリティ、ベストプラクティス、見つけやすさ（SEO）で、それぞれ最大 100 点です。ラボのページはスマートフォンで 91〜100 点、デスクトップでは四つとも 100 点です。トラッカーや外部フォント、重いライブラリを使わずにこの水準を保ち、変更は公開前に必ず測り直します。",
+  "Handy und Desktop": "スマホとデスクトップ",
+  "Vor jedem Hochladen": "公開の前に毎回",
+  "Lighthouse": "Lighthouse",
+  "Zum Labor": "ラボへ"
 }

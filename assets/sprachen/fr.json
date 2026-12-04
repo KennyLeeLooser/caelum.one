@@ -1642,5 +1642,11 @@
   "Nach oben": "Vers le haut",
   "Nach unten": "Vers le bas",
   "Spielbild 256 × 224 Pixel, 16 Farben": "Image du jeu 256 × 224 pixels, 16 couleurs",
-  "Im Browser ansehen": "Voir dans le navigateur"
+  "Im Browser ansehen": "Voir dans le navigateur",
+  "Messen statt raten": "Mesurer plutôt que deviner",
+  "Lighthouse prüft jede Seite auf Handy und Desktop in vier Bereichen: Leistung, Barrierefreiheit, gute Praxis und Auffindbarkeit (SEO), je bis 100 Punkte. Im Labor messen wir auf dem Handy 91–100 und auf dem Desktop viermal 100. Wir halten das ohne Tracker, fremde Schriften oder schwere Bibliotheken, und jede Änderung wird vor dem Hochladen nachgemessen.": "Lighthouse contrôle chaque page sur mobile et sur ordinateur dans quatre domaines : performance, accessibilité, bonnes pratiques et visibilité (SEO), chacun jusqu’à 100 points. Dans le labo, nous obtenons 91–100 sur mobile et quatre fois 100 sur ordinateur. Nous le maintenons sans traceurs, sans polices externes ni bibliothèques lourdes, et chaque modification est remesurée avant la mise en ligne.",
+  "Handy und Desktop": "Mobile et ordinateur",
+  "Vor jedem Hochladen": "Avant chaque mise en ligne",
+  "Lighthouse": "Lighthouse",
+  "Zum Labor": "Vers le labo"
 }

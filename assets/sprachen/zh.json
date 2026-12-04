@@ -1643,5 +1643,11 @@
   "Nach oben": "向上",
   "Nach unten": "向下",
   "Spielbild 256 × 224 Pixel, 16 Farben": "游戏画面 256 × 224 像素，16 种颜色",
-  "Im Browser ansehen": "在浏览器中查看"
+  "Im Browser ansehen": "在浏览器中查看",
+  "Messen statt raten": "测量，而不是猜测",
+  "Lighthouse prüft jede Seite auf Handy und Desktop in vier Bereichen: Leistung, Barrierefreiheit, gute Praxis und Auffindbarkeit (SEO), je bis 100 Punkte. Im Labor messen wir auf dem Handy 91–100 und auf dem Desktop viermal 100. Wir halten das ohne Tracker, fremde Schriften oder schwere Bibliotheken, und jede Änderung wird vor dem Hochladen nachgemessen.": "Lighthouse 在手机和桌面上从四个方面检查每个页面：性能、无障碍、最佳实践和可发现性（SEO），每项最高 100 分。在实验室页面上，我们在手机上得到 91–100 分，在桌面上四项都是 100 分。我们不用跟踪器、外部字体或笨重的库来保持这一水平，每次修改上线前都会重新测量。",
+  "Handy und Desktop": "手机和桌面",
+  "Vor jedem Hochladen": "每次上线前",
+  "Lighthouse": "Lighthouse",
+  "Zum Labor": "前往实验室"
 }

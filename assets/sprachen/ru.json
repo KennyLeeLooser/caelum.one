@@ -1643,5 +1643,11 @@
   "Nach oben": "Вверх",
   "Nach unten": "Вниз",
   "Spielbild 256 × 224 Pixel, 16 Farben": "Игровое изображение 256 × 224 пикселя, 16 цветов",
-  "Im Browser ansehen": "Смотреть в браузере"
+  "Im Browser ansehen": "Смотреть в браузере",
+  "Messen statt raten": "Измерять, а не гадать",
+  "Lighthouse prüft jede Seite auf Handy und Desktop in vier Bereichen: Leistung, Barrierefreiheit, gute Praxis und Auffindbarkeit (SEO), je bis 100 Punkte. Im Labor messen wir auf dem Handy 91–100 und auf dem Desktop viermal 100. Wir halten das ohne Tracker, fremde Schriften oder schwere Bibliotheken, und jede Änderung wird vor dem Hochladen nachgemessen.": "Lighthouse проверяет каждую страницу на телефоне и на компьютере в четырёх областях: производительность, доступность, лучшие практики и находимость (SEO), каждая до 100 баллов. В лаборатории мы получаем 91–100 на телефоне и четыре раза по 100 на компьютере. Мы держим этот уровень без трекеров, сторонних шрифтов и тяжёлых библиотек, а каждое изменение перед публикацией измеряется заново.",
+  "Handy und Desktop": "Телефон и компьютер",
+  "Vor jedem Hochladen": "Перед каждой публикацией",
+  "Lighthouse": "Lighthouse",
+  "Zum Labor": "В лабораторию"
 }
