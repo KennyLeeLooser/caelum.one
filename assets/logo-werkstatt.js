@@ -510,4 +510,9 @@
     var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); los(); } }, { threshold: 0.6 });
     io.observe(s);
   })();
+
+  // Sprungmarke /#werkstatt (Partner-Karte „Werkstatt öffnen“) öffnet die Werkstatt direkt – R1 Linkprüfer 04.12.2026
+  function perAdresse() { if (location.hash === '#werkstatt') auf('bauteile'); }
+  window.addEventListener('hashchange', perAdresse);
+  perAdresse();
 })();
