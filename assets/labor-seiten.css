@@ -177,6 +177,13 @@ a.kachel:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 .flash-live-teil > p { color: var(--text-soft); }
 .flash-live-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0; }
 .flash-live-zeile code { font-family: ui-monospace, Consolas, monospace; color: var(--sky); }
+/* Stufe A „Mein Board jetzt“ (Claude, 04.12.2026) */
+.flash-mein { margin: 4px 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.flash-mein-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.flash-mein h4 { margin: 0; }
+.flash-mein > .flash-hinweis { margin: 6px 0 0; }
+.flash-mein .flash-stand { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-top: 10px; }
+.flash-mein .flash-kachel b { overflow-wrap: anywhere; }
 .flash-wege { margin: 0; padding-left: 1.2em; }
 .flash-wege li { margin: 4px 0; }
 .flash-wege a { color: var(--sky); }

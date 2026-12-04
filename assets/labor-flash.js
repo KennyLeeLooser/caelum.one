@@ -5,8 +5,10 @@
 //
 // Theorie: Die Leiterplatte spielt die Szenen A1–A6 aus CaelumFlash (MIKROCONTROLLER-MASTER.md) ab – Strom, Neustart,
 // Download-Modus, Flashen, Läuft – mit Protokoll daneben. Das ist eine Animation, nicht der echte Zustand.
-// Live: Echte Werte zeigt nur die Live-Zentrale von CaelumFlash auf dem eigenen PC (127.0.0.1:8735, Link). Die Seite selbst
-// liest nichts vom PC – die CSP bleibt unverändert (Stufe A „direkt verbinden, nur lesen“ wäre ein eigener Schritt).
+// Live: Echte Werte zeigt die Live-Zentrale von CaelumFlash auf dem eigenen PC (127.0.0.1:8735, Link).
+// Stufe A „Mit meinem Board verbinden“ (Kenny 04.12.2026 „ja genau“, Freigabe „alles freigeben“): Läuft die Zentrale, liest diese
+// Seite ihren Zustand mit – nur GET /status und /ereignisse (CSP connect-src http://127.0.0.1:8735, CORS in bw15_live.py nur für
+// caelum.one). Nichts verlässt den PC, Aktionen (Sichern, Flashen, xrdp) gibt es nur in der Zentrale selbst.
 // Boards kommen aus denselben Karten wie die Kacheln (window.CaelumBereich, Feld „board“) – ein neues Board = eine Karte.
 (function () {
   'use strict';
@@ -152,11 +154,73 @@
 
     // ---- Live ----
     var live = el('div', 'flash-live-teil'); live.setAttribute('role', 'tabpanel'); live.setAttribute('aria-labelledby', rL.id); live.hidden = true;
-    live.appendChild(el('p', null, 'Die Live-Zentrale läuft im Linux am eigenen PC und hält die Verbindung zum Board: Zustand, Meldungen, Sichern und Flashen. Diese Seite liest davon nichts mit – sie öffnet nur das Fenster.'));
+    live.appendChild(el('p', null, 'Die Live-Zentrale läuft im Linux am eigenen PC und hält die Verbindung zum Board: Zustand, Meldungen, Sichern und Flashen. Läuft sie, zeigt diese Seite ihren Zustand hier mit – nur lesen, nichts verlässt deinen PC.'));
     var lz = el('div', 'flash-live-zeile');
     var la = el('a', 'btn', 'Live-Zentrale öffnen'); la.href = LIVE_URL; la.target = '_blank'; la.rel = 'noopener';
     var lc = el('code', null, '127.0.0.1:8735'); lc.setAttribute('translate', 'no');
     lz.appendChild(la); lz.appendChild(lc); live.appendChild(lz);
+
+    // Stufe A: „Mein Board jetzt“ – Zustand aus der Zentrale, nur lesen
+    var mein = el('div', 'flash-mein'); mein.setAttribute('aria-live', 'polite');
+    var meinKopf = el('div', 'flash-mein-kopf');
+    meinKopf.appendChild(el('h4', null, 'Mein Board jetzt'));
+    var meinNeu = el('button', 'btn', 'Mit meinem Board verbinden'); meinNeu.type = 'button';
+    meinKopf.appendChild(meinNeu); mein.appendChild(meinKopf);
+    var meinText = el('p', 'flash-hinweis', 'Erst nach deinem Klick fragt diese Seite die Zentrale auf deinem PC ab – der Browser kann dazu um Erlaubnis bitten.');
+    var meinStand = el('div', 'flash-stand'); meinStand.hidden = true;
+    var mk = {};
+    [['zustand', 'Zustand'], ['port', 'Port'], ['firmware', 'Firmware'], ['backup', 'Backup']].forEach(function (p) {
+      var k = el('div', 'flash-kachel'); k.appendChild(el('small', null, p[1]));
+      mk[p[0]] = el('b', null, '–'); k.appendChild(mk[p[0]]); meinStand.appendChild(k);
+    });
+    mk.port.setAttribute('translate', 'no'); mk.firmware.setAttribute('translate', 'no');   // Meldungen des Dienstes bleiben wie sie sind
+    mein.appendChild(meinText); mein.appendChild(meinStand); live.appendChild(mein);
+    var ZNAMEN = {}, ZKLASSE = { laeuft: 'z-an', neustart: 'z-wartet', download: 'z-wartet', fehler: 'z-aus' };
+    [['laeuft', 'Läuft'], ['neustart', 'Startet neu'], ['download', 'Download-Modus'], ['fehler', 'Fehler']].forEach(function (z) { ZNAMEN[z[0]] = z[1]; });
+    var meinDaten = null, quelle = null;
+    function meinZeigen() {
+      var L = meinDaten.live || {}, fw = L.firmware || {};
+      meinStand.hidden = false; meinNeu.hidden = true;
+      meinText.textContent = meinDaten.aktion ? 'Die Zentrale arbeitet gerade (Sichern oder Flashen).' : 'Verbunden mit der Zentrale auf diesem PC · nur lesen';
+      mk.zustand.textContent = meinDaten.ohne_port ? 'Ohne Board' : (ZNAMEN[L.zustand] || 'Wartet auf das Board');
+      mk.zustand.className = ZKLASSE[L.zustand] || '';
+      mk.port.textContent = L.port_status || '–';
+      mk.firmware.textContent = fw.at ? 'AT ' + fw.at : (fw.sdk ? 'SDK ' + fw.sdk : '–');
+      mk.backup.textContent = meinDaten.backup_ok ? 'Geprüft' : 'Noch keins';
+    }
+    function meinWeg() {
+      meinStopp(); meinStand.hidden = true; meinNeu.hidden = false; meinNeu.textContent = 'Erneut verbinden';
+      meinText.textContent = 'Zentrale nicht erreichbar. Starte sie wie unten beschrieben – dann erscheint hier der echte Zustand.';
+    }
+    function meinStopp() { if (quelle) { quelle.close(); quelle = null; } }
+    function meinSuchen() {
+      if (quelle) return;
+      meinText.textContent = 'Zentrale wird gesucht …';
+      var ab = window.AbortController ? new AbortController() : null, frist = setTimeout(function () { if (ab) ab.abort(); }, 2500);
+      fetch(LIVE_URL + 'status', { cache: 'no-store', signal: ab ? ab.signal : undefined })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (s) {
+          clearTimeout(frist); meinDaten = s; meinZeigen(); merkVerbinden(true);
+          if (!window.EventSource || live.hidden) return;
+          quelle = new EventSource(LIVE_URL + 'ereignisse');
+          quelle.onmessage = function (m) {
+            var e; try { e = JSON.parse(m.data); } catch (x) { return; }
+            if (e.art === 'live') meinDaten.live = e.live;
+            else if (e.art === 'aktion' && e.name !== 'xrdp') {
+              if (e.phase === 'start') meinDaten.aktion = e.name;
+              if (e.phase === 'ende') { meinDaten.aktion = null; if (e.status) meinDaten = e.status; }
+            } else return;
+            meinZeigen();
+          };
+          quelle.onerror = meinWeg;
+        })
+        .catch(function () { clearTimeout(frist); meinWeg(); });
+    }
+    // Erst auf Klick verbinden: sonst fragt jeder Besucher 127.0.0.1 an (Konsolenfehler ohne Zentrale, Rückfrage „lokales Netz“).
+    // Nach einer gelungenen Verbindung merkt sich der Browser das und verbindet beim nächsten Öffnen von selbst.
+    function merkVerbinden(an) { try { if (an) localStorage.setItem('caelum-flash-verbinden', '1'); return localStorage.getItem('caelum-flash-verbinden') === '1'; } catch (x) { return false; } }
+    meinNeu.addEventListener('click', meinSuchen);
+    live.appendChild(el('p', 'flash-hinweis', 'Linux-Desktop per Knopf: In der Live-Zentrale öffnet „Linux-Desktop öffnen (xrdp)“ den Remotedesktop. Name und Passwort tippst du dort selbst.'));
     var ul = el('ul', 'flash-wege');
     [['Board an Linux reichen (usbipd)', '/labor/linux/#wsl-desktop-anleitung'],
      ['Adressen und Ports – so bei uns', '/labor/linux/#kasmvnc-browser'],
@@ -198,7 +262,7 @@
       rT.setAttribute('aria-selected', t ? 'true' : 'false'); rL.setAttribute('aria-selected', t ? 'false' : 'true');
       rT.tabIndex = t ? 0 : -1; rL.tabIndex = t ? -1 : 0;
       theorie.hidden = !t; live.hidden = t;
-      if (!t) auto(false);
+      if (!t) { auto(false); if (merkVerbinden(false)) meinSuchen(); } else meinStopp();
     }
     rT.addEventListener('click', function () { ansicht(true); });
     rL.addEventListener('click', function () { ansicht(false); });

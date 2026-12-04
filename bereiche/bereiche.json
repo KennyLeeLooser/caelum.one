@@ -199,12 +199,12 @@
         { "pikto": "chip", "board": "esp32", "titel": "ESP32 und ESP8266", "status": "Folgt bald", "tags": ["ESP32"], "knopf": "Folgt bald" },
         { "zwischen": "Projekte", "segment": true, "breit": true, "id": "projekte-segment", "modul": "pixelfenster" },
         { "pikto": "pixel", "titel": "Pixel-Fenster", "untertitel": "Bild vom Board am PC", "text": "Das Board rechnet ein kleines Kachel-Spiel und schickt das Bild in ein Fenster unter Linux.", "status": "Vorschau", "tags": ["BW15", "Grafik"], "link": "#pixelfenster", "knopf": "Im Browser ansehen" },
-        { "pikto": "licht", "titel": "Statuslicht", "untertitel": "RGB-LED als Anzeige", "text": "Ein eigenes Programm färbt die LED des Boards nach dem Zustand am PC.", "status": "Folgt bald", "tags": ["BW15", "LED"], "knopf": "Folgt bald" },
+        { "pikto": "licht", "titel": "Statuslicht", "untertitel": "RGB-LED als Anzeige", "text": "Ein eigenes Programm färbt die LED des Boards nach dem Zustand am PC.", "status": "Vorschau", "tags": ["BW15", "LED"], "link": "#statuslicht", "knopf": "Farben ansehen" },
         { "pikto": "anzeige", "titel": "Tafel mit Display", "untertitel": "ST7789 am SPI-Bus", "text": "Ein kleines Farbdisplay direkt am Board zeigt Werte und Bilder.", "status": "Folgt bald", "tags": ["BW15", "SPI"], "knopf": "Folgt bald" },
         { "pikto": "messen", "titel": "Grenzen des Boards", "untertitel": "Wie viel Spiel passt hinein?", "text": "Wir messen Rechenzeit, Speicher und Bildrate, um zu sehen, wie gross ein Spiel auf dem Board sein darf.", "status": "Folgt bald", "tags": ["Messung"], "knopf": "Folgt bald" },
         { "pikto": "netz", "titel": "Flashen übers Netz", "status": "Folgt bald", "tags": ["Linux"], "knopf": "Folgt bald" }
       ],
-      "module": ["flash", "mikro", "pixelfenster"], "stile": ["/assets/labor-seiten.css?v=3", "/assets/pixelfenster-web.css?v=1"], "skripte": ["/assets/labor-flash.js?v=2", "/assets/labor-mikro.js?v=3", "/assets/pixelfenster-web.js?v=1"],
+      "module": ["flash", "mikro", "statuslicht", "pixelfenster"], "stile": ["/assets/labor-seiten.css?v=5", "/assets/labor-statuslicht.css?v=1", "/assets/pixelfenster-web.css?v=1"], "skripte": ["/assets/labor-flash.js?v=4", "/assets/labor-mikro.js?v=3", "/assets/labor-statuslicht.js?v=1", "/assets/pixelfenster-web.js?v=1"],
       "wieTitel": "Jedes Board als Fallstudie",
       "wie": [
         ["Verstehen", "Chip, Pins und Unterschiede zum letzten Board."],
