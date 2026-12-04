@@ -892,6 +892,38 @@
 
     anleitung(platz, RDP_ANLEITUNG);
 
+    // Kenny 04.12.: Klick auf eine Kachel zeigt das Fenster gleich darunter (kein langer Sprung nach unten).
+    // Das Thema wandert in ein Fenster unter der Kachel; ein Platzhalter merkt sich den alten Ort.
+    var offen = null;   // { link, fenster, ziel, platzhalter }
+    var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function zuklappen() {
+      if (!offen) return;
+      offen.platzhalter.parentNode.replaceChild(offen.ziel, offen.platzhalter);
+      offen.fenster.remove(); offen.link.setAttribute('aria-expanded', 'false'); offen.link.classList.remove('offen');
+      offen = null;
+    }
+    index.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a');
+      if (!link || !index.contains(link) || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var id = link.getAttribute('href').slice(1), ziel = document.getElementById(id);
+      if (!ziel) return;
+      e.preventDefault();
+      var war = offen && offen.link === link;
+      zuklappen();
+      if (war) return;
+      var platzhalter = document.createComment('thema ' + id), fenster = el('li', 'sprung-fenster');
+      ziel.parentNode.replaceChild(platzhalter, ziel);
+      fenster.appendChild(ziel);
+      link.parentNode.after(fenster);
+      var schalter = ziel.querySelector('.thema-auf');
+      if (schalter && schalter.getAttribute('aria-expanded') === 'false') schalter.click();
+      link.setAttribute('aria-expanded', 'true'); link.classList.add('offen');
+      offen = { link: link, fenster: fenster, ziel: ziel, platzhalter: platzhalter };
+      if (history.replaceState) history.replaceState(null, '', '#' + id);
+      var oben = link.getBoundingClientRect().top;
+      if (oben < 70 || oben > innerHeight * 0.5) link.scrollIntoView({ block: 'start', behavior: ruhig ? 'auto' : 'smooth' });
+    });
+
     // Erstaufbau öffnet die Treffer schon in den drei Bausteinen.
     // Spätere Sprünge müssen ein bereits gebautes Thema ebenfalls öffnen.
     window.addEventListener('hashchange', function () {

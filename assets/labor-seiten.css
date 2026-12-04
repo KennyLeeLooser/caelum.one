@@ -34,6 +34,13 @@
 .labor-seite .linux-sprungliste .pikto { color: var(--sky); }
 .labor-seite .linux-sprungliste a:hover, .labor-seite .linux-sprungliste a:focus-visible {
   border-color: color-mix(in srgb, var(--sky) 60%, var(--line)); background: color-mix(in srgb, var(--sky) 8%, var(--surface)); }
+/* Fenster direkt unter der angeklickten Kachel (Kenny 04.12.) */
+.labor-seite .linux-sprungliste a { scroll-margin-top: 80px; }
+.labor-seite .linux-sprungliste a.offen { border-color: var(--sky); background: color-mix(in srgb, var(--sky) 12%, var(--surface)); }
+.labor-seite .sprung-fenster { grid-column: 1 / -1; animation: sprung-ein .28s ease; }
+.labor-seite .sprung-fenster > .thema { margin: 2px 0 6px; }
+@keyframes sprung-ein { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .labor-seite .sprung-fenster { animation: none; } }
 .labor-seite .thema { border-radius: 14px; padding: 12px 16px; margin-bottom: 10px; border-left: 3px solid color-mix(in srgb, var(--sky) 55%, var(--line)); }
 .labor-seite .thema.offen { border-left-color: var(--sky); }
 .labor-seite .thema-kopf h2, .labor-seite .thema-kopf h3 { font-size: 17px; }
