@@ -1,0 +1,60 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   KI-Beitrag (Claude, GB-7), 04.12.2026. Freigabe Kenny (GB-8) offen.
+   Caelum Pixel-Fenster · Web-Baustein. Alles unter .cpf, damit nichts in die Seite ausläuft.
+   Farben folgen den Variablen der Seite, wenn es sie gibt (--accent), sonst dem Design der Steuerzentrale. */
+.cpf {
+  --cpf-karte: rgba(20, 26, 36, .72); --cpf-karte2: #111722; --cpf-linie: rgba(140, 160, 190, .16); --cpf-linie2: rgba(140, 160, 190, .3);
+  --cpf-text: #e9edf3; --cpf-blass: #8c97a8; --cpf-an: #35d07f; --cpf-steuer: #ffad33;
+  --cpf-akzent: var(--accent, #7c9bff); --cpf-akzent2: #4be3c8;
+  display: block; color: var(--cpf-text); background: var(--cpf-karte); border: 1px solid var(--cpf-linie);
+  border-radius: 16px; padding: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); font-size: 14px; line-height: 1.5;
+}
+.cpf *, .cpf *::before, .cpf *::after { box-sizing: border-box; }
+.cpf-kopf { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.cpf-kopf > div { flex: 1; min-width: 0; }
+.cpf-titel { margin: 0; font-size: 16px; font-weight: 650; }
+.cpf-unter { margin: 2px 0 0; color: var(--cpf-blass); font-size: 13px; }
+.cpf-punkt { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: #5d6879; }
+.cpf-punkt.an { background: var(--cpf-an); color: #35d07f88; animation: cpf-atmen 2.4s infinite; }
+@keyframes cpf-atmen { 0% { box-shadow: 0 0 0 0 currentColor; } 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .cpf-punkt.an { animation: none; } }
+
+.cpf-rumpf { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(220px, 1fr); gap: 16px; }
+@media (max-width: 720px) { .cpf-rumpf { grid-template-columns: 1fr; } }
+
+.cpf-schirm { border-radius: 12px; padding: 10px; background: radial-gradient(400px 300px at 50% 30%, #1a2233, #0b0f16 70%); }
+.cpf-leinwand { display: block; width: 100%; height: auto; aspect-ratio: 256 / 224; image-rendering: pixelated; border-radius: 6px;
+  background: #000; box-shadow: 0 0 0 1px var(--cpf-linie2), 0 0 40px rgba(124, 155, 255, .13); outline: none; touch-action: none; cursor: pointer; }
+.cpf-leinwand:focus-visible, .cpf-leinwand:focus { box-shadow: 0 0 0 2px var(--cpf-akzent), 0 0 40px rgba(124, 155, 255, .2); }
+.cpf-marken { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; min-height: 24px; }
+.cpf-marken span { font-size: 12px; padding: 2px 9px; border-radius: 99px; background: rgba(7, 9, 13, .8); border: 1px solid var(--cpf-linie2); color: var(--cpf-blass); }
+.cpf-marken .cpf-auto { color: var(--cpf-steuer); border-color: rgba(255, 173, 51, .45); }
+.cpf-marken [hidden] { display: none; }
+
+.cpf-k { font: inherit; color: inherit; background: #192132; border: 1px solid var(--cpf-linie2); border-radius: 10px; padding: 7px 12px;
+  font-weight: 600; cursor: pointer; }
+.cpf-k:hover { border-color: var(--cpf-akzent); background: #1e2840; }
+.cpf-steuerung { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.cpf-wahl { display: flex; align-items: center; gap: 8px; color: var(--cpf-blass); font-size: 13px; }
+
+.cpf-werte { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.cpf-wert { background: var(--cpf-karte2); border: 1px solid var(--cpf-linie); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.cpf-wert b { display: block; font-size: 11px; color: var(--cpf-blass); text-transform: uppercase; letter-spacing: .6px; font-weight: 600; }
+.cpf-wert span { display: block; font-size: 17px; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cpf-balken { height: 8px; background: #05070b; border-radius: 99px; overflow: hidden; margin-top: 12px; }
+.cpf-balken div { height: 100%; width: 0; background: linear-gradient(90deg, var(--cpf-akzent), var(--cpf-akzent2)); transition: width .3s; }
+.cpf-hinweis { color: var(--cpf-blass); font-size: 13px; margin: 10px 0 0; }
+.cpf-sim { border-left: 3px solid var(--cpf-steuer); padding-left: 9px; }
+
+/* Tasten zum Tippen (Handy) */
+.cpf-pad { display: grid; grid-template-columns: repeat(3, 52px) 1fr 1fr; grid-template-rows: repeat(3, 44px); gap: 6px; margin-top: 12px;
+  user-select: none; -webkit-user-select: none; touch-action: none; }
+.cpf-taste { padding: 0; font-size: 16px; }
+.cpf-taste.gedrueckt { background: var(--cpf-akzent); color: #07090d; }
+.cpf-oben { grid-column: 2; grid-row: 1; }
+.cpf-links { grid-column: 1; grid-row: 2; }
+.cpf-rechts { grid-column: 3; grid-row: 2; }
+.cpf-unten { grid-column: 2; grid-row: 3; }
+.cpf-a { grid-column: 5; grid-row: 2; font-size: 13px; }
+.cpf-b { grid-column: 4; grid-row: 2; font-size: 13px; }
+@media (hover: hover) and (pointer: fine) and (min-width: 721px) { .cpf-pad { display: none; } }
