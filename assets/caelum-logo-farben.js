@@ -9,10 +9,14 @@
 // KI-Beitrag (Claude, GB-7), 19.11.2026 – Freigabe durch Kenny Looser ausstehend (GB-8).
 (function () {
   'use strict';
-  // Programmfarben wie farben.json / :root --c-* auf www.caelum.one
-  var PROGRAMME = { pandora: '#D97757', viewer: '#F2B05A', gravur: '#D7617D', goose: '#6BAF73', vision: '#B468BF',
-    cut: '#4DBF95', replay: '#7FA3D6', qr: '#A585D6', rorschach: '#6E79DD', analyse: '#A0C956' };
+  // programme:start – gerechnet aus Branding/farben.json von tools/logo-felder.mjs (nicht von Hand ändern)
+  var PROGRAMME = {
+    pandora: '#D97757', viewer: '#F2B05A', gravur: '#D7617D', goose: '#6BAF73', vision: '#B468BF',
+    cut: '#4DBF95', replay: '#7FA3D6', qr: '#A585D6', rorschach: '#6E79DD', analyse: '#A0C956',
+    schluessel: '#C9A227', webdesigner: '#4FB3C4', motion: '#BC5695', library: '#E6D8BC', shot: '#8DD471',
+    startup: '#A9B4C2', dlink: '#5290EA', creator: '#E8A33D' };
   var HIMMEL = '#A58BF5';
+  // programme:end
 
   function palette(el) {
     var wahl = (el.getAttribute('data-caelum-logo') || '').trim();
