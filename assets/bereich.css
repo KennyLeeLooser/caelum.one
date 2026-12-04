@@ -112,3 +112,4 @@ body.bereich main.wrap { max-width: 1040px; min-height: calc(100vh - 64px); }   
 #bw15-pandora input[type="file"] { font: inherit; color: inherit; max-width: 100%; }
 #bw15-pandora dt { font-weight: 650; }
 #bw15-pandora dd { margin: 0 0 .65rem; }
+#bw15-pandora li a, #bw15-pandora p a { text-decoration: underline; text-underline-offset: 3px; }   /* Links im Text nicht nur über Farbe (L5) */

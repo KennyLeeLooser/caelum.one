@@ -240,3 +240,14 @@ a.kachel:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 .bw15-ohne-kupfer .pin circle, .bw15-ohne-kupfer .pin rect { display: none; }
 @media (prefers-reduced-motion: reduce) { .flash-buehne.neu { animation: none; } }
 .modul-platz .flash-live { margin: 0; }
+
+/* Standard „Linux-Zugänge“ (linux-zugaenge.js) – KI-Beitrag Claude (GB-7), 04.12.2026 */
+.linux-zugaenge { margin: 16px 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.linux-zugaenge h4 { margin: 0 0 10px; font-size: 16px; }
+.linux-zugaenge-reihe { display: flex; flex-wrap: wrap; gap: 8px; }
+.linux-zugang { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px;
+  color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; background: color-mix(in srgb, var(--sky) 6%, transparent); }
+.linux-zugang:hover, .linux-zugang:focus-visible { border-color: var(--sky); color: var(--sky); }
+.linux-zugaenge-hinweis { margin: 10px 0 0; font-size: 13px; color: var(--text-soft); }
+.linux-zugaenge-hinweis a { color: var(--sky); }
+@media (max-width: 480px) { .linux-zugang { flex: 1 1 100%; } }

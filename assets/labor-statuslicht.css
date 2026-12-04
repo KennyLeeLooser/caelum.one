@@ -18,7 +18,8 @@
 .sl-station small { font-size: 12px; color: var(--text-soft); overflow-wrap: anywhere; }
 .sl-quellen { display: flex; flex-direction: column; gap: 6px; }
 .sl-ort { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-soft); }
-.sl-quellen .sl-station { opacity: .55; }
+.sl-quellen .sl-station { border-color: color-mix(in srgb, var(--line) 55%, transparent); }
+.sl-quellen .sl-station:not(.aktiv):not(.fehlt) b { color: var(--text-soft); }   /* abgeblendet ohne opacity: Text bleibt ≥ 4.5:1 (Lighthouse L5) */
 .sl-quellen .sl-station.aktiv { opacity: 1; border-color: var(--sl); box-shadow: 0 0 0 1px color-mix(in srgb, var(--sl) 40%, transparent); }
 .sl-quellen .sl-station.fehlt { opacity: 1; border-style: dashed; border-color: #ff2a1a; }
 .sl-s-bruecke, .sl-s-board { border-color: color-mix(in srgb, var(--sl) 45%, var(--line)); }

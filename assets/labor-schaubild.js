@@ -605,6 +605,7 @@
       tr0.appendChild(tdH); tb.appendChild(tr0);
     });
     tab.appendChild(tb); box.appendChild(tab); ort.appendChild(box);
+    if (window.CaelumZugaenge) ort.appendChild(window.CaelumZugaenge.leiste());   // Standard „Linux-Zugänge“ (linux-zugaenge.js, 04.12.2026)
   }
 
   var WSL_DESKTOP = {

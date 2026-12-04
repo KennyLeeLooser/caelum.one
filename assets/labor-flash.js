@@ -220,7 +220,7 @@
     // Nach einer gelungenen Verbindung merkt sich der Browser das und verbindet beim nächsten Öffnen von selbst.
     function merkVerbinden(an) { try { if (an) localStorage.setItem('caelum-flash-verbinden', '1'); return localStorage.getItem('caelum-flash-verbinden') === '1'; } catch (x) { return false; } }
     meinNeu.addEventListener('click', meinSuchen);
-    live.appendChild(el('p', 'flash-hinweis', 'Linux-Desktop per Knopf: In der Live-Zentrale öffnet „Linux-Desktop öffnen (xrdp)“ den Remotedesktop. Name und Passwort tippst du dort selbst.'));
+    if (window.CaelumZugaenge) live.appendChild(window.CaelumZugaenge.leiste());   // Standard „Linux-Zugänge“ (linux-zugaenge.js, 04.12.2026)
     var ul = el('ul', 'flash-wege');
     [['Board an Linux reichen (usbipd)', '/labor/linux/#wsl-desktop-anleitung'],
      ['Adressen und Ports – so bei uns', '/labor/linux/#kasmvnc-browser'],
