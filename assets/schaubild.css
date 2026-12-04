@@ -174,3 +174,18 @@
 .anleitung-bild { margin: 0 0 16px; }
 .anleitung-bild img { display: block; width: 100%; max-width: 760px; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 .anleitung-bild figcaption { margin-top: 6px; color: var(--text-soft); font-size: 14px; }
+/* Adressen und Ports „so bei uns“ (Claude 04.12.2026): Name = Link (KasmVNC im Tab, xrdp als .rdp-Datei) */
+.port-tafel { margin: 16px 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.port-tafel h4 { margin: 0 0 4px; font-size: 16px; }
+.port-tafel p { margin: 0 0 10px; color: var(--text-soft); font-size: 14px; }
+.port-tafel table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.port-tafel th { text-align: left; font-weight: 600; color: var(--text-soft); padding: 4px 10px 6px 0; border-bottom: 1px solid var(--line); }
+.port-tafel td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text-soft); }
+.port-tafel td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+.port-tafel a { color: var(--sky); }
+.port-tafel code { font: 13px/1.5 "Caelum Zeichen", ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--sky); white-space: nowrap; }
+@media (max-width: 560px) {
+  .port-tafel thead { display: none; }
+  .port-tafel tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .port-tafel td { display: block; padding: 1px 0; border: 0; }
+}

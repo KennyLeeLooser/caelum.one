@@ -75,7 +75,7 @@
         { "pikto": "terminal", "titel": "Linux", "untertitel": "Caelum auf Linux", "text": "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.", "status": "Vorschau", "tags": ["Linux"], "link": "/labor/linux/", "knopf": "Zur Linux-Seite" },
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["ESP32", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
       ],
-      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=10", "/assets/labor-seiten.css?v=1"], "skripte": ["/assets/labor-schaubild.js?v=14"],
+      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=1"], "skripte": ["/assets/labor-schaubild.js?v=15"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
       "wie": [
         ["Ausprobieren", "Ein kleiner Versuch im Browser, schnell gebaut."],
@@ -176,7 +176,7 @@
         { "pikto": "chip", "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.", "status": "Folgt bald", "tags": ["Linux", "Raspberry Pi"], "knopf": "Folgt bald" },
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["Linux", "USB"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
       ],
-      "module": ["linux"], "stile": ["/assets/schaubild.css?v=10", "/assets/labor-seiten.css?v=1"], "skripte": ["/assets/labor-schaubild.js?v=14"]
+      "module": ["linux"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=1"], "skripte": ["/assets/labor-schaubild.js?v=15"]
     },
     {
       "id": "labor/mikrocomputer",

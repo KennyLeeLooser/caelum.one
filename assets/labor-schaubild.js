@@ -97,6 +97,7 @@
     term.appendChild(uac);
     var erk = el('div', 'erklaer'), eh = el('h3'), ep = el('p'); erk.appendChild(eh); erk.appendChild(ep);
     sp.appendChild(term); sp.appendChild(erk); inhalt.appendChild(sp);
+    if (spec.ports) portTafel(inhalt);
     platz.appendChild(sec);
 
     var jetzt = -1, laeuft = false, uhr = null, tipp = null, sichtbar = false, selbst = false, offen = false;   // selbst = Nutzer hat gewählt → kein Selbststart
@@ -563,8 +564,47 @@
   // ---- Linux-Desktop in WSL: WSLg-Fenster, Xfce im Browser (KasmVNC) und per Remotedesktop (xrdp), USB-Board an Linux
   //      (KI-Beitrag Claude, GB-7, 03.12.2026 – Wunsch Kenny: „was die Befehle nautilus und die wichtigsten Befehle anzeigen …
   //      animiert, um zu verstehen, was Xfce und xrdp sind und aussehen“; erprobt mit Ubuntu 24.04 in WSL 2; Freigabe Kenny GB-8) ----
+  // ---- Adressen und Ports, so wie bei uns (Wunsch Kenny 04.12.2026: „unsere Ports als Beispiel, per Remote oder Browser,
+  //      Klick auf den Portnamen“). Nur localhost/127.0.0.1 – von aussen nicht erreichbar. KI-Beitrag Claude (GB-7), Freigabe Kenny (GB-8) ----
+  var PORTS = {
+    titel: 'Adressen und Ports – so bei uns',
+    text: 'Unser Caelum-Linux als Beispiel. Alles hört nur auf 127.0.0.1 (localhost) – erreichbar nur vom eigenen PC. Ein Klick auf den Namen öffnet den Zugang, wenn er bei dir genauso läuft.',
+    kopf: ['Zugang', 'Adresse', 'Was passiert'],
+    zeilen: [
+      { name: 'KasmVNC · Browser', adresse: 'http://localhost:8445', href: 'http://localhost:8445/', neu: true,
+        hinweis: 'Öffnet den Xfce-Desktop in einem neuen Tab. Standard von KasmVNC wäre 8444.' },
+      { name: 'xrdp · Remotedesktop', adresse: 'localhost:3390', href: '/assets/caelum-linux.rdp', laden: 'caelum-linux.rdp',
+        hinweis: 'Lädt eine .rdp-Datei – öffnen startet den Remotedesktop, dort Session „Xorg“ wählen.' },
+      { name: 'Windows-Remotedesktop', adresse: 'localhost:3389',
+        hinweis: 'Gehört Windows selbst – darum bekommt xrdp 3390.' },
+      { name: 'IP-Adresse', adresse: '127.0.0.1',
+        hinweis: 'Heisst localhost: der eigene PC, von aussen nicht erreichbar.' }
+    ]
+  };
+  function portTafel(ort) {
+    var box = el('div', 'port-tafel');
+    box.appendChild(el('h4', null, PORTS.titel)); box.appendChild(el('p', null, PORTS.text));
+    var tab = el('table'), kopf = el('tr');
+    PORTS.kopf.forEach(function (k) { kopf.appendChild(el('th', null, k)); });
+    var thead = el('thead'); thead.appendChild(kopf); tab.appendChild(thead);
+    var tb = el('tbody');
+    PORTS.zeilen.forEach(function (z) {
+      var tr0 = el('tr'), td = el('td');
+      if (z.href) {
+        var a = el('a', null, z.name); a.href = z.href;
+        if (z.neu) { a.target = '_blank'; a.rel = 'noopener'; }
+        if (z.laden) a.setAttribute('download', z.laden);
+        td.appendChild(a);
+      } else td.appendChild(el('span', null, z.name));
+      tr0.appendChild(td);
+      var tdA = el('td'), code = el('code', null, z.adresse); code.setAttribute('translate', 'no'); tdA.appendChild(code); tr0.appendChild(tdA);
+      tr0.appendChild(el('td', null, z.hinweis)); tb.appendChild(tr0);
+    });
+    tab.appendChild(tb); box.appendChild(tab); ort.appendChild(box);
+  }
+
   var WSL_DESKTOP = {
-    anker: 'linux-desktop-wsl', titel: 'Linux-Desktop in WSL – drei Wege zum Bild',
+    ports: true, anker: 'linux-desktop-wsl', titel: 'Linux-Desktop in WSL – drei Wege zum Bild',
     lead: 'Ein Ubuntu läuft in WSL direkt im Windows-PC. Seine Programme zeigen sich auf drei Arten: als einzelne Fenster in Windows, als ganzer Desktop im Browser oder im Remotedesktop von Windows. Über USB erreicht es auch kleine Rechner wie Mikrocontroller.',
     aria: 'Links Windows mit WSLg-Fenstern, Browser und Remotedesktop, rechts Linux mit Programmen, dem Xfce-Desktop und einem USB-Board. In der Mitte Caelum mit WSL 2 und localhost.',
     lblLinks: 'PC · WINDOWS', lblRechts: 'LINUX · WSL', kreis: 'WSL 2 · localhost', terminal: 'PowerShell · Linux-Terminal',
@@ -587,7 +627,7 @@
         term: [['p', '$ nautilus &'], ['ok', '✓ Dateimanager öffnet sich als Windows-Fenster'], ['p', '$ gedit notiz.txt &']] },
       { name: 'Im Browser', titel: 'KasmVNC: der ganze Desktop im Browser-Tab', knoten: ['xfce', 'browser'], wege: [['xfce', 'hin'], ['browser', 'her']],
         text: 'KasmVNC zeigt den Xfce-Desktop in einem Browser-Tab. Er läuft weiter, auch wenn der Tab zu ist – beim nächsten Öffnen ist alles noch da.',
-        term: [['k', '# Browser → https://localhost:8444'], ['o', 'Anmeldung: Linux-Name · KasmVNC-Passwort'], ['ok', '✓ Xfce-Desktop im Tab']] },
+        term: [['k', '# Browser → http://localhost:8445'], ['o', 'Anmeldung: Linux-Name · KasmVNC-Passwort'], ['ok', '✓ Xfce-Desktop im Tab']] },
       { name: 'Remotedesktop', titel: 'xrdp: der Desktop im Remotedesktop von Windows', knoten: ['xfce', 'mstsc'], wege: [['xfce', 'hin'], ['mstsc', 'her']],
         text: 'xrdp spricht RDP – die Sprache des Remotedesktops, der in Windows eingebaut ist. Port 3390 statt 3389, denn 3389 gehört schon Windows.',
         term: [['p', 'PS> mstsc /v:localhost:3390'], ['o', 'xrdp-Anmeldung · Session: Xorg'], ['ok', '✓ eigene Xfce-Sitzung im Fenster']] },
@@ -602,7 +642,7 @@
 
   // ---- Wichtige WSL-Befehle und KasmVNC im Browser (KI-Beitrag Claude, GB-7, 03.12.2026 – Wunsch Kenny: „wichtige WSL-Befehle
   //      wie nautilus visuell; KasmVNC animiert zeigen, wie man im Webbrowser dazu stösst, inkl. Port-Adresse und Passwort-Reset“).
-  //      Port 8444 = Standard von KasmVNC (Beispiel); der eigene steht in ~/.vnc/kasmvnc.yaml. Freigabe Kenny GB-8 ----
+  //      Port 8444 = Standard von KasmVNC; bei uns 8445 (Kenny 04.12.2026), der eigene steht in ~/.vnc/kasmvnc.yaml. Freigabe Kenny GB-8 ----
   var WSL_BEFEHLE = {
     anker: 'wsl-befehle', titel: 'Wichtige WSL-Befehle – sehen, was passiert',
     lead: 'Die Befehle für jeden Tag: hinein ins Linux, Programme mit Fenster öffnen, Dateien zwischen Windows und Linux teilen und WSL neu starten. Jeder Schritt zeigt, wo der Befehl hingehört und was danach erscheint.',
@@ -641,12 +681,12 @@
   };
 
   var KASM = {
-    anker: 'kasmvnc-browser', titel: 'KasmVNC – der Linux-Desktop im Browser',
+    ports: true, anker: 'kasmvnc-browser', titel: 'KasmVNC – der Linux-Desktop im Browser',
     lead: 'Mit KasmVNC öffnet man den ganzen Xfce-Desktop in einem Browser-Tab, ohne Zusatzprogramm. So findet man Adresse und Port, meldet sich an und setzt ein vergessenes Passwort zurück.',
     aria: 'Links der Browser mit Adresse, Anmeldung und Desktop-Tab, rechts Linux mit dem KasmVNC-Dienst, der Einstellungsdatei und der Passwort-Datei. In der Mitte Caelum mit localhost.',
-    lblLinks: 'PC · BROWSER', lblRechts: 'LINUX · KASMVNC', kreis: 'localhost · Port', terminal: 'Linux-Terminal · KasmVNC',
+    lblLinks: 'PC · BROWSER', lblRechts: 'LINUX · KASMVNC', kreis: '127.0.0.1 · 8445', terminal: 'Linux-Terminal · KasmVNC',
     links: [
-      { id: 'adresse', t: 'Adresse', sub: 'localhost:8444', c: 'var(--sky)' },
+      { id: 'adresse', t: 'Adresse', sub: 'localhost:8445', c: 'var(--sky)' },
       { id: 'anmeldung', t: 'Anmeldung', sub: 'Name · Passwort', c: '#E8C547' },
       { id: 'tab', t: 'Desktop-Tab', sub: 'Xfce im Browser', c: 'var(--info)', app: true }
     ],
@@ -660,11 +700,11 @@
         text: 'KasmVNC startet mit dem Linux als Dienst und hält den Desktop bereit – auch wenn gerade kein Browser zusieht.',
         term: [['p', '$ systemctl --user status kasmvnc'], ['ok', '● kasmvnc.service – active (running)'], ['p', '$ vncserver -list'], ['o', ':1   Xvnc läuft']] },
       { name: 'Port finden', titel: 'Welche Adresse, welcher Port?', knoten: ['yaml', 'adresse'], wege: [['yaml', 'hin'], ['adresse', 'her']],
-        text: 'Der Port steht in der Einstellungsdatei, Standard ist 8444. Mit require_ssl: false reicht http statt https. Erreichbar ist er nur vom eigenen PC (127.0.0.1).',
-        term: [['p', '$ grep -A3 network ~/.vnc/kasmvnc.yaml'], ['o', '  interface: 127.0.0.1'], ['o', '  websocket_port: 8444'], ['ok', '→ https://localhost:8444']] },
+        text: 'Der Port steht in der Einstellungsdatei. Standard ist 8444, bei uns 8445. Mit require_ssl: false reicht http statt https. Erreichbar ist er nur vom eigenen PC (127.0.0.1).',
+        term: [['p', '$ grep -A3 network ~/.vnc/kasmvnc.yaml'], ['o', '  interface: 127.0.0.1'], ['o', '  websocket_port: 8445'], ['o', '  require_ssl: false'], ['ok', '→ http://localhost:8445']] },
       { name: 'Browser öffnen', titel: 'Adresse in den Browser tippen', knoten: ['adresse', 'dienst'], wege: [['adresse', 'hin'], ['dienst', 'her']],
-        text: 'In Edge, Chrome oder Firefox die Adresse eingeben. Bei https mit eigenem Zertifikat warnt der Browser einmal – „Weiter zu localhost“ ist hier in Ordnung, die Verbindung bleibt im eigenen PC.',
-        term: [['k', '# Browser-Adresszeile'], ['p', 'https://localhost:8444'], ['o', 'Zertifikat nicht vertrauenswürdig › Erweitert › Weiter zu localhost']] },
+        text: 'In Edge, Chrome oder Firefox die Adresse eingeben – bei uns http://localhost:8445, ohne Warnung. Bei https mit eigenem Zertifikat warnt der Browser einmal – „Weiter zu localhost“ ist hier in Ordnung, die Verbindung bleibt im eigenen PC.',
+        term: [['k', '# Browser-Adresszeile'], ['p', 'http://localhost:8445'], ['k', '# nur bei https: Erweitert › Weiter zu localhost']] },
       { name: 'Anmelden', titel: 'Name und KasmVNC-Passwort', knoten: ['anmeldung', 'pw'], wege: [['anmeldung', 'hin'], ['pw', 'her']],
         text: 'Der Browser fragt nach Name und Passwort. Gemeint ist das KasmVNC-Passwort aus ~/.kasmpasswd – nicht das Linux-Passwort.',
         term: [['k', '# Anmeldefenster im Browser'], ['o', 'Benutzername: mein-name'], ['o', 'Passwort:     ••••••••'], ['ok', '✓ angemeldet']] },
@@ -678,7 +718,7 @@
   };
 
   var WSL_ANLEITUNG = {
-    anker: 'wsl-desktop-anleitung', titel: 'Anleitung: Linux-Desktop in WSL einrichten',
+    ports: true, anker: 'wsl-desktop-anleitung', titel: 'Anleitung: Linux-Desktop in WSL einrichten',
     lead: 'Schritt für Schritt, erprobt mit Ubuntu 24.04 in WSL 2: einzelne Fenster mit WSLg, dann Xfce mit xrdp für den Remotedesktop – auch neben einem Desktop im Browser (KasmVNC).',
     alle: 'Ganze Anleitung kopieren', kopieren: 'Kopieren', kopiert: 'Kopiert', fehler: 'Bitte von Hand markieren',
     einfuegen: 'Befehle mit „$“ gehören ins Terminal des Linux, Befehle mit „PS>“ in PowerShell am Windows-PC. Im Linux-Terminal fügt man mit Strg+Umschalt+V ein, in PowerShell mit Strg+V. Danach Enter drücken.',
@@ -778,6 +818,7 @@
       img.width = spec.bild.breite; img.height = spec.bild.hoehe;
       fig.appendChild(img); fig.appendChild(el('figcaption', null, spec.bild.text)); inhalt.appendChild(fig);
     }
+    if (spec.ports) portTafel(inhalt);
     var ol = el('ol', 'anleitung');
     spec.schritte.forEach(function (s) {
       var li = el('li', 'anleitung-schritt');
@@ -812,7 +853,6 @@
   var PIKTO = { begriffe: 'buch', linux: 'terminal', wsl: 'fenster', basics: 'klammern', 'handy-linux': 'handy', 'handy-anleitung': 'liste',
     'linux-desktop-wsl': 'bildschirm', 'wsl-befehle': 'eingabe', 'kasmvnc-browser': 'browser', 'wsl-desktop-anleitung': 'pruefen', 'rdp-anleitung': 'fern' };
   function linuxStart(platz) {
-
     var linux = el('section', 'modul');
     linux.id = 'linux-schaubilder';
     var titel = el('h2', null, 'Schaubilder und Anleitungen');
