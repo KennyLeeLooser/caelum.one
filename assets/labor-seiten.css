@@ -87,9 +87,10 @@
 .segment.offen .thema-pfeil { transform: rotate(-135deg) translateY(-2px); }
 .segment-huelle { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s ease, opacity .25s ease; container-type: inline-size; }
 .segment.offen .segment-huelle { grid-template-rows: 1fr; opacity: 1; }
-.segment-raster { min-height: 0; overflow: hidden; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.segment.offen .segment-raster { padding: 10px 0 4px; }
-@container (min-width: 600px) { .segment-raster { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } }
+.segment-innen { min-height: 0; overflow: hidden; }
+.segment-raster { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.segment.offen .segment-innen { padding: 10px 0 4px; }
+@container (min-width: 600px) { .segment-raster:not(.breit) { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } }
 @container (max-width: 260px) { .segment-raster { grid-template-columns: 1fr; } }
 .kachel { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: center; gap: 4px 10px; padding: 10px 12px;
   border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); text-decoration: none; min-width: 0;
@@ -183,3 +184,43 @@ a.kachel:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 .flash-svg .pin.steuer circle:not(.loch) { fill: #f0a030; }
 .flash-svg .pin.frei circle:not(.loch) { fill: #555; }
 .flash-live [hidden] { display: none !important; }
+
+/* ---- Projekte: Pop-up mit langen Kacheln (Abwechslung zu den kleinen Board-Kacheln, Kenny 04.12.2026) ---- */
+.segment-raster.breit { grid-template-columns: 1fr; gap: 10px; }
+.segment-raster.breit .demo .inhalt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "p h k" "p t k" "p g k";
+  column-gap: 16px; row-gap: 4px; align-items: center; padding: 14px 18px; }
+.segment-raster.breit .demo .inhalt > .pikto { grid-area: p; margin: 0; }
+.segment-raster.breit .demo h2 { grid-area: h; margin: 0; font-size: 17px; }
+.segment-raster.breit .demo .inhalt > p { grid-area: t; margin: 0; font-size: 14px; }
+.segment-raster.breit .demo .tags { grid-area: g; margin: 0; }
+.segment-raster.breit .demo .knopf { grid-area: k; margin: 0; }
+@container (max-width: 520px) {
+  .segment-raster.breit .demo .inhalt { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "p h" "t t" "g g" "k k"; }
+}
+.modul-platz > .modul { margin-top: 14px; }
+
+/* ---- Board in Aktion: Szenen als Längsbalken, Einblenden beim Boardwechsel ---- */
+.flash-balkenleiste { margin: 0 0 12px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg, #1F1E1D);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) auto; gap: 6px; }
+.flash-balkenleiste button { justify-content: center; }
+.flash-balkenleiste .play { margin-left: 0; }
+@container (max-width: 520px) { .flash-balkenleiste { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flash-balkenleiste .play { grid-column: 1 / -1; } }
+.flash-buehne.neu { animation: flash-ein .45s ease; }
+@keyframes flash-ein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---- Legende: Pin-Farben und Begriffe (Board in Aktion und Leiterplatte) ---- */
+.pin-legende { margin: 14px 0 0; display: grid; gap: 12px; font-size: 13px; }
+.pin-farben { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 6px 14px; }
+.pin-farben li { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 8px; color: var(--text-soft); }
+.pin-farben i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #f4f1ea; box-sizing: border-box; }
+.pin-farben b { color: var(--text); font-weight: 600; }
+.pf-strom i { background: #e05252; } .pf-masse i { background: #888; } .pf-uart i { background: #4aa3ff; }
+.pf-steuer i { background: #f0a030; } .pf-gpio i { background: #d4a84b; } .pf-frei i { background: #555; }
+.pin-begriffe { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }
+.pin-begriffe dt { font-family: ui-monospace, Consolas, monospace; color: var(--sky); }
+.pin-begriffe dd { margin: 0; color: var(--text-soft); }
+@container (max-width: 420px) { .pin-begriffe { grid-template-columns: 1fr; } .pin-begriffe dd { margin-bottom: 6px; } }
+.bw15 .pin-legende { max-width: 640px; margin: 8px auto 12px; }
+.bw15-ohne-kupfer .pin circle, .bw15-ohne-kupfer .pin rect { display: none; }
+@media (prefers-reduced-motion: reduce) { .flash-buehne.neu { animation: none; } }
+.modul-platz .flash-live { margin: 0; }

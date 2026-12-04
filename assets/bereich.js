@@ -84,12 +84,16 @@
     knopf.type = 'button'; knopf.setAttribute('aria-expanded', 'false');
     knopf.appendChild(el('span', null, k.zwischen)); knopf.appendChild(el('span', 'segment-zahl', '0')); knopf.appendChild(el('i', 'thema-pfeil'));
     kopf.appendChild(knopf); box.appendChild(kopf);
-    var huelle = el('div', 'segment-huelle'), raster = el('div', 'segment-raster');
-    huelle.appendChild(raster); huelle.inert = true; box.appendChild(huelle);
+    var huelle = el('div', 'segment-huelle'), innen = el('div', 'segment-innen'), raster = el('div', 'segment-raster' + (k.breit ? ' breit' : ''));
+    innen.appendChild(raster); huelle.appendChild(innen); huelle.inert = true; box.appendChild(huelle);
+    // „modul“: Platz für ein Modul direkt unter den Kacheln (Board in Aktion erscheint über den Projekten, nicht ganz unten)
+    if (k.modul) { var platz = el('div', 'modul-platz'); platz.setAttribute('data-platz', k.modul); innen.appendChild(platz); }
     if (k.id) box.id = k.id;
     function auf(an) { box.classList.toggle('offen', an); huelle.inert = !an; knopf.setAttribute('aria-expanded', an ? 'true' : 'false'); }
     knopf.addEventListener('click', function () { auf(!box.classList.contains('offen')); });
-    if (k.offen || (k.id && location.hash === '#' + k.id)) auf(true);
+    function ausAdresse() { var h = location.hash; if ((k.id && h === '#' + k.id) || (k.modul && h.indexOf('#live') === 0)) auf(true); }
+    if (k.offen) auf(true); ausAdresse();
+    window.addEventListener('hashchange', ausAdresse);
     return { box: box, raster: raster };
   }
 
@@ -219,20 +223,20 @@
       var s = el('section'); s.setAttribute('aria-label', b.kartenTitel || b.titel);
       if (b.kartenId) s.id = b.kartenId;
       if (b.kartenTitel) s.appendChild(el('h2', 'abschnitt', b.kartenTitel));
-      var g = el('div', 'demos'), raster = null;
+      var g = el('div', 'demos'), raster = null, breit = false;
       b.karten.forEach(function (k) {
         // 04.12.2026 (Wunsch Kenny „Boards als Pop-up, klein, alle auf einer Breite oder 2×2“): Zwischentitel mit „segment“
         // klappt auf und zeigt die folgenden Karten als kleine Kacheln, bis zum nächsten Zwischentitel. KI-Beitrag Claude (GB-7).
         if (k.zwischen) {
           raster = null;
-          if (k.segment) { var sg = segment(k); g.appendChild(sg.box); raster = sg.raster; }
+          if (k.segment) { var sg = segment(k); g.appendChild(sg.box); raster = sg.raster; breit = !!k.breit; }
           else g.appendChild(el('h3', 'zwischen', k.zwischen));   // Zwischentitel im Raster (Unterseiten)
           return;
         }
-        if (raster) { raster.appendChild(kachel(k)); return; }
+        if (raster) { raster.appendChild(breit ? karte(k, f) : kachel(k)); return; }
         g.appendChild(k.karten && k.karten.length ? gruppe(k, f) : karte(k, f));
       });
-      g.querySelectorAll('.segment').forEach(function (sg) { sg.querySelector('.segment-zahl').textContent = sg.querySelectorAll('.kachel').length; });
+      g.querySelectorAll('.segment').forEach(function (sg) { sg.querySelector('.segment-zahl').textContent = sg.querySelector('.segment-raster').children.length; });
       s.appendChild(g); main.appendChild(s);
     }
 
@@ -240,7 +244,8 @@
     var wecker = {}, zusammen = b.zusammen || [];
     function weckeMit(m) { if (zusammen.indexOf(m) >= 0) zusammen.forEach(function (n) { if (n !== m && wecker[n]) wecker[n](); }); }
     (b.module || []).forEach(function (m) {   // eigene Module (Schaubilder, Prototypen) aus /assets/*.js, siehe „skripte“
-      var s = el('section', 'modul'); s.setAttribute('data-modul', m); main.appendChild(s);
+      var s = el('section', 'modul'); s.setAttribute('data-modul', m);
+      var platzM = main.querySelector('[data-platz="' + m + '"]'); (platzM || main).appendChild(s);
       var los = function () {
         if (s.dataset.an) return; s.dataset.an = '1';
         haeppchen(function () {

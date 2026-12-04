@@ -62,6 +62,35 @@
   }
   var ZUSTAND = { an: 'an', wartet: 'wartet', aus: 'aus' };
 
+  // ---- Legende unter dem Board: Pin-Farben und Begriffe (Wunsch Kenny 04.12.2026) – auch für die Leiterplatte in labor-mikro.js ----
+  var FARBEN = [
+    ['strom', 'Strom', '3V3 und 5V – Versorgung'],
+    ['masse', 'Masse', 'GND – Bezug für alle Spannungen'],
+    ['uart', 'UART', 'TXD0/RXD0 und L_TX/L_RX – serielle Leitungen'],
+    ['steuer', 'Steuerung', 'EN = Neustart, IO0 = Download-Modus'],
+    ['gpio', 'GPIO', 'frei nutzbare Ein- und Ausgänge'],
+    ['frei', 'NC', 'nicht verbunden']
+  ];
+  var BEGRIFFE = [
+    ['ltchiptool', 'Werkzeug von LibreTiny: liest, sichert und beschreibt Realtek-Chips über UART – das „Flashen“.'],
+    ['CH340C', 'USB-Seriell-Wandler auf dem Board: aus USB wird UART.'],
+    ['usbipd', 'Reicht ein USB-Gerät von Windows an Linux (WSL) weiter.'],
+    ['Download-Modus', 'Der Chip startet nicht sein Programm, sondern wartet auf neue Firmware.']
+  ];
+  function legende() {
+    var box = el('div', 'pin-legende');
+    var f = el('ul', 'pin-farben'); f.setAttribute('aria-label', 'Pin-Farben');
+    FARBEN.forEach(function (x) {
+      var li = el('li', 'pf-' + x[0]); li.appendChild(el('i')); li.appendChild(el('b', null, x[1])); li.appendChild(el('span', null, x[2])); f.appendChild(li);
+    });
+    box.appendChild(f);
+    var dl = el('dl', 'pin-begriffe');
+    BEGRIFFE.forEach(function (x) { var dt = el('dt', null, x[0]); dt.setAttribute('translate', 'no'); dl.appendChild(dt); dl.appendChild(el('dd', null, x[1])); });
+    box.appendChild(dl);
+    return box;
+  }
+  window.CaelumPinLegende = legende;
+
   function boardsAusKarten() {
     var b = window.CaelumBereich || {}, liste = [];
     (b.karten || []).forEach(function (k) { if (k.board) liste.push(k); });
@@ -92,7 +121,7 @@
       b.addEventListener('click', function () { waehle(k.board, true); });
       wahl.appendChild(b); return b;
     });
-    platz.appendChild(wahl);
+    if (!document.querySelector('.kachel[data-board]')) platz.appendChild(wahl);
 
     // ---- Theorie ----
     var theorie = el('div', 'flash-theorie'); theorie.setAttribute('role', 'tabpanel'); theorie.setAttribute('aria-labelledby', rT.id);
@@ -114,9 +143,11 @@
     var term = el('div', 'term flash-term'), tl = el('div', 'leiste');
     tl.appendChild(el('i')); tl.appendChild(el('i')); tl.appendChild(el('i')); tl.appendChild(el('span', null, 'Protokoll · UART'));
     var pre = el('pre'); pre.setAttribute('translate', 'no'); term.appendChild(tl); term.appendChild(pre);
-    seite.appendChild(szKnoepfe); seite.appendChild(stand); seite.appendChild(text); seite.appendChild(balken); seite.appendChild(term);
+    seite.appendChild(stand); seite.appendChild(text); seite.appendChild(balken); seite.appendChild(term);
+    szKnoepfe.classList.add('flash-balkenleiste'); theorie.appendChild(szKnoepfe);
     buehne.appendChild(platte); buehne.appendChild(seite); theorie.appendChild(buehne);
     theorie.appendChild(el('p', 'flash-hinweis', 'Animation, nicht der echte Zustand.'));
+    theorie.appendChild(legende());
     platz.appendChild(theorie);
 
     // ---- Live ----
@@ -164,8 +195,13 @@
     }
     function mitte(id) { var r = teile[id]; if (!r) return null; var b = r.getBBox(); return [b.x + b.width / 2, b.y + b.height / 2]; }
 
+    // Nur nachrücken, wenn die Ansicht unten aus dem Bild fällt – kein Sprung an den Seitenanfang
+    function insBild() {
+      var oben = platz.getBoundingClientRect().top;
+      if (oben > window.innerHeight * 0.6 || oben < 0) window.scrollBy({ top: oben - 90, behavior: ruhig ? 'auto' : 'smooth' });
+    }
     function waehle(id, nachOben) {
-      if (board === id) { if (nachOben) platz.scrollIntoView({ block: 'start' }); return; }
+      if (board === id) { if (nachOben) insBild(); return; }
       board = id; auto(false);
       wahlKnoepfe.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-board') === id ? 'true' : 'false'); });
       document.querySelectorAll('.kachel[data-board]').forEach(function (k) { k.classList.toggle('gewaehlt', k.getAttribute('data-board') === id); });
@@ -185,7 +221,8 @@
         szKnoepfe.hidden = stand.hidden = term.hidden = false; szene(aktiv, 0);
         if (!selbst && sichtbar && !ruhig) auto(true);
       }).catch(function () { leer(karte); });
-      if (nachOben) { ansicht(true); platz.scrollIntoView({ block: 'start' }); }
+      buehne.classList.remove('neu'); void buehne.offsetWidth; buehne.classList.add('neu');
+      if (nachOben) { ansicht(true); insBild(); }
     }
     function leer(karte) {
       buehne.classList.add('ohne'); szKnoepfe.hidden = stand.hidden = term.hidden = balken.hidden = true;

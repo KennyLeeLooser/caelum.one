@@ -1,5 +1,6 @@
 // Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
 // KI-Beitrag (Codex, GB-7), 03.12.2026 – BW15-Vorschau; Freigabe durch Kenny Looser (GB-8).
+// KI-Beitrag (Claude, GB-7), 04.12.2026 – Kupfer+Bohrungen ein Schalter, Pin-Legende; Freigabe durch Kenny Looser (GB-8).
 const asset = '/assets/bw15/';
 const usbPower = '5 V USB', regulatedPower = '3.3 V';
 const el = (tag, text, cls) => {
@@ -113,18 +114,21 @@ async function layout(panel) {
     });
   }
   const layers = styled('div', null, 'bw15-tools');
-  const ids = [['kupfer','Kupfer'], ['silk','Bestückungsdruck'], ['bohr','Bohrungen']];
-  for (const [id, name] of ids) {
-    const layer = svg.querySelector('#lage-' + id);
-    if (!layer) continue;
-    layer.id = 'bw15-lage-' + id;
+  // 04.12.2026 (Claude, Wunsch Kenny): Kupfer und Bohrungen sind ein Schalter – ohne Kupfer verschwinden auch die Pin-Punkte
+  // (Lötaugen sind Kupfer), die Pin-Namen bleiben als Bestückungsdruck stehen.
+  const ids = [['Kupfer · Bohrungen', ['kupfer', 'bohr'], 'bw15-ohne-kupfer'], ['Bestückungsdruck', ['silk'], null]];
+  for (const [name, lagen, klasse] of ids) {
+    const found = lagen.map(id => svg.querySelector('#lage-' + id)).filter(Boolean);
+    if (!found.length) continue;
+    found.forEach((layer, i) => { layer.id = 'bw15-lage-' + lagen[i]; });
     const action = button(name, () => {
       const enabled = action.getAttribute('aria-pressed') !== 'true';
       action.setAttribute('aria-pressed', String(enabled));
-      layer.classList.toggle('bw15-hidden', !enabled);
+      found.forEach(layer => layer.classList.toggle('bw15-hidden', !enabled));
+      if (klasse) svg.classList.toggle(klasse, !enabled);
     });
     action.setAttribute('aria-pressed', 'true');
-    action.setAttribute('aria-controls', layer.id);
+    action.setAttribute('aria-controls', found.map(l => l.id).join(' '));
     layers.append(action);
   }
   for (const part of svg.querySelectorAll('[id^="lage-"]')) part.id = 'bw15-' + part.id;
@@ -137,7 +141,9 @@ async function layout(panel) {
     item.append(file); list.append(item);
   }
   files.append(list);
-  panel.replaceChildren(layers, select, svg, status, files);
+  // Legende der Pin-Farben und Begriffe (aus labor-flash.js, Claude 04.12.2026)
+  const legende = window.CaelumPinLegende ? window.CaelumPinLegende() : document.createTextNode('');
+  panel.replaceChildren(layers, select, svg, status, legende, files);
 }
 async function model(panel) {
   const url = asset + 'bw15-kit.glb';
