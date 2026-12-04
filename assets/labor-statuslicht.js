@@ -4,7 +4,8 @@
 // Freigabe Kenny 04.12.2026 („Integration mit Anleitung, Farbtabelle und To-dos“; „inkl. visueller Erklärung und Funktion“), GB-8 offen.
 //
 // Alles hier ist eine Vorschau im Browser, nicht das echte Board. Am Board geprüft 04.12.2026: Flashen, UART, Farben
-// (Rot IO18, Grün IO19, Blau IO17, aktiv-high). WLAN und HTTP sind noch offen – das steht sichtbar dabei.
+// (Rot IO18, Grün IO19, Blau IO17, aktiv-high); 05.12.2026: WLAN, /status und /farbe übers Netz.
+// 05.12.2026 (Wunsch Kenny): Knöpfe „WLAN aktivieren“ und „Brücke starten“ kopieren den Befehl (labor-befehle.js).
 // Quelle: CaelumFlash statuslicht/bruecke/statuslicht_bruecke.py (LICHTER: r, g, b, Muster, Tempo) und statuslicht/README.md.
 // Wer dort etwas ändert, ändert es auch hier.
 (function () {
@@ -36,20 +37,32 @@
       zustand: T('Alles ruhig'), name: T('Grün, schwach'), art: T('leuchtet') }
   ];
   var SCHRITTE = [
-    [T('Board-Programm bauen und im Download-Modus flashen.'), null],
-    [T('Das Board meldet sich im WLAN und nennt seine Adresse über den UART.'), null],
-    [T('Brücke am PC zuerst ohne Board starten, im Testmodus:'), 'statuslicht_bruecke.py --test'],
-    [T('Dann mit der Adresse des Boards:'), 'statuslicht_bruecke.py --board <IP>']
+    [T('WLAN-Daten eingeben und das Board-Programm bauen: Knopf „WLAN aktivieren“. Nur 2,4-GHz-Netze, Passwort 8 bis 63 Zeichen.'), null],
+    [T('Board in den Download-Modus bringen und in der Zentrale flashen.'), null],
+    [T('Das Board meldet sich im WLAN mit seinem Namen:'), 'caelum-statuslicht.local'],
+    [T('Brücke am PC starten: Knopf „Brücke starten“.'), null]
   ];
+  // Befehle zum Kopieren: Pfade und Board-Name setzt der Besucher selbst ein (bleiben im Browser)
+  var BEFEHLE = {
+    board: 'bw15-statuslicht',
+    felder: { ordner: true, board: 'caelum-statuslicht.local' },
+    knoepfe: [
+      { text: T('WLAN aktivieren'), vorlage: 'powershell -ExecutionPolicy Bypass -File "{ordner}\\statuslicht\\wlan-einrichten.ps1"',
+        hinweis: T('Kopiert. In PowerShell einfügen, Enter drücken und WLAN-Name und Passwort selbst eintippen.') },
+      { text: T('WLAN testen'), vorlage: 'powershell -ExecutionPolicy Bypass -File "{ordner}\\statuslicht\\wlan-testen.ps1"' },
+      { text: T('Brücke starten'), vorlage: 'python "{ordner}\\statuslicht\\bruecke\\statuslicht_bruecke.py" --board {board}' }
+    ]
+  };
   var HAKEN = ['○', '✓'];
   var TODOS = [
     [true, T('Board-Programm baut unter Linux')],
     [true, T('Brücke läuft im Testmodus, 8 Prüfungen ohne Board bestanden')],
     [true, T('Schaubild, Farbtabelle und Vorführung auf dieser Seite')],
     [true, T('Am Board geprüft: Flashen, UART-Befehle und alle drei Farben')],
-    [false, T('WLAN und den Befehl übers Netz am Board prüfen')],
-    [false, T('Pins IO17 bis IO19 mit dem Projekt „Tafel mit Display“ abstimmen')],
-    [false, T('Brücke dauerhaft am PC starten, erst nach dem Test am Board')]
+    [true, T('Am Board geprüft: WLAN, /status und /farbe übers Netz')],
+    [true, T('Pins IO17 bis IO19: Statuslicht und „Tafel mit Display“ bleiben getrennte Programme')],
+    [false, T('Name im Netz (caelum-statuslicht.local) am Board prüfen')],
+    [false, T('Brücke dauerhaft am PC starten')]
   ];
 
   function befehl(l) {   // genau wie statuslicht_bruecke.py (urlencode: r, g, b, muster, tempo)
@@ -78,7 +91,7 @@
     var pk = window.CaelumPikto && window.CaelumPikto('licht'); if (pk) kt.appendChild(pk);
     var h = el('h2', null, 'Statuslicht'); h.id = 'statuslicht-titel'; kt.appendChild(h);
     kopf.appendChild(kt);
-    kopf.appendChild(el('span', 'sl-marke', T('Farben am Board geprüft, WLAN noch offen')));
+    kopf.appendChild(el('span', 'sl-marke', T('Farben und WLAN am Board geprüft')));
     platz.appendChild(kopf);
     platz.appendChild(el('p', 'lead', T('Die RGB-LED des BW15 zeigt, was die Caelum-Programme am PC gerade tun. Eine kleine Brücke am PC liest nur Zustände und schickt die passende Farbe übers WLAN ans Board.')));
 
@@ -171,6 +184,7 @@
     var ol = el('ol');
     SCHRITTE.forEach(function (s) { var li = el('li', null, s[0]); if (s[1]) { li.appendChild(document.createTextNode(' ')); li.appendChild(code(s[1])); } ol.appendChild(li); });
     an.appendChild(ol);
+    if (window.CaelumBefehle) an.appendChild(window.CaelumBefehle.box(BEFEHLE));
     an.appendChild(el('p', 'flash-hinweis', T('Die Brücke liest nur. Sie ändert nichts am PC und an den Programmen.')));
     unten.appendChild(an);
 

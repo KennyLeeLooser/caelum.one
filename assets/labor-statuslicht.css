@@ -92,3 +92,26 @@
 .sl-todos li.offen { color: var(--text-soft); }
 .sl-haken { flex: none; width: 1.2em; text-align: center; color: var(--sky); }
 .sl-todos li.offen .sl-haken { color: #ffd21a; }
+
+/* ---- Befehle zum Kopieren (labor-befehle.js, 05.12.2026) ---- */
+.cb-befehle { margin: 12px 0 6px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg, #1F1E1D); }
+.cb-felder { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.cb-feld { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--text-soft); }
+.cb-feld input { font: inherit; font-size: 13px; color: var(--text); padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--surface); font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; min-width: 0; }
+.cb-feld input:focus-visible { outline: 2px solid var(--sky); outline-offset: 1px; }
+.cb-befehle .flash-hinweis { margin: 6px 0 0; font-size: 12px; }
+.cb-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cb-knopf { font: inherit; font-size: 13px; cursor: pointer; padding: 6px 14px; border-radius: 999px; color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--sl, #2ee86a) 55%, var(--line)); background: color-mix(in srgb, var(--sl, #2ee86a) 10%, transparent); }
+.cb-knopf::before { content: "⧉ "; }
+.cb-knopf[aria-pressed="true"] { border-color: var(--sky); background: color-mix(in srgb, var(--sky) 14%, transparent); }
+.cb-knopf:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.cb-ausgabe { margin-top: 10px; }
+.cb-ausgabe code { display: block; font-size: 12.5px; padding: 8px 10px; border-radius: 8px; overflow-wrap: anywhere; white-space: pre-wrap;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text); user-select: all; }
+.cb-ausgabe code:empty { display: none; }
+.cb-meldung { margin: 6px 0 0; font-size: 12.5px; }
+.cb-meldung.cb-ok { color: #2ee86a; }
+.cb-meldung.cb-warn { color: #ffd21a; }
+@container (min-width: 620px) { .cb-felder { grid-template-columns: 1.6fr 1fr; } }
