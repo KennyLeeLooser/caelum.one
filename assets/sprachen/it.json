@@ -6,6 +6,11 @@
     "stand": "2026-11-20",
     "von": "Claude (KI-Übersetzung, GB-7) – Gegenlesen durch Muttersprachler offen"
   },
+  "Am Board geprüft: Flashen, UART-Befehle und alle drei Farben": "Provato sulla scheda: flash, comandi UART e tutti e tre i colori",
+  "WLAN und den Befehl übers Netz am Board prüfen": "Provare sulla scheda il Wi-Fi e il comando via rete",
+  "Farben am Board geprüft, WLAN noch offen": "Colori provati sulla scheda, Wi-Fi ancora da fare",
+  "Rot IO18 · Grün IO19 · Blau IO17": "Rosso IO18 · Verde IO19 · Blu IO17",
+  "RGB-LED: Rot an IO18, Grün an IO19, Blau an IO17.": "LED RGB: rosso su IO18, verde su IO19, blu su IO17.",
   "Linux-Zugänge – mit einem Tippen": "Accessi a Linux – con un tocco",
   "Die ersten drei brauchen unter Windows den Caelum-Starter (einmal einrichten: CaelumFlash › windows › protokoll-eintragen.ps1). Beim ersten Tippen fragt der Browser, ob er PowerShell öffnen darf – „Immer erlauben“. Name und Passwort tippst du selbst. Alles bleibt auf dem eigenen PC.": "I primi tre richiedono il launcher Caelum su Windows (da configurare una volta: CaelumFlash › windows › protokoll-eintragen.ps1). Al primo tocco il browser chiede se può aprire PowerShell: scegli «Consenti sempre». Nome e password li digiti tu. Tutto resta sul tuo PC.",
   ".rdp-Datei laden": "Scarica file .rdp",

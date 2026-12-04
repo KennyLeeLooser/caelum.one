@@ -26,7 +26,7 @@
     ch340: 'CH340C: macht aus USB eine serielle Leitung (UART).',
     ldo: 'Regler: macht aus 5 V die 3,3 V für den Chip.',
     j5: 'J5: Zwei Brücken wählen, welcher UART am USB hängt.',
-    led: 'RGB-LED: Rot, Grün und Blau an IO17, IO18 und IO19.',
+    led: 'RGB-LED: Rot an IO18, Grün an IO19, Blau an IO17.',
     modul: 'BW15-Modul: der Chip RTL8720CF mit WLAN und Bluetooth.',
     prog: 'PROG: zusammen mit RST in den Download-Modus.',
     rst: 'RST: startet den Chip neu.'

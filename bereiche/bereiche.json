@@ -204,7 +204,7 @@
         { "pikto": "messen", "titel": "Grenzen des Boards", "untertitel": "Wie viel Spiel passt hinein?", "text": "Wir messen Rechenzeit, Speicher und Bildrate, um zu sehen, wie gross ein Spiel auf dem Board sein darf.", "status": "Folgt bald", "tags": ["Messung"], "knopf": "Folgt bald" },
         { "pikto": "netz", "titel": "Flashen übers Netz", "status": "Folgt bald", "tags": ["Linux"], "knopf": "Folgt bald" }
       ],
-      "module": ["flash", "mikro", "statuslicht", "pixelfenster"], "stile": ["/assets/labor-seiten.css?v=6", "/assets/labor-statuslicht.css?v=2", "/assets/pixelfenster-web.css?v=1"], "skripte": ["/assets/linux-zugaenge.js?v=1", "/assets/labor-flash.js?v=5", "/assets/labor-mikro.js?v=3", "/assets/labor-statuslicht.js?v=2", "/assets/pixelfenster-web.js?v=1"],
+      "module": ["flash", "mikro", "statuslicht", "pixelfenster"], "stile": ["/assets/labor-seiten.css?v=6", "/assets/labor-statuslicht.css?v=2", "/assets/pixelfenster-web.css?v=1"], "skripte": ["/assets/linux-zugaenge.js?v=1", "/assets/labor-flash.js?v=6", "/assets/labor-mikro.js?v=3", "/assets/labor-statuslicht.js?v=3", "/assets/pixelfenster-web.js?v=1"],
       "wieTitel": "Jedes Board als Fallstudie",
       "wie": [
         ["Verstehen", "Chip, Pins und Unterschiede zum letzten Board."],

@@ -3,7 +3,8 @@
 // Schaubild (Weg vom PC zur LED), Funktion (Befehl der Brücke, Vorführung), Farbtabelle, Anleitung und To-dos.
 // Freigabe Kenny 04.12.2026 („Integration mit Anleitung, Farbtabelle und To-dos“; „inkl. visueller Erklärung und Funktion“), GB-8 offen.
 //
-// Alles hier ist eine Vorschau im Browser, nicht das echte Board. Am Board ist noch nichts geprüft – das steht sichtbar dabei.
+// Alles hier ist eine Vorschau im Browser, nicht das echte Board. Am Board geprüft 04.12.2026: Flashen, UART, Farben
+// (Rot IO18, Grün IO19, Blau IO17, aktiv-high). WLAN und HTTP sind noch offen – das steht sichtbar dabei.
 // Quelle: CaelumFlash statuslicht/bruecke/statuslicht_bruecke.py (LICHTER: r, g, b, Muster, Tempo) und statuslicht/README.md.
 // Wer dort etwas ändert, ändert es auch hier.
 (function () {
@@ -45,7 +46,8 @@
     [true, T('Board-Programm baut unter Linux')],
     [true, T('Brücke läuft im Testmodus, 8 Prüfungen ohne Board bestanden')],
     [true, T('Schaubild, Farbtabelle und Vorführung auf dieser Seite')],
-    [false, T('Am Board prüfen: Flashen, Polung der LED, WLAN')],
+    [true, T('Am Board geprüft: Flashen, UART-Befehle und alle drei Farben')],
+    [false, T('WLAN und den Befehl übers Netz am Board prüfen')],
     [false, T('Pins IO17 bis IO19 mit dem Projekt „Tafel mit Display“ abstimmen')],
     [false, T('Brücke dauerhaft am PC starten, erst nach dem Test am Board')]
   ];
@@ -76,7 +78,7 @@
     var pk = window.CaelumPikto && window.CaelumPikto('licht'); if (pk) kt.appendChild(pk);
     var h = el('h2', null, 'Statuslicht'); h.id = 'statuslicht-titel'; kt.appendChild(h);
     kopf.appendChild(kt);
-    kopf.appendChild(el('span', 'sl-marke', T('Noch nicht am Board geprüft')));
+    kopf.appendChild(el('span', 'sl-marke', T('Farben am Board geprüft, WLAN noch offen')));
     platz.appendChild(kopf);
     platz.appendChild(el('p', 'lead', T('Die RGB-LED des BW15 zeigt, was die Caelum-Programme am PC gerade tun. Eine kleine Brücke am PC liest nur Zustände und schickt die passende Farbe übers WLAN ans Board.')));
 
@@ -94,7 +96,7 @@
     var sBruecke = station('sl-s-bruecke', T('Brücke'), T('wählt die Farbe nach Vorrang'));
     weg.appendChild(sBruecke);
     weg.appendChild(pfeil(T('WLAN')));
-    var sBoard = station('sl-s-board', 'BW15', T('PWM an IO17, IO18, IO19'));
+    var sBoard = station('sl-s-board', 'BW15', T('Rot IO18 · Grün IO19 · Blau IO17'));
     weg.appendChild(sBoard);
     weg.appendChild(pfeil('PWM'));
     var sLed = el('div', 'sl-station sl-s-led');

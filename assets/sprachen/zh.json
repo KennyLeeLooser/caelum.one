@@ -6,6 +6,11 @@
     "stand": "2026-11-20",
     "von": "Claude (KI-Übersetzung, GB-7) – Gegenlesen durch Muttersprachler offen"
   },
+  "Am Board geprüft: Flashen, UART-Befehle und alle drei Farben": "已在板上测试：烧录、UART 命令和全部三种颜色",
+  "WLAN und den Befehl übers Netz am Board prüfen": "在板上测试 Wi-Fi 和通过网络发送的命令",
+  "Farben am Board geprüft, WLAN noch offen": "颜色已在板上测试，Wi-Fi 尚未测试",
+  "Rot IO18 · Grün IO19 · Blau IO17": "红 IO18 · 绿 IO19 · 蓝 IO17",
+  "RGB-LED: Rot an IO18, Grün an IO19, Blau an IO17.": "RGB LED：红色接 IO18，绿色接 IO19，蓝色接 IO17。",
   "Linux-Zugänge – mit einem Tippen": "Linux 访问 – 一键直达",
   "Die ersten drei brauchen unter Windows den Caelum-Starter (einmal einrichten: CaelumFlash › windows › protokoll-eintragen.ps1). Beim ersten Tippen fragt der Browser, ob er PowerShell öffnen darf – „Immer erlauben“. Name und Passwort tippst du selbst. Alles bleibt auf dem eigenen PC.": "前三项需要 Windows 上的 Caelum 启动器（只需设置一次：CaelumFlash › windows › protokoll-eintragen.ps1）。首次点击时浏览器会询问是否可以打开 PowerShell，请选择“始终允许”。用户名和密码由你自己输入。一切都留在你自己的电脑上。",
   ".rdp-Datei laden": "下载 .rdp 文件",
