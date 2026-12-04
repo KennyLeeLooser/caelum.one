@@ -8,6 +8,15 @@
 // KI-Beitrag (Claude, GB-7), 22.11.2026 – Freigabe durch Kenny Looser ausstehend (GB-8).
 (function () {
   'use strict';
+  // 04.12.2026 L4 (Ja Kenny): Linux und Mikrocomputer haben eigene Seiten. Alte Sprungmarken auf /labor/ leiten dorthin weiter.
+  (function () {
+    var pfad = location.pathname.replace(/index\.html$/, ''), h = location.hash.slice(1);
+    if (pfad !== '/labor/' || !h) return;
+    var LINUX = ['linux-projekte', 'linux-schaubilder', 'linux', 'begriffe', 'wsl', 'basics', 'handy-linux', 'handy-anleitung',
+      'rdp-anleitung', 'linux-desktop-wsl', 'wsl-befehle', 'kasmvnc-browser', 'wsl-desktop-anleitung'];
+    if (LINUX.indexOf(h) >= 0) location.replace('/labor/linux/#' + h);
+    else if (h === 'mikrokontroller' || h.indexOf('bw15') === 0) location.replace('/labor/mikrocomputer/' + (h === 'mikrokontroller' ? '' : '#' + h));
+  })();
   var NS = 'http://www.w3.org/2000/svg';
   var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -797,16 +806,22 @@
   function start(platz) {
     baue(platz, WLAN);
     baue(platz, MASTER);
+  }
+
+  // Seite /labor/linux/: alle Linux-Schaubilder und Anleitungen, oben eine Sprungleiste mit Piktogrammen
+  var PIKTO = { begriffe: 'buch', linux: 'terminal', wsl: 'fenster', basics: 'klammern', 'handy-linux': 'handy', 'handy-anleitung': 'liste',
+    'linux-desktop-wsl': 'bildschirm', 'wsl-befehle': 'eingabe', 'kasmvnc-browser': 'browser', 'wsl-desktop-anleitung': 'pruefen', 'rdp-anleitung': 'fern' };
+  function linuxStart(platz) {
 
     var linux = el('section', 'modul');
     linux.id = 'linux-schaubilder';
-    var titel = el('h2', null, 'Linux');
+    var titel = el('h2', null, 'Schaubilder und Anleitungen');
     titel.id = 'linux-schaubilder-titel';
     linux.setAttribute('aria-labelledby', titel.id);
     linux.appendChild(titel);
     linux.appendChild(el('p', 'lead', 'Hier findest du die Schaubilder und Anleitungen zu Linux auf dem PC und dem Handy.'));
-    // Wörterbuch-Texte (fehlend.mjs): x.textContent = 'Zur Linux-Kachel'; x.textContent = 'Hier findest du die Schaubilder und Anleitungen zu Linux auf dem PC und dem Handy.'
-    var rueck = el('a', null, 'Zur Linux-Kachel');
+    // Wörterbuch-Texte (fehlend.mjs): x.textContent = 'Zu den Linux-Projekten'; x.textContent = 'Hier findest du die Schaubilder und Anleitungen zu Linux auf dem PC und dem Handy.'
+    var rueck = el('a', null, 'Zu den Linux-Projekten');
     rueck.href = '#linux-projekte';
     var navigation = el('p', 'lead');
     navigation.appendChild(rueck);
@@ -819,8 +834,11 @@
       [baue, WSL_DESKTOP], [baue, WSL_BEFEHLE], [baue, KASM], [anleitung, WSL_ANLEITUNG]
     ];
     var index = el('ul', 'linux-sprungliste');
-    themen.forEach(function (eintrag) {
-      var spec = eintrag[1], zeile = el('li'), link = el('a', null, spec.titel);
+    themen.concat([[anleitung, RDP_ANLEITUNG]]).forEach(function (eintrag) {
+      var spec = eintrag[1], zeile = el('li'), link = el('a');
+      var pk = window.CaelumPikto && window.CaelumPikto(PIKTO[spec.anker]);
+      if (pk) link.appendChild(pk);
+      link.appendChild(el('span', null, spec.titel));
       link.href = '#' + spec.anker;
       zeile.appendChild(link); index.appendChild(zeile);
     });
@@ -841,6 +859,9 @@
       ziel.scrollIntoView({ block: 'start' });
     });
   }
-  (window.CaelumModul = window.CaelumModul || {}).verbindungen = start;
+  window.CaelumModul = window.CaelumModul || {};
+  window.CaelumModul.verbindungen = start;
+  window.CaelumModul.linux = linuxStart;
   document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'verbindungen' }));
+  document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'linux' }));
 })();

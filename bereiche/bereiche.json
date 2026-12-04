@@ -72,23 +72,10 @@
         { "titel": "Caelum Analyse", "untertitel": "Codes lesen", "text": "QR- und Caelum-Codes lesen, prüfen und entschlüsseln – direkt mit der Kamera.", "status": "Vorschau", "tags": ["Browser", "Kamera"], "link": "/analyse/", "knopf": "Analyse öffnen" },
         { "titel": "Caelum Rorschach", "untertitel": "Codes mit Befehlen", "text": "Ein QR-Code, der mehr kann als eine Adresse: Er trägt Befehle für unsere Apps.", "status": "Vorschau", "tags": ["Browser", "Handy"], "link": "/r/", "knopf": "Ausprobieren" },
         { "titel": "Good Goose", "untertitel": "Gans mit Wissen", "text": "Unsere Gans antwortet in 9 Sprachen auf Fragen zu Caelum – sie läuft ganz im Browser, ohne Server.", "status": "Live", "tags": ["9 Sprachen", "lokal"], "link": "/#p-goose", "knopf": "Zur Gans" },
-        { "id": "linux-projekte", "titel": "Linux", "untertitel": "Caelum auf Linux", "text": "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.", "status": "Vorschau", "tags": ["Linux"], "link": "#linux-schaubilder", "knopf": "Alle Linux-Schaubilder", "karten": [
-          { "titel": "caelum-knoten", "untertitel": "Linux im PC", "text": "Ein Linux neben Windows misst Strom und Temperatur, sammelt sie und liefert sie als JSON – später auch auf einem Raspberry Pi.", "status": "Vorschau", "tags": ["Linux", "MQTT"], "link": "#linux", "knopf": "Schaubild ansehen" },
-          { "titel": "Linux auf dem Handy", "untertitel": "Programmieren vom PC", "text": "Ein vollständiges Linux auf dem Android-Handy, ohne Eingriff ins System – am PC schreiben, auf dem Handy ausführen.", "status": "Vorschau", "tags": ["Linux", "Handy"], "link": "#handy-linux", "knopf": "Anleitung ansehen" },
-          { "titel": "Linux-Desktop per RDP", "untertitel": "Fernzugriff vom PC und Handy", "text": "Ein Ubuntu in der virtuellen Maschine, bedient mit dem Remotedesktop von Windows – nur über das private Tailscale-Netz.", "status": "Vorschau", "tags": ["Linux", "RDP"], "link": "#rdp-anleitung", "knopf": "Anleitung ansehen" },
-          { "titel": "Linux-Desktop je PC", "untertitel": "Eigenes Linux im Browser", "text": "Jeder Rechner im Team bekommt ein eigenes Linux in WSL. Den Desktop öffnet man im Browser oder im Remotedesktop, einzelne Programme direkt als Windows-Fenster.", "status": "Vorschau", "tags": ["Linux", "Browser", "RDP"], "link": "#linux-desktop-wsl", "knopf": "Schaubild ansehen" },
-          { "titel": "Messwerte im Verbund", "untertitel": "Strom und Temperatur im Überblick", "text": "Der Linux-Knoten soll Strom- und Temperaturwerte zur gemeinsamen Übersicht des Teams beitragen.", "status": "Vorschau", "tags": ["Linux"], "knopf": "Folgt bald" },
-          { "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.", "status": "Folgt bald", "tags": ["Linux", "Raspberry Pi"], "knopf": "Folgt bald" },
-          { "titel": "ESP und Mikrocontroller", "untertitel": "Boards aus Linux flashen", "status": "Vorschau", "link": "#mikrokontroller", "knopf": "Boards aus Linux flashen" }
-        ] },
-        { "id": "mikrokontroller", "titel": "ESP und Mikrocontroller", "untertitel": "Boards aus Linux flashen", "text": "Die Vorschau zeigt den Weg vom Windows-PC über Linux zum Board. Am echten BW15-Kit wurde der Ablauf noch nicht getestet.", "status": "Vorschau", "tags": ["ESP32","Linux"], "karten": [
-          { "titel": "Boards aus Linux flashen", "text": "Die Vorschau zeigt den Weg vom Windows-PC über Linux zum Board. Am echten BW15-Kit wurde der Ablauf noch nicht getestet.", "status": "Vorschau", "tags": ["Linux","USB"], "link": "#bw15-kit", "knopf": "Board ansehen" },
-          { "titel": "BW15 – Realtek statt ESP", "text": "Das BW15-Kit verwendet einen Realtek RTL8720CF, keinen ESP-Chip.", "status": "Vorschau", "tags": ["Realtek","RTL8720CF"], "link": "#bw15-kit", "knopf": "Board ansehen" },
-          { "titel": "ESP32 und ESP8266", "status": "Folgt bald", "knopf": "Folgt bald" },
-          { "titel": "Flashen übers Netz", "status": "Folgt bald", "knopf": "Folgt bald" }
-        ] }
+        { "pikto": "terminal", "titel": "Linux", "untertitel": "Caelum auf Linux", "text": "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.", "status": "Vorschau", "tags": ["Linux"], "link": "/labor/linux/", "knopf": "Zur Linux-Seite" },
+        { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["ESP32", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
       ],
-      "module": ["verbindungen", "mikro"], "stile": ["/assets/schaubild.css?v=9"], "skripte": ["/assets/labor-schaubild.js?v=11", "/assets/labor-mikro.js?v=1"],
+      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=10", "/assets/labor-seiten.css?v=1"], "skripte": ["/assets/labor-schaubild.js?v=14"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
       "wie": [
         ["Ausprobieren", "Ein kleiner Versuch im Browser, schnell gebaut."],
@@ -165,6 +152,64 @@
         ["Bewegen", "Handy oder Joy-Con liefern die Bewegung."],
         ["Übersetzen", "Caelum Motion macht daraus Steuerdaten für Ableton."],
         ["Hören", "Der Klang ändert sich sofort – im Studio und auf der Bühne."]
+      ]
+    },
+    {
+      "id": "labor/linux",
+      "_hinweis": "Unterseite vom Labor (L4, Ja Kenny 04.12.2026): Linux-Projekte, Schaubilder und Anleitungen. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Linux",
+      "info": "Projekte und Schaubilder",
+      "farbe": "#7BC47F",
+      "ueber": "/labor/linux",
+      "h1": "Linux bei Caelum",
+      "text": "Linux im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team – mit Projekten, Schaubildern und Anleitungen.",
+      "schaubild": "linux-orte",
+      "kartenTitel": "Projekte",
+      "kartenId": "linux-projekte",
+      "karten": [
+        { "pikto": "terminal", "titel": "caelum-knoten", "untertitel": "Linux im PC", "text": "Ein Linux neben Windows misst Strom und Temperatur, sammelt sie und liefert sie als JSON – später auch auf einem Raspberry Pi.", "status": "Vorschau", "tags": ["Linux", "MQTT"], "link": "#linux", "knopf": "Schaubild ansehen" },
+        { "pikto": "handy", "titel": "Linux auf dem Handy", "untertitel": "Programmieren vom PC", "text": "Ein vollständiges Linux auf dem Android-Handy, ohne Eingriff ins System – am PC schreiben, auf dem Handy ausführen.", "status": "Vorschau", "tags": ["Linux", "Handy"], "link": "#handy-linux", "knopf": "Anleitung ansehen" },
+        { "pikto": "fern", "titel": "Linux-Desktop per RDP", "untertitel": "Fernzugriff vom PC und Handy", "text": "Ein Ubuntu in der virtuellen Maschine, bedient mit dem Remotedesktop von Windows – nur über das private Tailscale-Netz.", "status": "Vorschau", "tags": ["Linux", "RDP"], "link": "#rdp-anleitung", "knopf": "Anleitung ansehen" },
+        { "pikto": "bildschirm", "titel": "Linux-Desktop je PC", "untertitel": "Eigenes Linux im Browser", "text": "Jeder Rechner im Team bekommt ein eigenes Linux in WSL. Den Desktop öffnet man im Browser oder im Remotedesktop, einzelne Programme direkt als Windows-Fenster.", "status": "Vorschau", "tags": ["Linux", "Browser", "RDP"], "link": "#linux-desktop-wsl", "knopf": "Schaubild ansehen" },
+        { "pikto": "messen", "titel": "Messwerte im Verbund", "untertitel": "Strom und Temperatur im Überblick", "text": "Der Linux-Knoten soll Strom- und Temperaturwerte zur gemeinsamen Übersicht des Teams beitragen.", "status": "Vorschau", "tags": ["Linux"], "knopf": "Folgt bald" },
+        { "pikto": "chip", "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.", "status": "Folgt bald", "tags": ["Linux", "Raspberry Pi"], "knopf": "Folgt bald" },
+        { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["Linux", "USB"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
+      ],
+      "module": ["linux"], "stile": ["/assets/schaubild.css?v=10", "/assets/labor-seiten.css?v=1"], "skripte": ["/assets/labor-schaubild.js?v=14"]
+    },
+    {
+      "id": "labor/mikrocomputer",
+      "_hinweis": "Unterseite vom Labor (L4/E, Ja Kenny 04.12.2026): Boards als Fallstudien, Projekte aus CaelumFlash öffentlich formuliert (keine Bestellnummern, Pfade, Ports). Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Mikrocomputer",
+      "info": "Boards aus Linux flashen",
+      "farbe": "#7BC47F",
+      "ueber": "/labor/mikrocomputer",
+      "h1": "Kleine Boards, ganz verstanden",
+      "text": "Wir flashen Funk-Boards aus Linux heraus, lernen jedes Modell als Fallstudie kennen und bauen eigene Sensoren und Gehäuse dazu.",
+      "schaubild": "mikro-kette",
+      "kartenTitel": "Boards und Projekte",
+      "kartenId": "boards",
+      "karten": [
+        { "zwischen": "Boards" },
+        { "pikto": "chip", "titel": "BW15-Kit", "untertitel": "Realtek RTL8720CF", "text": "WLAN und Bluetooth auf kleinem Raum. Der Download-Modus ist am Board erreicht, das erste eigene Programm folgt.", "status": "Vorschau", "tags": ["Realtek", "WLAN"], "link": "#bw15-kit", "knopf": "Board ansehen" },
+        { "pikto": "funk", "titel": "AFM201T-EVAL", "untertitel": "Zweites Realtek-Board", "text": "Ein Evaluationsboard mit Jumper für Download und Betrieb und einer RGB-LED. Die Fallstudie vergleicht es mit dem BW15.", "status": "Folgt bald", "tags": ["Realtek", "Fallstudie"], "knopf": "Folgt bald" },
+        { "pikto": "mesh", "titel": "TB-04-KIT", "untertitel": "Bluetooth-Mesh", "text": "Ein Telink-Board nur mit Bluetooth 5.0 Mesh, ohne WLAN. Es braucht eine eigene Flash-Kette.", "status": "Folgt bald", "tags": ["Telink", "BLE Mesh"], "knopf": "Folgt bald" },
+        { "pikto": "chip", "titel": "ESP32 und ESP8266", "status": "Folgt bald", "tags": ["ESP32"], "knopf": "Folgt bald" },
+        { "zwischen": "Projekte" },
+        { "pikto": "pixel", "titel": "Pixel-Fenster", "untertitel": "Bild vom Board am PC", "text": "Das Board rechnet ein kleines Kachel-Spiel und schickt das Bild in ein Fenster unter Linux.", "status": "Folgt bald", "tags": ["BW15", "Grafik"], "knopf": "Folgt bald" },
+        { "pikto": "licht", "titel": "Statuslicht", "untertitel": "RGB-LED als Anzeige", "text": "Ein eigenes Programm färbt die LED des Boards nach dem Zustand am PC.", "status": "Folgt bald", "tags": ["BW15", "LED"], "knopf": "Folgt bald" },
+        { "pikto": "anzeige", "titel": "Tafel mit Display", "untertitel": "ST7789 am SPI-Bus", "text": "Ein kleines Farbdisplay direkt am Board zeigt Werte und Bilder.", "status": "Folgt bald", "tags": ["BW15", "SPI"], "knopf": "Folgt bald" },
+        { "pikto": "messen", "titel": "Grenzen des Boards", "untertitel": "Wie viel Spiel passt hinein?", "text": "Wir messen Rechenzeit, Speicher und Bildrate, um zu sehen, wie gross ein Spiel auf dem Board sein darf.", "status": "Folgt bald", "tags": ["Messung"], "knopf": "Folgt bald" },
+        { "pikto": "netz", "titel": "Flashen übers Netz", "status": "Folgt bald", "tags": ["Linux"], "knopf": "Folgt bald" }
+      ],
+      "module": ["mikro"], "stile": ["/assets/labor-seiten.css?v=1"], "skripte": ["/assets/labor-mikro.js?v=2"],
+      "wieTitel": "Jedes Board als Fallstudie",
+      "wie": [
+        ["Verstehen", "Chip, Pins und Unterschiede zum letzten Board."],
+        ["Bauen", "Eigene Sensoren anschliessen und auslesen."],
+        ["Gehäuse", "Für jedes Modell ein eigenes Gehäuse entwerfen."]
       ]
     },
     {

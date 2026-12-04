@@ -43,8 +43,12 @@
 
   function karte(k, f) {
     var a = el('article', 'demo');
+    if (k.id) a.id = k.id;
     var streif = el('div', 'streif'); streif.style.background = f; a.appendChild(streif);
     var inhalt = el('div', 'inhalt');
+    // 04.12.2026 L4: „pikto“ = Strich-Zeichen aus /assets/piktogramme.js (nur wo die Hülle es lädt)
+    var pk = k.pikto && window.CaelumPikto && window.CaelumPikto(k.pikto);
+    if (pk) { a.classList.add('mit-pikto'); inhalt.appendChild(pk); }
     var h = el('h2', null, k.titel);
     if (k.untertitel) h.appendChild(el('small', null, k.untertitel));
     inhalt.appendChild(h);
@@ -171,6 +175,9 @@
     kopf.appendChild(el('h1', null, b.h1 || b.titel));
     if (b.text) kopf.appendChild(el('p', null, b.text));
     main.appendChild(kopf);
+    // 04.12.2026 L4: Schaubild direkt unter dem Kopf einer Unterseite („schaubild“: linux-orte | mikro-kette)
+    if (b.schaubild === 'linux-orte') main.appendChild(linuxOrte());
+    if (b.schaubild === 'mikro-kette') main.appendChild(mikroKette());
 
     if (b.chat) {
       var c = el('section', 'chat-platz'); c.id = 'chat'; c.setAttribute('aria-label', 'Chat');
@@ -181,9 +188,13 @@
 
     if (b.karten && b.karten.length) {
       var s = el('section'); s.setAttribute('aria-label', b.kartenTitel || b.titel);
+      if (b.kartenId) s.id = b.kartenId;
       if (b.kartenTitel) s.appendChild(el('h2', 'abschnitt', b.kartenTitel));
       var g = el('div', 'demos');
-      b.karten.forEach(function (k) { g.appendChild(k.karten && k.karten.length ? gruppe(k, f) : karte(k, f)); });
+      b.karten.forEach(function (k) {
+        if (k.zwischen) { g.appendChild(el('h3', 'zwischen', k.zwischen)); return; }   // Zwischentitel im Raster (Unterseiten)
+        g.appendChild(k.karten && k.karten.length ? gruppe(k, f) : karte(k, f));
+      });
       s.appendChild(g); main.appendChild(s);
     }
 
