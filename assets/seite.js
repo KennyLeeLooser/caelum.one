@@ -14,11 +14,11 @@
           + (f.sha256 ? '<code>SHA-256 ' + esc(f.sha256) + '</code>' : '') + '</div>';
       }).join('');
       var plat = (d.platform || 'windows') === 'android' ? 'Android' : 'Windows';
-      return '<article class="card"><div class="tag"><i style="background:var(--info)"></i>Version ' + esc(d.version) + ' · ' + esc(date(d.date)) + '<span class="plat">' + plat + '</span></div>'
+      return '<article class="card"><div class="tag"><i class="fb-info"></i>Version ' + esc(d.version) + ' · ' + esc(date(d.date)) + '<span class="plat">' + plat + '</span></div>'
         + '<h3>' + esc(d.product) + '</h3>' + (plat === 'Android' ? '<p class="small">Installation: APK auf dem Handy öffnen und „Aus dieser Quelle installieren“ einmal erlauben. Vorher die Prüfsumme vergleichen.</p>' : '') + (files || '<p>Noch keine Datei in diesem Release.</p>')
         + '<a class="more" href="' + esc(d.page) + '">Versionshinweise →</a></article>';
     }).join('') + (data.downloads.some(function (d) { return d.platform === 'android'; }) ? '' :
-      '<article class="card"><div class="tag"><i style="background:var(--ok)"></i>Bald<span class="plat">Android</span></div><h3>Apps für Android</h3>'
+      '<article class="card"><div class="tag"><i class="fb-ok"></i>Bald<span class="plat">Android</span></div><h3>Apps für Android</h3>'
       + '<p>Unsere Handy-Apps kommen als APK direkt hier zum Download – mit Prüfsumme, ohne Umweg über einen Store.</p></article>');
   }).catch(function () { /* Links oben bleiben stehen */ });
 })();

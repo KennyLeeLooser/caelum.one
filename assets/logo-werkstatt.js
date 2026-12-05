@@ -205,7 +205,9 @@
   ].join('');
 
   var ANIM_CSS_TEXT = ANIM_CSS;
-  document.head.appendChild(css);
+  // CSP ohne 'unsafe-inline' (05.12.2026): Stil als Constructable Stylesheet (CSSOM, von style-src nicht betroffen); alte Browser: <style>
+  try { var blatt = new CSSStyleSheet(); blatt.replaceSync(css.textContent); document.adoptedStyleSheets = document.adoptedStyleSheets.concat(blatt); }
+  catch (e) { document.head.appendChild(css); }
 
   var stand = merk() || { felder: null, linie: '#262624', grund: '#262624', anim: 'einzeichnen' };
   if (!stand.bau || !stand.bau.farben || stand.bau.farben.length !== 5) stand.bau = { ansicht: 'logo', farben: BAU.map(function (b) { return b.farbe; }), an: [1, 1, 1, 1, 1] };
@@ -439,7 +441,8 @@
     Array.prototype.forEach.call(felder, function (p, k) {
       var id = 'f' + ('0' + k).slice(-2), c = stand.felder[k] || 'none', b = p.getBBox();
       var dx = Math.round((b.x + b.width / 2 - 512) * 0.35), dy = Math.round((b.y + b.height / 2 - 512) * 0.35);
-      teile.push('<path class="feld t' + teilVon(id) + '"' + (mitIds ? ' data-k="' + k + '"' : '') + ' style="--dx:' + dx + 'px;--dy:' + dy + 'px;--n:' + k + '" fill="' + c + '" stroke="' + (c === 'none' ? 'none' : c) +
+      // In der Seite (mitIds) ohne style-Attribut (CSP ohne 'unsafe-inline'): Werte als data-*, zeichnen() setzt sie per CSSOM
+      teile.push('<path class="feld t' + teilVon(id) + '"' + (mitIds ? ' data-k="' + k + '" data-dx="' + dx + '" data-dy="' + dy + '"' : ' style="--dx:' + dx + 'px;--dy:' + dy + 'px;--n:' + k + '"') + ' fill="' + c + '" stroke="' + (c === 'none' ? 'none' : c) +
         '" stroke-width="4" stroke-linejoin="round" d="' + p.getAttribute('d') + '"/>');
     });
     teile.push('<path class="linie" fill="' + stand.linie + '" fill-rule="evenodd" d="' + (linie ? linie.getAttribute('d') : '') + '"/>');
@@ -448,6 +451,9 @@
   function zeichnen() {
     if (!stand.felder) stand.felder = startFarben();
     svg.innerHTML = inhalt(true);
+    Array.prototype.forEach.call(svg.querySelectorAll('path.feld[data-k]'), function (p) {
+      p.style.setProperty('--dx', p.getAttribute('data-dx') + 'px'); p.style.setProperty('--dy', p.getAttribute('data-dy') + 'px'); p.style.setProperty('--n', p.getAttribute('data-k'));
+    });
     svg.setAttribute('class', 'anim-' + stand.anim);
     merk(stand);
   }
