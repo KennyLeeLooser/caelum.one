@@ -1,4 +1,15 @@
 "use strict";
+// ───────── Stil ohne Inline-Attribut (strenge CSP ohne 'unsafe-inline', 05.12.2026) ─────────
+// Vorlagen schreiben data-st="…" statt style="…"; hier wird es per CSSOM gesetzt (erlaubt die CSP), auch nach jedem innerHTML.
+function stSetzen(el) { el.style.cssText = el.getAttribute("data-st"); el.removeAttribute("data-st"); }
+function stAnwenden(root) {
+  if (root.nodeType !== 1 && root.nodeType !== 9) return;
+  if (root.nodeType === 1 && root.hasAttribute("data-st")) stSetzen(root);
+  root.querySelectorAll("[data-st]").forEach(stSetzen);
+}
+new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(stAnwenden); })
+  .observe(document.documentElement, { childList: true, subtree: true });
+stAnwenden(document);
 // ───────── Grundlagen ─────────
 const PORTAL_VERSION = "0.1";
 const K = window.CAELUM_KATALOG, PREISE = window.CAELUM_PREISE, CODES = window.CAELUM_BAUSTELLEN || {};
@@ -182,7 +193,7 @@ function signSvg(s, fields, dims, maxPx) {
   g += `<rect width="${w}" height="${h}" rx="${r}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="${big / 600}"/>`;
   holes.forEach(o => g += `<circle cx="${o.x}" cy="${o.y}" r="${o.r}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="${big / 600}"/>`);
   if (dims) g += dimensions(s, holes, fs);
-  const style = maxPx ? `style="max-width:${maxPx}px"` : "";
+  const style = maxPx ? `data-st="max-width:${maxPx}px"` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(" ")}" ${style} role="img" aria-label="Schild ${fmt(w)} × ${fmt(h)} mm">${g}</svg>`;
 }
 function dimensions(s, holes, fs) {
@@ -217,7 +228,7 @@ function layerStack(m) {
   const cols = m.schichten?.length ? m.schichten : [m.surface, m.core], names = m.fam.schichten || [];
   const parts = m.name.split("/").map(x => x.trim());
   return `<div class="layers">` + cols.map((c, i) =>
-    `<div class="layer"><i style="background:${c === "transparent" ? "repeating-linear-gradient(45deg,#e8f1f4 0 4px,#cfdde2 4px 8px)" : c}"></i><span>${esc(names[i] || "Schicht " + (i + 1))}${parts[i] ? " · " + esc(parts[i]) : ""}</span></div>`).join("") + `</div>`;
+    `<div class="layer"><i data-st="background:${c === "transparent" ? "repeating-linear-gradient(45deg,#e8f1f4 0 4px,#cfdde2 4px 8px)" : c}"></i><span>${esc(names[i] || "Schicht " + (i + 1))}${parts[i] ? " · " + esc(parts[i]) : ""}</span></div>`).join("") + `</div>`;
 }
 
 // ───────── Preis ─────────
@@ -292,7 +303,7 @@ function posTitle(pos, i) { const s = pos.s; return `${i + 1}. ${pos.name || `${
 function renderPositions() {
   const el = $("positions");
   el.innerHTML = state.positions.map((p, i) =>
-    `<div class="pos ${i === cur ? "on" : ""}" data-i="${i}"><i style="background:${mat(p.s.MaterialCode).surface}"></i>${esc(posTitle(p, i))} <span class="hint" style="margin:0">${posCount(p)} Stk.</span></div>`).join("")
+    `<div class="pos ${i === cur ? "on" : ""}" data-i="${i}"><i data-st="background:${mat(p.s.MaterialCode).surface}"></i>${esc(posTitle(p, i))} <span class="hint" data-st="margin:0">${posCount(p)} Stk.</span></div>`).join("")
     + `<button id="addPos">+ Schildtyp</button>`;
   el.querySelectorAll(".pos").forEach(d => d.onclick = () => { cur = +d.dataset.i; curSign = 0; renderAll(); });
   $("addPos").onclick = () => { state.positions.push(newPosition()); cur = state.positions.length - 1; curSign = 0; save(); renderAll(); };
@@ -360,7 +371,7 @@ function renderTable() {
       + `<td><input class="ort" value="${esc(x.ort)}" data-i="${i}" data-k="ort" placeholder="z. B. UG Technik, SS-01"></td>`;
     for (let f = 0; f < n; f++) tds += `<td><input value="${esc(x.fields[f] || "")}" data-i="${i}" data-f="${f}"></td>`;
     const pl = x.pin && plans().find(q => q.id === x.pin.plan);
-    tds += `<td title="${pl ? "Im Plan: " + esc(pl.name) : "noch nicht im Plan"}" style="text-align:center">${pl ? "📍" : ""}</td>`;
+    tds += `<td title="${pl ? "Im Plan: " + esc(pl.name) : "noch nicht im Plan"}" data-st="text-align:center">${pl ? "📍" : ""}</td>`;
     return `<tr class="${i === curSign ? "on" : ""}">${tds}<td><button class="link" data-del="${i}" title="Zeile löschen">✕</button></td></tr>`;
   }).join("");
   $("signTable").innerHTML = head + body;
@@ -396,8 +407,8 @@ function renderTotals() {
   const p = P(), pp = posPrice(p), s = p.s;
   $("posTotals").innerHTML = `<span><b>${pp.n}</b> Schilder</span><span>${fmt(s.Width)} × ${fmt(s.Height)} × ${fmt(s.Thickness)} mm</span>`
     + `<span>Richtpreis <b>${pchf(pp.unit)}</b>${pp.unit == null ? "" : " / Stk."}${pp.rabatt ? ` (−${Math.round(pp.rabatt * 100)} % Menge)` : ""}</span>`
-    + (pp.sheets ? `<span class="hint" style="margin:0">${pp.perSheet} je Platte · ${pp.sheets} Platte(n) ${esc(pp.formatName)}</span>` : "")
-    + (pp.unit == null ? `<span class="hint" style="margin:0">Für ${esc(mat(s.MaterialCode).fam.name)} ist kein Plattenpreis hinterlegt – Offerte folgt.</span>` : "");
+    + (pp.sheets ? `<span class="hint" data-st="margin:0">${pp.perSheet} je Platte · ${pp.sheets} Platte(n) ${esc(pp.formatName)}</span>` : "")
+    + (pp.unit == null ? `<span class="hint" data-st="margin:0">Für ${esc(mat(s.MaterialCode).fam.name)} ist kein Plattenpreis hinterlegt – Offerte folgt.</span>` : "");
   const op = orderPrice(), n = op.items.reduce((a, x) => a + x.n, 0);
   $("orderTotals").innerHTML = `<span><b>${state.positions.length}</b> Schildtyp(en), <b>${n}</b> Schilder</span>`
     + `<span>Einrichtung ${chf(n ? PREISE.grundProAuftrag : 0)}</span>`
@@ -424,14 +435,14 @@ function planSvg(pl, pins, activeNr, linkCards) {
     const inner = `<circle cx="${x}" cy="${y}" r="${R}" fill="${on ? "#C7603F" : "#1F4E8C"}" stroke="#fff" stroke-width="${R / 5}"/>`
       + `<rect x="${x + R * 1.1}" y="${y - fs * 0.75}" width="${fs * 0.5 * p.nr.length + fs * 0.6}" height="${fs * 1.5}" rx="${fs * 0.3}" fill="${col.surface}" stroke="${col.core}" stroke-width="${R / 8}"/>`
       + `<text x="${x + R * 1.1 + fs * 0.3}" y="${y + fs * 0.4}" font-size="${fs}" font-family="Arial" font-weight="bold" fill="${col.core}">${p.nr}</text>`;
-    g += linkCards ? `<a href="#s${p.nr}">${inner}</a>` : `<g data-pin="${p.pi}:${p.si}" style="cursor:grab;touch-action:none">${inner}</g>`;
+    g += linkCards ? `<a href="#s${p.nr}">${inner}</a>` : `<g data-pin="${p.pi}:${p.si}" data-st="cursor:grab;touch-action:none">${inner}</g>`;
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.w} ${pl.h}" style="width:100%;height:auto;display:block">${g}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pl.w} ${pl.h}" data-st="width:100%;height:auto;display:block">${g}</svg>`;
 }
 function renderPlans() {
   const ps = plans();
   if (curPlan >= ps.length) curPlan = Math.max(0, ps.length - 1);
-  $("planTabs").innerHTML = ps.map((pl, i) => `<div class="pos ${i === curPlan ? "on" : ""}" data-i="${i}">${esc(pl.name || "Plan " + (i + 1))} <span class="hint" style="margin:0">${allPins(pl.id).length} Punkte</span></div>`).join("")
+  $("planTabs").innerHTML = ps.map((pl, i) => `<div class="pos ${i === curPlan ? "on" : ""}" data-i="${i}">${esc(pl.name || "Plan " + (i + 1))} <span class="hint" data-st="margin:0">${allPins(pl.id).length} Punkte</span></div>`).join("")
     + `<button id="planAdd">+ Plan laden …</button>`;
   $("planTabs").querySelectorAll(".pos").forEach(d => d.onclick = () => { curPlan = +d.dataset.i; renderPlans(); });
   $("planAdd").onclick = () => $("planFile").click();
@@ -453,7 +464,7 @@ function renderPalette(pl) {
     const m = mat(a.p.s.MaterialCode), nr = signNr(a.pi, a.si), cls = a.x.pin ? (a.x.pin.plan === pl.id ? "set" : "other") : "";
     const other = cls === "other" ? plans().find(q => q.id === a.x.pin.plan) : null;
     const tip = (a.x.fields || []).filter(Boolean).join(" · ") + (a.x.ort ? " · " + a.x.ort : "") + (other ? " · liegt auf „" + (other.name || "Plan") + "“" : "");
-    return `<span class="pin ${cls} ${a.pi === cur && a.si === curSign ? "on" : ""}" data-k="${a.pi}:${a.si}" title="${esc(tip)}" style="--pf:${m.surface};--pt:${m.core};--pc:${m.core}">${nr}</span>`;
+    return `<span class="pin ${cls} ${a.pi === cur && a.si === curSign ? "on" : ""}" data-k="${a.pi}:${a.si}" title="${esc(tip)}" data-st="--pf:${m.surface};--pt:${m.core};--pc:${m.core}">${nr}</span>`;
   }).join("");
 }
 // Ziehen mit Maus, Stift oder Finger (Pointer Events): aus der Leiste oder einen gesetzten Punkt im Plan verschieben
@@ -682,7 +693,7 @@ ${state.positions.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.name || "")}</
   for (const pl of plans()) {
     const pins = allPins(pl.id);
     if (!pins.length) continue;
-    h += `<h2>Plan: ${esc(pl.name || "Plan")} <span class="hint">· ${pins.length} Schild-Positionen · Nummer anklicken zeigt das Schild</span></h2><div style="border:1px solid #ddd;border-radius:8px;overflow:hidden;break-inside:avoid">${planSvg(pl, pins, null, true)}</div>`;
+    h += `<h2>Plan: ${esc(pl.name || "Plan")} <span class="hint">· ${pins.length} Schild-Positionen · Nummer anklicken zeigt das Schild</span></h2><div data-st="border:1px solid #ddd;border-radius:8px;overflow:hidden;break-inside:avoid">${planSvg(pl, pins, null, true)}</div>`;
   }
   for (const g of keys) {
     const its = groups.get(g);
@@ -697,9 +708,9 @@ ${state.positions.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.name || "")}</
     }
     h += `</div>`;
   }
-  h += `<p class="hint" style="margin-top:24px">© 2026 Caelum GmbH · www.caelum.one · erstellt mit dem Caelum Kundenportal ${PORTAL_VERSION}</p></div>
+  h += `<p class="hint" data-st="margin-top:24px">© 2026 Caelum GmbH · www.caelum.one · erstellt mit dem Caelum Kundenportal ${PORTAL_VERSION}</p></div>
 ${montageScripts()}</body></html>`;
-  return h;
+  return h.replace(/ data-st="/g, ' style="'); // eigenes Dokument zum Herunterladen: echte style-Attribute
 }
 
 // ───────── Auftragsbestätigung als PDF (Wunsch Kenny 21.11.2026) ─────────
@@ -933,8 +944,8 @@ $("modeSeg").querySelectorAll("button").forEach(b => b.onclick = () => setMode(b
 const kb = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
 function renderPdfs() {
   const total = pdfFiles.reduce((a, f) => a + f.bytes.length, 0);
-  $("pdfList").innerHTML = pdfFiles.map((f, i) => `<li><span>${esc(f.name)}</span><span class="hint" style="flex:none">${kb(f.bytes.length)}</span><button class="link" data-del="${i}">entfernen</button></li>`).join("")
-    + (pdfFiles.length > 1 ? `<li class="hint"><span>${pdfFiles.length} PDF zusammen</span><span style="flex:none">${kb(total)}</span></li>` : "");
+  $("pdfList").innerHTML = pdfFiles.map((f, i) => `<li><span>${esc(f.name)}</span><span class="hint" data-st="flex:none">${kb(f.bytes.length)}</span><button class="link" data-del="${i}">entfernen</button></li>`).join("")
+    + (pdfFiles.length > 1 ? `<li class="hint"><span>${pdfFiles.length} PDF zusammen</span><span data-st="flex:none">${kb(total)}</span></li>` : "");
   $("pdfList").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { pdfFiles.splice(+b.dataset.del, 1); renderPdfs(); });
 }
 async function addPdfs(list) {
@@ -1028,7 +1039,7 @@ $("sendBtn").onclick = async () => {
       return;
     }
     $("orderErr").innerHTML = `<span class="ok"><span class="thanks">Danke für Ihre Bestellung!</span>Der Auftrag ist bei Caelum angekommen (Eingang ${esc(a.eingang)}). Caelum prüft ihn und meldet sich mit einer Offerte per E-Mail.</span>`
-      + `<br><button class="primary" id="pdfDoneBtn" style="margin-top:8px">Bestätigung als PDF speichern</button>`;
+      + `<br><button class="primary" id="pdfDoneBtn" data-st="margin-top:8px">Bestätigung als PDF speichern</button>`;
     $("pdfDoneBtn").onclick = () => savePdf(lastEingang);
     $("pdfBtn").textContent = "Bestätigung als PDF";
   } catch (e) {
