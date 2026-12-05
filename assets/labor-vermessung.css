@@ -1,0 +1,85 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/vermessung/ – OCR-Vermessung im Vektorbereich (assets/labor-vermessung.js).
+   Farben nach CAELUM/DESIGN.md: Soll = Caelum.Ok, Ist = Caelum.Accent, Auswahl = Caelum.Info; nur als Strich, nie als Fläche.
+   KI-Beitrag (Claude, GB-7), 05.12.2026 – Freigabe durch Kenny Looser (GB-8) offen. */
+.vm { --soll: #6BAF73; --ist: #D97757;   /* Caelum.Accent fest – --accent ist auf Bereichsseiten die Bereichsfarbe */ --wahl: #7FA3D6;
+  display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px 20px; margin: 0 0 32px; }
+.vm > h2, .vm > .vm-hinweis, .vm > .vm-regler, .vm > .vm-werte, .vm > .vm-t1 { grid-column: 1 / -1; }
+.vm > h2 { margin: 0; font-size: 22px; }
+.vm-hinweis { margin: -6px 0 0; color: var(--text-soft); max-width: 46em; }
+.vm-klein { font-size: 14px; color: var(--muted); margin: 6px 0; }
+.vm h3 { margin: 0 0 4px; font-size: 15px; }
+
+/* Regler */
+.vm-regler label { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--text-soft); }
+.vm-zahl { font-variant-numeric: tabular-nums; color: var(--text); }
+.vm-regler input { width: 100%; accent-color: var(--accent); margin: 8px 0 2px; }
+.vm-enden { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* Messwerte */
+.vm-werte { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0; }
+.vm-werte div { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 10px 12px; }
+.vm-werte dt { font-size: 12px; color: var(--muted); }
+.vm-werte dd { margin: 2px 0 0; font-size: 17px; font-variant-numeric: tabular-nums; }
+
+/* Plan */
+.vm-buehne { border: 1px solid var(--line); border-radius: 14px; background: var(--bg-deep); padding: 10px; min-width: 0; }
+.vm-plan { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+.vm-zeichnung polyline, .vm-zeichnung rect, .vm-zeichnung circle { fill: none; stroke: var(--text-soft); stroke-width: .35; stroke-linecap: round; }
+.vm-zeichnung text { fill: var(--text); stroke: none; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+.vm-soll { fill: none; stroke: var(--soll); stroke-width: .3; }
+.vm-soll.vm-fehlt { stroke-dasharray: .8 .6; opacity: .7; }
+.vm-ist { fill: color-mix(in srgb, var(--ist) 12%, transparent); stroke: var(--ist); stroke-width: .3; cursor: grab; }
+.vm-ist:active { cursor: grabbing; }
+.vm-ist:focus { outline: none; }
+.vm-ist:focus-visible, .vm-ist.vm-wahl { stroke: var(--wahl); stroke-width: .45; }
+.vm-treffer { fill: transparent; stroke: none; cursor: pointer; }
+.vm-legende { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 8px 2px 0; font-size: 13px; color: var(--text-soft); }
+.vm-legende li { display: inline-flex; align-items: center; gap: 6px; }
+.vm-legende i { width: 14px; height: 10px; border: 1.5px solid var(--soll); border-radius: 2px; }
+.vm-legende .vm-l-ist i { border-color: var(--ist); }
+.vm-legende .vm-l-fehlt i { border-style: dashed; opacity: .7; }
+
+/* Lupe */
+.vm-lupe, .vm-lern { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 14px; min-width: 0; }
+.vm-lupe { grid-column: 2; grid-row: span 2; align-self: start; }
+.vm-lupe-bild { display: block; width: 100%; height: 140px; background: var(--bg-deep); border-radius: 8px; margin: 6px 0; }
+.vm-lupe-bild.leer { opacity: .3; }
+.vm-lupe-bild .vm-soll, .vm-lupe-bild .vm-ist { stroke-width: .04; }
+.vm-lupe-bild .vm-zeichnung polyline, .vm-lupe-bild .vm-zeichnung rect, .vm-lupe-bild .vm-zeichnung circle { stroke-width: .12; }
+.vm-pixel { pointer-events: none; }
+.vm-pixel-linie { fill: none; stroke: var(--faint); stroke-width: .008; opacity: .45; }
+.vm-kanten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0; font-size: 12px; text-align: center; }
+.vm-kanten dt { color: var(--muted); }
+.vm-kanten dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--ist); }
+.vm-kanten dd.vm-gut { color: var(--soll); }
+.vm-kanten .vm-fehlt-text { grid-column: 1 / -1; color: var(--muted); }
+
+/* Lernproben */
+.vm-lern { grid-column: 1; }
+.vm-zaehler { display: flex; justify-content: space-between; margin: 8px 0; font-size: 14px; }
+.vm-zaehler b { font-variant-numeric: tabular-nums; color: var(--ist); }
+.vm-lern summary { cursor: pointer; font-size: 14px; color: var(--text-soft); }
+.vm-json { max-height: 220px; overflow: auto; font-size: 12px; background: var(--bg-deep); border-radius: 8px; padding: 10px; margin: 8px 0; color: var(--text-soft); }
+.vm-json:empty { display: none; }
+.vm-still { color: var(--soll); }
+.vm-knopf { background: var(--bg); color: var(--text-soft); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.vm-knopf:hover, .vm-knopf:focus-visible { border-color: var(--ist); color: var(--text); }
+
+/* T1-Tabelle */
+.vm-t1 { border-top: 1px solid var(--line); padding-top: 18px; }
+.vm-tabelle { overflow-x: auto; }
+.vm-t1 table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.vm-t1 th, .vm-t1 td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.vm-t1 thead th { font-size: 12px; color: var(--muted); font-weight: 500; }
+.vm-t1 td { position: relative; }
+.vm-balken { position: absolute; left: 0; top: 8px; bottom: 8px; background: color-mix(in srgb, var(--soll) 18%, transparent); border-radius: 3px; max-width: 100%; }
+.vm-t1 td span:last-child { position: relative; }
+.vm-best th { color: var(--ist); }
+
+@media (max-width: 720px) {
+  .vm { grid-template-columns: minmax(0, 1fr); }
+  .vm-lupe, .vm-lern { grid-column: 1; grid-row: auto; }
+  .vm-werte { grid-template-columns: 1fr 1fr; }
+  .vm-werte dd { font-size: 15px; }
+}

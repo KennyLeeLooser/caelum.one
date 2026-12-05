@@ -77,7 +77,8 @@
         { "pikto": "terminal", "titel": "Linux", "untertitel": "Caelum auf Linux", "text": "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.", "status": "Vorschau", "tags": ["Linux"], "link": "/labor/linux/", "knopf": "Zur Linux-Seite" },
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["ESP32", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" },
         { "pikto": "klammern", "titel": "Python", "untertitel": "Wie Caelum lesen lernt", "text": "Wie ein Modell Typenschilder und Schaltpläne lesen lernt – mit Python, PyTorch, PaddleOCR, CUDA und ONNX, je mit einem kurzen Beispiel.", "status": "Vorschau", "tags": ["Python", "OCR"], "link": "/labor/python/", "knopf": "Zur Python-Seite" },
-        { "pikto": "handy", "titel": "Caelum Vision", "untertitel": "Handy und PC zusammen", "text": "Das Handy als Scanner, Codeleser und Spiegel für den PC – was Vision heute kann und wie man koppelt.", "status": "Vorschau", "tags": ["Android", "Windows"], "link": "/labor/vision/", "knopf": "Zur Vision-Seite" }
+        { "pikto": "handy", "titel": "Caelum Vision", "untertitel": "Handy und PC zusammen", "text": "Das Handy als Scanner, Codeleser und Spiegel für den PC – was Vision heute kann und wie man koppelt.", "status": "Vorschau", "tags": ["Android", "Windows"], "link": "/labor/vision/", "knopf": "Zur Vision-Seite" },
+        { "pikto": "messen", "titel": "Vermessung", "untertitel": "OCR im Vektorbereich", "text": "Wie genau liest Vision Text aus Schaltplänen? Wir messen jede Kante gegen die Vektoren der PDF – bis auf den Pixel.", "status": "Vorschau", "tags": ["Vision", "OCR"], "link": "/labor/vermessung/", "knopf": "Zur Vermessung" }
       ],
       "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
@@ -281,6 +282,32 @@
       "h1": "Ein Zeichen, viele Gesichter",
       "text": "Alles beginnt beim Caelum-Siegel: Viereck, Dreieck, Kreise, Mond und Spitze. Daraus bauen wir neue Zeichen – die Feder für die Caelum Library, das Buch aus dem Mond – und bringen sie in Bewegung.",
       "module": ["designer", "logo-spiele"], "stile": ["/assets/designer.css?v=2"], "skripte": ["/assets/logo-bau.js?v=1", "/assets/designer.js?v=1", "/assets/logo-spiele.js?v=1"]
+    },
+    {
+      "id": "labor/vermessung",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 05.12.2026 „Vermessung OCR im Vektorbereich“): künstlicher Beispielplan, simulierte Kästen, echte Zahlen nur aus Lerntest T1 – nie Kundenpläne oder Ausschnitte. Lernproben werden gesammelt, aber nicht gesendet (Einwilligung offen). Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Vermessung",
+      "info": "OCR im Vektorbereich",
+      "farbe": "#7BC47F",
+      "ueber": "/labor/vermessung",
+      "h1": "Bis auf den Pixel genau",
+      "text": "Caelum Vision liest Text aus Schaltplänen. Hier messen wir, wie genau: gegen die Vektor-Textebene der PDF, Kante für Kante in Pixeln und Millimetern.",
+      "kartenTitel": "Ausblick",
+      "kartenId": "ausblick",
+      "karten": [
+        { "pikto": "messen", "titel": "Lernen aus der Seite", "untertitel": "Vektor-Bewegungen als Lerndaten", "text": "Jede Korrektur auf dieser Seite hat schon ein festes Format. Gesendet wird erst mit ausdrücklicher Einwilligung, anonym und ohne Kundendaten.", "status": "Folgt bald", "tags": ["Lernen"], "knopf": "Folgt bald" },
+        { "pikto": "fenster", "titel": "3D im Vektorbereich", "untertitel": "Vom Plan zum Körper", "text": "Was in der Fläche pixelgenau sitzt, soll später auch im Raum gelingen: ganze 3D-Ansichten aus Vektoren lernen.", "status": "Folgt bald", "tags": ["3D"], "knopf": "Folgt bald" },
+        { "pikto": "pruefen", "titel": "3D-Scanner", "untertitel": "Infrarot und Blaulicht", "text": "Gekoppelt an 3D-Scanner mit Infrarot und Blaulicht lernt Vision, tiefer zu messen und die eigene Software dafür weiterzuentwickeln.", "status": "Folgt bald", "tags": ["3D"], "knopf": "Folgt bald" }
+      ],
+      "module": ["vermessung"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vermessung.css?v=1"], "skripte": ["/assets/labor-vermessung.js?v=1"],
+      "wieTitel": "So messen wir",
+      "wie": [
+        ["Soll", "Die PDF trägt jedes Wort als Vektor mit Lage in Millimetern."],
+        ["Ist", "Vision liest dasselbe Blatt als Bild und legt Kästen um die Wörter."],
+        ["Vergleich", "Jede Kante wird gemessen, in Pixeln bei 300 dpi und in Millimetern."],
+        ["Lernen", "Ein kleines Netz lernt aus den Abweichungen, bis die Kästen auf den Pixel sitzen."]
+      ]
     },
     {
       "id": "sounddesign/station",
