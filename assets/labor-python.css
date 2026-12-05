@@ -40,3 +40,15 @@
 .py-karte pre { margin: auto 0 0; padding: 10px 12px; border-radius: 8px; background: var(--bg-deep, #1F1E1D); border: 1px solid var(--line);
   overflow-x: auto; font-size: 12.5px; line-height: 1.5; }
 .py-karte code { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; white-space: pre; }
+/* Labor › Vision (V2/V3, 05.12.2026): gleiches Schaubild-Muster, dazu die Anleitung „In 3 Schritten koppeln“ */
+.vi-schritte { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: vi; display: grid; gap: 10px; }
+.vi-schritte li { counter-increment: vi; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 12px; align-items: start; }
+.vi-schritte li::before { content: counter(vi); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--labor, #7BC47F); color: #1F1E1D; font-weight: 700; }
+.vi-schritte b { font-size: 15px; }
+.vi-schritte span { color: var(--text-soft); font-size: 14px; }
+.vi-weiter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.vi-weiter a { display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 10px; font-weight: 600; text-decoration: none;
+  background: var(--labor, #7BC47F); color: #1F1E1D; }
+.vi-weiter a.leise { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.vi-weiter a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }

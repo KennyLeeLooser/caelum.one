@@ -75,7 +75,8 @@
         { "titel": "Good Goose", "untertitel": "Gans mit Wissen", "text": "Unsere Gans antwortet in 9 Sprachen auf Fragen zu Caelum – sie läuft ganz im Browser, ohne Server.", "status": "Live", "tags": ["9 Sprachen", "lokal"], "link": "/#p-goose", "knopf": "Zur Gans" },
         { "pikto": "terminal", "titel": "Linux", "untertitel": "Caelum auf Linux", "text": "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.", "status": "Vorschau", "tags": ["Linux"], "link": "/labor/linux/", "knopf": "Zur Linux-Seite" },
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["ESP32", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" },
-        { "pikto": "klammern", "titel": "Python", "untertitel": "Wie Caelum lesen lernt", "text": "Wie ein Modell Typenschilder und Schaltpläne lesen lernt – mit Python, PyTorch, PaddleOCR, CUDA und ONNX, je mit einem kurzen Beispiel.", "status": "Vorschau", "tags": ["Python", "OCR"], "link": "/labor/python/", "knopf": "Zur Python-Seite" }
+        { "pikto": "klammern", "titel": "Python", "untertitel": "Wie Caelum lesen lernt", "text": "Wie ein Modell Typenschilder und Schaltpläne lesen lernt – mit Python, PyTorch, PaddleOCR, CUDA und ONNX, je mit einem kurzen Beispiel.", "status": "Vorschau", "tags": ["Python", "OCR"], "link": "/labor/python/", "knopf": "Zur Python-Seite" },
+        { "pikto": "handy", "titel": "Caelum Vision", "untertitel": "Handy und PC zusammen", "text": "Das Handy als Scanner, Codeleser und Spiegel für den PC – was Vision heute kann und wie man koppelt.", "status": "Vorschau", "tags": ["Android", "Windows"], "link": "/labor/vision/", "knopf": "Zur Vision-Seite" }
       ],
       "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
@@ -231,12 +232,41 @@
         { "pikto": "liste", "titel": "Kennzeichen aus Schaltplänen", "untertitel": "PDF → BMK", "text": "Aus einer Seite im Schaltplan werden die Betriebsmittelkennzeichen mit ihrer Position.", "status": "Vorschau", "tags": ["OCR", "BMK"], "link": "#begriffe", "knopf": "Zu den Begriffen" },
         { "pikto": "anzeige", "titel": "Nachzeichnen", "untertitel": "Schemas als Vektoren", "text": "Linien und Symbole eines Schaltplans werden zu einer sauberen Vektorzeichnung.", "status": "Folgt bald", "tags": ["Vektor"], "knopf": "Folgt bald" }
       ],
-      "module": ["python"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-python.css?v=1"], "skripte": ["/assets/labor-python.js?v=1"],
+      "module": ["python"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-python.css?v=2"], "skripte": ["/assets/labor-python.js?v=1"],
       "wieTitel": "So lernt ein Modell",
       "wie": [
         ["Sammeln", "Falsch gelesene Ausschnitte mit der richtigen Lösung ablegen."],
         ["Trainieren", "Mit Python auf der Grafikkarte nachtrainieren."],
         ["Ausliefern", "Als ONNX-Datei ins Programm, das ganz ohne Python liest."]
+      ]
+    },
+    {
+      "id": "labor/vision",
+      "_hinweis": "Unterseite vom Labor (V, Kenny 05.12.2026): Möglichkeiten von Caelum Vision zeigen und nutzbar machen. Quelle nur gelesen: CaelumVision/ROADMAP.md, CaelumVisionApp/ROADMAP.md. Öffentlich: keine Ports, Adressen, Gerätenamen. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Vision",
+      "info": "Handy und PC zusammen",
+      "farbe": "#7BC47F",
+      "ueber": "/labor/vision",
+      "h1": "Das Handy als Auge für den PC",
+      "text": "Caelum Vision verbindet Handy und PC: Das Handy fotografiert, liest Codes und zeigt seinen Bildschirm, der PC nimmt alles direkt an – ohne Umweg über die Cloud.",
+      "kartenTitel": "Was Vision kann",
+      "kartenId": "faehigkeiten",
+      "karten": [
+        { "pikto": "handy", "titel": "Handy als Scanner", "untertitel": "Fotos direkt auf den PC", "text": "Fotos aus einer Scan-Sitzung landen sofort am PC und werden wie von einem Flachbettscanner aufbereitet.", "status": "Vorschau", "tags": ["Android", "Windows"], "link": "#vision-weg", "knopf": "So funktioniert es" },
+        { "pikto": "pruefen", "titel": "Koppeln per QR", "untertitel": "Einmal scannen, fertig", "text": "Die App scannt den QR-Code im Vision-Fenster. Fremde Geräte kommen so nicht hinein.", "status": "Vorschau", "tags": ["QR"], "link": "#koppeln", "knopf": "Zur Anleitung" },
+        { "pikto": "liste", "titel": "Codes lesen", "untertitel": "QR, Data Matrix, Strichcode", "text": "Gelesene Codes kommen als Ereignis am PC an. Strichcodes zählen erst nach zwei gleichen Lesungen – so gibt es weniger Fehllesungen.", "status": "Live", "tags": ["Browser", "Kamera"], "link": "/analyse/", "knopf": "Im Browser ausprobieren" },
+        { "pikto": "bildschirm", "titel": "Bildschirm spiegeln", "untertitel": "Das Handy im Fenster am PC", "text": "Der Handybildschirm erscheint am PC, per USB oder im eigenen Netz – auf Wunsch bleibt das Display dabei dunkel.", "status": "Vorschau", "tags": ["USB", "WLAN"], "knopf": "Folgt bald" },
+        { "pikto": "eingabe", "titel": "Typenschilder lesen", "untertitel": "Text als Vorschlag", "text": "Das Programm schlägt den Text eines fotografierten Typenschilds vor. Ein Mensch bestätigt ihn.", "status": "Vorschau", "tags": ["OCR"], "link": "/labor/python/#ocr-weg", "knopf": "Zum OCR-Weg" },
+        { "pikto": "messen", "titel": "Messbericht", "untertitel": "Bilder vermessen", "text": "Ein Bericht mit Schätzungen aus dem Bild lässt sich im Browser öffnen – lokal, ohne Upload.", "status": "Vorschau", "tags": ["JSON"], "link": "/labor/mikrocomputer/#bw15-kit", "knopf": "Beispiel ansehen" },
+        { "pikto": "usb", "titel": "Download", "untertitel": "Windows und Android", "text": "Vision für Windows und die App für Android folgen, sobald die Erprobung im Team abgeschlossen ist.", "status": "Folgt bald", "tags": ["Windows", "Android"], "knopf": "Folgt bald" }
+      ],
+      "module": ["vision"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-python.css?v=2"], "skripte": ["/assets/labor-vision.js?v=1"],
+      "wieTitel": "Wofür wir Vision brauchen",
+      "wie": [
+        ["Gravur", "Typenschilder fotografieren statt abtippen."],
+        ["Pandora", "Handys im Team sehen und bedienen."],
+        ["Schaltpläne", "Kennzeichen aus Plänen lesen lernen."]
       ]
     },
     {

@@ -161,7 +161,7 @@
         "Schnittstelle für die anderen Caelum-Programme"
       ],
       "fakten": [["Plattform", "Windows, Android (bald)"], ["Status", "In Entwicklung"]],
-      "links": [["Android · bald", "/#downloads"], ["Updates", "/#updates"]],
+      "links": [["Möglichkeiten im Labor", "/labor/vision/"], ["Android · bald", "/#downloads"], ["Updates", "/#updates"]],
       "ld": { "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, Android" }
     }
   ]
