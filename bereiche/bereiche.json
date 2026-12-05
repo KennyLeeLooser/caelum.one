@@ -79,7 +79,7 @@
         { "pikto": "klammern", "titel": "Python", "untertitel": "Wie Caelum lesen lernt", "text": "Wie ein Modell Typenschilder und Schaltpläne lesen lernt – mit Python, PyTorch, PaddleOCR, CUDA und ONNX, je mit einem kurzen Beispiel.", "status": "Vorschau", "tags": ["Python", "OCR"], "link": "/labor/python/", "knopf": "Zur Python-Seite" },
         { "pikto": "handy", "titel": "Caelum Vision", "untertitel": "Handy und PC zusammen", "text": "Das Handy als Scanner, Codeleser und Spiegel für den PC – was Vision heute kann und wie man koppelt.", "status": "Vorschau", "tags": ["Android", "Windows"], "link": "/labor/vision/", "knopf": "Zur Vision-Seite" },
         { "pikto": "messen", "titel": "Vermessung", "untertitel": "OCR im Vektorbereich", "text": "Wie genau liest Vision Text aus Schaltplänen? Wir messen jede Kante gegen die Vektoren der PDF – bis auf den Pixel.", "status": "Vorschau", "tags": ["Vision", "OCR"], "link": "/labor/vermessung/", "knopf": "Zur Vermessung" },
-        { "pikto": "netz", "titel": "Bussysteme", "untertitel": "Telegramme verständlich", "text": "KNX, Modbus, CAN, I²C und acht weitere Busse: je ein echtes Telegramm, Byte für Byte erklärt, mit dem Pegel auf der Leitung.", "status": "Vorschau", "tags": ["Bus", "Board"], "link": "/labor/busse/", "knopf": "Zu den Bussystemen" }
+        { "pikto": "netz", "titel": "Bussysteme", "untertitel": "Telegramme verständlich", "text": "KNX, Modbus, CAN, I²C und acht weitere Busse: je ein echtes Telegramm, Byte für Byte erklärt, mit Baudrate, Pegel und Leitungsschnittstelle.", "status": "Vorschau", "tags": ["Bus", "Board"], "link": "/labor/busse/", "knopf": "Zu den Bussystemen" }
       ],
       "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
@@ -329,7 +329,7 @@
         { "pikto": "netz", "titel": "Jedem Board sein Bus", "untertitel": "Ein Hauptprotokoll je Mikrocomputer", "text": "BW15 spricht Modbus TCP, AFM201T KNXnet/IP, TB-04 M-Bus und ESP32 CAN. Am PC laufen alle zwölf.", "status": "Folgt bald", "tags": ["BW15", "ESP32"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" },
         { "pikto": "messen", "titel": "Echte Leitungen", "untertitel": "Als Nächstes am Gerät", "text": "Bisher am PC geprüft. Als Nächstes laufen die Treiber an echten Leitungen: CAN, DALI, I²C und 1-Wire am Board.", "status": "Folgt bald", "tags": ["Board"], "knopf": "Folgt bald" }
       ],
-      "module": ["busse"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-busse.css?v=1"], "skripte": ["/assets/labor-busse.js?v=1"],
+      "module": ["busse"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-busse.css?v=2"], "skripte": ["/assets/labor-busse.js?v=3"],
       "wieTitel": "So liest unser Kern jeden Bus",
       "wie": [
         ["Leitung", "Der Port am Board liest die Pegel und macht Bytes daraus."],
