@@ -1987,5 +1987,9 @@
   "C · gelernt": "C · обучено",
   "Gefunden heisst: Ein Feld bedeckt mindestens 60 % des Soll-Worts. Felder richtig heisst: Das Feld liegt zu mindestens 50 % auf Text.": "Найдено значит: поле покрывает не менее 60 % эталонного слова. Верные поля значит: поле не менее чем на 50 % лежит на тексте.",
   "oben": "верх",
-  "unten": "низ"
+  "unten": "низ",
+  "Caelum Vision liest Text aus Schaltplänen, Büchern und Bildern. Hier messen wir, wie genau: gegen die Vektor-Textebene der PDF, Kante für Kante in Pixeln und Millimetern. Technik und Anwendungen bleiben variabel, bis in den 3D-Bereich.": "Caelum Vision читает текст из электрических схем, книг и изображений. Здесь мы измеряем, насколько точно: по векторному текстовому слою PDF, край за краем, в пикселях и миллиметрах. Техника и применения остаются гибкими – вплоть до 3D.",
+  "Bücher und Bilder": "Книги и изображения",
+  "Texterkennung überall": "Распознавание текста везде",
+  "Was an Schaltplänen gemessen wird, gilt auch für Buchseiten, Fotos und Bilder: Vision erkennt Text, wo immer er steht, und lernt an jeder Vorlage dazu.": "То, что мы измеряем на схемах, относится и к страницам книг, фотографиям и изображениям: Vision распознаёт текст, где бы он ни был, и учится на каждом оригинале."
 }

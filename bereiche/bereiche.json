@@ -292,11 +292,12 @@
       "farbe": "#7BC47F",
       "ueber": "/labor/vermessung",
       "h1": "Bis auf den Pixel genau",
-      "text": "Caelum Vision liest Text aus Schaltplänen. Hier messen wir, wie genau: gegen die Vektor-Textebene der PDF, Kante für Kante in Pixeln und Millimetern.",
+      "text": "Caelum Vision liest Text aus Schaltplänen, Büchern und Bildern. Hier messen wir, wie genau: gegen die Vektor-Textebene der PDF, Kante für Kante in Pixeln und Millimetern. Technik und Anwendungen bleiben variabel, bis in den 3D-Bereich.",
       "kartenTitel": "Ausblick",
       "kartenId": "ausblick",
       "karten": [
         { "pikto": "messen", "titel": "Lernen aus der Seite", "untertitel": "Vektor-Bewegungen als Lerndaten", "text": "Jede Korrektur auf dieser Seite hat schon ein festes Format. Gesendet wird erst mit ausdrücklicher Einwilligung, anonym und ohne Kundendaten.", "status": "Folgt bald", "tags": ["Lernen"], "knopf": "Folgt bald" },
+        { "pikto": "buch", "titel": "Bücher und Bilder", "untertitel": "Texterkennung überall", "text": "Was an Schaltplänen gemessen wird, gilt auch für Buchseiten, Fotos und Bilder: Vision erkennt Text, wo immer er steht, und lernt an jeder Vorlage dazu.", "status": "Folgt bald", "tags": ["OCR"], "knopf": "Folgt bald" },
         { "pikto": "fenster", "titel": "3D im Vektorbereich", "untertitel": "Vom Plan zum Körper", "text": "Was in der Fläche pixelgenau sitzt, soll später auch im Raum gelingen: ganze 3D-Ansichten aus Vektoren lernen.", "status": "Folgt bald", "tags": ["3D"], "knopf": "Folgt bald" },
         { "pikto": "pruefen", "titel": "3D-Scanner", "untertitel": "Infrarot und Blaulicht", "text": "Gekoppelt an 3D-Scanner mit Infrarot und Blaulicht lernt Vision, tiefer zu messen und die eigene Software dafür weiterzuentwickeln.", "status": "Folgt bald", "tags": ["3D"], "knopf": "Folgt bald" }
       ],

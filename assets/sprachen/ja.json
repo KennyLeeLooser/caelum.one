@@ -1987,5 +1987,9 @@
   "C · gelernt": "C · 学習済み",
   "Gefunden heisst: Ein Feld bedeckt mindestens 60 % des Soll-Worts. Felder richtig heisst: Das Feld liegt zu mindestens 50 % auf Text.": "検出とは、枠が基準語の 60 % 以上を覆うことです。正しい枠とは、枠の 50 % 以上が文字の上にあることです。",
   "oben": "上",
-  "unten": "下"
+  "unten": "下",
+  "Caelum Vision liest Text aus Schaltplänen, Büchern und Bildern. Hier messen wir, wie genau: gegen die Vektor-Textebene der PDF, Kante für Kante in Pixeln und Millimetern. Technik und Anwendungen bleiben variabel, bis in den 3D-Bereich.": "Caelum Vision は回路図、本、画像から文字を読み取ります。ここではその精度を、PDF のベクター文字レイヤーを基準に、辺ごとにピクセルとミリメートルで測ります。技術と用途は柔軟で、3D の領域まで広がります。",
+  "Bücher und Bilder": "本と画像",
+  "Texterkennung überall": "どこでも文字認識",
+  "Was an Schaltplänen gemessen wird, gilt auch für Buchseiten, Fotos und Bilder: Vision erkennt Text, wo immer er steht, und lernt an jeder Vorlage dazu.": "回路図で測ることは、本のページや写真、画像にも当てはまります。Vision は文字がどこにあっても認識し、原稿ごとに学んでいきます。"
 }

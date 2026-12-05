@@ -1986,5 +1986,9 @@
   "C · gelernt": "C · addestrato",
   "Gefunden heisst: Ein Feld bedeckt mindestens 60 % des Soll-Worts. Felder richtig heisst: Das Feld liegt zu mindestens 50 % auf Text.": "Trovato significa: un campo copre almeno il 60 % della parola di riferimento. Campi corretti significa: il campo sta almeno al 50 % sul testo.",
   "oben": "alto",
-  "unten": "basso"
+  "unten": "basso",
+  "Caelum Vision liest Text aus Schaltplänen, Büchern und Bildern. Hier messen wir, wie genau: gegen die Vektor-Textebene der PDF, Kante für Kante in Pixeln und Millimetern. Technik und Anwendungen bleiben variabel, bis in den 3D-Bereich.": "Caelum Vision legge il testo da schemi elettrici, libri e immagini. Qui misuriamo quanto è preciso: rispetto al livello di testo vettoriale del PDF, bordo per bordo, in pixel e millimetri. Tecnica e applicazioni restano variabili, fino al 3D.",
+  "Bücher und Bilder": "Libri e immagini",
+  "Texterkennung überall": "Riconoscimento del testo ovunque",
+  "Was an Schaltplänen gemessen wird, gilt auch für Buchseiten, Fotos und Bilder: Vision erkennt Text, wo immer er steht, und lernt an jeder Vorlage dazu.": "Ciò che misuriamo sugli schemi vale anche per pagine di libri, foto e immagini: Vision riconosce il testo ovunque si trovi e impara da ogni originale."
 }

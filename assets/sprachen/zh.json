@@ -1987,5 +1987,9 @@
   "C · gelernt": "C · 已训练",
   "Gefunden heisst: Ein Feld bedeckt mindestens 60 % des Soll-Worts. Felder richtig heisst: Das Feld liegt zu mindestens 50 % auf Text.": "已找到表示：一个字段至少覆盖基准单词的 60 %。正确的字段表示：该字段至少有 50 % 位于文字上。",
   "oben": "上",
-  "unten": "下"
+  "unten": "下",
+  "Caelum Vision liest Text aus Schaltplänen, Büchern und Bildern. Hier messen wir, wie genau: gegen die Vektor-Textebene der PDF, Kante für Kante in Pixeln und Millimetern. Technik und Anwendungen bleiben variabel, bis in den 3D-Bereich.": "Caelum Vision 从电路图、书籍和图像中读取文字。这里我们测量它有多精确：以 PDF 的矢量文字层为准，逐条边以像素和毫米计。技术和应用都保持灵活，直至 3D 领域。",
+  "Bücher und Bilder": "书籍与图像",
+  "Texterkennung überall": "随处识别文字",
+  "Was an Schaltplänen gemessen wird, gilt auch für Buchseiten, Fotos und Bilder: Vision erkennt Text, wo immer er steht, und lernt an jeder Vorlage dazu.": "在电路图上测量的方法同样适用于书页、照片和图像：无论文字在哪里，Vision 都能识别，并从每份原稿中学习。"
 }

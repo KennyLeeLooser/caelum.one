@@ -1988,5 +1988,9 @@
   "C · gelernt": "C · trained",
   "Gefunden heisst: Ein Feld bedeckt mindestens 60 % des Soll-Worts. Felder richtig heisst: Das Feld liegt zu mindestens 50 % auf Text.": "Found means: a field covers at least 60 % of the target word. Fields correct means: the field lies at least 50 % on text.",
   "oben": "top",
-  "unten": "bottom"
+  "unten": "bottom",
+  "Caelum Vision liest Text aus Schaltplänen, Büchern und Bildern. Hier messen wir, wie genau: gegen die Vektor-Textebene der PDF, Kante für Kante in Pixeln und Millimetern. Technik und Anwendungen bleiben variabel, bis in den 3D-Bereich.": "Caelum Vision reads text from circuit diagrams, books and images. Here we measure how accurately: against the vector text layer of the PDF, edge by edge in pixels and millimetres. Technology and applications stay flexible, right up to 3D.",
+  "Bücher und Bilder": "Books and images",
+  "Texterkennung überall": "Text recognition everywhere",
+  "Was an Schaltplänen gemessen wird, gilt auch für Buchseiten, Fotos und Bilder: Vision erkennt Text, wo immer er steht, und lernt an jeder Vorlage dazu.": "What we measure on circuit diagrams also applies to book pages, photos and images: Vision recognises text wherever it is and learns from every original."
 }
