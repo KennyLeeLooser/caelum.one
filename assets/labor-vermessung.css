@@ -1,14 +1,21 @@
 /* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
    /labor/vermessung/ – OCR-Vermessung im Vektorbereich (assets/labor-vermessung.js).
    Farben nach CAELUM/DESIGN.md: Soll = Caelum.Ok, Ist = Caelum.Accent, Auswahl = Caelum.Info; nur als Strich, nie als Fläche.
+   v2: echte Messung (Quelle, Modell-Kästen gestrichelt), Einwilligung.
    KI-Beitrag (Claude, GB-7), 05.12.2026 – Freigabe durch Kenny Looser (GB-8) offen. */
 .vm { --soll: #6BAF73; --ist: #D97757;   /* Caelum.Accent fest – --accent ist auf Bereichsseiten die Bereichsfarbe */ --wahl: #7FA3D6;
   display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px 20px; margin: 0 0 32px; }
-.vm > h2, .vm > .vm-hinweis, .vm > .vm-regler, .vm > .vm-werte, .vm > .vm-t1 { grid-column: 1 / -1; }
+.vm > h2, .vm > .vm-hinweis, .vm > .vm-quelle, .vm > .vm-herkunft, .vm > .vm-regler, .vm > .vm-werte, .vm > .vm-t1 { grid-column: 1 / -1; }
 .vm > h2 { margin: 0; font-size: 22px; }
 .vm-hinweis { margin: -6px 0 0; color: var(--text-soft); max-width: 46em; }
 .vm-klein { font-size: 14px; color: var(--muted); margin: 6px 0; }
 .vm h3 { margin: 0 0 4px; font-size: 15px; }
+
+/* Quelle (echt gemessen) */
+.vm-quelle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vm .vm-quelle .vm-knopf[aria-pressed="true"] { border-color: var(--ist); color: var(--text); background: color-mix(in srgb, var(--ist) 14%, var(--bg)); }
+.vm-pdf { font-size: 14px; margin-left: auto; }
+.vm-herkunft { margin: -8px 0 0; }
 
 /* Regler */
 .vm-regler label { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--text-soft); }
@@ -33,12 +40,16 @@
 .vm-ist:active { cursor: grabbing; }
 .vm-ist:focus { outline: none; }
 .vm-ist:focus-visible, .vm-ist.vm-wahl { stroke: var(--wahl); stroke-width: .45; }
+.vm-ist.vm-modell { stroke-dasharray: .9 .5; fill: color-mix(in srgb, var(--ist) 6%, transparent); }
+.vm-zeichnung circle.vm-punkt { fill: var(--text-soft); }
 .vm-treffer { fill: transparent; stroke: none; cursor: pointer; }
 .vm-legende { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 8px 2px 0; font-size: 13px; color: var(--text-soft); }
 .vm-legende li { display: inline-flex; align-items: center; gap: 6px; }
 .vm-legende i { width: 14px; height: 10px; border: 1.5px solid var(--soll); border-radius: 2px; }
 .vm-legende .vm-l-ist i { border-color: var(--ist); }
 .vm-legende .vm-l-fehlt i { border-style: dashed; opacity: .7; }
+.vm-legende .vm-l-modell i { border-color: var(--ist); border-style: dashed; }
+.vm:not(.vm-modell-an) .vm-legende .vm-l-modell { display: none; }
 
 /* Lupe */
 .vm-lupe, .vm-lern { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 14px; min-width: 0; }
@@ -48,6 +59,10 @@
 .vm-lupe-bild .vm-soll, .vm-lupe-bild .vm-ist { stroke-width: .04; }
 .vm-lupe-bild .vm-zeichnung polyline, .vm-lupe-bild .vm-zeichnung rect, .vm-lupe-bild .vm-zeichnung circle { stroke-width: .12; }
 .vm-pixel { pointer-events: none; }
+.vm-lupe-wort { margin: 2px 0 0; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 15px; }
+.vm-gelesen { margin: 0 0 6px; font-size: 13px; color: var(--text-soft); }
+.vm-gelesen b { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--soll); }
+.vm-gelesen .vm-falsch { color: var(--ist); }
 .vm-pixel-linie { fill: none; stroke: var(--faint); stroke-width: .008; opacity: .45; }
 .vm-kanten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0; font-size: 12px; text-align: center; }
 .vm-kanten dt { color: var(--muted); }
@@ -66,6 +81,14 @@
 .vm-knopf { background: var(--bg); color: var(--text-soft); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
 .vm-knopf:hover, .vm-knopf:focus-visible { border-color: var(--ist); color: var(--text); }
 
+/* Einwilligung (Lernen nur mit ausdrücklichem Ja) */
+.vm-einwilligung { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.vm-einwilligung h4 { margin: 0 0 2px; font-size: 14px; }
+.vm-ew-stand { margin: 6px 0; font-size: 14px; color: var(--text-soft); }
+.vm-ew-an .vm-ew-stand { color: var(--soll); }
+.vm-ew-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 14px; }
+.vm-knopf + .vm-knopf { margin-left: 0; }
+
 /* T1-Tabelle */
 .vm-t1 { border-top: 1px solid var(--line); padding-top: 18px; }
 .vm-tabelle { overflow-x: auto; }
@@ -77,9 +100,15 @@
 .vm-t1 td span:last-child { position: relative; }
 .vm-best th { color: var(--ist); }
 
+@media (forced-colors: active) {
+  .vm .vm-quelle .vm-knopf[aria-pressed="true"] { border-width: 3px; font-weight: 600; }
+  .vm-ist.vm-modell { stroke-dasharray: .9 .5; }
+}
+
 @media (max-width: 720px) {
   .vm { grid-template-columns: minmax(0, 1fr); }
   .vm-lupe, .vm-lern { grid-column: 1; grid-row: auto; }
   .vm-werte { grid-template-columns: 1fr 1fr; }
+  .vm-pdf { margin-left: 0; flex-basis: 100%; }
   .vm-werte dd { font-size: 15px; }
 }

@@ -301,7 +301,7 @@
         { "pikto": "fenster", "titel": "3D im Vektorbereich", "untertitel": "Vom Plan zum Körper", "text": "Was in der Fläche pixelgenau sitzt, soll später auch im Raum gelingen: ganze 3D-Ansichten aus Vektoren lernen.", "status": "Folgt bald", "tags": ["3D"], "knopf": "Folgt bald" },
         { "pikto": "pruefen", "titel": "3D-Scanner", "untertitel": "Infrarot und Blaulicht", "text": "Gekoppelt an 3D-Scanner mit Infrarot und Blaulicht lernt Vision, tiefer zu messen und die eigene Software dafür weiterzuentwickeln.", "status": "Folgt bald", "tags": ["3D"], "knopf": "Folgt bald" }
       ],
-      "module": ["vermessung"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vermessung.css?v=1"], "skripte": ["/assets/labor-vermessung.js?v=2"],
+      "module": ["vermessung"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vermessung.css?v=2"], "skripte": ["/assets/labor-vermessung.js?v=3"],
       "wieTitel": "So messen wir",
       "wie": [
         ["Soll", "Die PDF trägt jedes Wort als Vektor mit Lage in Millimetern."],
