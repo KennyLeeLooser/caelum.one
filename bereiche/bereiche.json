@@ -74,7 +74,8 @@
         { "titel": "Caelum Rorschach", "untertitel": "Codes mit Befehlen", "text": "Ein QR-Code, der mehr kann als eine Adresse: Er trägt Befehle für unsere Apps.", "status": "Vorschau", "tags": ["Browser", "Handy"], "link": "/r/", "knopf": "Ausprobieren" },
         { "titel": "Good Goose", "untertitel": "Gans mit Wissen", "text": "Unsere Gans antwortet in 9 Sprachen auf Fragen zu Caelum – sie läuft ganz im Browser, ohne Server.", "status": "Live", "tags": ["9 Sprachen", "lokal"], "link": "/#p-goose", "knopf": "Zur Gans" },
         { "pikto": "terminal", "titel": "Linux", "untertitel": "Caelum auf Linux", "text": "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.", "status": "Vorschau", "tags": ["Linux"], "link": "/labor/linux/", "knopf": "Zur Linux-Seite" },
-        { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["ESP32", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
+        { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["ESP32", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" },
+        { "pikto": "klammern", "titel": "Python", "untertitel": "Wie Caelum lesen lernt", "text": "Wie ein Modell Typenschilder und Schaltpläne lesen lernt – mit Python, PyTorch, PaddleOCR, CUDA und ONNX, je mit einem kurzen Beispiel.", "status": "Vorschau", "tags": ["Python", "OCR"], "link": "/labor/python/", "knopf": "Zur Python-Seite" }
       ],
       "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
@@ -211,6 +212,31 @@
         ["Verstehen", "Chip, Pins und Unterschiede zum letzten Board."],
         ["Bauen", "Eigene Sensoren anschliessen und auslesen."],
         ["Gehäuse", "Für jedes Modell ein eigenes Gehäuse entwerfen."]
+      ]
+    },
+    {
+      "id": "labor/python",
+      "_hinweis": "Unterseite vom Labor (P, Ja Kenny 04.12.2026): OCR-Weg und Begriffe mit Beispiel, öffentlich formuliert (keine Gerätenamen, Grafikkarten-Modelle, Pfade, Kundendaten). Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Python",
+      "info": "Wie Caelum lesen lernt",
+      "farbe": "#7BC47F",
+      "ueber": "/labor/python",
+      "h1": "Texte und Schaltpläne lesen lernen",
+      "text": "Python ist bei uns die Werkbank zum Lernen: Damit trainieren wir die Modelle, mit denen Caelum Typenschilder und Schaltpläne liest. Das Lesen selbst läuft danach ohne Python im Programm.",
+      "kartenTitel": "Projekte",
+      "kartenId": "projekte",
+      "karten": [
+        { "pikto": "pruefen", "titel": "Typenschilder lesen", "untertitel": "Foto → Text", "text": "Das Handy fotografiert ein Typenschild, das Programm schlägt den Text vor. Ein Mensch bestätigt ihn.", "status": "Vorschau", "tags": ["OCR", "Vision"], "link": "#ocr-weg", "knopf": "Zum OCR-Weg" },
+        { "pikto": "liste", "titel": "Kennzeichen aus Schaltplänen", "untertitel": "PDF → BMK", "text": "Aus einer Seite im Schaltplan werden die Betriebsmittelkennzeichen mit ihrer Position.", "status": "Vorschau", "tags": ["OCR", "BMK"], "link": "#begriffe", "knopf": "Zu den Begriffen" },
+        { "pikto": "anzeige", "titel": "Nachzeichnen", "untertitel": "Schemas als Vektoren", "text": "Linien und Symbole eines Schaltplans werden zu einer sauberen Vektorzeichnung.", "status": "Folgt bald", "tags": ["Vektor"], "knopf": "Folgt bald" }
+      ],
+      "module": ["python"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-python.css?v=1"], "skripte": ["/assets/labor-python.js?v=1"],
+      "wieTitel": "So lernt ein Modell",
+      "wie": [
+        ["Sammeln", "Falsch gelesene Ausschnitte mit der richtigen Lösung ablegen."],
+        ["Trainieren", "Mit Python auf der Grafikkarte nachtrainieren."],
+        ["Ausliefern", "Als ONNX-Datei ins Programm, das ganz ohne Python liest."]
       ]
     },
     {
