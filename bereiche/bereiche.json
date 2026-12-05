@@ -76,7 +76,7 @@
         { "pikto": "terminal", "titel": "Linux", "untertitel": "Caelum auf Linux", "text": "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.", "status": "Vorschau", "tags": ["Linux"], "link": "/labor/linux/", "knopf": "Zur Linux-Seite" },
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["ESP32", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
       ],
-      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=2", "/assets/labor-schaubild.js?v=19"],
+      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
       "wie": [
         ["Ausprobieren", "Ein kleiner Versuch im Browser, schnell gebaut."],
@@ -177,7 +177,7 @@
         { "pikto": "chip", "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.", "status": "Folgt bald", "tags": ["Linux", "Raspberry Pi"], "knopf": "Folgt bald" },
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["Linux", "USB"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
       ],
-      "module": ["linux"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=2", "/assets/labor-schaubild.js?v=19"]
+      "module": ["linux"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"]
     },
     {
       "id": "labor/mikrocomputer",
@@ -205,7 +205,7 @@
         { "pikto": "messen", "titel": "Grenzen des Boards", "untertitel": "Wie viel Spiel passt hinein?", "text": "Wir messen Rechenzeit, Speicher und Bildrate, um zu sehen, wie gross ein Spiel auf dem Board sein darf.", "status": "Folgt bald", "tags": ["Messung"], "knopf": "Folgt bald" },
         { "pikto": "netz", "titel": "Flashen übers Netz", "status": "Folgt bald", "tags": ["Linux"], "knopf": "Folgt bald" }
       ],
-      "module": ["flash", "mikro", "statuslicht", "pixelfenster"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-statuslicht.css?v=4", "/assets/pixelfenster-web.css?v=1"], "skripte": ["/assets/linux-zugaenge.js?v=2", "/assets/labor-flash.js?v=6", "/assets/labor-mikro.js?v=4", "/assets/labor-befehle.js?v=2", "/assets/labor-statuslicht.js?v=4", "/assets/pixelfenster-web.js?v=1"],
+      "module": ["flash", "mikro", "statuslicht", "pixelfenster"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-statuslicht.css?v=4", "/assets/pixelfenster-web.css?v=1"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-flash.js?v=6", "/assets/labor-mikro.js?v=4", "/assets/labor-befehle.js?v=2", "/assets/labor-statuslicht.js?v=4", "/assets/pixelfenster-web.js?v=1"],
       "wieTitel": "Jedes Board als Fallstudie",
       "wie": [
         ["Verstehen", "Chip, Pins und Unterschiede zum letzten Board."],

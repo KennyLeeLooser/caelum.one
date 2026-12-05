@@ -34,7 +34,8 @@
       reihe.appendChild(a);
     });
     box.appendChild(reihe);
-    var p = el('p', 'linux-zugaenge-hinweis', 'Die ersten drei brauchen unter Windows den Caelum-Starter (einmal einrichten: CaelumFlash › windows › protokoll-eintragen.ps1). Beim ersten Tippen fragt der Browser, ob er PowerShell öffnen darf – „Immer erlauben“. Name und Passwort tippst du selbst. Alles bleibt auf dem eigenen PC.');
+    // 05.12.2026 (Claude, GB-7): Pandora legt Starter + Startmenü-Einträge „Caelum Linux“ an (Seite Pandora › Linux-Zugänge in Windows)
+    var p = el('p', 'linux-zugaenge-hinweis', 'Die ersten drei brauchen unter Windows den Caelum-Starter. Am einfachsten in Pandora einschalten (Seite Pandora › Linux-Zugänge in Windows) – dann stehen sie auch im Startmenü unter „Caelum Linux“. Ohne Pandora: CaelumFlash › windows › protokoll-eintragen.ps1. Beim ersten Tippen fragt der Browser, ob er PowerShell öffnen darf – „Immer erlauben“. Name und Passwort tippst du selbst. Alles bleibt auf dem eigenen PC.');
     box.appendChild(p);
     var ohne = el('p', 'linux-zugaenge-hinweis'), r = el('a', null, '.rdp-Datei laden');
     r.href = '/assets/caelum-linux.rdp'; r.setAttribute('download', 'caelum-linux.rdp');

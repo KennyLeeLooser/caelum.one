@@ -31,7 +31,7 @@
   "Rot IO18 · Grün IO19 · Blau IO17": "红 IO18 · 绿 IO19 · 蓝 IO17",
   "RGB-LED: Rot an IO18, Grün an IO19, Blau an IO17.": "RGB LED：红色接 IO18，绿色接 IO19，蓝色接 IO17。",
   "Linux-Zugänge – mit einem Tippen": "Linux 访问 – 一键直达",
-  "Die ersten drei brauchen unter Windows den Caelum-Starter (einmal einrichten: CaelumFlash › windows › protokoll-eintragen.ps1). Beim ersten Tippen fragt der Browser, ob er PowerShell öffnen darf – „Immer erlauben“. Name und Passwort tippst du selbst. Alles bleibt auf dem eigenen PC.": "前三项需要 Windows 上的 Caelum 启动器（只需设置一次：CaelumFlash › windows › protokoll-eintragen.ps1）。首次点击时浏览器会询问是否可以打开 PowerShell，请选择“始终允许”。用户名和密码由你自己输入。一切都留在你自己的电脑上。",
+  "Die ersten drei brauchen unter Windows den Caelum-Starter. Am einfachsten in Pandora einschalten (Seite Pandora › Linux-Zugänge in Windows) – dann stehen sie auch im Startmenü unter „Caelum Linux“. Ohne Pandora: CaelumFlash › windows › protokoll-eintragen.ps1. Beim ersten Tippen fragt der Browser, ob er PowerShell öffnen darf – „Immer erlauben“. Name und Passwort tippst du selbst. Alles bleibt auf dem eigenen PC.": "前三个需要 Windows 上的 Caelum 启动器。最简单的方法是在 Pandora 中开启（Pandora 页面 › Windows 中的 Linux 访问）——这样它们也会出现在开始菜单的“Caelum Linux”下。没有 Pandora 时：CaelumFlash › windows › protokoll-eintragen.ps1。第一次点按时，浏览器会询问是否可以打开 PowerShell——请选择“始终允许”。名称和密码由你自己输入。一切都只在你自己的电脑上。",
   ".rdp-Datei laden": "下载 .rdp 文件",
   "Ohne Starter:": "没有启动器时：",
   "Nichts passiert?": "没有反应？",

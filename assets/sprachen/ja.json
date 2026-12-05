@@ -31,7 +31,7 @@
   "Rot IO18 · Grün IO19 · Blau IO17": "赤 IO18 · 緑 IO19 · 青 IO17",
   "RGB-LED: Rot an IO18, Grün an IO19, Blau an IO17.": "RGB LED: 赤は IO18、緑は IO19、青は IO17。",
   "Linux-Zugänge – mit einem Tippen": "Linux へのアクセス – ワンタップ",
-  "Die ersten drei brauchen unter Windows den Caelum-Starter (einmal einrichten: CaelumFlash › windows › protokoll-eintragen.ps1). Beim ersten Tippen fragt der Browser, ob er PowerShell öffnen darf – „Immer erlauben“. Name und Passwort tippst du selbst. Alles bleibt auf dem eigenen PC.": "最初の 3 つには Windows 上の Caelum ランチャーが必要です（一度だけ設定：CaelumFlash › windows › protokoll-eintragen.ps1）。初回タップ時にブラウザーが PowerShell を開いてよいか尋ねるので「常に許可」を選びます。名前とパスワードはご自身で入力します。すべて自分の PC 内で完結します。",
+  "Die ersten drei brauchen unter Windows den Caelum-Starter. Am einfachsten in Pandora einschalten (Seite Pandora › Linux-Zugänge in Windows) – dann stehen sie auch im Startmenü unter „Caelum Linux“. Ohne Pandora: CaelumFlash › windows › protokoll-eintragen.ps1. Beim ersten Tippen fragt der Browser, ob er PowerShell öffnen darf – „Immer erlauben“. Name und Passwort tippst du selbst. Alles bleibt auf dem eigenen PC.": "最初の 3 つには Windows 上の Caelum ランチャーが必要です。いちばん簡単なのは Pandora でオンにする方法です（Pandora ページ › Windows の Linux アクセス）。するとスタートメニューの「Caelum Linux」にも表示されます。Pandora なしの場合：CaelumFlash › windows › protokoll-eintragen.ps1。最初にタップすると、ブラウザーが PowerShell を開いてよいか尋ねます。「常に許可」を選んでください。名前とパスワードはご自身で入力します。すべて自分の PC の中だけで動きます。",
   ".rdp-Datei laden": ".rdp ファイルをダウンロード",
   "Ohne Starter:": "ランチャーなしの場合：",
   "Nichts passiert?": "何も起きませんか？",
