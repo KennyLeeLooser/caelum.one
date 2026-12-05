@@ -58,3 +58,35 @@
 .zurueck-labor { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); text-decoration: none; font-size: 14px; }
 .zurueck-labor::before { content: ""; width: 6px; height: 6px; border-left: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); }
 .zurueck-labor:hover, .zurueck-labor:focus-visible { color: var(--sky); }
+
+/* Logo-Spiele (logo-spiele.js): Gliederpuppe, π abrollen, Archimedes – 05.12.2026 */
+.dz-spiel { container-type: inline-size; }
+.dz-puppe svg { touch-action: none; cursor: grab; }
+.dz-puppe svg:active { cursor: grabbing; }
+.dz-puppe-grund { fill: #FFF8F0; }
+.dz-puppe-linie { stroke: #262624; }
+.dz-gelenke circle { fill: #F7B14F; }
+.dz-schieber input[type="range"] { width: 100%; accent-color: var(--accent); }
+.dz-pi-bild { display: block; width: 100%; height: auto; margin-top: 14px; border-radius: 14px; border: 1px solid var(--line); background: #FFF8F0; touch-action: manipulation; cursor: crosshair; }
+.dz-boden { stroke: #262624; stroke-width: 4; }
+.dz-spur { stroke: #F7B14F; stroke-width: 12; stroke-linecap: round; }
+.dz-rad { fill: none; stroke: #262624; stroke-width: 8; }
+.dz-speiche { stroke: #262624; stroke-width: 4; }
+.dz-marke-punkt { fill: #D97757; }
+.dz-zykloide { fill: none; stroke: #D97757; stroke-width: 3; stroke-dasharray: 8 8; }
+.dz-tipp line { stroke: #4FB3C4; stroke-width: 6; stroke-linecap: round; }
+.dz-pi-zahlen p { margin: 8px 0 0; color: var(--text-soft); }
+.dz-pi-zahlen .dz-ergebnis { color: var(--text); font-weight: 600; min-height: 1.4em; }
+.dz-spiel .dz-tun { align-items: center; margin-top: 12px; }
+.dz-arch { background: #FFF8F0; }
+.dz-arch-bild { display: block; width: 100%; height: auto; }
+.dz-kreis { fill: none; stroke: #262624; stroke-width: 5; }
+.dz-innen { fill: color-mix(in srgb, #4FB3C4 18%, transparent); stroke: #4FB3C4; stroke-width: 4; stroke-linejoin: round; }
+.dz-aussen { fill: color-mix(in srgb, #D97757 12%, transparent); stroke: #D97757; stroke-width: 4; stroke-linejoin: round; }
+.dz-tafel { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-variant-numeric: tabular-nums; }
+.dz-tafel dt { color: var(--muted); }
+.dz-tafel dd { margin: 0; font-weight: 600; }
+.lb-aus { display: none; }
+.dz-bank.dz-breit { grid-template-columns: 1fr; }
+.dz-puppe-ziel { fill: none; stroke: #262624; stroke-opacity: .15; stroke-width: 4; stroke-dasharray: 18 14; }
+.dz-puppe .dz-boden { stroke-width: 10; }

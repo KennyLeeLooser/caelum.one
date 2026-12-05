@@ -280,7 +280,7 @@
       "ueber": "/designer",
       "h1": "Ein Zeichen, viele Gesichter",
       "text": "Alles beginnt beim Caelum-Siegel: Viereck, Dreieck, Kreise, Mond und Spitze. Daraus bauen wir neue Zeichen – die Feder für die Caelum Library, das Buch aus dem Mond – und bringen sie in Bewegung.",
-      "module": ["designer"], "stile": ["/assets/designer.css?v=1"], "skripte": ["/assets/logo-bau.js?v=1", "/assets/designer.js?v=1"]
+      "module": ["designer", "logo-spiele"], "stile": ["/assets/designer.css?v=2"], "skripte": ["/assets/logo-bau.js?v=1", "/assets/designer.js?v=1", "/assets/logo-spiele.js?v=1"]
     },
     {
       "id": "sounddesign/station",
