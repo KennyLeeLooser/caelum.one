@@ -30,7 +30,8 @@
         { "titel": "caelum.one", "untertitel": "Mutterschiff", "text": "Die Firmenseite: Produkte, Kundenportale, Web-Module und die versteckten Bereiche hinter den Zeichen im Fusslogo.", "status": "Live", "tags": ["GitHub Pages", "9 Sprachen"], "link": "/", "knopf": "Zur Startseite" },
         { "titel": "Lighthouse", "untertitel": "Messen statt raten", "text": "Lighthouse prüft jede Seite auf Handy und Desktop in vier Bereichen: Leistung, Barrierefreiheit, gute Praxis und Auffindbarkeit (SEO), je bis 100 Punkte. Im Labor messen wir auf dem Handy 91–100 und auf dem Desktop viermal 100. Wir halten das ohne Tracker, fremde Schriften oder schwere Bibliotheken, und jede Änderung wird vor dem Hochladen nachgemessen.", "status": "Live", "tags": ["Handy und Desktop", "Vor jedem Hochladen"], "link": "/labor/", "knopf": "Zum Labor" },
         { "titel": "oneunitedflower.ch", "untertitel": "Erde und Blumen", "text": "Eine drehbare Erde, auf der man Blumen pflanzt – als Unity-Seite im Browser. Sie landet als erste Domain auf der Plattform Caelum.", "status": "In Planung", "tags": ["Unity WebGL", "Hostpoint"] },
-        { "titel": "Caelum Webdesigner", "untertitel": "App", "text": "Unser Werkzeug, das neue Seiten aus den Caelum-Bausteinen zusammensetzt: erst Standard und Muster, dann die App, zuletzt das Web-Modul.", "status": "In Planung", "tags": ["Windows", "Web-Modul"] }
+        { "titel": "Caelum Webdesigner", "untertitel": "App", "text": "Unser Werkzeug, das neue Seiten aus den Caelum-Bausteinen zusammensetzt: erst Standard und Muster, dann die App, zuletzt das Web-Modul.", "status": "In Planung", "tags": ["Windows", "Web-Modul"] },
+        { "titel": "Designer", "untertitel": "Logo-Bau", "text": "Das Caelum-Siegel als Baukasten: Formen herausnehmen, Felder färben, Bewegungen ausprobieren – und sehen, welche Zeichen daraus entstehen.", "status": "Vorschau", "tags": ["SVG", "Animation"], "link": "/designer/", "knopf": "Zum Designer" }
       ],
       "wieTitel": "Wie eine Domain landet",
       "wie": [
@@ -268,6 +269,18 @@
         ["Pandora", "Handys im Team sehen und bedienen."],
         ["Schaltpläne", "Kennzeichen aus Plänen lesen lernen."]
       ]
+    },
+    {
+      "id": "designer",
+      "_hinweis": "Unterseite (Kenny 05.12.2026: „zeig im caelum.one unter Designer, was wir mit dem Logo alles machen können und wie variabel die Ideen und Animationen sind“) – kein eigenes Zeichen im Fusslogo, verlinkt aus Webdesign. Logo-Bau = assets/logo-bau.js (eine Quelle), Hauptlogo Caelum Library = Feder (B′+). Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Designer",
+      "info": "Ein Zeichen, viele Gesichter",
+      "farbe": "#F7B14F",
+      "ueber": "/designer",
+      "h1": "Ein Zeichen, viele Gesichter",
+      "text": "Alles beginnt beim Caelum-Siegel: Viereck, Dreieck, Kreise, Mond und Spitze. Daraus bauen wir neue Zeichen – die Feder für die Caelum Library, das Buch aus dem Mond – und bringen sie in Bewegung.",
+      "module": ["designer"], "stile": ["/assets/designer.css?v=1"], "skripte": ["/assets/logo-bau.js?v=1", "/assets/designer.js?v=1"]
     },
     {
       "id": "sounddesign/station",
