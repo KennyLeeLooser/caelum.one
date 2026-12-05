@@ -2600,5 +2600,11 @@
   "Taktsignal": "时钟信号",
   "3 … 3,6 V": "3 … 3.6 V",
   "20,8 … 42 V": "20.8 … 42 V",
-  "−6,5 … +6,5 V": "−6.5 … +6.5 V"
+  "−6,5 … +6,5 V": "−6.5 … +6.5 V",
+  "Unsere Interpretation": "我们的诠释",
+  "Starten": "启动",
+  "Die Welt, wie sie ist: CesiumJS mit Googles fotorealistischen 3D-Kacheln, so wie wir sie getestet und auf Handy und PC flüssig zum Laufen gebracht haben – ohne eigene Funktionen. Als Vergleich zu dem, was wir daraus schaffen.": "世界本来的样子：CesiumJS 搭配 Google 的写实 3D 图块，正如我们测试并在手机和电脑上流畅运行的那样，不带任何自有功能。用来对比我们从中创造的东西。",
+  "Dieselbe Welt mit unseren Ideen: Ländermenü, Zoomleiter von der Kugel bis in die Stadt und Blumen an echten Orten. Auf Stufe „1“ öffnet sich die Miniaturwelt Bern – im Spiel entstehen daraus kleine Welten zum Erleben.": "同一个世界，加上我们的想法：国家菜单、从地球到城市的缩放阶梯，以及真实地点上的花朵。在第“1”级打开伯尔尼微缩世界——在游戏中，由此诞生可以亲身体验的小世界。",
+  "Erdkugel als Gitternetz": "网格地球",
+  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "带缩放阶梯、花朵和微缩城市的地球"
 }

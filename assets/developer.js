@@ -1,6 +1,7 @@
 // Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
 // Developer-Bereich: Karten aus /developer/demos.json. Ohne Bild zeichnet die Karte ein ruhiges Muster in der Farbe der Demo.
 // KI-Beitrag (Claude, GB-7), 20.11.2026 – Freigabe durch Kenny Looser ausstehend (GB-8).
+// 05.12.2026 (Claude, G1d, Gestaltung freigegeben durch Kenny): Feld link für externe Web-Fassungen.
 (function () {
   'use strict';
   var ziel = document.getElementById('demos');
@@ -46,6 +47,9 @@
     inhalt.appendChild(tags);
     var k = el('div', 'knopf');
     if (d.webgl) { var l = el('a', 'btn', 'Im Browser spielen'); l.href = '/developer/spielen.html?id=' + encodeURIComponent(d.id); k.appendChild(l); }
+    else if (d.link && /^https:\/\//.test(d.link.url)) {   /* G1d 05.12.2026: fertige Web-Fassung ausserhalb (z. B. oneunitedflower.ch) */
+      var w = el('a', 'btn', d.link.text || 'Ansehen'); w.href = d.link.url; w.rel = 'noopener'; k.appendChild(w);
+    }
     else k.appendChild(el('span', 'btn aus', 'Web-Demo folgt'));
     inhalt.appendChild(k);
     a.appendChild(inhalt);

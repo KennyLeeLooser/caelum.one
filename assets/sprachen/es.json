@@ -2599,5 +2599,11 @@
   "Taktsignal": "Señal de reloj",
   "3 … 3,6 V": "3 … 3,6 V",
   "20,8 … 42 V": "20,8 … 42 V",
-  "−6,5 … +6,5 V": "−6,5 … +6,5 V"
+  "−6,5 … +6,5 V": "−6,5 … +6,5 V",
+  "Unsere Interpretation": "Nuestra interpretación",
+  "Starten": "Iniciar",
+  "Die Welt, wie sie ist: CesiumJS mit Googles fotorealistischen 3D-Kacheln, so wie wir sie getestet und auf Handy und PC flüssig zum Laufen gebracht haben – ohne eigene Funktionen. Als Vergleich zu dem, was wir daraus schaffen.": "El mundo tal como es: CesiumJS con las teselas 3D fotorrealistas de Google, tal como lo probamos y lo hicimos funcionar con fluidez en móvil y PC, sin funciones propias. Como comparación con lo que creamos a partir de él.",
+  "Dieselbe Welt mit unseren Ideen: Ländermenü, Zoomleiter von der Kugel bis in die Stadt und Blumen an echten Orten. Auf Stufe „1“ öffnet sich die Miniaturwelt Bern – im Spiel entstehen daraus kleine Welten zum Erleben.": "El mismo mundo con nuestras ideas: menú de países, escala de zoom desde el globo hasta la ciudad y flores en lugares reales. En el nivel «1» se abre el mundo en miniatura de Berna; en el juego surgen de ahí pequeños mundos para vivir.",
+  "Erdkugel als Gitternetz": "Globo como cuadrícula",
+  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "Globo con escala de zoom, flor y ciudad en miniatura"
 }

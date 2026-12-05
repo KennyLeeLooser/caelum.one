@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Demos auf www.caelum.one/developer/. Neuer Eintrag = neue Karte. Feld webgl leer = Karte zeigt 'Web-Demo folgt'. Ist ein Unity-WebGL-Build da: Ordner developer/<id>/ (Build/ von Unity hinein, Dateien unkomprimiert oder mit 'Decompression Fallback', weil GitHub Pages keine Content-Encoding-Köpfe setzt; jede Datei < 100 MB) und webgl = { \"ordner\": \"<id>\", \"name\": \"<Dateiname ohne Endung in Build/>\" } setzen.",
+  "_hinweis": "Demos auf www.caelum.one/developer/. Neuer Eintrag = neue Karte. Feld webgl leer = Karte zeigt 'Web-Demo folgt'. Ist ein Unity-WebGL-Build da: Ordner developer/<id>/ (Build/ von Unity hinein, Dateien unkomprimiert oder mit 'Decompression Fallback', weil GitHub Pages keine Content-Encoding-Köpfe setzt; jede Datei < 100 MB) und webgl = { \"ordner\": \"<id>\", \"name\": \"<Dateiname ohne Endung in Build/>\" } setzen. Feld link = { \"url\": \"https://…\", \"text\": \"Ansehen\" } öffnet eine fertige Web-Fassung ausserhalb von caelum.one (Knopf statt 'Web-Demo folgt'); bild = Pfad zu einem Bild unter /assets/.",
   "demos": [
     {
       "id": "first",
@@ -22,18 +22,42 @@
       }
     },
     {
-      "id": "atlas",
+      "id": "atlas-original",
       "titel": "Atlas",
-      "untertitel": "Weltkarte für One United Flower",
-      "text": "Eine Weltkarte zum Hineinzoomen: von der ganzen Kugel über ein Land bis hinunter in die Strasse. Darauf wachsen die Blumen aus One United Flower an echten Orten. Im Browser zeichnen wir die Welt mit CesiumJS, im Spiel entstehen daraus kleine Miniaturwelten.",
-      "engine": "Unity 6 · CesiumJS",
+      "untertitel": "Original",
+      "text": "Die Welt, wie sie ist: CesiumJS mit Googles fotorealistischen 3D-Kacheln, so wie wir sie getestet und auf Handy und PC flüssig zum Laufen gebracht haben – ohne eigene Funktionen. Als Vergleich zu dem, was wir daraus schaffen.",
+      "engine": "CesiumJS · Google 3D",
       "plattformen": [
-        "Windows",
-        "Android",
         "Web"
       ],
-      "status": "In Entwicklung",
-      "farbe": "#2F7FA8"
+      "status": "Live",
+      "farbe": "#3A4652",
+      "bild": "/assets/developer/atlas-original.svg",
+      "bildText": "Erdkugel als Gitternetz",
+      "link": {
+        "url": "https://oneunitedflower.ch/?ansicht=original",
+        "text": "Ansehen"
+      }
+    },
+    {
+      "id": "atlas",
+      "titel": "One United Flower",
+      "untertitel": "Unsere Interpretation",
+      "text": "Dieselbe Welt mit unseren Ideen: Ländermenü, Zoomleiter von der Kugel bis in die Stadt und Blumen an echten Orten. Auf Stufe „1“ öffnet sich die Miniaturwelt Bern – im Spiel entstehen daraus kleine Welten zum Erleben.",
+      "engine": "CesiumJS · Unity 6",
+      "plattformen": [
+        "Web",
+        "Windows",
+        "Android"
+      ],
+      "status": "Live",
+      "farbe": "#2F7FA8",
+      "bild": "/assets/developer/atlas-interpretation.svg",
+      "bildText": "Erdkugel mit Zoomleiter, Blume und Miniaturstadt",
+      "link": {
+        "url": "https://oneunitedflower.ch/",
+        "text": "Starten"
+      }
     }
   ]
 }
