@@ -78,7 +78,8 @@
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["ESP32", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" },
         { "pikto": "klammern", "titel": "Python", "untertitel": "Wie Caelum lesen lernt", "text": "Wie ein Modell Typenschilder und Schaltpläne lesen lernt – mit Python, PyTorch, PaddleOCR, CUDA und ONNX, je mit einem kurzen Beispiel.", "status": "Vorschau", "tags": ["Python", "OCR"], "link": "/labor/python/", "knopf": "Zur Python-Seite" },
         { "pikto": "handy", "titel": "Caelum Vision", "untertitel": "Handy und PC zusammen", "text": "Das Handy als Scanner, Codeleser und Spiegel für den PC – was Vision heute kann und wie man koppelt.", "status": "Vorschau", "tags": ["Android", "Windows"], "link": "/labor/vision/", "knopf": "Zur Vision-Seite" },
-        { "pikto": "messen", "titel": "Vermessung", "untertitel": "OCR im Vektorbereich", "text": "Wie genau liest Vision Text aus Schaltplänen? Wir messen jede Kante gegen die Vektoren der PDF – bis auf den Pixel.", "status": "Vorschau", "tags": ["Vision", "OCR"], "link": "/labor/vermessung/", "knopf": "Zur Vermessung" }
+        { "pikto": "messen", "titel": "Vermessung", "untertitel": "OCR im Vektorbereich", "text": "Wie genau liest Vision Text aus Schaltplänen? Wir messen jede Kante gegen die Vektoren der PDF – bis auf den Pixel.", "status": "Vorschau", "tags": ["Vision", "OCR"], "link": "/labor/vermessung/", "knopf": "Zur Vermessung" },
+        { "pikto": "netz", "titel": "Bussysteme", "untertitel": "Telegramme verständlich", "text": "KNX, Modbus, CAN, I²C und acht weitere Busse: je ein echtes Telegramm, Byte für Byte erklärt, mit dem Pegel auf der Leitung.", "status": "Vorschau", "tags": ["Bus", "Board"], "link": "/labor/busse/", "knopf": "Zu den Bussystemen" }
       ],
       "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
@@ -308,6 +309,33 @@
         ["Ist", "Vision liest dasselbe Blatt als Bild und legt Kästen um die Wörter."],
         ["Vergleich", "Jede Kante wird gemessen, in Pixeln bei 300 dpi und in Millimetern."],
         ["Lernen", "Ein kleines Netz lernt aus den Abweichungen, bis die Kästen auf den Pixel sitzen."]
+      ]
+    },
+    {
+      "id": "labor/busse",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 05.12.2026 „Busprotokolle visuell verständlich machen“): je Bus ein Telegramm aus unserer Bus-Studie, keine Pfade, Ports oder Gerätenamen von Arbeits-PCs. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Bussysteme",
+      "info": "Telegramme verständlich",
+      "farbe": "#7BC47F",
+      "ueber": "/labor/busse",
+      "h1": "Wie Geräte miteinander reden",
+      "text": "Zwölf Bussysteme, vom Lichtschalter bis zum Stromzähler. Jedes schickt seine Nachrichten als Telegramm über eine Leitung. Hier nehmen wir je ein echtes Telegramm auseinander, Byte für Byte und Bit für Bit.",
+      "kartenTitel": "Unser Bus-Kern",
+      "kartenId": "kern",
+      "karten": [
+        { "pikto": "chip", "titel": "Eine Software für alle Busse", "untertitel": "Fünf Schichten", "text": "Leitung, Port, Treiber, Kern und Zentrale: Nur der Port hängt am Board, alles darüber ist für jeden Bus gleich.", "status": "Vorschau", "tags": ["C", "12 Busse"], "knopf": "Folgt bald" },
+        { "pikto": "pruefen", "titel": "Senden mit Schutz", "untertitel": "Aus nach jedem Start", "text": "Senden ist nach jedem Start aus und wird je Bus ausdrücklich eingeschaltet, mit Erlaubnisliste und Begrenzung.", "status": "Vorschau", "tags": ["Sicherheit"], "knopf": "Folgt bald" },
+        { "pikto": "netz", "titel": "Jedem Board sein Bus", "untertitel": "Ein Hauptprotokoll je Mikrocomputer", "text": "BW15 spricht Modbus TCP, AFM201T KNXnet/IP, TB-04 M-Bus und ESP32 CAN. Am PC laufen alle zwölf.", "status": "Folgt bald", "tags": ["BW15", "ESP32"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" },
+        { "pikto": "messen", "titel": "Echte Leitungen", "untertitel": "Als Nächstes am Gerät", "text": "Bisher am PC geprüft. Als Nächstes laufen die Treiber an echten Leitungen: CAN, DALI, I²C und 1-Wire am Board.", "status": "Folgt bald", "tags": ["Board"], "knopf": "Folgt bald" }
+      ],
+      "module": ["busse"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-busse.css?v=1"], "skripte": ["/assets/labor-busse.js?v=1"],
+      "wieTitel": "So liest unser Kern jeden Bus",
+      "wie": [
+        ["Leitung", "Der Port am Board liest die Pegel und macht Bytes daraus."],
+        ["Treiber", "Er erkennt, wo ein Telegramm anfängt und endet, und prüft die Prüfsumme."],
+        ["Caelum-Rahmen", "Jedes Telegramm bekommt denselben Umschlag: Bus, Kanal, Zustand und die Bytes."],
+        ["Zentrale", "Am PC wird der Rahmen wieder zum Telegramm, mit Klartext wie auf dieser Seite."]
       ]
     },
     {
