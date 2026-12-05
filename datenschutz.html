@@ -36,7 +36,7 @@
   <div class="wrap">
     <h1>Datenschutzerklärung</h1>
     <p class="stand">Stand: 5. Dezember 2026</p>
-    <p class="lead">Kurz gesagt: Diese Website setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Schriften oder Skripte von fremden Servern, ausser du klickst selbst auf „Mit Google anmelden“ oder „Mit GitHub anmelden“. Daten fallen nur an, wenn du uns schreibst, dich beim Kundenzugang oder im Community-Chat anmeldest oder etwas herunterlädst.</p>
+    <p class="lead">Kurz gesagt: Diese Website setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Schriften oder Skripte von fremden Servern, ausser du klickst selbst auf „Mit Google anmelden“ oder „Mit GitHub anmelden“. Daten fallen nur an, wenn du uns schreibst, dich beim Kundenzugang oder im Community-Chat anmeldest oder etwas herunterlädst. Für die 3D-Weltkarte auf oneunitedflower.ch gelten die Ausnahmen in <a href="#weltkarte">Abschnitt 11</a> (Kartenkacheln von Google, Zähler und anonyme Messwerte über Cloudflare).</p>
 
     <nav class="toc" aria-label="Inhalt">
       <ol>
@@ -50,6 +50,7 @@
         <li><a href="#module">Web-Module im Browser</a></li>
         <li><a href="#downloads">Downloads und GitHub</a></li>
         <li><a href="#connector">3D-Viewer als Connector</a></li>
+        <li><a href="#weltkarte">Weltkarte auf oneunitedflower.ch</a></li>
         <li><a href="#ausland">Bekanntgabe ins Ausland</a></li>
         <li><a href="#dauer">Aufbewahrung</a></li>
         <li><a href="#sicherheit">Sicherheit</a></li>
@@ -85,7 +86,7 @@
     <p>Diese Daten braucht GitHub, um die Seite auszuliefern und vor Angriffen zu schützen. Wir selbst haben keinen Zugriff auf diese Server-Protokolle und werten sie nicht aus. Einzelheiten stehen im <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzhinweis von GitHub</a>.</p>
 
     <h2 id="cookies">4. Cookies, Tracking und Schriften</h2>
-    <p>Wir setzen <strong>keine Cookies</strong> und verwenden <strong>keine Analyse-, Tracking- oder Werbedienste</strong>. Es gibt keine eingebetteten Videos, Karten oder Social-Media-Knöpfe. Schriften, Bilder und Skripte liegen auf unserem eigenen Webspace; Google Fonts oder ähnliche Dienste laden wir nicht.</p>
+    <p>Wir setzen <strong>keine Cookies</strong> und verwenden <strong>keine Analyse-, Tracking- oder Werbedienste</strong>. Es gibt keine eingebetteten Videos, Karten oder Social-Media-Knöpfe. Schriften, Bilder und Skripte liegen auf unserem eigenen Webspace; Google Fonts oder ähnliche Dienste laden wir nicht. Das gilt für www.caelum.one; die Weltkarte auf oneunitedflower.ch beschreibt <a href="#weltkarte">Abschnitt 11</a>.</p>
     <p>Einzelne Funktionen merken sich Einstellungen im Speicher deines Browsers (zum Beispiel die zuletzt gewählten Einstellungen in den Web-Modulen). Diese Angaben bleiben auf deinem Gerät und werden nicht an uns übertragen. Du kannst sie jederzeit in den Browser-Einstellungen löschen.</p>
 
     <h2 id="kontakt">5. Kontaktformular und E-Mail</h2>
@@ -124,22 +125,29 @@
     <h2 id="connector">10. Caelum 3D-Viewer als Connector</h2>
     <p>Wenn du den Server <code>api.caelum.one/viewer/mcp</code> in einem KI-Dienst (zum Beispiel ChatGPT oder claude.ai) als Connector einträgst, sendet dieser Dienst die 3D-Dateien, die du ansehen willst, an unseren Server. Wir verarbeiten sie nur, um Vorschaubilder, Datenblätter oder Animationen zu erstellen, und <strong>löschen Modelle und Ergebnisse nach einer Stunde</strong>. Eine Anmeldung ist nicht nötig. Die Verbindung läuft verschlüsselt über Cloudflare (Cloudflare Inc., USA). Was der KI-Dienst selbst mit deinen Daten tut, regelt dessen Anbieter.</p>
 
-    <h2 id="ausland">11. Bekanntgabe ins Ausland</h2>
+    <h2 id="weltkarte">11. Weltkarte auf oneunitedflower.ch (Caelum Atlas)</h2>
+    <p>Auf <strong>oneunitedflower.ch</strong> zeigen wir eine 3D-Weltkarte; die Seite verweist für den Datenschutz hierher. Die Karte lädt Kartenkacheln von <strong>Google</strong> (Map Tiles API, Google LLC, USA). Dabei erhält Google deine IP-Adresse und die Adresse der aufrufenden Seite. Was Google damit tut, regelt die <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
+    <p>Vor jedem Kartenstart fragt die Seite unseren Dienst <code>atlas-api.caelum.one</code> (Cloudflare Workers, Cloudflare Inc., USA), ob das Gratiskontingent der Karte noch reicht. Dabei zählen wir nur die Anzahl Kartenstarts je Tag. Cloudflare verarbeitet deine IP-Adresse technisch, um die Anfrage zuzustellen; wir speichern sie nicht und haben die Protokolle des Dienstes abgeschaltet.</p>
+    <p>Einmal je Besuch sendet die Karte zusätzlich <strong>anonyme technische Messwerte</strong> an denselben Dienst: Gerätetyp (Handy oder PC), Ansicht, Sprache, WebGL 2 ja oder nein, Bildrate, Ladezeiten, Anzahl geladener Kacheln, benutzte Zoomstufen (ohne Ort) und Grafik-Neustarts. Gespeichert wird dazu nur das Tagesdatum. Wir speichern <strong>keine IP-Adresse, keine Uhrzeit, keinen Standort, keine Cookies und keine Kennung</strong>; die Werte lassen sich keiner Person zuordnen. Zweck: das Ladeverhalten der Karte auf Handy und PC verbessern und die Kosten begrenzen (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO; nach DSG ohne Einwilligung zulässig, weil die Werte nicht personenbezogen gespeichert werden).</p>
+    <p><strong>Widerspruch:</strong> Sendet dein Browser das Signal <em>Global Privacy Control</em> oder <em>Do Not Track</em>, schickt die Karte keine Messwerte. Du kannst der Messung auch jederzeit per E-Mail an <a href="mailto:info@caelum.one">info@caelum.one</a> widersprechen. Weil wir keine Kennung speichern, können wir einzelne bereits gespeicherte Werte niemandem zuordnen und deshalb auch nicht gezielt herausgeben oder löschen.</p>
+
+    <h2 id="ausland">12. Bekanntgabe ins Ausland</h2>
     <p>Die genannten Dienstleister (GitHub, Cloudflare, Google, Microsoft) können Daten auch in den USA oder in weiteren Ländern bearbeiten. Die USA gelten für Firmen, die nach dem <strong>Swiss-U.S. Data Privacy Framework</strong> bzw. dem EU-U.S. Data Privacy Framework zertifiziert sind, als Land mit angemessenem Datenschutz. Wo das nicht zutrifft, stützen sich die Anbieter auf die Standardvertragsklauseln der EU-Kommission, die der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB) anerkennt.</p>
 
-    <h2 id="dauer">12. Aufbewahrung</h2>
+    <h2 id="dauer">13. Aufbewahrung</h2>
     <ul>
       <li>Anfragen über Formular oder E-Mail bewahren wir auf, solange es für die Bearbeitung nötig ist, und löschen sie danach, spätestens nach zwei Jahren ohne weiteren Kontakt.</li>
       <li>Geschäftskorrespondenz und Belege, die zu einem Vertrag gehören, bewahren wir nach Art. 958f OR zehn Jahre auf.</li>
       <li>Einträge in der Zugangsliste des Kundenzugangs löschen wir, sobald die Zusammenarbeit endet oder du es verlangst.</li>
       <li>Dateien des 3D-Viewer-Connectors löschen wir nach einer Stunde.</li>
+      <li>Zähler und anonyme Messwerte der Weltkarte löschen wir spätestens nach 24 Monaten.</li>
       <li>Nachrichten im Community-Chat bleiben sichtbar, bis wir sie ausblenden oder du ihre Löschung verlangst. Auf Wunsch löschen wir alle Nachrichten und die Kontokennung deines Kontos.</li>
     </ul>
 
-    <h2 id="sicherheit">13. Sicherheit</h2>
+    <h2 id="sicherheit">14. Sicherheit</h2>
     <p>Die Website ist nur verschlüsselt (HTTPS) erreichbar. Unsere Konten bei den genannten Diensten sind auf wenige Personen beschränkt und mit starker Anmeldung geschützt. Eine vollständig sichere Übertragung über das Internet kann niemand garantieren; schicke uns besonders schützenswerte Daten deshalb nicht über das Formular.</p>
 
-    <h2 id="rechte">14. Deine Rechte</h2>
+    <h2 id="rechte">15. Deine Rechte</h2>
     <p>Du kannst jederzeit und kostenlos verlangen:</p>
     <ul>
       <li><strong>Auskunft</strong>, ob und welche Daten wir über dich bearbeiten (Art. 25 DSG, Art. 15 DSGVO),</li>
@@ -151,7 +159,7 @@
     <p>Schreib dafür an <a href="mailto:info@caelum.one">info@caelum.one</a>. Wir können einen Nachweis deiner Identität verlangen, damit niemand anderes Auskunft über dich erhält. Wir antworten in der Regel innert 30 Tagen.</p>
     <p>Du kannst dich ausserdem bei einer Aufsichtsbehörde beschweren, in der Schweiz beim <a href="https://www.edoeb.admin.ch/">Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB)</a>, in der EU bei der Behörde deines Wohnsitzlandes.</p>
 
-    <h2 id="aenderungen">15. Änderungen</h2>
+    <h2 id="aenderungen">16. Änderungen</h2>
     <p>Wir passen diese Erklärung an, wenn sich die Website oder die eingesetzten Dienste ändern. Es gilt die jeweils hier veröffentlichte Fassung. Das Datum oben zeigt den letzten Stand.</p>
   </div>
 </main>
