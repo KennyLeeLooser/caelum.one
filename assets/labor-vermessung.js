@@ -316,6 +316,19 @@
     document.addEventListener('caelum-sprache', function () { if (worte[0].soll) zeichnen(); });
   }
 
+  // Platz des Moduls sofort unter den Kopf rücken: bereich.js legt ihn hinter die Karten und baut erst „in der Nähe“ –
+  // auf dem Handy sonst erst nach langem Scrollen (und der Platz springt dann nach oben).
+  function nachOben() {
+    var s = document.querySelector('section[data-modul="vermessung"]'), kopf = document.querySelector('#bereich > .kopf');
+    if (!s || !kopf) return false;
+    if (kopf.nextSibling !== s) kopf.parentNode.insertBefore(s, kopf.nextSibling);
+    return true;
+  }
+  if (!nachOben()) {
+    var wache = new MutationObserver(function () { if (nachOben()) wache.disconnect(); });
+    wache.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   (window.CaelumModul = window.CaelumModul || {}).vermessung = mount;
   document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'vermessung' }));
 })();
