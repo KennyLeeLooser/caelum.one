@@ -1422,9 +1422,33 @@
       if (seq) return;
       if (seqWache) { seqWache.disconnect(); seqWache = null; }
       modulePlatz.style.minHeight = '';
+      var ziel = kartenAnker() ? decodeURIComponent(location.hash.slice(1)) : null;
+      if (ziel) modulePlatz.style.display = 'none';   // beim Bau nichts auslegen (offsetHeight im Mixer erzwänge sonst ein Layout aller Karten)
       seq = sequenzer(modulePlatz, logZeile);
       seq.beiBank(function (b) { bankWahl(b, true); });   // Bank im Mixer = Bank am Handy
       if (seq.bank) seq.bank(bank);
+      if (ziel) kartenStaffeln(ziel);
+    }
+    // 07.12.2026 (gemessen live: mit #mf-mixer/#mf-fx TBT 600–2660 ms, ohne Sprungmarke 110–330 ms): mit Sprungmarke steht zuerst nur die
+    // Zielkarte, die übrigen kommen einzeln über haeppchen – erst die darüber (nächste zuerst, Ziel bleibt an seinem Platz), dann die darunter.
+    // So legt jeder Durchgang nur eine Karte aus statt alle sechs auf einmal.
+    function kartenStaffeln(id) {
+      var karten = [].slice.call(modulePlatz.children), z = document.getElementById(id);
+      while (z && z.parentNode !== modulePlatz) z = z.parentNode;   // Marke kann auch in einer Karte liegen (#mf-…-inhalt)
+      var i = karten.indexOf(z);
+      if (i < 0) { modulePlatz.style.display = ''; return; }
+      karten.forEach(function (k, j) { if (j !== i) k.style.display = 'none'; });
+      modulePlatz.style.display = '';
+      function zeigen(k, oben) {
+        return function () {
+          var y = oben ? z.getBoundingClientRect().top : 0;
+          k.style.display = '';
+          if (oben) { var d = z.getBoundingClientRect().top - y; if (d) window.scrollBy(0, d); }   // nur, wo der Browser nicht selbst ausgleicht (Safari)
+        };
+      }
+      var reihe = karten.slice(0, i).reverse().map(function (k) { return zeigen(k, true); })
+        .concat(karten.slice(i + 1).map(function (k) { return zeigen(k, false); }));
+      reihe.forEach(function (fn) { if (haeppchen) haeppchen(fn); else setTimeout(fn, 0); });
     }
     function kartenAnker() { return /^mf-/.test(decodeURIComponent((location.hash || '').slice(1))); }
     if (kartenAnker() || !('IntersectionObserver' in window)) seqBauen();
