@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unsere Verbindung · Caelum GmbH</title>
+<meta name="description" content="Messwerte der Büro-Leitung der Caelum GmbH für unseren Anbieter – nur mit Code.">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=3">
+<link rel="stylesheet" href="/assets/developer.css?v=3">
+<link rel="stylesheet" href="/assets/swisscom.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. Swisscom-Ansicht (Konzept Netzwerk Teil C). KI-Beitrag (Claude, GB-7), 09.12.2026 – Konzept freigegeben von Kenny Looser 09.12.2026 („wie vorgeschlagen“), Seite: Freigabe ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+  </div>
+</header>
+
+<main class="wrap sc">
+  <section class="kopf">
+    <p class="ueber">/verbindung/swisscom</p>
+    <h1>Unsere Verbindung</h1>
+    <p>Diese Werte beschreiben die Büro-Leitung der Caelum GmbH, nicht die Webseite. Sie sind verschlüsselt und öffnen sich nur mit dem Code, den wir Ihnen gegeben haben.</p>
+  </section>
+
+  <form class="sc-code" id="scForm" autocomplete="off">
+    <label for="scCode">Code</label>
+    <input id="scCode" name="code" inputmode="text" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24">
+    <button class="btn" type="submit" id="scBtn">Öffnen</button>
+    <p class="sc-meldung" id="scMeldung" role="status" aria-live="polite"></p>
+    <p class="sc-klein">Entschlüsselt wird nur in Ihrem Browser. Der Code wird nie an einen Server geschickt.</p>
+  </form>
+
+  <div id="scAnsicht" hidden></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+<script src="/assets/swisscom.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=9" defer></script>
+</body>
+</html>

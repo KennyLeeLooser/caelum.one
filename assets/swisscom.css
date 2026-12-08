@@ -1,0 +1,51 @@
+/* Swisscom-Ansicht /verbindung/swisscom/ (Konzept Netzwerk Teil C) – baut auf recht.css + developer.css auf.
+   Copyright © 2026 Caelum GmbH, Kenny Looser. KI-Beitrag (Claude, GB-7), 09.12.2026. */
+.sc-code { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; max-width: 640px; }
+.sc-code label { color: var(--text-soft); font-size: 15px; }
+.sc-code input { flex: 1; min-width: 220px; font: 18px "Caelum Zeichen", ui-monospace, "Cascadia Code", Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+.sc-code input:focus { outline: none; border-color: var(--sky); }
+.sc-code button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; background: var(--accent); color: #1F1E1D; padding: 10px 18px; border-radius: 10px; }
+.sc-code button:disabled { opacity: .5; cursor: default; }
+.sc-meldung { width: 100%; margin: 0; min-height: 1.4em; color: var(--accent); font-size: 15px; }
+.sc-meldung.ok { color: var(--sky); }
+.sc-klein { width: 100%; margin: 0; color: var(--muted); font-size: 13px; }
+
+.sc-ansicht { margin-top: 36px; display: flex; flex-direction: column; gap: 28px; }
+.sc-zeit { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; color: var(--text-soft); }
+.sc-zeit .marke { font-size: 13px; border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px; color: var(--sky); }
+.sc-zeit .marke.ab { color: var(--accent); }
+.sc-ansicht h2 { font-size: 20px; margin: 0 0 12px; }
+
+.sc-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.sc-kachel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.sc-kachel .t { color: var(--muted); font-size: 13px; }
+.sc-kachel .w { font-size: 26px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.sc-kachel .u { color: var(--muted); font-size: 13px; }
+
+.sc-weg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sc-weg span { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 15px; }
+.sc-weg span.r { border-color: color-mix(in srgb, var(--sky) 55%, var(--line)); }
+.sc-weg i { color: var(--muted); font-style: normal; }
+.sc-liste { margin: 8px 0 0; padding-inline-start: 22px; color: var(--text-soft); }
+.sc-liste li { margin: 4px 0; }
+
+.sc-balken { display: flex; flex-direction: column; gap: 6px; max-width: 560px; }
+.sc-balken .z { display: grid; grid-template-columns: 90px 1fr 56px; gap: 10px; align-items: center; font-size: 14px; }
+.sc-balken .spur { height: 10px; background: var(--bg-deep); border-radius: 999px; overflow: hidden; }
+.sc-balken .spur b { display: block; height: 100%; background: var(--sky); border-radius: 999px; }
+.sc-balken .z span:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-soft); }
+
+.sc-tabelle { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.sc-tabelle th, .sc-tabelle td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.sc-tabelle th { color: var(--muted); font-weight: 500; }
+.sc-tab-rahmen { overflow-x: auto; }
+
+.sc-kurve { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.sc-kurve .t { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.sc-kurve svg { width: 100%; height: 120px; display: block; }
+.sc-kurve .linie { fill: none; stroke: var(--sky); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sc-kurve .linie.b { stroke: var(--accent); }
+.sc-kurve .raster { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sc-kurve .achse { fill: var(--muted); font-size: 11px; }
+.sc-kurven { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 12px; }
+.sc-hinweis { color: var(--muted); font-size: 13px; }
