@@ -102,9 +102,9 @@
         { "titel": "Logo-Werkstatt", "untertitel": "Dein Zeichen", "text": "Das Caelum-Logo Feld für Feld einfärben, Linien wählen, animieren und als SVG speichern.", "status": "Live", "tags": ["SVG", "animiert"], "link": "/#werkstatt", "knopf": "Werkstatt öffnen" },
         { "titel": "Kundenportal", "untertitel": "Deine Baustellen", "text": "Mit Baustellen-Code oder Google-Konto die eigenen Projekte ansehen.", "status": "Live", "tags": ["Google", "Code"], "link": "/#portale", "knopf": "Zum Kundenportal" },
         { "titel": "Kontakt", "untertitel": "Direkt zu uns", "text": "Fragen, Wünsche, neue Projekte – wir melden uns.", "status": "Live", "tags": ["E-Mail"], "link": "/#kontakt", "knopf": "Schreiben" },
-        { "_hinweis": "Kategorie Verbindung (Auftrag Kenny 08.12.2026): Leitungs-Live-Track aus Pandora + Speedtest extern. Öffentlich ohne Gerätenamen, Adressen oder Anbieterdaten.", "zwischen": "Verbindung" },
+        { "_hinweis": "Kategorie Verbindung (Auftrag Kenny 08.12.2026): Leitungs-Live-Track aus Pandora + Speedtest auf /speedtest/ (Cloudflare, seit 09.12.2026). Öffentlich ohne Gerätenamen, Adressen oder Anbieterdaten.", "zwischen": "Verbindung" },
         { "titel": "Leitung im Blick", "untertitel": "Live-Track je Router", "text": "Pandora prüft jede Minute vom PC aus, ob Router und Internet antworten. Fällt die Leitung aus, sieht man sofort, ob es am eigenen Netz oder beim Anbieter liegt – und bekommt einen Bericht zum Mitschicken.", "status": "Vorschau", "tags": ["Pandora", "Bericht"], "link": "/pandora/", "knopf": "Zur Pandora-Seite" },
-        { "titel": "Speedtest", "untertitel": "Bandbreite messen", "text": "Misst Download, Upload und Ping bei Speedtest.net von Ookla. Die Seite des Anbieters öffnet sich in einem neuen Tab; das Ergebnis passt gut zum Bericht aus Pandora.", "status": "Live", "tags": ["Extern", "Browser"], "link": "https://www.speedtest.net/", "knopf": "Speedtest öffnen ↗" }
+        { "titel": "Speedtest", "untertitel": "Bandbreite messen", "text": "Download, Upload, Ping und Jitter direkt auf caelum.one messen – im Browser, gegen das nächste Rechenzentrum von Cloudflare. Ohne Konto, ohne Speichern bei uns.", "status": "Live", "tags": ["Cloudflare", "Browser"], "link": "/speedtest/", "knopf": "Speedtest starten" }
       ],
       "wieTitel": "So arbeiten wir zusammen",
       "wie": [
@@ -136,7 +136,7 @@
       "kartenTitel": "Verbindung",
       "karten": [
         { "titel": "Leitung im Blick", "untertitel": "Live-Track je Router", "text": "Pandora prüft jede Minute vom PC aus, ob Router und Internet antworten. Fällt die Leitung aus, sieht man sofort, ob es am eigenen Netz oder beim Anbieter liegt – und bekommt einen Bericht zum Mitschicken.", "status": "Vorschau", "tags": ["Pandora", "Bericht"], "link": "/pandora/", "knopf": "Zur Pandora-Seite" },
-        { "titel": "Speedtest", "untertitel": "Bandbreite messen", "text": "Misst Download, Upload und Ping bei Speedtest.net von Ookla. Die Seite des Anbieters öffnet sich in einem neuen Tab; das Ergebnis passt gut zum Bericht aus Pandora.", "status": "Live", "tags": ["Extern", "Browser"], "link": "https://www.speedtest.net/", "knopf": "Speedtest öffnen ↗" }
+        { "titel": "Speedtest", "untertitel": "Bandbreite messen", "text": "Download, Upload, Ping und Jitter direkt auf caelum.one messen – im Browser, gegen das nächste Rechenzentrum von Cloudflare. Ohne Konto, ohne Speichern bei uns.", "status": "Live", "tags": ["Cloudflare", "Browser"], "link": "/speedtest/", "knopf": "Speedtest starten" }
       ],
       "wieTitel": "Regeln im Chat",
       "wie": [
