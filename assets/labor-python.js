@@ -84,7 +84,82 @@
     return sec;
   }
 
+  // K1 (08.12.2026, VISION-KERN-GRAFIK-PLAN.md Abschnitt 4): Leseübung. Wer einen eigenen Caelum-Kern auf diesem Rechner hat, kann seine
+  // Korrektur als Lernprobe dorthin geben. Der Knopf erscheint nur, wenn der Kern antwortet; ohne Kern bleibt alles im Browser.
+  // Sichtbar nie Port, Adresse oder Gerät (Grenze 1). KI-Beitrag (Claude, GB-7), Auftrag Kenny 07.12.2026, Freigabe GB-8 offen.
+  var KERN = 'http://127.0.0.1:47370/';
+  var UEBUNGEN = [
+    { bild: '-Q1 Schütz 24V', gelesen: '-01 Schutz 24V' },
+    { bild: '-F3 10A C', gelesen: '-F3 1OA C' },
+    { bild: '-K12 Relais', gelesen: '-K1Z Relais' }
+  ];
+
+  function kernDa() {
+    if (!window.fetch || !window.AbortController) return Promise.resolve(false);
+    var ab = new AbortController(); var t = setTimeout(function () { ab.abort(); }, 1500);
+    return fetch(KERN + 'lernen/da', { signal: ab.signal, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { clearTimeout(t); return !!(j && j.format === 'caelum-grafik-lernprobe/1'); })
+      .catch(function () { clearTimeout(t); return false; });
+  }
+
+  function uebung() {
+    var sec = el('div', 'schaubild-block thema py-uebung'); sec.id = 'uebung';
+    var kopf = el('div', 'thema-kopf'), k = el('div');
+    k.appendChild(el('h2', null, 'Selbst korrigieren'));
+    k.appendChild(el('p', 'lead', 'So entsteht eine Lernprobe: Das Modell hat falsch gelesen, du schreibst die richtige Lösung daneben.'));
+    kopf.appendChild(k); sec.appendChild(kopf);
+    var i = 0, kernOk = false;
+    var karte = el('div', 'py-karte py-uebung-karte');
+    var schild = el('div', 'py-schild'); schild.setAttribute('translate', 'no');
+    var gel = el('p', 'py-gelesen');
+    var lab = el('label', 'py-feld-label', 'Richtig gelesen:');
+    var feld = el('input', 'py-feld'); feld.type = 'text'; feld.maxLength = 80; feld.autocomplete = 'off'; feld.spellcheck = false; feld.id = 'py-feld';
+    feld.setAttribute('translate', 'no'); lab.setAttribute('for', 'py-feld');
+    var knoepfe = el('div', 'py-knoepfe');
+    var pruefen = el('button', 'py-knopf', 'Prüfen'); pruefen.type = 'button';
+    var senden = el('button', 'py-knopf py-senden', 'Diese Korrektur an meinen Kern geben'); senden.type = 'button'; senden.hidden = true;
+    var weiter = el('button', 'py-knopf py-leise', 'Nächstes Schild'); weiter.type = 'button';
+    var meldung = el('p', 'py-meldung'); meldung.setAttribute('aria-live', 'polite');
+    knoepfe.appendChild(pruefen); knoepfe.appendChild(senden); knoepfe.appendChild(weiter);
+    [schild, gel, lab, feld, knoepfe, meldung].forEach(function (n) { karte.appendChild(n); });
+    sec.appendChild(karte);
+    sec.appendChild(el('p', 'py-hinweis', 'Ohne eigenen Kern bleibt alles in deinem Browser. Mit Kern geht nur diese eine Korrektur an deinen eigenen Rechner, nie an uns.'));
+
+    function sagen(t) { meldung.textContent = t; }   // sprache.js übersetzt neue Texte selbst (MutationObserver)
+    function zeigen() {
+      var u = UEBUNGEN[i];
+      schild.textContent = u.bild;
+      gel.textContent = '';
+      gel.appendChild(el('span', null, 'Das Modell las:'));
+      gel.appendChild(document.createTextNode(' '));
+      var c = el('code', null, u.gelesen); c.setAttribute('translate', 'no'); gel.appendChild(c);
+      feld.value = u.gelesen; meldung.textContent = ''; senden.hidden = true; senden.disabled = false;
+    }
+    function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+    pruefen.addEventListener('click', function () {
+      var u = UEBUNGEN[i], v = norm(feld.value);
+      if (v === norm(u.gelesen)) { sagen(T('Noch gleich wie das Modell – was steht wirklich auf dem Schild?')); senden.hidden = true; return; }
+      var richtig = v === norm(u.bild);
+      sagen(richtig ? T('Richtig. Genau so kommt der Ausschnitt in die Lernsammlung.') : T('Fast – vergleiche Zeichen für Zeichen mit dem Schild.'));
+      senden.hidden = !(richtig && kernOk);
+    });
+    senden.addEventListener('click', function () {
+      var u = UEBUNGEN[i];
+      senden.disabled = true;
+      fetch(KERN + 'lernen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+        body: JSON.stringify({ format: 'caelum-grafik-lernprobe/1', quelle: 'labor-python', art: 'korrektur',
+          daten: { gelesen: u.gelesen, richtig: norm(feld.value), uebung: i } }) })
+        .then(function (r) { sagen(r.ok ? T('Dein Kern hat die Lernprobe angenommen.') : T('Dein Kern hat die Lernprobe nicht angenommen.')); })
+        .catch(function () { sagen(T('Dein Kern ist gerade nicht erreichbar.')); senden.disabled = false; });
+    });
+    weiter.addEventListener('click', function () { i = (i + 1) % UEBUNGEN.length; zeigen(); });
+    zeigen();
+    kernDa().then(function (ok) { kernOk = ok; if (ok) sec.classList.add('kern-da'); });
+    return sec;
+  }
+
   window.CaelumModul = window.CaelumModul || {};
-  window.CaelumModul.python = function (s) { s.appendChild(weg()); s.appendChild(begriffe()); };
+  window.CaelumModul.python = function (s) { s.appendChild(weg()); s.appendChild(uebung()); s.appendChild(begriffe()); };
   document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'python' }));
 })();

@@ -2617,5 +2617,18 @@
   "Die Welt, wie sie ist: CesiumJS mit Googles fotorealistischen 3D-Kacheln, so wie wir sie getestet und auf Handy und PC flüssig zum Laufen gebracht haben – ohne eigene Funktionen. Als Vergleich zu dem, was wir daraus schaffen.": "Мир таким, какой он есть: CesiumJS с фотореалистичными 3D-тайлами Google — так, как мы его протестировали и добились плавной работы на телефоне и ПК, без собственных функций. Для сравнения с тем, что мы из этого создаём.",
   "Dieselbe Welt mit unseren Ideen: Ländermenü, Zoomleiter von der Kugel bis in die Stadt und Blumen an echten Orten. Auf Stufe „1“ öffnet sich die Miniaturwelt Bern – im Spiel entstehen daraus kleine Welten zum Erleben.": "Тот же мир с нашими идеями: меню стран, шкала масштаба от глобуса до города и цветы в реальных местах. На уровне «1» открывается миниатюрный мир Берна — в игре из него рождаются маленькие миры, которые можно пережить.",
   "Erdkugel als Gitternetz": "Глобус в виде сетки",
-  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "Глобус со шкалой масштаба, цветком и миниатюрным городом"
+  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "Глобус со шкалой масштаба, цветком и миниатюрным городом",
+  "Selbst korrigieren": "Исправить самому",
+  "So entsteht eine Lernprobe: Das Modell hat falsch gelesen, du schreibst die richtige Lösung daneben.": "Так появляется обучающий пример: модель прочитала неверно, а вы пишете рядом правильный ответ.",
+  "Richtig gelesen:": "Правильно прочитано:",
+  "Diese Korrektur an meinen Kern geben": "Отправить это исправление моему ядру",
+  "Nächstes Schild": "Следующая табличка",
+  "Ohne eigenen Kern bleibt alles in deinem Browser. Mit Kern geht nur diese eine Korrektur an deinen eigenen Rechner, nie an uns.": "Без собственного ядра всё остаётся в вашем браузере. С ядром только это исправление уходит на ваш компьютер, но никогда к нам.",
+  "Das Modell las:": "Модель прочитала:",
+  "Noch gleich wie das Modell – was steht wirklich auf dem Schild?": "Пока так же, как у модели – что на самом деле написано на табличке?",
+  "Richtig. Genau so kommt der Ausschnitt in die Lernsammlung.": "Верно. Именно так фрагмент попадает в обучающую коллекцию.",
+  "Fast – vergleiche Zeichen für Zeichen mit dem Schild.": "Почти – сравните посимвольно с табличкой.",
+  "Dein Kern hat die Lernprobe angenommen.": "Ваше ядро приняло обучающий пример.",
+  "Dein Kern hat die Lernprobe nicht angenommen.": "Ваше ядро не приняло обучающий пример.",
+  "Dein Kern ist gerade nicht erreichbar.": "Ваше ядро сейчас недоступно."
 }

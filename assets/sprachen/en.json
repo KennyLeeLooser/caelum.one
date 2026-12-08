@@ -2618,5 +2618,18 @@
   "Die Welt, wie sie ist: CesiumJS mit Googles fotorealistischen 3D-Kacheln, so wie wir sie getestet und auf Handy und PC flüssig zum Laufen gebracht haben – ohne eigene Funktionen. Als Vergleich zu dem, was wir daraus schaffen.": "The world as it is: CesiumJS with Google's photorealistic 3D tiles, just as we tested it and got it running smoothly on phone and PC – without any features of our own. As a comparison to what we create from it.",
   "Dieselbe Welt mit unseren Ideen: Ländermenü, Zoomleiter von der Kugel bis in die Stadt und Blumen an echten Orten. Auf Stufe „1“ öffnet sich die Miniaturwelt Bern – im Spiel entstehen daraus kleine Welten zum Erleben.": "The same world with our ideas: country menu, zoom ladder from the globe down into the city and flowers at real places. At level “1” the miniature world of Bern opens – in the game it becomes small worlds to experience.",
   "Erdkugel als Gitternetz": "Globe as a wireframe grid",
-  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "Globe with zoom ladder, flower and miniature town"
+  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "Globe with zoom ladder, flower and miniature town",
+  "Selbst korrigieren": "Correct it yourself",
+  "So entsteht eine Lernprobe: Das Modell hat falsch gelesen, du schreibst die richtige Lösung daneben.": "This is how a learning sample is made: the model misread, and you write the correct answer next to it.",
+  "Richtig gelesen:": "Correct reading:",
+  "Diese Korrektur an meinen Kern geben": "Send this correction to my core",
+  "Nächstes Schild": "Next plate",
+  "Ohne eigenen Kern bleibt alles in deinem Browser. Mit Kern geht nur diese eine Korrektur an deinen eigenen Rechner, nie an uns.": "Without your own core, everything stays in your browser. With a core, only this one correction goes to your own computer, never to us.",
+  "Das Modell las:": "The model read:",
+  "Noch gleich wie das Modell – was steht wirklich auf dem Schild?": "Still the same as the model – what is really on the plate?",
+  "Richtig. Genau so kommt der Ausschnitt in die Lernsammlung.": "Correct. This is exactly how the snippet goes into the learning collection.",
+  "Fast – vergleiche Zeichen für Zeichen mit dem Schild.": "Almost – compare it character by character with the plate.",
+  "Dein Kern hat die Lernprobe angenommen.": "Your core accepted the learning sample.",
+  "Dein Kern hat die Lernprobe nicht angenommen.": "Your core did not accept the learning sample.",
+  "Dein Kern ist gerade nicht erreichbar.": "Your core cannot be reached right now."
 }

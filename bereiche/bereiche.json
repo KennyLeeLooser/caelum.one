@@ -243,7 +243,7 @@
         { "pikto": "liste", "titel": "Kennzeichen aus Schaltplänen", "untertitel": "PDF → BMK", "text": "Aus einer Seite im Schaltplan werden die Betriebsmittelkennzeichen mit ihrer Position.", "status": "Vorschau", "tags": ["OCR", "BMK"], "link": "#begriffe", "knopf": "Zu den Begriffen" },
         { "pikto": "anzeige", "titel": "Nachzeichnen", "untertitel": "Schemas als Vektoren", "text": "Linien und Symbole eines Schaltplans werden zu einer sauberen Vektorzeichnung.", "status": "Folgt bald", "tags": ["Vektor"], "knopf": "Folgt bald" }
       ],
-      "module": ["python"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-python.css?v=2"], "skripte": ["/assets/labor-python.js?v=1"],
+      "module": ["python"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-python.css?v=3"], "skripte": ["/assets/labor-python.js?v=2"],
       "wieTitel": "So lernt ein Modell",
       "wie": [
         ["Sammeln", "Falsch gelesene Ausschnitte mit der richtigen Lösung ablegen."],
@@ -272,7 +272,7 @@
         { "pikto": "messen", "titel": "Messbericht", "untertitel": "Bilder vermessen", "text": "Ein Bericht mit Schätzungen aus dem Bild lässt sich im Browser öffnen – lokal, ohne Upload.", "status": "Vorschau", "tags": ["JSON"], "link": "/labor/mikrocomputer/#bw15-kit", "knopf": "Beispiel ansehen" },
         { "pikto": "usb", "titel": "Download", "untertitel": "Windows und Android", "text": "Vision für Windows und die App für Android folgen, sobald die Erprobung im Team abgeschlossen ist.", "status": "Folgt bald", "tags": ["Windows", "Android"], "knopf": "Folgt bald" }
       ],
-      "module": ["vision"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-python.css?v=2"], "skripte": ["/assets/labor-vision.js?v=1"],
+      "module": ["vision"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-python.css?v=3"], "skripte": ["/assets/labor-vision.js?v=1"],
       "wieTitel": "Wofür wir Vision brauchen",
       "wie": [
         ["Gravur", "Typenschilder fotografieren statt abtippen."],

@@ -2616,5 +2616,18 @@
   "Die Welt, wie sie ist: CesiumJS mit Googles fotorealistischen 3D-Kacheln, so wie wir sie getestet und auf Handy und PC flüssig zum Laufen gebracht haben – ohne eigene Funktionen. Als Vergleich zu dem, was wir daraus schaffen.": "Le monde tel qu'il est : CesiumJS avec les tuiles 3D photoréalistes de Google, tel que nous l'avons testé et rendu fluide sur mobile et PC – sans fonctions propres. En comparaison de ce que nous en créons.",
   "Dieselbe Welt mit unseren Ideen: Ländermenü, Zoomleiter von der Kugel bis in die Stadt und Blumen an echten Orten. Auf Stufe „1“ öffnet sich die Miniaturwelt Bern – im Spiel entstehen daraus kleine Welten zum Erleben.": "Le même monde avec nos idées : menu des pays, échelle de zoom du globe jusqu'à la ville et des fleurs à de vrais endroits. Au niveau « 1 » s'ouvre le monde miniature de Berne – dans le jeu, il en naît de petits mondes à vivre.",
   "Erdkugel als Gitternetz": "Globe en grille filaire",
-  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "Globe avec échelle de zoom, fleur et ville miniature"
+  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "Globe avec échelle de zoom, fleur et ville miniature",
+  "Selbst korrigieren": "Corriger soi-même",
+  "So entsteht eine Lernprobe: Das Modell hat falsch gelesen, du schreibst die richtige Lösung daneben.": "Voici comment naît un échantillon d'apprentissage : le modèle a mal lu, vous écrivez la bonne solution à côté.",
+  "Richtig gelesen:": "Lecture correcte :",
+  "Diese Korrektur an meinen Kern geben": "Envoyer cette correction à mon noyau",
+  "Nächstes Schild": "Plaque suivante",
+  "Ohne eigenen Kern bleibt alles in deinem Browser. Mit Kern geht nur diese eine Korrektur an deinen eigenen Rechner, nie an uns.": "Sans noyau à vous, tout reste dans votre navigateur. Avec un noyau, seule cette correction va vers votre propre ordinateur, jamais chez nous.",
+  "Das Modell las:": "Le modèle a lu :",
+  "Noch gleich wie das Modell – was steht wirklich auf dem Schild?": "Toujours identique au modèle – qu'y a-t-il vraiment sur la plaque ?",
+  "Richtig. Genau so kommt der Ausschnitt in die Lernsammlung.": "Correct. C'est exactement ainsi que l'extrait entre dans la collection d'apprentissage.",
+  "Fast – vergleiche Zeichen für Zeichen mit dem Schild.": "Presque – comparez caractère par caractère avec la plaque.",
+  "Dein Kern hat die Lernprobe angenommen.": "Votre noyau a accepté l'échantillon d'apprentissage.",
+  "Dein Kern hat die Lernprobe nicht angenommen.": "Votre noyau n'a pas accepté l'échantillon d'apprentissage.",
+  "Dein Kern ist gerade nicht erreichbar.": "Votre noyau n'est pas joignable pour le moment."
 }

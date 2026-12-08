@@ -2616,5 +2616,18 @@
   "Die Welt, wie sie ist: CesiumJS mit Googles fotorealistischen 3D-Kacheln, so wie wir sie getestet und auf Handy und PC flüssig zum Laufen gebracht haben – ohne eigene Funktionen. Als Vergleich zu dem, was wir daraus schaffen.": "Il mondo così com'è: CesiumJS con le tessere 3D fotorealistiche di Google, come l'abbiamo testato e reso fluido su telefono e PC – senza funzioni nostre. Come confronto con ciò che ne creiamo.",
   "Dieselbe Welt mit unseren Ideen: Ländermenü, Zoomleiter von der Kugel bis in die Stadt und Blumen an echten Orten. Auf Stufe „1“ öffnet sich die Miniaturwelt Bern – im Spiel entstehen daraus kleine Welten zum Erleben.": "Lo stesso mondo con le nostre idee: menu dei paesi, scala di zoom dal globo fino alla città e fiori in luoghi reali. Al livello «1» si apre il mondo in miniatura di Berna – nel gioco ne nascono piccoli mondi da vivere.",
   "Erdkugel als Gitternetz": "Globo come griglia",
-  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "Globo con scala di zoom, fiore e città in miniatura"
+  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "Globo con scala di zoom, fiore e città in miniatura",
+  "Selbst korrigieren": "Correggi tu stesso",
+  "So entsteht eine Lernprobe: Das Modell hat falsch gelesen, du schreibst die richtige Lösung daneben.": "Ecco come nasce un campione di apprendimento: il modello ha letto male, tu scrivi accanto la soluzione corretta.",
+  "Richtig gelesen:": "Lettura corretta:",
+  "Diese Korrektur an meinen Kern geben": "Invia questa correzione al mio nucleo",
+  "Nächstes Schild": "Targhetta successiva",
+  "Ohne eigenen Kern bleibt alles in deinem Browser. Mit Kern geht nur diese eine Korrektur an deinen eigenen Rechner, nie an uns.": "Senza un tuo nucleo tutto resta nel browser. Con un nucleo solo questa correzione va al tuo computer, mai a noi.",
+  "Das Modell las:": "Il modello ha letto:",
+  "Noch gleich wie das Modell – was steht wirklich auf dem Schild?": "Ancora uguale al modello – cosa c'è davvero sulla targhetta?",
+  "Richtig. Genau so kommt der Ausschnitt in die Lernsammlung.": "Giusto. Proprio così il ritaglio entra nella raccolta di apprendimento.",
+  "Fast – vergleiche Zeichen für Zeichen mit dem Schild.": "Quasi – confronta carattere per carattere con la targhetta.",
+  "Dein Kern hat die Lernprobe angenommen.": "Il tuo nucleo ha accettato il campione.",
+  "Dein Kern hat die Lernprobe nicht angenommen.": "Il tuo nucleo non ha accettato il campione.",
+  "Dein Kern ist gerade nicht erreichbar.": "Il tuo nucleo al momento non è raggiungibile."
 }

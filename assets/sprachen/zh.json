@@ -2617,5 +2617,18 @@
   "Die Welt, wie sie ist: CesiumJS mit Googles fotorealistischen 3D-Kacheln, so wie wir sie getestet und auf Handy und PC flüssig zum Laufen gebracht haben – ohne eigene Funktionen. Als Vergleich zu dem, was wir daraus schaffen.": "世界本来的样子：CesiumJS 搭配 Google 的写实 3D 图块，正如我们测试并在手机和电脑上流畅运行的那样，不带任何自有功能。用来对比我们从中创造的东西。",
   "Dieselbe Welt mit unseren Ideen: Ländermenü, Zoomleiter von der Kugel bis in die Stadt und Blumen an echten Orten. Auf Stufe „1“ öffnet sich die Miniaturwelt Bern – im Spiel entstehen daraus kleine Welten zum Erleben.": "同一个世界，加上我们的想法：国家菜单、从地球到城市的缩放阶梯，以及真实地点上的花朵。在第“1”级打开伯尔尼微缩世界——在游戏中，由此诞生可以亲身体验的小世界。",
   "Erdkugel als Gitternetz": "网格地球",
-  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "带缩放阶梯、花朵和微缩城市的地球"
+  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "带缩放阶梯、花朵和微缩城市的地球",
+  "Selbst korrigieren": "自己纠正",
+  "So entsteht eine Lernprobe: Das Modell hat falsch gelesen, du schreibst die richtige Lösung daneben.": "学习样本就是这样产生的：模型读错了，你在旁边写上正确答案。",
+  "Richtig gelesen:": "正确读法：",
+  "Diese Korrektur an meinen Kern geben": "将此纠正发送到我的内核",
+  "Nächstes Schild": "下一个铭牌",
+  "Ohne eigenen Kern bleibt alles in deinem Browser. Mit Kern geht nur diese eine Korrektur an deinen eigenen Rechner, nie an uns.": "没有自己的内核时，一切都留在你的浏览器中。有内核时，只有这一条纠正会发送到你自己的电脑，绝不会发给我们。",
+  "Das Modell las:": "模型读成：",
+  "Noch gleich wie das Modell – was steht wirklich auf dem Schild?": "仍和模型相同——铭牌上实际写的是什么？",
+  "Richtig. Genau so kommt der Ausschnitt in die Lernsammlung.": "正确。截图正是这样进入学习集合的。",
+  "Fast – vergleiche Zeichen für Zeichen mit dem Schild.": "差一点——请与铭牌逐字比较。",
+  "Dein Kern hat die Lernprobe angenommen.": "你的内核已接收该学习样本。",
+  "Dein Kern hat die Lernprobe nicht angenommen.": "你的内核未接收该学习样本。",
+  "Dein Kern ist gerade nicht erreichbar.": "目前无法连接到你的内核。"
 }

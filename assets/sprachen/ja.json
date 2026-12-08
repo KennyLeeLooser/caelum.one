@@ -2617,5 +2617,18 @@
   "Die Welt, wie sie ist: CesiumJS mit Googles fotorealistischen 3D-Kacheln, so wie wir sie getestet und auf Handy und PC flüssig zum Laufen gebracht haben – ohne eigene Funktionen. Als Vergleich zu dem, was wir daraus schaffen.": "ありのままの世界：Google のフォトリアルな 3D タイルを使った CesiumJS。スマートフォンと PC で私たちがテストし、なめらかに動くようにしたそのままの姿で、独自の機能はありません。私たちがそこから生み出すものとの比較として。",
   "Dieselbe Welt mit unseren Ideen: Ländermenü, Zoomleiter von der Kugel bis in die Stadt und Blumen an echten Orten. Auf Stufe „1“ öffnet sich die Miniaturwelt Bern – im Spiel entstehen daraus kleine Welten zum Erleben.": "同じ世界に私たちのアイデアを加えて：国メニュー、地球から街までのズームはしご、実在の場所に咲く花。レベル「1」ではベルンのミニチュアの世界が開き、ゲームではそこから体験できる小さな世界が生まれます。",
   "Erdkugel als Gitternetz": "ワイヤーフレームの地球",
-  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "ズームはしご、花、ミニチュアの街がある地球"
+  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "ズームはしご、花、ミニチュアの街がある地球",
+  "Selbst korrigieren": "自分で直してみる",
+  "So entsteht eine Lernprobe: Das Modell hat falsch gelesen, du schreibst die richtige Lösung daneben.": "学習サンプルはこうして生まれます：モデルが読み間違えたところに、正しい答えを書き添えます。",
+  "Richtig gelesen:": "正しい読み：",
+  "Diese Korrektur an meinen Kern geben": "この修正を自分のコアに送る",
+  "Nächstes Schild": "次の銘板",
+  "Ohne eigenen Kern bleibt alles in deinem Browser. Mit Kern geht nur diese eine Korrektur an deinen eigenen Rechner, nie an uns.": "自分のコアがなければ、すべてブラウザ内にとどまります。コアがあれば、この修正だけがあなた自身のコンピューターに送られ、当社には決して送られません。",
+  "Das Modell las:": "モデルの読み：",
+  "Noch gleich wie das Modell – was steht wirklich auf dem Schild?": "まだモデルと同じです – 銘板には本当は何と書いてありますか？",
+  "Richtig. Genau so kommt der Ausschnitt in die Lernsammlung.": "正解です。こうして切り抜きが学習コレクションに入ります。",
+  "Fast – vergleiche Zeichen für Zeichen mit dem Schild.": "惜しい – 銘板と1文字ずつ比べてください。",
+  "Dein Kern hat die Lernprobe angenommen.": "コアが学習サンプルを受け取りました。",
+  "Dein Kern hat die Lernprobe nicht angenommen.": "コアは学習サンプルを受け取りませんでした。",
+  "Dein Kern ist gerade nicht erreichbar.": "コアに今は接続できません。"
 }

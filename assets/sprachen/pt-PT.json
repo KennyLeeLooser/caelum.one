@@ -2616,5 +2616,18 @@
   "Die Welt, wie sie ist: CesiumJS mit Googles fotorealistischen 3D-Kacheln, so wie wir sie getestet und auf Handy und PC flüssig zum Laufen gebracht haben – ohne eigene Funktionen. Als Vergleich zu dem, was wir daraus schaffen.": "O mundo tal como é: CesiumJS com os mosaicos 3D fotorrealistas da Google, tal como o testámos e pusemos a correr com fluidez no telemóvel e no PC – sem funções próprias. Como comparação com o que criamos a partir dele.",
   "Dieselbe Welt mit unseren Ideen: Ländermenü, Zoomleiter von der Kugel bis in die Stadt und Blumen an echten Orten. Auf Stufe „1“ öffnet sich die Miniaturwelt Bern – im Spiel entstehen daraus kleine Welten zum Erleben.": "O mesmo mundo com as nossas ideias: menu de países, escala de zoom do globo até à cidade e flores em lugares reais. No nível «1» abre-se o mundo em miniatura de Berna – no jogo nascem daí pequenos mundos para viver.",
   "Erdkugel als Gitternetz": "Globo em grelha",
-  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "Globo com escala de zoom, flor e cidade em miniatura"
+  "Erdkugel mit Zoomleiter, Blume und Miniaturstadt": "Globo com escala de zoom, flor e cidade em miniatura",
+  "Selbst korrigieren": "Corrigir por si",
+  "So entsteht eine Lernprobe: Das Modell hat falsch gelesen, du schreibst die richtige Lösung daneben.": "É assim que nasce uma amostra de aprendizagem: o modelo leu mal e o utilizador escreve ao lado a solução correta.",
+  "Richtig gelesen:": "Leitura correta:",
+  "Diese Korrektur an meinen Kern geben": "Enviar esta correção para o meu núcleo",
+  "Nächstes Schild": "Próxima placa",
+  "Ohne eigenen Kern bleibt alles in deinem Browser. Mit Kern geht nur diese eine Korrektur an deinen eigenen Rechner, nie an uns.": "Sem núcleo próprio, tudo fica no seu navegador. Com núcleo, só esta correção vai para o seu próprio computador, nunca para nós.",
+  "Das Modell las:": "O modelo leu:",
+  "Noch gleich wie das Modell – was steht wirklich auf dem Schild?": "Ainda igual ao modelo – o que está realmente na placa?",
+  "Richtig. Genau so kommt der Ausschnitt in die Lernsammlung.": "Correto. É exatamente assim que o excerto entra na coleção de aprendizagem.",
+  "Fast – vergleiche Zeichen für Zeichen mit dem Schild.": "Quase – compare carácter a carácter com a placa.",
+  "Dein Kern hat die Lernprobe angenommen.": "O seu núcleo aceitou a amostra de aprendizagem.",
+  "Dein Kern hat die Lernprobe nicht angenommen.": "O seu núcleo não aceitou a amostra de aprendizagem.",
+  "Dein Kern ist gerade nicht erreichbar.": "O seu núcleo não está acessível neste momento."
 }

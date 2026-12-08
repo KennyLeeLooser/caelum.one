@@ -52,3 +52,20 @@
   background: var(--labor, #7BC47F); color: #1F1E1D; }
 .vi-weiter a.leise { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
 .vi-weiter a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+/* K1 Leseübung (08.12.2026): Korrektur, Knopf zum eigenen Kern nur wenn er antwortet. KI-Beitrag (Claude, GB-7). */
+.py-uebung-karte { margin-top: 14px; max-width: 560px; gap: 10px; }
+.py-schild { font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: 20px; letter-spacing: .04em; padding: 14px 16px;
+  border: 2px solid var(--line); border-radius: 8px; background: var(--bg-deep, #1F1E1D); align-self: flex-start; }
+.py-gelesen { margin: 0; color: var(--text-soft); font-size: 14px; }
+.py-feld-label { font-size: 13px; color: var(--muted); }
+.py-feld { font: inherit; font-family: var(--mono, ui-monospace, Consolas, monospace); padding: 9px 11px; border-radius: 8px;
+  border: 1px solid var(--line); background: transparent; color: inherit; width: 100%; box-sizing: border-box; }
+.py-feld:focus-visible { outline: 2px solid var(--labor, #7BC47F); outline-offset: 1px; }
+.py-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.py-knopf { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--labor, #7BC47F);
+  background: transparent; color: inherit; cursor: pointer; min-height: 40px; }
+.py-knopf.py-senden { background: var(--labor, #7BC47F); color: #10140f; }
+.py-knopf.py-leise { border-color: var(--line); }
+.py-knopf:disabled { opacity: .55; cursor: default; }
+.py-meldung { margin: 0; min-height: 1.4em; font-size: 14px; }
+.py-hinweis { margin: 10px 0 0; color: var(--muted); font-size: 13px; max-width: 560px; }
