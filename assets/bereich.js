@@ -58,7 +58,12 @@
     (k.tags || []).forEach(function (t) { tags.appendChild(el('span', null, t)); });
     inhalt.appendChild(tags);
     var kn = el('div', 'knopf');
-    if (k.link) { var l = el('a', 'btn', k.knopf || 'Öffnen'); l.href = k.link; kn.appendChild(l); }
+    if (k.link) {
+      var l = el('a', 'btn', k.knopf || 'Öffnen'); l.href = k.link;
+      // 08.12.2026 (Claude, GB-7): fremde Seiten (z. B. Speedtest) im neuen Tab, ohne Verweis und ohne Zugriff auf diese Seite
+      if (/^https?:\/\//.test(k.link)) { l.target = '_blank'; l.rel = 'noopener noreferrer'; }
+      kn.appendChild(l);
+    }
     else kn.appendChild(el('span', 'btn aus', k.knopf || 'Folgt bald'));
     inhalt.appendChild(kn);
     a.appendChild(inhalt);
