@@ -109,7 +109,7 @@
     k.appendChild(el('h2', null, 'Selbst korrigieren'));
     k.appendChild(el('p', 'lead', 'So entsteht eine Lernprobe: Das Modell hat falsch gelesen, du schreibst die richtige Lösung daneben.'));
     kopf.appendChild(k); sec.appendChild(kopf);
-    var i = 0, kernOk = false;
+    var i = 0;
     var karte = el('div', 'py-karte py-uebung-karte');
     var schild = el('div', 'py-schild'); schild.setAttribute('translate', 'no');
     var gel = el('p', 'py-gelesen');
@@ -142,7 +142,9 @@
       if (v === norm(u.gelesen)) { sagen(T('Noch gleich wie das Modell – was steht wirklich auf dem Schild?')); senden.hidden = true; return; }
       var richtig = v === norm(u.bild);
       sagen(richtig ? T('Richtig. Genau so kommt der Ausschnitt in die Lernsammlung.') : T('Fast – vergleiche Zeichen für Zeichen mit dem Schild.'));
-      senden.hidden = !(richtig && kernOk);
+      senden.hidden = true;
+      // Erst nach einer richtigen Korrektur (Handlung der Person) nach dem eigenen Kern fragen, nie schon beim Öffnen (Codex 08.12.).
+      if (richtig) kernDa().then(function (ok) { if (UEBUNGEN[i] === u && norm(feld.value) === v) senden.hidden = !ok; });
     });
     senden.addEventListener('click', function () {
       var u = UEBUNGEN[i];
@@ -155,7 +157,6 @@
     });
     weiter.addEventListener('click', function () { i = (i + 1) % UEBUNGEN.length; zeigen(); });
     zeigen();
-    kernDa().then(function (ok) { kernOk = ok; if (ok) sec.classList.add('kern-da'); });
     return sec;
   }
 
