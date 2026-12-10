@@ -79,7 +79,8 @@
         { "pikto": "klammern", "titel": "Python", "untertitel": "Wie Caelum lesen lernt", "text": "Wie ein Modell Typenschilder und Schaltpläne lesen lernt – mit Python, PyTorch, PaddleOCR, CUDA und ONNX, je mit einem kurzen Beispiel.", "status": "Vorschau", "tags": ["Python", "OCR"], "link": "/labor/python/", "knopf": "Zur Python-Seite" },
         { "pikto": "handy", "titel": "Caelum Vision", "untertitel": "Handy und PC zusammen", "text": "Das Handy als Scanner, Codeleser und Spiegel für den PC – was Vision heute kann und wie man koppelt.", "status": "Vorschau", "tags": ["Android", "Windows"], "link": "/labor/vision/", "knopf": "Zur Vision-Seite" },
         { "pikto": "messen", "titel": "Vermessung", "untertitel": "OCR im Vektorbereich", "text": "Wie genau liest Vision Text aus Schaltplänen? Wir messen jede Kante gegen die Vektoren der PDF – bis auf den Pixel.", "status": "Vorschau", "tags": ["Vision", "OCR"], "link": "/labor/vermessung/", "knopf": "Zur Vermessung" },
-        { "pikto": "netz", "titel": "Bussysteme", "untertitel": "Telegramme verständlich", "text": "KNX, Modbus, CAN, I²C und acht weitere Busse: je ein echtes Telegramm, Byte für Byte erklärt, mit Baudrate, Pegel und Leitungsschnittstelle.", "status": "Vorschau", "tags": ["Bus", "Board"], "link": "/labor/busse/", "knopf": "Zu den Bussystemen" }
+        { "pikto": "netz", "titel": "Bussysteme", "untertitel": "Telegramme verständlich", "text": "KNX, Modbus, CAN, I²C und acht weitere Busse: je ein echtes Telegramm, Byte für Byte erklärt, mit Baudrate, Pegel und Leitungsschnittstelle.", "status": "Vorschau", "tags": ["Bus", "Board"], "link": "/labor/busse/", "knopf": "Zu den Bussystemen" },
+        { "pikto": "netz", "titel": "Rechnernetz", "untertitel": "Jeder erreicht jeden", "text": "Wie unsere Arbeitsrechner einander sicher erreichen: melden, freigeben, eintragen, prüfen – als Schaubild und Matrix.", "status": "Vorschau", "tags": ["SSH", "Netz"], "link": "/labor/netz/", "knopf": "Zum Rechnernetz" }
       ],
       "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
@@ -344,6 +345,32 @@
         ["Treiber", "Er erkennt, wo ein Telegramm anfängt und endet, und prüft die Prüfsumme."],
         ["Caelum-Rahmen", "Jedes Telegramm bekommt denselben Umschlag: Bus, Kanal, Zustand und die Bytes."],
         ["Zentrale", "Am PC wird der Rahmen wieder zum Telegramm, mit Klartext wie auf dieser Seite."]
+      ]
+    },
+    {
+      "id": "labor/netz",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 10.12.2026 „Visualisierung unter Labor“): SSH-Netz jeder Rechner zu jedem, nur allgemeine Rollen, keine Gerätenamen, Adressen, Ports oder Pfade. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Rechnernetz",
+      "info": "Jeder erreicht jeden",
+      "farbe": "#7FA3D6",
+      "ueber": "/labor/netz",
+      "h1": "Jeder Rechner erreicht jeden",
+      "text": "Unsere Arbeitsrechner sollen einander direkt und sicher erreichen, ohne dass jemand Schlüssel von Hand kopiert. Vier Schritte genügen, und ein Mensch gibt frei.",
+      "kartenTitel": "Was dahinter steckt",
+      "kartenId": "kern",
+      "karten": [
+        { "pikto": "pruefen", "titel": "Private Schlüssel bleiben daheim", "untertitel": "Nur öffentliche wandern", "text": "Jeder Rechner erzeugt sein Schlüsselpaar selbst. Weitergegeben wird nur der öffentliche Teil.", "status": "Vorschau", "tags": ["ed25519"], "knopf": "Folgt bald" },
+        { "pikto": "pruefen", "titel": "Unterschriebene Liste", "untertitel": "Ein Mensch gibt frei", "text": "Nur die Zentrale unterschreibt die Liste, und nur nach der Freigabe durch einen Menschen. Kein Programm kann sich selbst Zugang geben.", "status": "Vorschau", "tags": ["Signatur"], "knopf": "Folgt bald" },
+        { "pikto": "netz", "titel": "Neue Rechner in Minuten", "untertitel": "Dieselben vier Schritte", "text": "Ein neuer Rechner meldet sich, wird freigegeben und ist danach mit allen anderen verbunden.", "status": "Vorschau", "tags": ["Netz"], "knopf": "Folgt bald" }
+      ],
+      "module": ["netz"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-netz.css?v=1"], "skripte": ["/assets/labor-netz.js?v=1"],
+      "wieTitel": "So kommt ein Rechner dazu",
+      "wie": [
+        ["Melden", "Der Rechner meldet seinen öffentlichen Schlüssel und seine Adresse."],
+        ["Freigeben", "Ein Mensch an der Zentrale gibt die Liste frei, die Zentrale unterschreibt."],
+        ["Eintragen", "Jeder Rechner prüft die Unterschrift und trägt die Schlüssel ein."],
+        ["Prüfen", "Alle versuchen alle zu erreichen, die Matrix zeigt das Ergebnis."]
       ]
     },
     {

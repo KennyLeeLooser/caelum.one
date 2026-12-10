@@ -1,0 +1,42 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/netz/ – Schaubild „Jeder Rechner erreicht jeden“. KI-Beitrag (Claude, GB-7), 10.12.2026; Freigabe Kenny (GB-8) offen. */
+.nz > h2 { margin: 0 0 6px; font-size: 22px; }
+.nz-hinweis { margin: 0 0 16px; color: var(--text-soft); max-width: 46em; }
+.nz-klein { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.nz-steuer { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.nz-zahl { min-width: 7em; text-align: center; }
+.nz-knopf { font: inherit; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; }
+.nz-knopf:hover:not(:disabled), .nz-knopf:focus-visible { border-color: var(--accent); }
+.nz-knopf:disabled { opacity: .4; cursor: default; }
+.nz-schritte { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+.nz-schritt { font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text-soft); cursor: pointer; text-align: left; }
+.nz-schritt:hover, .nz-schritt:focus-visible { border-color: var(--accent); color: var(--text); }
+.nz-schritt.an { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.nz-karte { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: center; }
+.nz-karte > * { min-width: 0; }
+.nz-bild svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+.nz-linie { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.nz-linie.halb { stroke: #C9A54B; stroke-dasharray: none; }
+.nz-linie.ok { stroke: #6BAF73; stroke-width: 2; stroke-dasharray: none; }
+.nz-linie.liste { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: none; }
+.nz-linie.leise { opacity: .15; }
+.nz-punkt { cursor: pointer; outline: none; }
+.nz-punkt circle { fill: var(--surface); stroke: var(--text-soft); stroke-width: 2; }
+.nz-punkt.zentrale circle { stroke: var(--accent); }
+.nz-punkt.an circle, .nz-punkt:focus-visible circle { fill: color-mix(in srgb, var(--accent) 30%, var(--surface)); stroke: var(--accent); }
+.nz-punkt text { fill: var(--text); font-size: 14px; font-weight: 600; pointer-events: none; }
+.nz-matrix { overflow-x: auto; }
+.nz-tabelle { border-collapse: collapse; margin: 0 auto; font-variant-numeric: tabular-nums; }
+.nz-tabelle caption { caption-side: bottom; font-size: 13px; color: var(--muted); padding-top: 8px; }
+.nz-tabelle th, .nz-tabelle td { width: 34px; height: 34px; text-align: center; border: 1px solid var(--line); font-size: 14px; }
+.nz-tabelle th { color: var(--muted); font-weight: 600; }
+.nz-tabelle tr.an th { color: var(--accent); }
+.nz-ok { color: #6BAF73; font-weight: 700; }
+.nz-offen { color: var(--muted); }
+.nz-selbst { color: var(--line); }
+.nz-text { margin: 14px 0 0; max-width: 46em; }
+@media (max-width: 720px) {
+  .nz-karte { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .nz-schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nz-tabelle th, .nz-tabelle td { width: 28px; height: 28px; font-size: 13px; }
+}
