@@ -1,0 +1,66 @@
+/* KI-Beitrag (Codex, GB-7), 10.12.2026; Review-Nachlauf (Claude, GB-7), 10.12.2026. Freigabe Kenny (GB-8) offen. */
+.entwicklung-links {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+.store select, .store button {
+  font-family: inherit;
+}
+
+.store select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .4em;
+}
+
+.store button {
+  border: 1px solid var(--line);
+}
+
+.store button:not(:disabled) {
+  cursor: pointer;
+}
+
+.store-werkzeuge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.store-medien img, .store-medien canvas {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  margin-block: 1rem;
+}
+
+.store-medien canvas {
+  aspect-ratio: 16 / 9;
+  background: var(--bg-deep);
+  border-radius: 14px;
+}
+
+/* /developer-Zeile: .kopf p:last-child (developer.css) wäre spezifischer als .kopf .ueber, darum hier mit p. */
+.kopf p.ueber {
+  color: color-mix(in srgb, var(--sky) 70%, #fff);
+  font-size: 14px;
+  max-width: none;
+}
+
+/* Rückweg zu Development im Store: gleiche Gestaltung wie .zurueck-labor in labor-seiten.css */
+.zurueck-labor { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); text-decoration: none; font-size: 14px; }
+.zurueck-labor::before { content: ""; width: 6px; height: 6px; border-left: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); }
+.zurueck-labor:hover, .zurueck-labor:focus-visible { color: var(--sky); }
+
+.store-medien canvas {
+  cursor: grab;
+  touch-action: none;
+}
+
+.store-medien canvas:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}

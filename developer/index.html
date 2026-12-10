@@ -1,21 +1,23 @@
 <!doctype html>
+<!-- KI-Beitrag (Codex, GB-7), 10.12.2026. Freigabe Kenny (GB-8) offen. -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Developer · Spiele und Demos · Caelum GmbH</title>
-<meta name="description" content="Demos aus den Spielen der Caelum GmbH, gebaut mit Unity und unseren eigenen Modulen – direkt im Browser.">
+<title>Development · Caelum GmbH</title>
+<meta name="description" content="Demos, Labor, Good Goose, 3D-Viewer und Hardware Store der Caelum GmbH.">
 <link rel="canonical" href="https://www.caelum.one/developer/">
-<meta property="og:title" content="Developer · Caelum GmbH">
-<meta property="og:description" content="Demos aus unseren Unity-Spielen, direkt im Browser.">
+<meta property="og:title" content="Development · Caelum GmbH">
+<meta property="og:description" content="Demos, Labor, Good Goose, 3D-Viewer und Hardware Store der Caelum GmbH.">
 <meta property="og:url" content="https://www.caelum.one/developer/">
 <meta property="og:image" content="https://www.caelum.one/assets/logo-512.png">
 <link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css">
-<link rel="stylesheet" href="/assets/developer.css">
+<link rel="stylesheet" href="/assets/developer.css?v=3">
+<link rel="stylesheet" href="/assets/entwicklung.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 20.11.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
@@ -23,7 +25,7 @@
   <div class="wrap">
     <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
     <nav>
-      <a class="dev-schalter an" href="/" aria-label="Developer verlassen, zurück zur Firmenseite" title="Zurück zur Firmenseite"><span class="spur"><i></i></span><b>Developer</b></a>
+      <a class="dev-schalter an" href="/" aria-label="Development verlassen, zurück zur Firmenseite" title="Zurück zur Firmenseite"><span class="spur"><i></i></span><b>Development</b></a>
     </nav>
   </div>
 </header>
@@ -31,11 +33,28 @@
 <main class="wrap">
   <section class="kopf">
     <p class="ueber">/developer</p>
-    <h1>Spiele und Demos aus unserem Studio</h1>
-    <p>Hier zeigen wir, was wir mit Unity und unseren eigenen Modulen bauen. Wo eine Web-Fassung bereitsteht, läuft die Demo direkt im Browser – ohne Installation.</p>
+    <h1>Development</h1>
   </section>
 
-  <section aria-label="Demos">
+  <section class="demos" aria-label="Development">
+    <article class="demo"><div class="inhalt"><h2><a href="#demos">Demos</a></h2><p>Spiele und Demos aus unserem Studio</p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/labor/?von=developer">Labor</a></h2>
+      <ul class="entwicklung-links">
+        <li><a href="/labor/linux/?von=developer">Linux</a></li>
+        <li><a href="/labor/mikrocomputer/?von=developer">Mikrocomputer</a></li>
+        <li><a href="/labor/python/?von=developer">Python</a></li>
+        <li><a href="/labor/vision/?von=developer">Caelum Vision</a></li>
+        <li><a href="/labor/vermessung/?von=developer">Vermessung</a></li>
+        <li><a href="/labor/busse/?von=developer">Bussysteme</a></li>
+      </ul>
+    </div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/produkte/goose/">Good Goose</a></h2></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/produkte/viewer/">Caelum 3D-Viewer</a></h2><p><a href="/#p-viewer">Im Browser ausprobieren</a></p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/store/?von=developer">Hardware Store</a></h2><p>Verkauf noch nicht freigegeben</p></div></article>
+  </section>
+
+  <section class="wie" aria-labelledby="demo-titel">
+    <h2 id="demo-titel">Demos</h2>
     <div class="demos" id="demos"><p class="leer">Demos werden geladen …</p></div>
   </section>
 

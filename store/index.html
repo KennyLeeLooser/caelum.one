@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- KI-Beitrag (Codex, GB-7), 10.12.2026; Review-Nachlauf (Claude, GB-7), 10.12.2026. Freigabe Kenny (GB-8) offen. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Hardware Store · Caelum GmbH</title>
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="stylesheet" href="/assets/recht.css?v=3">
+<link rel="stylesheet" href="/assets/developer.css?v=3">
+<link rel="stylesheet" href="/assets/entwicklung.css?v=2">
+</head>
+<body class="dev store">
+<header><div class="wrap">
+  <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+  <nav><a class="zurueck-labor" href="/developer/" data-development-zurueck>Development</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Hardware Store</h1>
+  <p><label for="status">Nach Status filtern</label>
+    <select id="status">
+      <option value="">Alle Status</option>
+      <option value="in-entwicklung">In Entwicklung</option>
+      <option value="vorbestellung">Vorbestellung</option>
+      <option value="freigegeben">Freigegeben</option>
+    </select>
+  </p>
+  <p id="treffer" role="status"></p>
+  <div id="katalog" class="demos"><p>Produkte werden geladen …</p></div>
+  <section class="wie" aria-labelledby="wagen-titel">
+    <h2 id="wagen-titel">Warenkorb</h2>
+    <p id="wagen-meldung" role="status"></p>
+    <div id="wagen"><p>Warenkorb ist leer.</p></div>
+    <button class="btn aus" type="button" disabled aria-describedby="verkauf-status">Bestellung</button>
+    <p id="verkauf-status">Verkauf noch nicht freigegeben</p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Caelum GmbH · Regensdorf</span>
+  <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+</div></footer>
+<script src="/assets/development-weg.js?v=2" defer></script>
+<script src="/assets/sprache.js?v=9" defer></script>
+<script src="/assets/store.js?v=2" type="module"></script>
+</body>
+</html>
