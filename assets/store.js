@@ -1,6 +1,8 @@
-// KI-Beitrag (Codex, GB-7), 10.12.2026. Review-Nachlauf (Claude, GB-7), 10.12.2026: Validierung, Merken, Trefferzahl, Titel, 3D-Steuerung. Freigabe Kenny (GB-8) offen.
+// KI-Beitrag (Codex, GB-7), 10.12.2026. Review-Nachlauf (Claude, GB-7), 10.12.2026: Validierung, Merken, Trefferzahl, Titel, 3D-Steuerung.
+// Produktdatenblatt (Claude, GB-7), 10.12.2026: Kenndaten, Spannungen, Pinbild, Pintabelle, Quellen – öffentlich, ohne Bestand (Entscheid Kenny 10.12.). Freigabe Kenny (GB-8) offen.
 const WAGEN = 'caelum-hardware-warenkorb';
 const STATUS = {
+  datenblatt: 'Nur Datenblatt',
   'in-entwicklung': 'In Entwicklung',
   vorbestellung: 'Vorbestellung',
   freigegeben: 'Freigegeben'
@@ -49,10 +51,161 @@ function pruefen(daten) {
       id: p.id, name: p.name, kurz: p.kurz, text: p.text, status: p.status,
       bilder: Array.isArray(p.bilder) ? p.bilder.filter(text) : [],
       modell: text(p.modell) ? p.modell : null,
+      datenblatt: datenblattPruefen(p.datenblatt),
       preis: p.status === 'freigegeben' && Number.isFinite(p.preis) && p.preis >= 0 ? p.preis : null
     });
   }
   return gueltig;
+}
+
+// Woher eine Angabe stammt. Unbekannte Herkunft → Angabe wird nicht gezeigt (nichts ohne Quelle).
+const STAND = {
+  gemessen: 'Am Board gemessen',
+  hersteller: 'Herstellerangabe',
+  ausgemessen: 'Aus Herstellerzeichnung ausgemessen'
+};
+
+function zeilenPruefen(liste) {
+  return Array.isArray(liste)
+    ? liste.filter(z => z && text(z.was) && text(z.wert) && Object.hasOwn(STAND, z.stand))
+    : [];
+}
+
+function pinsPruefen(liste) {
+  return Array.isArray(liste)
+    ? liste.filter(z => Array.isArray(z) && Number.isInteger(z[0]) && text(z[1]) && typeof (z[2] ?? '') === 'string')
+    : [];
+}
+
+function datenblattPruefen(d) {
+  if (!d || typeof d !== 'object') return null;
+  const blatt = {
+    hersteller: text(d.hersteller) ? d.hersteller : null,
+    kenndaten: zeilenPruefen(d.kenndaten),
+    spannungen: zeilenPruefen(d.spannungen),
+    links: pinsPruefen(d.pinout?.links),
+    rechts: pinsPruefen(d.pinout?.rechts),
+    quellen: Array.isArray(d.quellen) ? d.quellen.filter(text) : []
+  };
+  return blatt.kenndaten.length || blatt.spannungen.length || blatt.links.length ? blatt : null;
+}
+
+// Farbe eines Pins nach seiner Art (Versorgung, Masse, frei, Daten).
+function pinArt(name) {
+  if (/^(3V3|5V|VCC|VIN)$/i.test(name)) return 'pin-strom';
+  if (/^GND$/i.test(name)) return 'pin-masse';
+  if (/^NC$/i.test(name)) return 'pin-frei';
+  if (/^(EN|RST)$/i.test(name)) return 'pin-steuer';
+  return 'pin-io';
+}
+
+function abschnitt(titel) {
+  const teil = el('section', null, 'blatt-teil');
+  teil.append(el('h2', titel));
+  return teil;
+}
+
+function angabenTabelle(titel, zeilen) {
+  const tabelle = el('table', null, 'blatt-tabelle blatt-angaben');
+  tabelle.append(el('caption', titel));
+  const kopf = el('tr');
+  kopf.append(el('th', 'Angabe'), el('th', 'Wert'), el('th', 'Herkunft'));
+  kopf.querySelectorAll('th').forEach(th => th.scope = 'col');
+  const koerper = el('tbody');
+  for (const z of zeilen) {
+    const zeile = el('tr');
+    const was = el('th', z.was);
+    was.scope = 'row';
+    zeile.append(was, el('td', z.wert), el('td', STAND[z.stand], 'stand stand-' + z.stand));
+    koerper.append(zeile);
+  }
+  tabelle.append(el('thead'), koerper);
+  tabelle.tHead.append(kopf);
+  return tabelle;
+}
+
+// Pinbild: Board von oben (USB oben), linke und rechte Leiste wie am echten Board. Nur Bild, die Tabelle darunter trägt die Daten.
+function pinBild(b) {
+  const bild = el('div', null, 'pinbild');
+  bild.setAttribute('aria-hidden', 'true');
+  const zeilen = Math.max(b.links.length, b.rechts.length);
+  const board = el('div', null, 'pinbild-board');
+  board.style.gridRow = '1 / span ' + (zeilen + 1);
+  board.append(el('span', 'USB', 'pinbild-usb'), el('span', 'Antenne', 'pinbild-antenne'));
+  bild.append(board);
+  for (let i = 0; i < zeilen; i++) {
+    for (const [seite, liste] of [['links', b.links], ['rechts', b.rechts]]) {
+      const pin = liste[i];
+      if (!pin) continue;
+      const feld = el('div', null, 'pinbild-pin pinbild-' + seite + ' ' + pinArt(pin[1]));
+      feld.style.gridRow = String(i + 1);
+      const nr = el('span', String(pin[0]), 'pinbild-nr');
+      const name = el('span', pin[1], 'pinbild-name');
+      const funktion = el('span', pin[2] || '', 'pinbild-funktion');
+      if (seite === 'links') feld.append(funktion, name, nr);
+      else feld.append(nr, name, funktion);
+      bild.append(feld);
+    }
+  }
+  return bild;
+}
+
+function pinTabelle(b) {
+  const alle = [...b.links, ...b.rechts].sort((a, z) => a[0] - z[0]);
+  const tabelle = el('table', null, 'blatt-tabelle blatt-pins');
+  tabelle.append(el('caption', 'Alle Pins nach Nummer'));
+  const kopf = el('tr');
+  kopf.append(el('th', 'Pin'), el('th', 'Name'), el('th', 'Funktion'));
+  kopf.querySelectorAll('th').forEach(th => th.scope = 'col');
+  const koerper = el('tbody');
+  for (const [nr, name, funktion] of alle) {
+    const zeile = el('tr');
+    const zelle = el('th', String(nr));
+    zelle.scope = 'row';
+    zeile.append(zelle, el('td', name, 'pin-name ' + pinArt(name)), el('td', funktion || (name === 'NC' ? 'nicht belegt' : '')));
+    koerper.append(zeile);
+  }
+  tabelle.append(el('thead'), koerper);
+  tabelle.tHead.append(kopf);
+  return tabelle;
+}
+
+function datenblattZeigen(p) {
+  const b = p.datenblatt;
+  const blatt = el('div', null, 'datenblatt');
+  if (b.hersteller) {
+    const herkunft = el('p', null, 'blatt-hersteller');
+    herkunft.append(el('span', 'Hersteller'), ': ' + b.hersteller);
+    blatt.append(herkunft);
+  }
+  if (b.kenndaten.length) {
+    const teil = abschnitt('Technische Daten');
+    teil.append(angabenTabelle('Kenndaten', b.kenndaten));
+    blatt.append(teil);
+  }
+  if (b.spannungen.length) {
+    const teil = abschnitt('Spannungen');
+    teil.append(angabenTabelle('Versorgung und Pegel', b.spannungen));
+    blatt.append(teil);
+  }
+  if (b.links.length || b.rechts.length) {
+    const teil = abschnitt('Pinbelegung');
+    teil.append(el('p', 'Ansicht von oben, USB oben, Antenne unten. Pin 1 und Pin 16 liegen an der Antenne.', 'blatt-hinweis'));
+    const legende = el('ul', null, 'pin-legende');
+    for (const [art, wort] of [['pin-strom', 'Versorgung'], ['pin-masse', 'Masse'], ['pin-io', 'Daten / GPIO'], ['pin-steuer', 'Steuerung'], ['pin-frei', 'nicht belegt']]) {
+      legende.append(el('li', wort, art));
+    }
+    teil.append(legende, pinBild(b), pinTabelle(b));
+    blatt.append(teil);
+  }
+  if (b.quellen.length) {
+    const teil = abschnitt('Quellen');
+    const liste = el('ul', null, 'blatt-quellen');
+    for (const q of b.quellen) liste.append(el('li', q));
+    teil.append(liste);
+    blatt.append(teil);
+  }
+  return blatt;
 }
 
 function detailLink(p, inhalt) {
@@ -274,7 +427,10 @@ function produktZeigen() {
   const medien = bilder(p, p.bilder);
   modellZeigen(p, medien);
   const verkauf = p.status === 'freigegeben';
-  produkt.append(medien, knopf(verkauf ? 'In den Warenkorb' : 'Merken', () => wagenAendern(p, true)));
+  produkt.append(medien);
+  // Reines Datenblatt: kein Verkauf, kein Merken (Bestand führt nur Pandora).
+  if (p.status !== 'datenblatt') produkt.append(knopf(verkauf ? 'In den Warenkorb' : 'Merken', () => wagenAendern(p, true)));
+  if (p.datenblatt) produkt.append(datenblattZeigen(p));
 }
 
 fetch('/store/produkte.json', { cache: 'no-cache' })
