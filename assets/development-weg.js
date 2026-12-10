@@ -1,8 +1,9 @@
-// KI-Beitrag (Codex, GB-7), 10.12.2026. Freigabe Kenny (GB-8) offen.
+// KI-Beitrag (Codex, GB-7), 10.12.2026; Review-Nachlauf (Claude, GB-7), 10.12.2026. Freigabe Kenny (GB-8) offen.
 (function () {
   'use strict';
   const rueckweg = document.querySelector('[data-development-zurueck]');
   if (!rueckweg || new URLSearchParams(location.search).get('von') !== 'developer') return;
+  rueckweg.classList.add('zurueck-labor');   // Gestaltung aus labor-seiten.css / entwicklung.css
   rueckweg.hidden = false;
 
   function laborLinks() {
