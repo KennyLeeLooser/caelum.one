@@ -2821,5 +2821,18 @@
   "Verbindungen in beide Richtungen": "Conexiones en ambos sentidos",
   "davon erreicht": "de ellas alcanzadas",
   "Ein neuer Rechner bringt": "Un ordenador nuevo añade",
-  "neue Wege dazu.": "caminos nuevos."
+  "neue Wege dazu.": "caminos nuevos.",
+  "Caelum Vision koppeln": "Vincular Caelum Vision",
+  "Scanne den QR-Code im Caelum-Vision-Fenster am PC – diese Seite öffnet sich dann von selbst.": "Escanea el código QR en la ventana de Caelum Vision en el PC: esta página se abre entonces por sí sola.",
+  "PC:": "PC:",
+  "Kopplungscode, 10 Minuten gültig, einmalig.": "Código de vinculación, válido 10 minutos, de un solo uso.",
+  "In Caelum-Vision-App öffnen": "Abrir en la app Caelum Vision",
+  "Empfohlen: Die App prüft den PC über den Fingerabdruck im Code – ohne Zertifikat-Installation.": "Recomendado: la app comprueba el PC mediante la huella incluida en el código, sin instalar ningún certificado.",
+  "Ohne App koppeln (Browser)": "Vincular sin la app (navegador)",
+  "Einmalig das Caelum-Vision-CA-Zertifikat auf dem Handy installieren (am PC: Knopf „Zertifikat am Handy“).": "Instalar una sola vez el certificado CA de Caelum Vision en el móvil (en el PC: botón «Certificado en el móvil»).",
+  "Danach „Jetzt im Browser koppeln“ drücken. Die Handy-Seite des PCs öffnet sich und koppelt selbst.": "Después pulsar «Vincular ahora en el navegador». La página para el móvil del PC se abre y vincula por sí sola.",
+  "Jetzt im Browser koppeln": "Vincular ahora en el navegador",
+  "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "Si el navegador muestra después una advertencia de certificado, falta el certificado CA. No continúes; usa la app.",
+  "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "Este enlace está incompleto. Vuelve a escanear el código QR en la ventana de Caelum Vision en el PC.",
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "Esta página no establece ninguna conexión por sí misma. Solo te lleva a la app o a tu PC."
 }

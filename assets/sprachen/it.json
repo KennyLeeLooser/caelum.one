@@ -2821,5 +2821,18 @@
   "Verbindungen in beide Richtungen": "Collegamenti in entrambe le direzioni",
   "davon erreicht": "di cui raggiunti",
   "Ein neuer Rechner bringt": "Un nuovo computer aggiunge",
-  "neue Wege dazu.": "nuovi percorsi."
+  "neue Wege dazu.": "nuovi percorsi.",
+  "Caelum Vision koppeln": "Associare Caelum Vision",
+  "Scanne den QR-Code im Caelum-Vision-Fenster am PC – diese Seite öffnet sich dann von selbst.": "Scansiona il codice QR nella finestra di Caelum Vision sul PC – questa pagina si apre poi da sola.",
+  "PC:": "PC:",
+  "Kopplungscode, 10 Minuten gültig, einmalig.": "Codice di associazione, valido 10 minuti, monouso.",
+  "In Caelum-Vision-App öffnen": "Apri nell’app Caelum Vision",
+  "Empfohlen: Die App prüft den PC über den Fingerabdruck im Code – ohne Zertifikat-Installation.": "Consigliato: l’app verifica il PC tramite l’impronta contenuta nel codice – senza installare certificati.",
+  "Ohne App koppeln (Browser)": "Associare senza app (browser)",
+  "Einmalig das Caelum-Vision-CA-Zertifikat auf dem Handy installieren (am PC: Knopf „Zertifikat am Handy“).": "Installare una sola volta il certificato CA di Caelum Vision sul telefono (sul PC: pulsante «Certificato sul telefono»).",
+  "Danach „Jetzt im Browser koppeln“ drücken. Die Handy-Seite des PCs öffnet sich und koppelt selbst.": "Poi premere «Associa ora nel browser». La pagina per il telefono del PC si apre e associa da sola.",
+  "Jetzt im Browser koppeln": "Associa ora nel browser",
+  "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "Se poi il browser mostra un avviso sul certificato, manca il certificato CA. Non proseguire, usa l’app.",
+  "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "Questo link è incompleto. Scansiona di nuovo il codice QR nella finestra di Caelum Vision sul PC.",
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "Questa pagina non stabilisce da sé alcuna connessione. Ti indirizza soltanto all’app o al tuo PC."
 }

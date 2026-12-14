@@ -2822,5 +2822,18 @@
   "Verbindungen in beide Richtungen": "両方向の接続",
   "davon erreicht": "うち到達",
   "Ein neuer Rechner bringt": "新しいコンピューター1台で",
-  "neue Wege dazu.": "本の新しい経路が増えます。"
+  "neue Wege dazu.": "本の新しい経路が増えます。",
+  "Caelum Vision koppeln": "Caelum Vision をペアリング",
+  "Scanne den QR-Code im Caelum-Vision-Fenster am PC – diese Seite öffnet sich dann von selbst.": "パソコンの Caelum Vision ウィンドウに表示された QR コードを読み取ると、このページが自動的に開きます。",
+  "PC:": "パソコン：",
+  "Kopplungscode, 10 Minuten gültig, einmalig.": "ペアリングコード（10 分間有効、1 回限り）。",
+  "In Caelum-Vision-App öffnen": "Caelum Vision アプリで開く",
+  "Empfohlen: Die App prüft den PC über den Fingerabdruck im Code – ohne Zertifikat-Installation.": "おすすめ：アプリがコード内のフィンガープリントでパソコンを確認します。証明書のインストールは不要です。",
+  "Ohne App koppeln (Browser)": "アプリなしでペアリング（ブラウザ）",
+  "Einmalig das Caelum-Vision-CA-Zertifikat auf dem Handy installieren (am PC: Knopf „Zertifikat am Handy“).": "スマートフォンに Caelum Vision の CA 証明書を一度だけインストールします（パソコン側：「スマートフォンの証明書」ボタン）。",
+  "Danach „Jetzt im Browser koppeln“ drücken. Die Handy-Seite des PCs öffnet sich und koppelt selbst.": "次に「今すぐブラウザでペアリング」を押します。パソコンのスマートフォン用ページが開き、自動でペアリングします。",
+  "Jetzt im Browser koppeln": "今すぐブラウザでペアリング",
+  "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "その後ブラウザに証明書の警告が出た場合は、CA 証明書が入っていません。続行せず、アプリを使ってください。",
+  "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "このリンクは不完全です。パソコンの Caelum Vision ウィンドウの QR コードをもう一度読み取ってください。",
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "このページ自体は接続を行いません。アプリまたはあなたのパソコンへ案内するだけです。"
 }

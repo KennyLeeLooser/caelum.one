@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+     Kopplungsseite für Caelum Vision. KI-Beitrag (Claude, GB-7), 14.12.2026 – Freigabe Kenny Looser 14.12.2026 (GB-8).
+     Der QR-Code im Vision-Fenster am PC zeigt hierher; die Angaben stehen nur im Fragment (#pair?…) und erreichen keinen
+     Server. Die Seite stellt selbst keine Netzanfrage, sie reicht nur an die App oder an den eigenen PC weiter. -->
+<title>Caelum Vision koppeln · Caelum GmbH</title>
+<meta name="description" content="Handy und PC für Caelum Vision koppeln: QR-Code am PC scannen, dann die App oder den Browser wählen.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css">
+<link rel="stylesheet" href="/assets/vision-koppeln.css?v=1">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/">Startseite</a>
+      <a href="/produkte/vision/">Caelum Vision</a>
+    </nav>
+  </div>
+</header>
+
+<main class="koppeln">
+  <div class="wrap">
+    <h1>Caelum Vision koppeln</h1>
+    <p class="lead">Scanne den QR-Code im Caelum-Vision-Fenster am PC – diese Seite öffnet sich dann von selbst.</p>
+
+    <section class="karte" id="pairCard" hidden>
+      <p class="pc"><span>PC:</span> <strong id="pcName">–</strong></p>
+      <p class="host" id="hostTxt">–</p>
+      <p class="ziffern" id="codeTxt">––– –––</p>
+      <p class="klein">Kopplungscode, 10 Minuten gültig, einmalig.</p>
+
+      <a class="knopf" id="appBtn" href="#">In Caelum-Vision-App öffnen</a>
+      <p class="klein">Empfohlen: Die App prüft den PC über den Fingerabdruck im Code – ohne Zertifikat-Installation.</p>
+
+      <details>
+        <summary>Ohne App koppeln (Browser)</summary>
+        <ol>
+          <li>Einmalig das Caelum-Vision-CA-Zertifikat auf dem Handy installieren (am PC: Knopf „Zertifikat am Handy“).</li>
+          <li>Danach „Jetzt im Browser koppeln“ drücken. Die Handy-Seite des PCs öffnet sich und koppelt selbst.</li>
+        </ol>
+        <a class="knopf leer" id="webBtn" href="#" rel="noreferrer">Jetzt im Browser koppeln</a>
+        <p class="klein">Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.</p>
+      </details>
+    </section>
+
+    <section class="karte" id="badCard" hidden>
+      <p>Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.</p>
+    </section>
+
+    <p class="klein">Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+
+<script src="/assets/vision-koppeln.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=9" defer></script>
+</body>
+</html>

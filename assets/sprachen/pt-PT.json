@@ -2821,5 +2821,18 @@
   "Verbindungen in beide Richtungen": "Ligações nos dois sentidos",
   "davon erreicht": "das quais alcançadas",
   "Ein neuer Rechner bringt": "Um computador novo acrescenta",
-  "neue Wege dazu.": "caminhos novos."
+  "neue Wege dazu.": "caminhos novos.",
+  "Caelum Vision koppeln": "Emparelhar o Caelum Vision",
+  "Scanne den QR-Code im Caelum-Vision-Fenster am PC – diese Seite öffnet sich dann von selbst.": "Leia o código QR na janela do Caelum Vision no PC – esta página abre-se depois sozinha.",
+  "PC:": "PC:",
+  "Kopplungscode, 10 Minuten gültig, einmalig.": "Código de emparelhamento, válido 10 minutos, de utilização única.",
+  "In Caelum-Vision-App öffnen": "Abrir na aplicação Caelum Vision",
+  "Empfohlen: Die App prüft den PC über den Fingerabdruck im Code – ohne Zertifikat-Installation.": "Recomendado: a aplicação verifica o PC através da impressão digital contida no código – sem instalar certificados.",
+  "Ohne App koppeln (Browser)": "Emparelhar sem a aplicação (navegador)",
+  "Einmalig das Caelum-Vision-CA-Zertifikat auf dem Handy installieren (am PC: Knopf „Zertifikat am Handy“).": "Instalar uma única vez o certificado CA do Caelum Vision no telemóvel (no PC: botão «Certificado no telemóvel»).",
+  "Danach „Jetzt im Browser koppeln“ drücken. Die Handy-Seite des PCs öffnet sich und koppelt selbst.": "Depois premir «Emparelhar agora no navegador». A página para telemóvel do PC abre-se e emparelha sozinha.",
+  "Jetzt im Browser koppeln": "Emparelhar agora no navegador",
+  "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "Se o navegador mostrar depois um aviso de certificado, falta o certificado CA. Não continue; utilize a aplicação.",
+  "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "Esta ligação está incompleta. Leia novamente o código QR na janela do Caelum Vision no PC.",
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "Esta página não estabelece nenhuma ligação por si. Apenas o encaminha para a aplicação ou para o seu PC."
 }

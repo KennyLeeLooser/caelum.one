@@ -2821,5 +2821,18 @@
   "Verbindungen in beide Richtungen": "Connexions dans les deux sens",
   "davon erreicht": "dont atteintes",
   "Ein neuer Rechner bringt": "Un nouvel ordinateur ajoute",
-  "neue Wege dazu.": "nouveaux chemins."
+  "neue Wege dazu.": "nouveaux chemins.",
+  "Caelum Vision koppeln": "Associer Caelum Vision",
+  "Scanne den QR-Code im Caelum-Vision-Fenster am PC – diese Seite öffnet sich dann von selbst.": "Scannez le code QR dans la fenêtre Caelum Vision sur le PC – cette page s’ouvre alors d’elle-même.",
+  "PC:": "PC :",
+  "Kopplungscode, 10 Minuten gültig, einmalig.": "Code d’association, valable 10 minutes, à usage unique.",
+  "In Caelum-Vision-App öffnen": "Ouvrir dans l’application Caelum Vision",
+  "Empfohlen: Die App prüft den PC über den Fingerabdruck im Code – ohne Zertifikat-Installation.": "Recommandé : l’application vérifie le PC grâce à l’empreinte contenue dans le code – sans installer de certificat.",
+  "Ohne App koppeln (Browser)": "Associer sans l’application (navigateur)",
+  "Einmalig das Caelum-Vision-CA-Zertifikat auf dem Handy installieren (am PC: Knopf „Zertifikat am Handy“).": "Installer une seule fois le certificat CA Caelum Vision sur le téléphone (sur le PC : bouton « Certificat sur le téléphone »).",
+  "Danach „Jetzt im Browser koppeln“ drücken. Die Handy-Seite des PCs öffnet sich und koppelt selbst.": "Appuyer ensuite sur « Associer maintenant dans le navigateur ». La page mobile du PC s’ouvre et fait l’association elle-même.",
+  "Jetzt im Browser koppeln": "Associer maintenant dans le navigateur",
+  "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "Si le navigateur affiche ensuite un avertissement de certificat, le certificat CA manque. Ne continuez pas, utilisez l’application.",
+  "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "Ce lien est incomplet. Veuillez scanner à nouveau le code QR dans la fenêtre Caelum Vision sur le PC.",
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "Cette page n’établit elle-même aucune connexion. Elle vous dirige seulement vers l’application ou vers votre PC."
 }

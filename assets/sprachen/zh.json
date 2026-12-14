@@ -2822,5 +2822,18 @@
   "Verbindungen in beide Richtungen": "双向连接",
   "davon erreicht": "其中已连通",
   "Ein neuer Rechner bringt": "每新增一台计算机会带来",
-  "neue Wege dazu.": "条新路径。"
+  "neue Wege dazu.": "条新路径。",
+  "Caelum Vision koppeln": "配对 Caelum Vision",
+  "Scanne den QR-Code im Caelum-Vision-Fenster am PC – diese Seite öffnet sich dann von selbst.": "请扫描电脑上 Caelum Vision 窗口中的二维码，本页面随后会自动打开。",
+  "PC:": "电脑：",
+  "Kopplungscode, 10 Minuten gültig, einmalig.": "配对码，10 分钟内有效，仅可使用一次。",
+  "In Caelum-Vision-App öffnen": "在 Caelum Vision 应用中打开",
+  "Empfohlen: Die App prüft den PC über den Fingerabdruck im Code – ohne Zertifikat-Installation.": "推荐：应用通过二维码中的指纹核对电脑，无需安装证书。",
+  "Ohne App koppeln (Browser)": "不使用应用配对（浏览器）",
+  "Einmalig das Caelum-Vision-CA-Zertifikat auf dem Handy installieren (am PC: Knopf „Zertifikat am Handy“).": "在手机上安装一次 Caelum Vision CA 证书（电脑端：按钮“手机上的证书”）。",
+  "Danach „Jetzt im Browser koppeln“ drücken. Die Handy-Seite des PCs öffnet sich und koppelt selbst.": "然后点击“立即在浏览器中配对”。电脑的手机页面会打开并自行完成配对。",
+  "Jetzt im Browser koppeln": "立即在浏览器中配对",
+  "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "如果浏览器随后显示证书警告，说明缺少 CA 证书。请不要继续，改用应用。",
+  "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "此链接不完整。请重新扫描电脑上 Caelum Vision 窗口中的二维码。",
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "本页面自身不会建立任何连接，只会把你转到应用或你的电脑。"
 }

@@ -1,0 +1,21 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   Kopplungsseite /vision/ – Farben aus recht.css. KI-Beitrag (Claude, GB-7), 14.12.2026 – Freigabe Kenny Looser 14.12.2026 (GB-8). */
+.koppeln .wrap { max-width: 480px; padding: 0 16px; }
+.koppeln .lead { margin-bottom: 20px; }
+.karte { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 0 0 14px; }
+.karte[hidden] { display: none; }
+.karte p { margin: 0; }
+.karte .pc span { color: var(--muted); }
+.karte .host { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--sky); overflow-wrap: anywhere; }
+.karte .ziffern { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 30px; letter-spacing: .18em;
+  text-align: center; margin: 10px 0 2px; }
+.klein { color: var(--muted); font-size: 14px; }
+.karte .klein { margin-top: 6px; }
+.knopf { display: block; text-align: center; font-weight: 600; padding: 13px 16px; border-radius: 12px; margin-top: 14px;
+  border: 1px solid var(--accent); background: var(--accent); color: #1F1E1D; }
+.knopf:hover { text-decoration: none; filter: brightness(1.08); }
+.knopf.leer { background: transparent; color: var(--accent); }
+.karte details { margin-top: 14px; }
+.karte summary { cursor: pointer; color: var(--accent); font-size: 15px; }
+.karte ol { margin: 8px 0 0; padding-left: 20px; color: var(--text-soft); font-size: 15px; }
+.karte ol li { margin: 4px 0; }

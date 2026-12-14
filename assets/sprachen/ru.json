@@ -2822,5 +2822,18 @@
   "Verbindungen in beide Richtungen": "Соединений в обе стороны",
   "davon erreicht": "из них достигнуто",
   "Ein neuer Rechner bringt": "Новый компьютер добавляет",
-  "neue Wege dazu.": "новых путей."
+  "neue Wege dazu.": "новых путей.",
+  "Caelum Vision koppeln": "Сопряжение Caelum Vision",
+  "Scanne den QR-Code im Caelum-Vision-Fenster am PC – diese Seite öffnet sich dann von selbst.": "Отсканируйте QR-код в окне Caelum Vision на ПК – эта страница откроется сама.",
+  "PC:": "ПК:",
+  "Kopplungscode, 10 Minuten gültig, einmalig.": "Код сопряжения, действует 10 минут, одноразовый.",
+  "In Caelum-Vision-App öffnen": "Открыть в приложении Caelum Vision",
+  "Empfohlen: Die App prüft den PC über den Fingerabdruck im Code – ohne Zertifikat-Installation.": "Рекомендуется: приложение проверяет ПК по отпечатку, содержащемуся в коде, – без установки сертификата.",
+  "Ohne App koppeln (Browser)": "Сопряжение без приложения (браузер)",
+  "Einmalig das Caelum-Vision-CA-Zertifikat auf dem Handy installieren (am PC: Knopf „Zertifikat am Handy“).": "Один раз установить на телефон сертификат ЦС Caelum Vision (на ПК: кнопка «Сертификат на телефоне»).",
+  "Danach „Jetzt im Browser koppeln“ drücken. Die Handy-Seite des PCs öffnet sich und koppelt selbst.": "Затем нажать «Выполнить сопряжение в браузере». Откроется страница ПК для телефона и выполнит сопряжение сама.",
+  "Jetzt im Browser koppeln": "Выполнить сопряжение в браузере",
+  "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "Если после этого браузер покажет предупреждение о сертификате, значит, сертификат ЦС не установлен. Не продолжайте, используйте приложение.",
+  "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "Эта ссылка неполная. Отсканируйте QR-код в окне Caelum Vision на ПК ещё раз.",
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "Эта страница сама не устанавливает соединений. Она лишь передаёт вас приложению или вашему ПК."
 }
