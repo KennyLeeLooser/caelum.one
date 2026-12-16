@@ -1,0 +1,394 @@
+{
+ "schema": "caelum.360/1",
+ "name": "RC_Vehicle_02_Cabriolet",
+ "paket": "RC_Vehicle_02_Cabriolet_v002.caelum",
+ "erstellt": "2026-12-16T13:04:15+01:00",
+ "werkzeug": "CAELUM HD-Loop 1.2.0 (Blender 5.2.3 LTS)",
+ "mitglied": "Caelum",
+ "seriennummer": "CLM-FZ-26-00001-N",
+ "seriennummer_herkunft": "Caelum-Register",
+ "bild": {
+  "px": 1440,
+  "alpha": true,
+  "format": "webp",
+  "muster": "{ordner}/r{reihe}_f{bild:03d}.{format}"
+ },
+ "ansichten": {
+  "anzahl": 72,
+  "schritt_grad": 5.0,
+  "azimut_start_grad": 0.0,
+  "drehsinn": "Bild i+1 = Kamera +360/N Grad um +Z (von oben gegen den Uhrzeiger); das Objekt scheint im Uhrzeigersinn zu drehen. Bild 0 = Kamera bei -Y (Blender-Vorderansicht)."
+ },
+ "reihen": [
+  {
+   "index": 0,
+   "hoehe_grad": -15.0
+  },
+  {
+   "index": 1,
+   "hoehe_grad": 0.0
+  },
+  {
+   "index": 2,
+   "hoehe_grad": 20.0
+  },
+  {
+   "index": 3,
+   "hoehe_grad": 45.0
+  },
+  {
+   "index": 4,
+   "hoehe_grad": 70.0
+  }
+ ],
+ "start_reihe": 2,
+ "takt": {
+  "fps": 24,
+  "sekunden_pro_umdrehung": 3.0
+ },
+ "stufen": [
+  {
+   "index": 0,
+   "px": 360,
+   "ordner": "L0_360",
+   "format": "webp"
+  },
+  {
+   "index": 1,
+   "px": 720,
+   "ordner": "L1_720",
+   "format": "webp"
+  },
+  {
+   "index": 2,
+   "px": 1440,
+   "ordner": "L2_1440",
+   "format": "webp"
+  }
+ ],
+ "zoom": {
+  "min": 1.0,
+  "max": 8.0,
+  "stufen_px": [
+   360,
+   720,
+   1440
+  ]
+ },
+ "atlas": [
+  {
+   "reihe": 0,
+   "datei": "atlas_r0.png",
+   "kachel_px": 256,
+   "spalten": 9,
+   "zeilen": 8,
+   "reihenfolge": "zeilenweise, links->rechts, oben->unten, Bild 0 oben links"
+  },
+  {
+   "reihe": 1,
+   "datei": "atlas_r1.png",
+   "kachel_px": 256,
+   "spalten": 9,
+   "zeilen": 8,
+   "reihenfolge": "zeilenweise, links->rechts, oben->unten, Bild 0 oben links"
+  },
+  {
+   "reihe": 2,
+   "datei": "atlas_r2.png",
+   "kachel_px": 256,
+   "spalten": 9,
+   "zeilen": 8,
+   "reihenfolge": "zeilenweise, links->rechts, oben->unten, Bild 0 oben links"
+  },
+  {
+   "reihe": 3,
+   "datei": "atlas_r3.png",
+   "kachel_px": 256,
+   "spalten": 9,
+   "zeilen": 8,
+   "reihenfolge": "zeilenweise, links->rechts, oben->unten, Bild 0 oben links"
+  },
+  {
+   "reihe": 4,
+   "datei": "atlas_r4.png",
+   "kachel_px": 256,
+   "spalten": 9,
+   "zeilen": 8,
+   "reihenfolge": "zeilenweise, links->rechts, oben->unten, Bild 0 oben links"
+  }
+ ],
+ "vorschau": {
+  "webm": "vorschau.webm",
+  "gif": "vorschau.gif",
+  "px": 720,
+  "gif_px": 480,
+  "reihe": 2
+ },
+ "betrachter": "betrachter.html",
+ "quelle": {
+  "blend": "vehicle_02_cabriolet.blend",
+  "objekte_anzahl": 2763
+ },
+ "kamera": {
+  "brennweite_mm": 55.0,
+  "abstand": 7.4271,
+  "mitte": [
+   0.0,
+   -0.02,
+   0.6003
+  ],
+  "radius": 2.2315,
+  "rand_prozent": 4
+ },
+ "materialien": [
+  {
+   "name": "RC_Arm_Steel",
+   "caelum_id": "metall.stahl.gebraucht",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Battery",
+   "caelum_id": "lack.kunststoff_roh.neu",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Brake_Disc",
+   "caelum_id": "metall.eisen.gebraucht",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Brake_Pad"
+  },
+  {
+   "name": "RC_Brass",
+   "caelum_id": "metall.messing_w.poliert",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Cable_Red"
+  },
+  {
+   "name": "RC_Caliper"
+  },
+  {
+   "name": "RC_Canvas_Black"
+  },
+  {
+   "name": "RC_Carpet"
+  },
+  {
+   "name": "RC_Chrome",
+   "caelum_id": "metall.chrom.poliert",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Cloth_Check"
+  },
+  {
+   "name": "RC_Damper",
+   "caelum_id": "lack.schwarz_glanz.gebraucht",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Dark_Hole"
+  },
+  {
+   "name": "RC_Engine"
+  },
+  {
+   "name": "RC_Exhaust",
+   "caelum_id": "metall.stahl.korrodiert",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Frame_Black",
+   "caelum_id": "lack.schwarz_matt.gebraucht",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Gauge_Bezel"
+  },
+  {
+   "name": "RC_Gauge_Face"
+  },
+  {
+   "name": "RC_Gauge_Glass"
+  },
+  {
+   "name": "RC_Gauge_Icon"
+  },
+  {
+   "name": "RC_Gauge_Mark"
+  },
+  {
+   "name": "RC_Gauge_Red"
+  },
+  {
+   "name": "RC_Gingham"
+  },
+  {
+   "name": "RC_Glass"
+  },
+  {
+   "name": "RC_Hose"
+  },
+  {
+   "name": "RC_Int_Charcoal"
+  },
+  {
+   "name": "RC_Int_Dash",
+   "caelum_id": "lack.kunststoff_roh.neu",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Int_Grey"
+  },
+  {
+   "name": "RC_Int_Leather"
+  },
+  {
+   "name": "RC_Int_LeatherDark"
+  },
+  {
+   "name": "RC_Int_Metal",
+   "caelum_id": "metall.stahl.gebraucht",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Knob_Red"
+  },
+  {
+   "name": "RC_Knob_Yellow"
+  },
+  {
+   "name": "RC_Light_Head"
+  },
+  {
+   "name": "RC_Light_Indicator"
+  },
+  {
+   "name": "RC_Light_Tail"
+  },
+  {
+   "name": "RC_Mascot_Brass",
+   "caelum_id": "metall.messing_w.poliert",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Mascot_Enamel_Red"
+  },
+  {
+   "name": "RC_Mascot_Enamel_White"
+  },
+  {
+   "name": "RC_Mascot_Enamel_Yellow"
+  },
+  {
+   "name": "RC_Needle"
+  },
+  {
+   "name": "RC_Neon"
+  },
+  {
+   "name": "RC_Odo_Back"
+  },
+  {
+   "name": "RC_Paint_Cream",
+   "caelum_id": "lack.uni_glanz.neu@cream",
+   "caelum_quelle": "lack_materialien.json v2"
+  },
+  {
+   "name": "RC_Paint_Terra",
+   "caelum_id": "lack.uni_glanz.neu@terra",
+   "caelum_quelle": "lack_materialien.json v2"
+  },
+  {
+   "name": "RC_Paint_TerraInner"
+  },
+  {
+   "name": "RC_Radiator"
+  },
+  {
+   "name": "RC_Radio_Display"
+  },
+  {
+   "name": "RC_Rim_Grey"
+  },
+  {
+   "name": "RC_Rubber"
+  },
+  {
+   "name": "RC_Silver"
+  },
+  {
+   "name": "RC_Spring"
+  },
+  {
+   "name": "RC_Steel"
+  },
+  {
+   "name": "RC_Strap_Leather"
+  },
+  {
+   "name": "RC_Suitcase"
+  },
+  {
+   "name": "RC_TellTale_Blue"
+  },
+  {
+   "name": "RC_TellTale_Green"
+  },
+  {
+   "name": "RC_TellTale_Red"
+  },
+  {
+   "name": "RC_Trim_Black",
+   "caelum_id": "lack.kunststoff_roh.neu",
+   "caelum_status": "direkt"
+  },
+  {
+   "name": "RC_Washer_Fluid"
+  },
+  {
+   "name": "RC_Washer_Tank"
+  },
+  {
+   "name": "RC_Wicker"
+  },
+  {
+   "name": "RC_Wood_Dash"
+  }
+ ],
+ "dauer_s": 743.4,
+ "oben": {
+  "hoehe_grad": 89.5,
+  "datei": "oben",
+  "azimut_grad": 0.0,
+  "muster": "{ordner}/oben.{format}",
+  "hinweis": "Kamera senkrecht ueber der Mitte, Bild 0; fuer Azimut a das Bild um a drehen"
+ },
+ "modell": {
+  "datei": "modell.glb",
+  "bytes": 15191176,
+  "sha256": "9dfdf3004fbd53a8298e1b2e2b29de5e358787dfbe96446b4b05c31b31787418",
+  "aktionen": [],
+  "mitte_gltf": [
+   0.0,
+   0.60032,
+   0.02
+  ],
+  "achsen": "glTF Y oben; Blender (x,y,z) = glTF (x,-z,y)"
+ },
+ "dateien": {
+  "anzahl": 1097,
+  "bytes": 71736923
+ },
+ "web_kopie": {
+  "von": "RC_Vehicle_02_Cabriolet_v002.caelum",
+  "werkzeug": "web_paket.py",
+  "ohne": [
+   "Unity-PNG",
+   "modell.js"
+  ]
+ }
+}
