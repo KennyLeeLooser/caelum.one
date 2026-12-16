@@ -305,7 +305,16 @@
     raster.addEventListener('blur', function () { raster.classList.remove('zeiger'); });
     raster.addEventListener('keydown', function (e) {
       raster.classList.remove('zeiger');
-      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // Pfeiltasten wählen das Pad (Pad 1 unten links, 4 je Reihe), Enter/Leertaste spielt es (KI-Beitrag Claude, 16.12.2026)
+      var schritt = { ArrowRight: 1, ArrowLeft: -1, ArrowUp: 4, ArrowDown: -4 }[e.key];
+      if (schritt) {
+        e.preventDefault();
+        var sp = gewaehlt % 4, ziel = gewaehlt + schritt;
+        if ((schritt === 1 && sp === 3) || (schritt === -1 && sp === 0) || ziel < 0 || ziel >= ANZAHL) return;
+        gewaehlt = ziel; waehlen(); return;
+      }
+      if (e.repeat) return;
       var k = TASTEN.indexOf(e.code);
       if (k < 0 && (e.key === 'Enter' || e.key === ' ')) k = gewaehlt;
       if (k < 0) return;

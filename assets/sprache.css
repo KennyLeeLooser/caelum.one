@@ -2,6 +2,7 @@
 /* Sprachwahl, Weltkugel und Mond (assets/sprache.js). KI-Beitrag (Claude, GB-7), 20.11.2026 – Freigabe durch Kenny Looser offen (GB-8). */
 .sprache-knopf{all:unset;cursor:pointer;color:var(--text-soft);font-size:inherit;display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-radius:999px}
 .sprache-knopf:hover,.sprache-knopf:focus-visible{color:var(--text);border-color:var(--accent)}
+.sprache-knopf:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sprache-knopf svg{width:15px;height:15px}
 @media (max-width:640px){.sprache-knopf{padding:4px;border:0;font-size:12px;gap:3px}}
 .sprache-wahl{position:fixed;z-index:45;top:64px;right:max(12px,calc((100vw - 1120px)/2));width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:14px}

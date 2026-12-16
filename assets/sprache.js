@@ -100,7 +100,7 @@
       else if (!h && ziel) { h = document.createElement('p'); h.className = 'sprache-hinweis'; h.setAttribute('role', 'note'); h.textContent = HINWEIS; ziel.insertBefore(h, ziel.firstChild); }
     }
     durch(document.body);
-    knopfText();
+    knopfText(); sprungText();
     document.dispatchEvent(new CustomEvent('caelum-sprache', { detail: { code: aktuell } }));
   }
   var beobachter = new MutationObserver(function (liste) {
@@ -121,7 +121,7 @@
   // --- Auswahl im Kopf ---
   // Stile in assets/sprache.css (eigene Datei wegen der strengen CSP der Unterseiten: style-src 'self', S46)
   if (!document.querySelector('link[data-caelum="assets/sprache.css"]')) {
-    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = BASIS_ASSETS + 'sprache.css?v=2'; css.setAttribute('data-caelum', 'assets/sprache.css');
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = BASIS_ASSETS + 'sprache.css?v=3'; css.setAttribute('data-caelum', 'assets/sprache.css');
     document.head.appendChild(css);
   }
 
@@ -132,6 +132,31 @@
   function knopfText() { var code = aktuell === 'de' ? 'DE' : aktuell.toUpperCase().replace('PT-', 'PT·'); knopf.querySelector('span').textContent = code; knopf.setAttribute('aria-label', code + ' · ' + (aktuell === 'de' ? 'Sprache' : (woerter && woerter['Sprache']) || 'Language') + ': ' + eintrag(aktuell)[1]); }
   // 25.11.2026 CLS: Grundmasse des Knopfs stehen schon im statischen recht.css, das Symbol hat feste 15 px (sonst 300 × 150 bis sprache.css da ist)
   var nav = document.querySelector('header nav'); if (nav) nav.appendChild(knopf);
+
+  // --- „Zum Inhalt springen“ (Tastatur, WCAG 2.4.1) – KI-Beitrag Claude, 16.12.2026 ---
+  // Erster Tab-Halt jeder Seite, unsichtbar bis zum Fokus. Lage nur über el.style (CSSOM ist mit style-src 'self' erlaubt) und
+  // position: fixed, damit nichts springt, solange sprache.css noch lädt. Text je Sprache hier, nicht im Wörterbuch.
+  var SPRUNG = { de: 'Zum Inhalt springen', en: 'Skip to content', fr: 'Aller au contenu', it: 'Vai al contenuto', es: 'Saltar al contenido',
+    'pt-PT': 'Saltar para o conteúdo', ru: 'Перейти к содержанию', zh: '跳到正文', ja: '本文へ移動' };
+  var sprungZiel = document.querySelector('main'), sprung = null;
+  if (sprungZiel && !document.querySelector('.sprung-inhalt')) {
+    if (!sprungZiel.id) sprungZiel.id = 'inhalt';
+    sprung = document.createElement('a'); sprung.className = 'sprung-inhalt'; sprung.href = '#' + sprungZiel.id;
+    var sst = sprung.style;
+    sst.position = 'fixed'; sst.left = '8px'; sst.top = '8px'; sst.zIndex = '1000'; sst.padding = '8px 14px'; sst.borderRadius = '8px';
+    sst.background = '#1F1E1D'; sst.color = '#F5F3EE'; sst.textDecoration = 'none'; sst.font = '600 14px system-ui, sans-serif';
+    sst.outline = '2px solid #E8C547'; sst.outlineOffset = '2px'; sst.transform = 'translateY(-200%)';
+    sprung.addEventListener('focus', function () { sst.transform = 'none'; });
+    sprung.addEventListener('blur', function () { sst.transform = 'translateY(-200%)'; });
+    sprung.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!sprungZiel.hasAttribute('tabindex')) { sprungZiel.setAttribute('tabindex', '-1'); sprungZiel.style.outline = 'none'; }
+      sprungZiel.focus(); sprungZiel.scrollIntoView();
+    });
+    document.body.insertBefore(sprung, document.body.firstChild);
+  }
+  function sprungText() { if (sprung) { sprung.textContent = SPRUNG[aktuell] || SPRUNG.en; sprung.lang = aktuell === 'de' ? 'de' : aktuell; } }
+  sprungText();
 
   var wahl = document.createElement('div'); wahl.className = 'sprache-wahl'; wahl.hidden = true;
   wahl.setAttribute('role', 'dialog'); wahl.setAttribute('aria-label', 'Sprache / Language');

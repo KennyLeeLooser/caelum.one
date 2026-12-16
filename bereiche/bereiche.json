@@ -170,7 +170,7 @@
         { "titel": "Caelum Station", "untertitel": "Zusammen spielen", "text": "Der nächste Schritt nach Motion: mit dem Team in Runden spielen und live im Radio hören.", "status": "In Planung", "tags": ["Team", "Radio"], "link": "/sounddesign/station/", "knopf": "Als Nächstes: Station →" },
         { "titel": "Caelum Cut", "untertitel": "Ton im Schnitt", "text": "Lautstärke und weiche oder harte Übergänge – der Ton läuft im Videoschnitt mit.", "status": "In Planung", "tags": ["Windows", "Video"] }
       ],
-      "module": ["motion-web", "motion-fenster", "drum808"], "zusammen": ["motion-web", "motion-fenster"], "stile": ["/assets/schaubild.css?v=5", "/assets/motion-fenster.css?v=24", "/assets/drum808.css?v=5"], "skripte": ["/assets/motion-web.js?v=4", "/assets/motion-fenster.js?v=27", "/assets/drum808.js?v=7"],
+      "module": ["motion-web", "motion-fenster", "drum808"], "zusammen": ["motion-web", "motion-fenster"], "stile": ["/assets/schaubild.css?v=5", "/assets/motion-fenster.css?v=24", "/assets/drum808.css?v=5"], "skripte": ["/assets/motion-web.js?v=4", "/assets/motion-fenster.js?v=28", "/assets/drum808.js?v=8"],
       "wieTitel": "Wie ein Klang entsteht",
       "wie": [
         ["Bewegen", "Handy oder Joy-Con liefern die Bewegung."],
@@ -621,7 +621,7 @@
       "ueber": "/sounddesign/station",
       "h1": "Bewegung wird Musik. Gemeinsam, in Runden.",
       "text": "Die Caelum Station ist der nächste Schritt nach Caelum Motion: Mehrere Leute spielen mit Handy, Joy-Con oder im Browser zusammen, die Station mischt alle Runden, und das Radio sendet den Mix live an alle, die zuhören.",
-      "module": ["station-web"], "stile": ["/assets/station.css?v=4"], "skripte": ["/assets/station-web.js?v=4"]
+      "module": ["station-web"], "stile": ["/assets/station.css?v=5"], "skripte": ["/assets/station-web.js?v=4"]
     }
   ]
 }
