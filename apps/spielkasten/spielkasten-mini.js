@@ -62,7 +62,7 @@ function kugel(manifestUrl, name) {
 export async function mount(ort, ctx = {}) {
   const basis = ctx.basis || new URL("./", import.meta.url).href;
   if (!document.querySelector('link[data-sk-css]')) {
-    document.head.append(h("link", { rel: "stylesheet", href: new URL("spielkasten.css?v=" + (ctx.version || "1"), basis).href, "data-sk-css": "" }));
+    document.head.append(h("link", { rel: "stylesheet", href: new URL("spielkasten.css?v=" + (new URL(import.meta.url).searchParams.get("v") || ctx.version || "1"), basis).href, "data-sk-css": "" }));
   }
   const daten = await (await fetch(new URL("daten/spielkasten.json", basis), { cache: "no-cache" })).json();
   const fz = daten.fahrzeuge;

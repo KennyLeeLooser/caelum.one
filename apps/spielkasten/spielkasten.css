@@ -3,7 +3,7 @@
    Responsiv über Container (nicht Bildschirm): ≥ 640 px Baum | Bühne nebeneinander, sonst gestapelt (Bühne zuerst). */
 .sk { --sk-bg: var(--bg, #262624); --sk-tief: var(--bg-deep, #1F1E1D); --sk-flaeche: var(--surface, #30302E);
   --sk-linie: var(--line, #3D3D3A); --sk-text: var(--text, #E8E6E1); --sk-weich: var(--text-soft, #C9C6BF);
-  --sk-leise: var(--muted, #9C9A94); --sk-farbe: var(--accent, #D97757);
+  --sk-leise: var(--muted, #9C9A94); --sk-farbe: var(--c-spielkasten, #D93A4A); --sk-farbe-text: #EC6E7A; /* Rennrot (Kenny 16.12.2026); Schrift heller: 5,1 : 1 */
   container-type: inline-size; background: var(--sk-bg); color: var(--sk-text); border: 1px solid var(--sk-linie);
   border-radius: 12px; overflow: hidden; font-size: 14px; line-height: 1.5; }
 .sk [hidden] { display: none !important; }
@@ -33,7 +33,7 @@
 .sk-k { padding-left: 16px; }
 .sk-u { padding-left: 40px; color: var(--sk-weich); }
 .sk-k > .sk-zeile { font-weight: 500; }
-.sk-hat360::after { content: "360°"; font-size: 10.5px; color: var(--sk-farbe); border: 1px solid var(--sk-farbe); border-radius: 5px; padding: 0 4px; margin-left: 4px; }
+.sk-hat360::after { content: "360°"; font-size: 10.5px; color: var(--sk-farbe-text); border: 1px solid var(--sk-farbe); border-radius: 5px; padding: 0 4px; margin-left: 4px; }
 /* Bühne */
 .sk-karte { background: var(--sk-flaeche); border: 1px solid var(--sk-linie); border-radius: 10px; padding: 10px 12px; }
 .sk-titel { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
@@ -62,7 +62,7 @@
 .sk-hinweis { color: var(--sk-leise); font-size: 12.5px; margin: 6px 0 0; }
 .sk-weg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; counter-reset: sk; }
 .sk-weg li { list-style: none; background: var(--sk-bg); border-radius: 8px; padding: 6px 8px; font-size: 12.5px; color: var(--sk-weich); counter-increment: sk; }
-.sk-weg li::before { content: counter(sk) " · "; color: var(--sk-farbe); font-weight: 600; }
+.sk-weg li::before { content: counter(sk) " · "; color: var(--sk-farbe-text); font-weight: 600; }
 @container (min-width: 900px) { .sk-weg { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @container (max-width: 300px) { .sk-zahlen { grid-template-columns: 1fr; } .sk-weg { grid-template-columns: 1fr; } }
 .sk-neu { animation: sk-ein .25s ease-out; }
