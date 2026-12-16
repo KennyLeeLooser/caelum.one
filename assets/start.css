@@ -364,6 +364,8 @@
 .fb-c-qr{background:var(--c-qr)}
 .ob-c-creator{border-top:3px solid var(--c-creator)}
 .fb-c-creator{background:var(--c-creator)}
+.ob-c-spielkasten{border-top:3px solid var(--accent)}  /* Caelum Spielkasten (16.12.2026): vorläufig Akzent, Programmfarbe offen – Entscheid Kenny */
+.fb-c-spielkasten{background:var(--accent)}
 .ob-c-replay{border-top:3px solid var(--c-replay)}
 .fb-c-replay{background:var(--c-replay)}
 .ob-c-rorschach{border-top:3px solid var(--c-rorschach)}

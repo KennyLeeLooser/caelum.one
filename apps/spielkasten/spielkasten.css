@@ -1,0 +1,70 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   Caelum Spielkasten · Web-Modul „Fahrzeug zerlegen“ (CAELUM-STANDARD Teil B, Design-Master www.caelum.one).
+   Responsiv über Container (nicht Bildschirm): ≥ 640 px Baum | Bühne nebeneinander, sonst gestapelt (Bühne zuerst). */
+.sk { --sk-bg: var(--bg, #262624); --sk-tief: var(--bg-deep, #1F1E1D); --sk-flaeche: var(--surface, #30302E);
+  --sk-linie: var(--line, #3D3D3A); --sk-text: var(--text, #E8E6E1); --sk-weich: var(--text-soft, #C9C6BF);
+  --sk-leise: var(--muted, #9C9A94); --sk-farbe: var(--accent, #D97757);
+  container-type: inline-size; background: var(--sk-bg); color: var(--sk-text); border: 1px solid var(--sk-linie);
+  border-radius: 12px; overflow: hidden; font-size: 14px; line-height: 1.5; }
+.sk [hidden] { display: none !important; }
+.sk-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 16px; background: var(--sk-tief);
+  border-bottom: 1px solid var(--sk-linie); }
+.sk-kopf b { font-size: 16px; font-weight: 600; margin-right: auto; }
+.sk-kopf select { min-width: 0; max-width: 100%; background: var(--sk-flaeche); color: var(--sk-text); border: 1px solid var(--sk-linie);
+  border-radius: 8px; padding: 6px 8px; font: inherit; }
+.sk-leib { display: grid; grid-template-columns: minmax(0, 1fr); }
+.sk-baum { padding: 10px 12px 14px; border-top: 1px solid var(--sk-linie); order: 2; }
+.sk-buehne { padding: 12px; display: grid; gap: 10px; align-content: start; order: 1; min-width: 0; }
+@container (min-width: 640px) {
+  .sk-leib { grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.25fr); }
+  .sk-baum { order: 0; border-top: 0; border-right: 1px solid var(--sk-linie); max-height: 640px; overflow: auto; }
+  .sk-buehne { order: 0; }
+}
+/* Baum: Modul (aufklappbar) → Kategorie → Unterkategorie */
+.sk-modul { border-bottom: 1px solid var(--sk-linie); }
+.sk-modul > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 7px 2px; }
+.sk-modul > summary::-webkit-details-marker { display: none; }
+.sk-modul > summary::before { content: "▸"; color: var(--sk-leise); width: 12px; display: inline-block; transition: transform .15s; }
+.sk-modul[open] > summary::before { transform: rotate(90deg); }
+.sk-zahl { color: var(--sk-leise); font-variant-numeric: tabular-nums; margin-left: auto; font-size: 12.5px; }
+.sk-zeile { display: flex; align-items: center; gap: 8px; padding: 3px 2px; cursor: pointer; border-radius: 6px; }
+.sk-zeile:hover { background: var(--sk-flaeche); }
+.sk-zeile input { accent-color: var(--sk-farbe); width: 16px; height: 16px; margin: 0; flex: none; }
+.sk-k { padding-left: 16px; }
+.sk-u { padding-left: 40px; color: var(--sk-weich); }
+.sk-k > .sk-zeile { font-weight: 500; }
+.sk-hat360::after { content: "360°"; font-size: 10.5px; color: var(--sk-farbe); border: 1px solid var(--sk-farbe); border-radius: 5px; padding: 0 4px; margin-left: 4px; }
+/* Bühne */
+.sk-karte { background: var(--sk-flaeche); border: 1px solid var(--sk-linie); border-radius: 10px; padding: 10px 12px; }
+.sk-titel { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.sk-zahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.sk-zahlen div { background: var(--sk-bg); border-radius: 8px; padding: 6px 8px; }
+.sk-zahlen span { display: block; color: var(--sk-leise); font-size: 12px; }
+.sk-zahlen b { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sk-360 { position: relative; aspect-ratio: 1 / 1; max-height: 520px; width: 100%; background: var(--sk-tief); border: 1px solid var(--sk-linie);
+  border-radius: 10px; overflow: hidden; }
+.sk-kugel { position: absolute; inset: 0; display: grid; place-items: center; cursor: grab; touch-action: pan-y; user-select: none; }
+.sk-kugel:active { cursor: grabbing; }
+.sk-kugel:focus-visible { outline: 2px solid var(--sk-farbe); outline-offset: -2px; }
+.sk-kugel-bild { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.sk-360-leiste { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  color: var(--sk-leise); font-size: 12px; pointer-events: none; }
+.sk-360-leiste a { pointer-events: auto; text-decoration: none; }
+.sk-leer { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 8px; padding: 18px; color: var(--sk-weich); }
+.sk-leer p { margin: 0; max-width: 34em; }
+.sk-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.sk-chip { background: var(--sk-bg); color: var(--sk-text); border: 1px solid var(--sk-linie); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.sk-chip:hover { border-color: var(--sk-farbe); }
+.sk-code { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.sk-code code { background: var(--sk-bg); border: 1px solid var(--sk-linie); border-radius: 6px; padding: 3px 7px; font-size: 12.5px; overflow-wrap: anywhere; min-width: 0; }
+.sk-knopf { background: var(--sk-bg); color: var(--sk-text); border: 1px solid var(--sk-linie); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.sk-knopf:hover { border-color: var(--sk-farbe); }
+.sk-hinweis { color: var(--sk-leise); font-size: 12.5px; margin: 6px 0 0; }
+.sk-weg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; counter-reset: sk; }
+.sk-weg li { list-style: none; background: var(--sk-bg); border-radius: 8px; padding: 6px 8px; font-size: 12.5px; color: var(--sk-weich); counter-increment: sk; }
+.sk-weg li::before { content: counter(sk) " · "; color: var(--sk-farbe); font-weight: 600; }
+@container (min-width: 900px) { .sk-weg { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (max-width: 300px) { .sk-zahlen { grid-template-columns: 1fr; } .sk-weg { grid-template-columns: 1fr; } }
+.sk-neu { animation: sk-ein .25s ease-out; }
+@keyframes sk-ein { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sk-neu { animation: none; } .sk-modul > summary::before { transition: none; } }
