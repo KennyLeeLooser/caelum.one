@@ -2991,5 +2991,16 @@
   "360°-Ansicht": "Обзор 360°",
   "Ein Auto von allen Seiten": "Автомобиль со всех сторон",
   "Ein Cabrio aus Blender, von allen Seiten gerendert: mit dem Finger drehen, zum Zoomen kneifen – auch am Handy. Bild und 3D-Modell liegen deckungsgleich übereinander.": "Кабриолет из Blender, отрендеренный со всех сторон: вращайте пальцем, щипком увеличивайте – и на телефоне тоже. Изображение и 3D-модель точно совпадают.",
-  "360° ansehen": "Смотреть в 360°"
+  "360° ansehen": "Смотреть в 360°",
+  "Arbeitsplatz oder Agent": "Рабочее место или агент",
+  "Bei jeder Installation wählt man in Startup.one den Einsatz des Rechners.": "При каждой установке в Startup.one выбирают, для чего нужен компьютер.",
+  "Arbeitsplatz: alles für Gestaltung und Spielentwicklung – Unity mit den Modulen für Windows, Web und Android, Blender mit den Caelum-Erweiterungen und das Spielprojekt.": "Рабочее место: всё для дизайна и разработки игр – Unity с модулями для Windows, веба и Android, Blender с расширениями Caelum и игровой проект.",
+  "Agent: ein Rechner für Hintergrundaufgaben und KI – ein abgeschottetes Linux für den Agenten, ein lokaler KI-Server und der Beitritt zum Verbund der Rechner.": "Агент: компьютер для фоновых задач и ИИ – изолированный Linux для агента, локальный ИИ-сервер и вступление в сеть компьютеров.",
+  "Der Arbeitsplatz vereint, was auf den beiden ersten Rechnern der Firma gewachsen ist. Der Agent ist ein Abbild des Rechners, der heute die Aufgaben im Verbund verteilt.": "Рабочее место объединяет то, что выросло на первых двух компьютерах компании. Агент – копия компьютера, который сегодня распределяет задачи в сети.",
+  "Erfahrung an vier Rechnern": "Опыт на четырёх компьютерах",
+  "Vier neue Rechner (A bis D) wurden mit Startup.one eingerichtet. Jeder Lauf wird als Bericht abgelegt, so lernt der nächste Rechner vom vorherigen.": "Четыре новых компьютера (от A до D) были настроены с помощью Startup.one. Каждый запуск сохраняется как отчёт, поэтому каждый компьютер учится на предыдущем.",
+  "Rechner A war in einer Nacht fertig, bis auf die Schritte, die nur ein Mensch macht.": "Компьютер A был готов за одну ночь, кроме шагов, которые может сделать только человек.",
+  "Rechner B und C liefen parallel. Dabei zeigte sich: Ohne Anmeldung bei GitHub lassen sich die Projekte nicht holen, und lokale Änderungen hält Startup.one bewusst an, statt sie zu überschreiben.": "Компьютеры B и C работали параллельно. Выяснилось: без входа в GitHub проекты нельзя загрузить, а Startup.one намеренно останавливается перед локальными изменениями, а не перезаписывает их.",
+  "Rechner D brauchte mit diesen Erfahrungen nur einen Tag.": "С этим опытом компьютеру D понадобился всего один день.",
+  "Was immer der Mensch macht: Anmeldungen, Lizenzen, die Verschlüsselung des Laufwerks und das Passwort der Sicherung. Startup.one zeigt diese Schritte, tippt aber nie ein Passwort.": "Что всегда делает человек: входы в учётные записи, лицензии, шифрование диска и пароль резервной копии. Startup.one показывает эти шаги, но никогда не вводит пароль."
 }

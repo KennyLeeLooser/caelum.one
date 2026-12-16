@@ -2991,5 +2991,16 @@
   "360°-Ansicht": "360°ビュー",
   "Ein Auto von allen Seiten": "車をあらゆる角度から",
   "Ein Cabrio aus Blender, von allen Seiten gerendert: mit dem Finger drehen, zum Zoomen kneifen – auch am Handy. Bild und 3D-Modell liegen deckungsgleich übereinander.": "Blenderで作ったオープンカーをあらゆる角度からレンダリング。指で回し、ピンチでズーム – スマホでも使えます。画像と3Dモデルはぴったり重なっています。",
-  "360° ansehen": "360°で見る"
+  "360° ansehen": "360°で見る",
+  "Arbeitsplatz oder Agent": "ワークステーションかエージェントか",
+  "Bei jeder Installation wählt man in Startup.one den Einsatz des Rechners.": "インストールのたびに、Startup.one でコンピューターの用途を選びます。",
+  "Arbeitsplatz: alles für Gestaltung und Spielentwicklung – Unity mit den Modulen für Windows, Web und Android, Blender mit den Caelum-Erweiterungen und das Spielprojekt.": "ワークステーション：デザインとゲーム開発のためのすべて――Windows、Web、Android 用モジュール付きの Unity、Caelum 拡張機能付きの Blender、そしてゲームプロジェクト。",
+  "Agent: ein Rechner für Hintergrundaufgaben und KI – ein abgeschottetes Linux für den Agenten, ein lokaler KI-Server und der Beitritt zum Verbund der Rechner.": "エージェント：バックグラウンド作業と AI のためのコンピューター――エージェント専用の隔離された Linux、ローカル AI サーバー、コンピューターネットワークへの参加。",
+  "Der Arbeitsplatz vereint, was auf den beiden ersten Rechnern der Firma gewachsen ist. Der Agent ist ein Abbild des Rechners, der heute die Aufgaben im Verbund verteilt.": "ワークステーションは、会社の最初の 2 台で育ったものをひとつにまとめたものです。エージェントは、現在ネットワークで作業を振り分けているコンピューターの写しです。",
+  "Erfahrung an vier Rechnern": "4 台のコンピューターでの経験",
+  "Vier neue Rechner (A bis D) wurden mit Startup.one eingerichtet. Jeder Lauf wird als Bericht abgelegt, so lernt der nächste Rechner vom vorherigen.": "4 台の新しいコンピューター（A～D）を Startup.one でセットアップしました。各実行はレポートとして保存され、次のコンピューターは前のコンピューターから学びます。",
+  "Rechner A war in einer Nacht fertig, bis auf die Schritte, die nur ein Mensch macht.": "コンピューター A は、人にしかできない手順を除いて一晩で完了しました。",
+  "Rechner B und C liefen parallel. Dabei zeigte sich: Ohne Anmeldung bei GitHub lassen sich die Projekte nicht holen, und lokale Änderungen hält Startup.one bewusst an, statt sie zu überschreiben.": "コンピューター B と C は並行して動きました。分かったこと：GitHub にサインインしていないとプロジェクトを取得できず、Startup.one はローカルの変更を上書きせず、意図的にそこで止まります。",
+  "Rechner D brauchte mit diesen Erfahrungen nur einen Tag.": "この経験により、コンピューター D はわずか 1 日で済みました。",
+  "Was immer der Mensch macht: Anmeldungen, Lizenzen, die Verschlüsselung des Laufwerks und das Passwort der Sicherung. Startup.one zeigt diese Schritte, tippt aber nie ein Passwort.": "いつも人が行うこと：サインイン、ライセンス、ドライブの暗号化、バックアップのパスワード。Startup.one はこれらの手順を示しますが、パスワードを入力することはありません。"
 }

@@ -2992,5 +2992,16 @@
   "360°-Ansicht": "360° view",
   "Ein Auto von allen Seiten": "A car from every side",
   "Ein Cabrio aus Blender, von allen Seiten gerendert: mit dem Finger drehen, zum Zoomen kneifen – auch am Handy. Bild und 3D-Modell liegen deckungsgleich übereinander.": "A convertible from Blender, rendered from every side: turn it with your finger, pinch to zoom – on your phone too. Image and 3D model sit exactly on top of each other.",
-  "360° ansehen": "View in 360°"
+  "360° ansehen": "View in 360°",
+  "Arbeitsplatz oder Agent": "Workstation or agent",
+  "Bei jeder Installation wählt man in Startup.one den Einsatz des Rechners.": "With every installation you choose in Startup.one what the computer is for.",
+  "Arbeitsplatz: alles für Gestaltung und Spielentwicklung – Unity mit den Modulen für Windows, Web und Android, Blender mit den Caelum-Erweiterungen und das Spielprojekt.": "Workstation: everything for design and game development – Unity with the modules for Windows, web and Android, Blender with the Caelum extensions, and the game project.",
+  "Agent: ein Rechner für Hintergrundaufgaben und KI – ein abgeschottetes Linux für den Agenten, ein lokaler KI-Server und der Beitritt zum Verbund der Rechner.": "Agent: a computer for background tasks and AI – a sealed-off Linux for the agent, a local AI server and joining the network of computers.",
+  "Der Arbeitsplatz vereint, was auf den beiden ersten Rechnern der Firma gewachsen ist. Der Agent ist ein Abbild des Rechners, der heute die Aufgaben im Verbund verteilt.": "The workstation combines what grew on the company's first two computers. The agent is a copy of the computer that hands out the tasks in the network today.",
+  "Erfahrung an vier Rechnern": "Experience from four computers",
+  "Vier neue Rechner (A bis D) wurden mit Startup.one eingerichtet. Jeder Lauf wird als Bericht abgelegt, so lernt der nächste Rechner vom vorherigen.": "Four new computers (A to D) were set up with Startup.one. Every run is filed as a report, so each computer learns from the one before.",
+  "Rechner A war in einer Nacht fertig, bis auf die Schritte, die nur ein Mensch macht.": "Computer A was done in one night, except for the steps only a person can do.",
+  "Rechner B und C liefen parallel. Dabei zeigte sich: Ohne Anmeldung bei GitHub lassen sich die Projekte nicht holen, und lokale Änderungen hält Startup.one bewusst an, statt sie zu überschreiben.": "Computers B and C ran in parallel. This showed: without a GitHub sign-in the projects cannot be fetched, and Startup.one deliberately stops at local changes instead of overwriting them.",
+  "Rechner D brauchte mit diesen Erfahrungen nur einen Tag.": "With this experience, computer D took only one day.",
+  "Was immer der Mensch macht: Anmeldungen, Lizenzen, die Verschlüsselung des Laufwerks und das Passwort der Sicherung. Startup.one zeigt diese Schritte, tippt aber nie ein Passwort.": "What a person always does: sign-ins, licences, drive encryption and the backup password. Startup.one shows these steps but never types a password."
 }

@@ -2990,5 +2990,16 @@
   "360°-Ansicht": "Vista a 360°",
   "Ein Auto von allen Seiten": "Un’auto da ogni lato",
   "Ein Cabrio aus Blender, von allen Seiten gerendert: mit dem Finger drehen, zum Zoomen kneifen – auch am Handy. Bild und 3D-Modell liegen deckungsgleich übereinander.": "Una cabriolet da Blender, renderizzata da ogni lato: ruotala con il dito, pizzica per lo zoom – anche sul telefono. Immagine e modello 3D coincidono perfettamente.",
-  "360° ansehen": "Guarda a 360°"
+  "360° ansehen": "Guarda a 360°",
+  "Arbeitsplatz oder Agent": "Postazione di lavoro o agente",
+  "Bei jeder Installation wählt man in Startup.one den Einsatz des Rechners.": "A ogni installazione si sceglie in Startup.one a cosa serve il computer.",
+  "Arbeitsplatz: alles für Gestaltung und Spielentwicklung – Unity mit den Modulen für Windows, Web und Android, Blender mit den Caelum-Erweiterungen und das Spielprojekt.": "Postazione di lavoro: tutto per la grafica e lo sviluppo di giochi – Unity con i moduli per Windows, web e Android, Blender con le estensioni Caelum e il progetto di gioco.",
+  "Agent: ein Rechner für Hintergrundaufgaben und KI – ein abgeschottetes Linux für den Agenten, ein lokaler KI-Server und der Beitritt zum Verbund der Rechner.": "Agente: un computer per i compiti in background e l'IA – un Linux isolato per l'agente, un server di IA locale e l'adesione alla rete di computer.",
+  "Der Arbeitsplatz vereint, was auf den beiden ersten Rechnern der Firma gewachsen ist. Der Agent ist ein Abbild des Rechners, der heute die Aufgaben im Verbund verteilt.": "La postazione di lavoro unisce ciò che è cresciuto sui primi due computer dell'azienda. L'agente è la copia del computer che oggi distribuisce i compiti nella rete.",
+  "Erfahrung an vier Rechnern": "Esperienza su quattro computer",
+  "Vier neue Rechner (A bis D) wurden mit Startup.one eingerichtet. Jeder Lauf wird als Bericht abgelegt, so lernt der nächste Rechner vom vorherigen.": "Quattro nuovi computer (da A a D) sono stati configurati con Startup.one. Ogni esecuzione viene archiviata come rapporto, così ogni computer impara dal precedente.",
+  "Rechner A war in einer Nacht fertig, bis auf die Schritte, die nur ein Mensch macht.": "Il computer A era pronto in una notte, tranne i passi che solo una persona può fare.",
+  "Rechner B und C liefen parallel. Dabei zeigte sich: Ohne Anmeldung bei GitHub lassen sich die Projekte nicht holen, und lokale Änderungen hält Startup.one bewusst an, statt sie zu überschreiben.": "I computer B e C sono andati in parallelo. Si è visto: senza accesso a GitHub i progetti non si possono scaricare, e Startup.one si ferma di proposito davanti alle modifiche locali invece di sovrascriverle.",
+  "Rechner D brauchte mit diesen Erfahrungen nur einen Tag.": "Con questa esperienza, il computer D ha impiegato un solo giorno.",
+  "Was immer der Mensch macht: Anmeldungen, Lizenzen, die Verschlüsselung des Laufwerks und das Passwort der Sicherung. Startup.one zeigt diese Schritte, tippt aber nie ein Passwort.": "Ciò che fa sempre una persona: accessi, licenze, la cifratura del disco e la password del backup. Startup.one mostra questi passi, ma non digita mai una password."
 }
