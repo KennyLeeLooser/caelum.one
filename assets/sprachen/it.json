@@ -2981,15 +2981,10 @@
   "Fehlt der Eintrag „caelum-drive“, legt ein Pandora-Skript ihn an. Client-ID und Secret gibt die Person selbst ein, danach meldet sie sich im Browser bei Google an.": "Se manca la voce «caelum-drive», uno script di Pandora la crea. La persona inserisce da sé l’ID client e il secret, poi accede a Google nel browser.",
   "Der Schritt gilt erst als erledigt, wenn rclone über den Eintrag wirklich eine Antwort von Google bekommt. Eine vorhandene Datei allein reicht nicht.": "Il passo vale come completato solo quando rclone riceve davvero una risposta da Google tramite la voce. Un file presente da solo non basta.",
   "Zugangsdaten stehen nie im Profil, im Bericht oder auf dieser Seite.": "Le credenziali non compaiono mai nel profilo, nel rapporto o in questa pagina.",
-  "Secret austauschen: neues Secret erstellen, auf allen Rechnern eintragen, erst danach das alte abschalten.": "Sostituire il secret: crearne uno nuovo, inserirlo su tutti i computer e solo dopo disattivare quello vecchio.",
   "Linux auf jedem Rechner": "Linux su ogni computer",
   "Jeder Rechner bekommt ein eigenes Linux in Windows (WSL), höchstens 30 GB, abgeschottet von Windows. Der Desktop öffnet sich im Browser und ist nur im eigenen Netz der Firma erreichbar.": "Ogni computer riceve un proprio Linux dentro Windows (WSL), al massimo 30 GB, isolato da Windows. Il desktop si apre nel browser ed è raggiungibile solo nella rete propria dell’azienda.",
   "Automatische Updates:": "Aggiornamenti automatici:",
-  "Linux holt jeden Tag alle Updates selbst, auch für Firefox, und startet dafür nie von allein neu.": "Linux scarica da solo ogni giorno tutti gli aggiornamenti, anche per Firefox, e per questo non si riavvia mai da solo.",
-  "/etc/apt/apt.conf.d/52caelum-alle-updates": "/etc/apt/apt.conf.d/52caelum-alle-updates",
-  "Das Paket bringt die Einstellung schon mit. Fehlt sie beim Bauen, entsteht kein Paket.": "Il pacchetto contiene già l’impostazione. Se manca durante la creazione, il pacchetto non viene creato.",
-  "Ein Zeitplan in Linux sucht täglich nach Updates und spielt sie ein.": "Una pianificazione in Linux cerca ogni giorno gli aggiornamenti e li installa.",
-  "Der Anmeldebildschirm von Linux ist abgeschaltet, weil Linux in Windows keinen eigenen Bildschirm hat. Der Desktop läuft über den Browser.": "La schermata di accesso di Linux è disattivata, perché Linux dentro Windows non ha uno schermo proprio. Il desktop funziona tramite il browser.",
   "Begleitung": "Assistenza",
-  "Nach dem Aufbau prüft Startup.one jeden Schritt erneut und zeigt, was noch offen ist. Pandora sichert jeden Abend und hält die Programme aktuell.": "Dopo la configurazione, Startup.one ricontrolla ogni passo e mostra cosa resta da fare. Pandora fa il backup ogni sera e mantiene aggiornati i programmi."
+  "Nach dem Aufbau prüft Startup.one jeden Schritt erneut und zeigt, was noch offen ist. Pandora sichert jeden Abend und hält die Programme aktuell.": "Dopo la configurazione, Startup.one ricontrolla ogni passo e mostra cosa resta da fare. Pandora fa il backup ogni sera e mantiene aggiornati i programmi.",
+  "Linux spielt jeden Tag die Sicherheits-Updates von Ubuntu selbst ein und startet dafür nie von allein neu.": "Ogni giorno Linux installa da solo gli aggiornamenti di sicurezza di Ubuntu e per questo non si riavvia mai da solo."
 }

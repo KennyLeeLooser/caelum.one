@@ -2982,15 +2982,10 @@
   "Fehlt der Eintrag „caelum-drive“, legt ein Pandora-Skript ihn an. Client-ID und Secret gibt die Person selbst ein, danach meldet sie sich im Browser bei Google an.": "Если записи «caelum-drive» нет, её создаёт скрипт Pandora. Client ID и секрет человек вводит сам, затем входит в Google в браузере.",
   "Der Schritt gilt erst als erledigt, wenn rclone über den Eintrag wirklich eine Antwort von Google bekommt. Eine vorhandene Datei allein reicht nicht.": "Шаг считается выполненным, только когда rclone действительно получает ответ от Google через эту запись. Одного наличия файла недостаточно.",
   "Zugangsdaten stehen nie im Profil, im Bericht oder auf dieser Seite.": "Учётные данные никогда не попадают в профиль, в отчёт или на эту страницу.",
-  "Secret austauschen: neues Secret erstellen, auf allen Rechnern eintragen, erst danach das alte abschalten.": "Замена секрета: создать новый секрет, внести его на всех компьютерах и только потом отключить старый.",
   "Linux auf jedem Rechner": "Linux на каждом компьютере",
   "Jeder Rechner bekommt ein eigenes Linux in Windows (WSL), höchstens 30 GB, abgeschottet von Windows. Der Desktop öffnet sich im Browser und ist nur im eigenen Netz der Firma erreichbar.": "Каждый компьютер получает собственный Linux внутри Windows (WSL), не более 30 ГБ, изолированный от Windows. Рабочий стол открывается в браузере и доступен только во внутренней сети компании.",
   "Automatische Updates:": "Автоматические обновления:",
-  "Linux holt jeden Tag alle Updates selbst, auch für Firefox, und startet dafür nie von allein neu.": "Linux каждый день сам получает все обновления, в том числе для Firefox, и никогда не перезагружается из-за них самостоятельно.",
-  "/etc/apt/apt.conf.d/52caelum-alle-updates": "/etc/apt/apt.conf.d/52caelum-alle-updates",
-  "Das Paket bringt die Einstellung schon mit. Fehlt sie beim Bauen, entsteht kein Paket.": "Пакет уже содержит эту настройку. Если её нет при сборке, пакет не создаётся.",
-  "Ein Zeitplan in Linux sucht täglich nach Updates und spielt sie ein.": "Расписание в Linux ежедневно ищет обновления и устанавливает их.",
-  "Der Anmeldebildschirm von Linux ist abgeschaltet, weil Linux in Windows keinen eigenen Bildschirm hat. Der Desktop läuft über den Browser.": "Экран входа Linux отключён, потому что у Linux внутри Windows нет собственного экрана. Рабочий стол работает через браузер.",
   "Begleitung": "Сопровождение",
-  "Nach dem Aufbau prüft Startup.one jeden Schritt erneut und zeigt, was noch offen ist. Pandora sichert jeden Abend und hält die Programme aktuell.": "После настройки Startup.one заново проверяет каждый шаг и показывает, что ещё не сделано. Pandora каждый вечер делает резервную копию и обновляет программы."
+  "Nach dem Aufbau prüft Startup.one jeden Schritt erneut und zeigt, was noch offen ist. Pandora sichert jeden Abend und hält die Programme aktuell.": "После настройки Startup.one заново проверяет каждый шаг и показывает, что ещё не сделано. Pandora каждый вечер делает резервную копию и обновляет программы.",
+  "Linux spielt jeden Tag die Sicherheits-Updates von Ubuntu selbst ein und startet dafür nie von allein neu.": "Каждый день Linux сам устанавливает обновления безопасности Ubuntu и никогда не перезагружается из-за них самостоятельно."
 }

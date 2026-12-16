@@ -2983,15 +2983,10 @@
   "Fehlt der Eintrag „caelum-drive“, legt ein Pandora-Skript ihn an. Client-ID und Secret gibt die Person selbst ein, danach meldet sie sich im Browser bei Google an.": "If the entry “caelum-drive” is missing, a Pandora script creates it. The person enters the client ID and secret themselves, then signs in to Google in the browser.",
   "Der Schritt gilt erst als erledigt, wenn rclone über den Eintrag wirklich eine Antwort von Google bekommt. Eine vorhandene Datei allein reicht nicht.": "The step only counts as done once rclone actually gets an answer from Google through the entry. An existing file alone is not enough.",
   "Zugangsdaten stehen nie im Profil, im Bericht oder auf dieser Seite.": "Credentials never appear in the profile, in the report or on this page.",
-  "Secret austauschen: neues Secret erstellen, auf allen Rechnern eintragen, erst danach das alte abschalten.": "Replacing the secret: create a new secret, enter it on all computers, and only then turn off the old one.",
   "Linux auf jedem Rechner": "Linux on every computer",
   "Jeder Rechner bekommt ein eigenes Linux in Windows (WSL), höchstens 30 GB, abgeschottet von Windows. Der Desktop öffnet sich im Browser und ist nur im eigenen Netz der Firma erreichbar.": "Every computer gets its own Linux inside Windows (WSL), at most 30 GB, isolated from Windows. The desktop opens in the browser and can only be reached within the company's own network.",
   "Automatische Updates:": "Automatic updates:",
-  "Linux holt jeden Tag alle Updates selbst, auch für Firefox, und startet dafür nie von allein neu.": "Linux fetches all updates by itself every day, including Firefox, and never restarts on its own for them.",
-  "/etc/apt/apt.conf.d/52caelum-alle-updates": "/etc/apt/apt.conf.d/52caelum-alle-updates",
-  "Das Paket bringt die Einstellung schon mit. Fehlt sie beim Bauen, entsteht kein Paket.": "The package already includes the setting. If it is missing at build time, no package is created.",
-  "Ein Zeitplan in Linux sucht täglich nach Updates und spielt sie ein.": "A schedule in Linux checks for updates daily and installs them.",
-  "Der Anmeldebildschirm von Linux ist abgeschaltet, weil Linux in Windows keinen eigenen Bildschirm hat. Der Desktop läuft über den Browser.": "The Linux login screen is turned off because Linux inside Windows has no screen of its own. The desktop runs through the browser.",
   "Begleitung": "Support",
-  "Nach dem Aufbau prüft Startup.one jeden Schritt erneut und zeigt, was noch offen ist. Pandora sichert jeden Abend und hält die Programme aktuell.": "After setup, Startup.one checks every step again and shows what is still open. Pandora makes a backup every evening and keeps the programs up to date."
+  "Nach dem Aufbau prüft Startup.one jeden Schritt erneut und zeigt, was noch offen ist. Pandora sichert jeden Abend und hält die Programme aktuell.": "After setup, Startup.one checks every step again and shows what is still open. Pandora makes a backup every evening and keeps the programs up to date.",
+  "Linux spielt jeden Tag die Sicherheits-Updates von Ubuntu selbst ein und startet dafür nie von allein neu.": "Every day, Linux installs the Ubuntu security updates by itself and never restarts on its own for them."
 }
