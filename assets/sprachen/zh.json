@@ -3002,5 +3002,7 @@
   "Rechner A war in einer Nacht fertig, bis auf die Schritte, die nur ein Mensch macht.": "电脑 A 一夜之间就完成了，只剩下必须由人完成的步骤。",
   "Rechner B und C liefen parallel. Dabei zeigte sich: Ohne Anmeldung bei GitHub lassen sich die Projekte nicht holen, und lokale Änderungen hält Startup.one bewusst an, statt sie zu überschreiben.": "电脑 B 和 C 并行运行。结果表明：没有登录 GitHub 就无法获取项目；遇到本地更改时，Startup.one 会有意停下，而不是覆盖它们。",
   "Rechner D brauchte mit diesen Erfahrungen nur einen Tag.": "有了这些经验，电脑 D 只用了一天。",
-  "Was immer der Mensch macht: Anmeldungen, Lizenzen, die Verschlüsselung des Laufwerks und das Passwort der Sicherung. Startup.one zeigt diese Schritte, tippt aber nie ein Passwort.": "始终由人完成的事：登录、许可证、磁盘加密和备份密码。Startup.one 会显示这些步骤，但从不输入密码。"
+  "Was immer der Mensch macht: Anmeldungen, Lizenzen, die Verschlüsselung des Laufwerks und das Passwort der Sicherung. Startup.one zeigt diese Schritte, tippt aber nie ein Passwort.": "始终由人完成的事：登录、许可证、磁盘加密和备份密码。Startup.one 会显示这些步骤，但从不输入密码。",
+  "Aufbau und Begleitung · Caelum GmbH": "搭建与陪伴 · Caelum GmbH",
+  "Wie wir einen neuen Rechner nach Caelum-Standard einrichten und danach begleiten: Sicherung mit rclone, Linux auf jedem PC, Sicherheits-Updates.": "我们如何按照 Caelum 标准设置新电脑并在之后持续陪伴:用 rclone 备份、每台电脑上的 Linux、安全更新。"
 }

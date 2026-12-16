@@ -3003,5 +3003,7 @@
   "Rechner A war in einer Nacht fertig, bis auf die Schritte, die nur ein Mensch macht.": "Computer A was done in one night, except for the steps only a person can do.",
   "Rechner B und C liefen parallel. Dabei zeigte sich: Ohne Anmeldung bei GitHub lassen sich die Projekte nicht holen, und lokale Änderungen hält Startup.one bewusst an, statt sie zu überschreiben.": "Computers B and C ran in parallel. This showed: without a GitHub sign-in the projects cannot be fetched, and Startup.one deliberately stops at local changes instead of overwriting them.",
   "Rechner D brauchte mit diesen Erfahrungen nur einen Tag.": "With this experience, computer D took only one day.",
-  "Was immer der Mensch macht: Anmeldungen, Lizenzen, die Verschlüsselung des Laufwerks und das Passwort der Sicherung. Startup.one zeigt diese Schritte, tippt aber nie ein Passwort.": "What a person always does: sign-ins, licences, drive encryption and the backup password. Startup.one shows these steps but never types a password."
+  "Was immer der Mensch macht: Anmeldungen, Lizenzen, die Verschlüsselung des Laufwerks und das Passwort der Sicherung. Startup.one zeigt diese Schritte, tippt aber nie ein Passwort.": "What a person always does: sign-ins, licences, drive encryption and the backup password. Startup.one shows these steps but never types a password.",
+  "Aufbau und Begleitung · Caelum GmbH": "Setup and support · Caelum GmbH",
+  "Wie wir einen neuen Rechner nach Caelum-Standard einrichten und danach begleiten: Sicherung mit rclone, Linux auf jedem PC, Sicherheits-Updates.": "How we set up a new computer to the Caelum standard and support it afterwards: backup with rclone, Linux on every PC, security updates."
 }

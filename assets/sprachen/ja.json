@@ -3002,5 +3002,7 @@
   "Rechner A war in einer Nacht fertig, bis auf die Schritte, die nur ein Mensch macht.": "コンピューター A は、人にしかできない手順を除いて一晩で完了しました。",
   "Rechner B und C liefen parallel. Dabei zeigte sich: Ohne Anmeldung bei GitHub lassen sich die Projekte nicht holen, und lokale Änderungen hält Startup.one bewusst an, statt sie zu überschreiben.": "コンピューター B と C は並行して動きました。分かったこと：GitHub にサインインしていないとプロジェクトを取得できず、Startup.one はローカルの変更を上書きせず、意図的にそこで止まります。",
   "Rechner D brauchte mit diesen Erfahrungen nur einen Tag.": "この経験により、コンピューター D はわずか 1 日で済みました。",
-  "Was immer der Mensch macht: Anmeldungen, Lizenzen, die Verschlüsselung des Laufwerks und das Passwort der Sicherung. Startup.one zeigt diese Schritte, tippt aber nie ein Passwort.": "いつも人が行うこと：サインイン、ライセンス、ドライブの暗号化、バックアップのパスワード。Startup.one はこれらの手順を示しますが、パスワードを入力することはありません。"
+  "Was immer der Mensch macht: Anmeldungen, Lizenzen, die Verschlüsselung des Laufwerks und das Passwort der Sicherung. Startup.one zeigt diese Schritte, tippt aber nie ein Passwort.": "いつも人が行うこと：サインイン、ライセンス、ドライブの暗号化、バックアップのパスワード。Startup.one はこれらの手順を示しますが、パスワードを入力することはありません。",
+  "Aufbau und Begleitung · Caelum GmbH": "セットアップとサポート · Caelum GmbH",
+  "Wie wir einen neuen Rechner nach Caelum-Standard einrichten und danach begleiten: Sicherung mit rclone, Linux auf jedem PC, Sicherheits-Updates.": "新しいコンピューターを Caelum 標準でセットアップし、その後もサポートする方法:rclone によるバックアップ、すべての PC に Linux、セキュリティ更新。"
 }
