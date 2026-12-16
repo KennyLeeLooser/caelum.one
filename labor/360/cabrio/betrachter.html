@@ -109,6 +109,19 @@ body.ohne-ui .leiste,body.ohne-ui #hud,body.ohne-ui #info{display:none!important
   #hud .zeile{gap:8px}
   #karte{width:120px;height:40px}
 }
+/* Sehr flach (Fold aussen quer: ~840 x 230 CSS-px): Leiste einzeilig, Tempo und Hintergrund weg, HUD nur Titel,
+   Winkel, Hoehe, Zoom – sonst deckten HUD und Leiste das Auto fast ganz zu (gefunden 16.12.2026) */
+@media (max-height:420px){
+  .leiste{flex-wrap:nowrap;bottom:calc(4px + env(safe-area-inset-bottom));gap:2px;padding:3px;border-radius:10px}
+  .leiste .gruppe{gap:2px;padding:0 2px}
+  button,select{height:28px;min-width:28px;padding:0 6px;font-size:13px}
+  button svg{width:16px;height:16px}
+  #tempo,#tempo-txt,#hintergrund{display:none}
+  #hud{top:4px;left:4px;padding:3px 8px;font-size:12px;border-radius:8px}
+  #hud .zeile{gap:6px}
+  #karte,#sn,#h-bild,#h-stufe,#quelle{display:none}
+  #info{top:4px;right:4px;max-height:calc(100% - 50px)}
+}
 /* Finger: etwas groessere Flaechen, wenn Platz ist */
 @media (pointer:coarse) and (min-height:601px){
   button,select{height:40px;min-width:40px}
