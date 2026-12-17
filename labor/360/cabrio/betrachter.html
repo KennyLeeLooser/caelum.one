@@ -280,9 +280,13 @@ function unten() {   // Platz, den die Leiste unten belegt (CSS-px)
   const l = document.querySelector(".leiste");
   return l ? l.offsetHeight + 24 : 0;
 }
-function mitteY() { return -unten() / 2; }   // Bildmitte ueber die Leiste heben
+// Sehr flache Buehne (Fold aussen quer in Chrome: ~714 x 163 CSS-px): Das Bild darf hinter die Leiste reichen,
+// sein Rand ist leer. Sonst bliebe fuer das Auto nur ~60 px (gefunden 17.12.2026).
+function flach() { return buehne.clientHeight < 300; }
+function mitteY() { return flach() ? -unten() / 4 : -unten() / 2; }   // Bildmitte ueber die Leiste heben
 function basis() {   // Kantenlaenge des Bildes bei Zoom 1 (CSS-px)
   const w = buehne.clientWidth, h = buehne.clientHeight;
+  if (flach()) return Math.max(50, Math.min(w, h));
   return Math.max(50, Math.min(w, h - unten()) * 0.96);
 }
 function zielStufe(dpr) {
