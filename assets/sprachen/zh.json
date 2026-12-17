@@ -3744,5 +3744,15 @@
   "Bordstein am gepflasterten Gehweg": "铺砖人行道旁的路缘石",
   "Materialmuster in drei Farbtönen": "三种色调的材质样本",
   "Pfütze auf der Fahrbahnmarkierung": "道路标线上的积水",
-  "Zahlen aus den echten Versuchen vom 20.12.2026.": "数据来自 2026 年 12 月 20 日的实际试验。"
+  "Zahlen aus den echten Versuchen vom 20.12.2026.": "数据来自 2026 年 12 月 20 日的实际试验。",
+  "prüft den Fingerabdruck": "核对指纹",
+  "schon dabei": "已加入",
+  "Neuer Rechner": "新电脑",
+  "dockt an": "正在接入",
+  " · Beitreten": " · 加入",
+  " · Abgleichen": " · 比对",
+  " · Selbsttest": " · 自检",
+  "Am neuen Rechner läuft einmal ein Beitritts-Skript. Es öffnet den Zugang nur für das eigene Netz, legt den Schlüssel des Verteilers ab und meldet, was der Rechner kann.": "新电脑上运行一次加入脚本。它只对自己的网络开放访问，存放分发器的密钥，并报告这台电脑能做什么。",
+  "Der Verteiler vergleicht den gemeldeten Fingerabdruck mit dem, den der Rechner im Netz zeigt. Nur wenn beide gleich sind, wird er eingetragen. Ein fremder Abdruck wird nie übernommen.": "分发器把报告的指纹与这台电脑在网络上显示的指纹比对。只有两者一致才会登记。陌生的指纹绝不接受。",
+  "Der Verteiler schickt einen kleinen Testauftrag. Kommt die Antwort zurück, steht der Rechner in der Liste und bekommt ab jetzt Arbeit.": "分发器发送一个小测试任务。回复返回后，这台电脑就进入名单，从此开始接收工作。"
 }

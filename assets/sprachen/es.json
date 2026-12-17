@@ -3743,5 +3743,15 @@
   "Bordstein am gepflasterten Gehweg": "Bordillo junto a la acera adoquinada",
   "Materialmuster in drei Farbtönen": "Muestras de material en tres tonos",
   "Pfütze auf der Fahrbahnmarkierung": "Charco sobre una marca vial",
-  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Cifras de las pruebas reales del 20 de diciembre de 2026."
+  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Cifras de las pruebas reales del 20 de diciembre de 2026.",
+  "prüft den Fingerabdruck": "comprueba la huella",
+  "schon dabei": "ya dentro",
+  "Neuer Rechner": "Ordenador nuevo",
+  "dockt an": "se acopla",
+  " · Beitreten": " · Unirse",
+  " · Abgleichen": " · Comparar",
+  " · Selbsttest": " · Autoprueba",
+  "Am neuen Rechner läuft einmal ein Beitritts-Skript. Es öffnet den Zugang nur für das eigene Netz, legt den Schlüssel des Verteilers ab und meldet, was der Rechner kann.": "En el ordenador nuevo se ejecuta una vez un script de unión. Abre el acceso solo para la red propia, guarda la clave del distribuidor e informa de lo que sabe hacer el ordenador.",
+  "Der Verteiler vergleicht den gemeldeten Fingerabdruck mit dem, den der Rechner im Netz zeigt. Nur wenn beide gleich sind, wird er eingetragen. Ein fremder Abdruck wird nie übernommen.": "El distribuidor compara la huella comunicada con la que muestra el ordenador en la red. Solo si coinciden se registra. Una huella ajena nunca se acepta.",
+  "Der Verteiler schickt einen kleinen Testauftrag. Kommt die Antwort zurück, steht der Rechner in der Liste und bekommt ab jetzt Arbeit.": "El distribuidor envía un pequeño encargo de prueba. Cuando vuelve la respuesta, el ordenador queda en la lista y recibe trabajo a partir de entonces."
 }

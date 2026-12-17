@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css">
 <link rel="stylesheet" href="/assets/developer.css">
-<link rel="stylesheet" href="/assets/pandora/pandora.css?v=9">
+<link rel="stylesheet" href="/assets/pandora/pandora.css?v=10">
 </head>
 <body class="dev pandora">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. Bereich Pandora (Strang Pandora, WEBSEITE-STRANG-PANDORA.md): öffentlich, ohne Login.
@@ -232,6 +232,31 @@
           <li class="an"><b><i>4</i><span> · Arbeiten</span></b><span class="pd-vb-satz">Der Rechner arbeitet und meldet laufend, wie weit er ist.</span></li>
           <li class="an"><b><i>5</i><span> · Einsammeln</span></b><span class="pd-vb-satz">Der Verteiler holt das Ergebnis und legt es ab. Klappt etwas nicht, bekommt ein anderer Rechner die Aufgabe ein zweites Mal.</span></li>
           <li class="an"><b><i>6</i><span> · Dazukommen</span></b><span class="pd-vb-satz">Ein neuer Rechner meldet sich mit seinem Fingerabdruck. Der Verteiler nimmt ihn nur auf, wenn der Abdruck stimmt, und prüft ihn mit einem Selbsttest.</span></li>
+        </ol>
+      </div>
+    </div>
+    <h3 class="pd-vb-neu-titel">So kommt ein Rechner dazu</h3>
+    <div class="pd-was-grid">
+      <figure class="pd-karte pd-vb-karte" aria-hidden="true">
+        <svg viewBox="0 0 440 400" focusable="false">
+          <g class="pd-adern">
+            <line x1="220" y1="130" x2="80" y2="290"/><line x1="220" y1="130" x2="220" y2="290"/>
+          </g>
+          <g class="pd-vb-andock"><line x1="220" y1="130" x2="360" y2="290"/></g>
+          <g class="pd-mitte">
+            <rect x="140" y="70" width="160" height="60" rx="10"/>
+            <text x="220" y="97">Verteiler</text><text class="sub" x="220" y="116">prüft den Fingerabdruck</text>
+          </g>
+          <g class="pd-kopf"><rect x="10" y="290" width="140" height="54" rx="10"/><text x="80" y="313">Arbeiter</text><text class="sub" x="80" y="330">schon dabei</text></g>
+          <g class="pd-kopf"><rect x="150" y="290" width="140" height="54" rx="10"/><text x="220" y="313">Arbeiter</text><text class="sub" x="220" y="330">schon dabei</text></g>
+          <g class="pd-kopf pd-vb-neu"><rect x="290" y="290" width="140" height="54" rx="10"/><text x="360" y="313">Neuer Rechner</text><text class="sub" x="360" y="330">dockt an</text></g>
+        </svg>
+      </figure>
+      <div class="pd-was-text">
+        <ol class="pd-vb-schritte">
+          <li class="an"><b><i>1</i><span> · Beitreten</span></b><span class="pd-vb-satz">Am neuen Rechner läuft einmal ein Beitritts-Skript. Es öffnet den Zugang nur für das eigene Netz, legt den Schlüssel des Verteilers ab und meldet, was der Rechner kann.</span></li>
+          <li class="an"><b><i>2</i><span> · Abgleichen</span></b><span class="pd-vb-satz">Der Verteiler vergleicht den gemeldeten Fingerabdruck mit dem, den der Rechner im Netz zeigt. Nur wenn beide gleich sind, wird er eingetragen. Ein fremder Abdruck wird nie übernommen.</span></li>
+          <li class="an"><b><i>3</i><span> · Selbsttest</span></b><span class="pd-vb-satz">Der Verteiler schickt einen kleinen Testauftrag. Kommt die Antwort zurück, steht der Rechner in der Liste und bekommt ab jetzt Arbeit.</span></li>
         </ol>
       </div>
     </div>

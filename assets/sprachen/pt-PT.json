@@ -3743,5 +3743,15 @@
   "Bordstein am gepflasterten Gehweg": "Lancil junto ao passeio calcetado",
   "Materialmuster in drei Farbtönen": "Amostras de material em três tons",
   "Pfütze auf der Fahrbahnmarkierung": "Poça sobre a marca rodoviária",
-  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Dados dos ensaios reais de 20 de dezembro de 2026."
+  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Dados dos ensaios reais de 20 de dezembro de 2026.",
+  "prüft den Fingerabdruck": "verifica a impressão digital",
+  "schon dabei": "já dentro",
+  "Neuer Rechner": "Computador novo",
+  "dockt an": "a acoplar",
+  " · Beitreten": " · Aderir",
+  " · Abgleichen": " · Comparar",
+  " · Selbsttest": " · Autoteste",
+  "Am neuen Rechner läuft einmal ein Beitritts-Skript. Es öffnet den Zugang nur für das eigene Netz, legt den Schlüssel des Verteilers ab und meldet, was der Rechner kann.": "No computador novo corre uma vez um script de adesão. Abre o acesso apenas à rede própria, guarda a chave do distribuidor e comunica o que o computador sabe fazer.",
+  "Der Verteiler vergleicht den gemeldeten Fingerabdruck mit dem, den der Rechner im Netz zeigt. Nur wenn beide gleich sind, wird er eingetragen. Ein fremder Abdruck wird nie übernommen.": "O distribuidor compara a impressão digital comunicada com a que o computador mostra na rede. Só se ambas coincidirem é registado. Uma impressão estranha nunca é aceite.",
+  "Der Verteiler schickt einen kleinen Testauftrag. Kommt die Antwort zurück, steht der Rechner in der Liste und bekommt ab jetzt Arbeit.": "O distribuidor envia uma pequena tarefa de teste. Quando a resposta volta, o computador fica na lista e passa a receber trabalho."
 }

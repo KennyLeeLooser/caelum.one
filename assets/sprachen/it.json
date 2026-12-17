@@ -3743,5 +3743,15 @@
   "Bordstein am gepflasterten Gehweg": "Cordolo del marciapiede lastricato",
   "Materialmuster in drei Farbtönen": "Campioni di materiale in tre tonalità",
   "Pfütze auf der Fahrbahnmarkierung": "Pozzanghera sulla segnaletica orizzontale",
-  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Dati delle prove reali del 20 dicembre 2026."
+  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Dati delle prove reali del 20 dicembre 2026.",
+  "prüft den Fingerabdruck": "controlla l’impronta",
+  "schon dabei": "già dentro",
+  "Neuer Rechner": "Nuovo computer",
+  "dockt an": "si aggancia",
+  " · Beitreten": " · Aderire",
+  " · Abgleichen": " · Confrontare",
+  " · Selbsttest": " · Autotest",
+  "Am neuen Rechner läuft einmal ein Beitritts-Skript. Es öffnet den Zugang nur für das eigene Netz, legt den Schlüssel des Verteilers ab und meldet, was der Rechner kann.": "Sul nuovo computer viene eseguito una volta uno script di adesione. Apre l’accesso solo alla rete privata, salva la chiave del distributore e comunica cosa sa fare il computer.",
+  "Der Verteiler vergleicht den gemeldeten Fingerabdruck mit dem, den der Rechner im Netz zeigt. Nur wenn beide gleich sind, wird er eingetragen. Ein fremder Abdruck wird nie übernommen.": "Il distributore confronta l’impronta comunicata con quella che il computer mostra in rete. Solo se coincidono viene registrato. Un’impronta estranea non viene mai accettata.",
+  "Der Verteiler schickt einen kleinen Testauftrag. Kommt die Antwort zurück, steht der Rechner in der Liste und bekommt ab jetzt Arbeit.": "Il distributore invia un piccolo incarico di prova. Quando torna la risposta, il computer è nella lista e da quel momento riceve lavoro."
 }

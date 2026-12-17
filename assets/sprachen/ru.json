@@ -3744,5 +3744,15 @@
   "Bordstein am gepflasterten Gehweg": "Бордюр у мощёного тротуара",
   "Materialmuster in drei Farbtönen": "Образцы материалов трёх оттенков",
   "Pfütze auf der Fahrbahnmarkierung": "Лужа на дорожной разметке",
-  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Данные реальных опытов от 20 декабря 2026 года."
+  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Данные реальных опытов от 20 декабря 2026 года.",
+  "prüft den Fingerabdruck": "проверяет отпечаток",
+  "schon dabei": "уже в сети",
+  "Neuer Rechner": "Новый компьютер",
+  "dockt an": "подключается",
+  " · Beitreten": " · Вступление",
+  " · Abgleichen": " · Сверка",
+  " · Selbsttest": " · Самопроверка",
+  "Am neuen Rechner läuft einmal ein Beitritts-Skript. Es öffnet den Zugang nur für das eigene Netz, legt den Schlüssel des Verteilers ab und meldet, was der Rechner kann.": "На новом компьютере один раз запускается скрипт вступления. Он открывает доступ только для своей сети, сохраняет ключ распределителя и сообщает, что умеет компьютер.",
+  "Der Verteiler vergleicht den gemeldeten Fingerabdruck mit dem, den der Rechner im Netz zeigt. Nur wenn beide gleich sind, wird er eingetragen. Ein fremder Abdruck wird nie übernommen.": "Распределитель сравнивает присланный отпечаток с тем, который компьютер показывает в сети. Только при совпадении он вносится в список. Чужой отпечаток не принимается никогда.",
+  "Der Verteiler schickt einen kleinen Testauftrag. Kommt die Antwort zurück, steht der Rechner in der Liste und bekommt ab jetzt Arbeit.": "Распределитель отправляет небольшое тестовое задание. Когда приходит ответ, компьютер попадает в список и с этого момента получает работу."
 }

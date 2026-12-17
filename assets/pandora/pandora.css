@@ -248,3 +248,8 @@ body.pandora main.wrap { max-width: 1040px; }
 .pd-projekt .pd-var figcaption { color: var(--text-soft); font-size: 14px; margin-top: 10px; }
 .pd-projekt .pd-var figcaption b { color: var(--text); display: block; }
 @media (max-width: 760px) { .pd-projekt .pd-var { grid-template-columns: 1fr; } }
+.pd-vb-neu-titel { margin-top: 36px; }
+.pd-vb-andock line { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 8; animation: pd-vb-fluss 1.6s linear infinite; }
+.pd-vb-neu rect { stroke: var(--accent); stroke-dasharray: 6 5; animation: pd-vb-dock 2.4s ease-in-out infinite; }
+@keyframes pd-vb-dock { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pd-vb-andock line, .pd-vb-neu rect { animation: none; } }

@@ -3743,5 +3743,15 @@
   "Bordstein am gepflasterten Gehweg": "Bordure du trottoir pavé",
   "Materialmuster in drei Farbtönen": "Échantillons de matériaux en trois teintes",
   "Pfütze auf der Fahrbahnmarkierung": "Flaque sur le marquage au sol",
-  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Chiffres issus des essais réels du 20 décembre 2026."
+  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Chiffres issus des essais réels du 20 décembre 2026.",
+  "prüft den Fingerabdruck": "vérifie l’empreinte",
+  "schon dabei": "déjà là",
+  "Neuer Rechner": "Nouvel ordinateur",
+  "dockt an": "s’amarre",
+  " · Beitreten": " · Rejoindre",
+  " · Abgleichen": " · Comparer",
+  " · Selbsttest": " · Autotest",
+  "Am neuen Rechner läuft einmal ein Beitritts-Skript. Es öffnet den Zugang nur für das eigene Netz, legt den Schlüssel des Verteilers ab und meldet, was der Rechner kann.": "Un script d’adhésion s’exécute une fois sur le nouvel ordinateur. Il n’ouvre l’accès qu’au réseau privé, dépose la clé du répartiteur et indique ce que l’ordinateur sait faire.",
+  "Der Verteiler vergleicht den gemeldeten Fingerabdruck mit dem, den der Rechner im Netz zeigt. Nur wenn beide gleich sind, wird er eingetragen. Ein fremder Abdruck wird nie übernommen.": "Le répartiteur compare l’empreinte annoncée avec celle que l’ordinateur montre sur le réseau. Il n’est inscrit que si les deux concordent. Une empreinte inconnue n’est jamais acceptée.",
+  "Der Verteiler schickt einen kleinen Testauftrag. Kommt die Antwort zurück, steht der Rechner in der Liste und bekommt ab jetzt Arbeit.": "Le répartiteur envoie une petite tâche de test. Dès que la réponse revient, l’ordinateur figure sur la liste et reçoit du travail."
 }

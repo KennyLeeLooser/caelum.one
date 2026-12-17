@@ -3744,5 +3744,15 @@
   "Bordstein am gepflasterten Gehweg": "舗装された歩道の縁石",
   "Materialmuster in drei Farbtönen": "3色の素材サンプル",
   "Pfütze auf der Fahrbahnmarkierung": "路面標示の上の水たまり",
-  "Zahlen aus den echten Versuchen vom 20.12.2026.": "2026年12月20日に行った実験の実測値です。"
+  "Zahlen aus den echten Versuchen vom 20.12.2026.": "2026年12月20日に行った実験の実測値です。",
+  "prüft den Fingerabdruck": "フィンガープリントを確認",
+  "schon dabei": "参加済み",
+  "Neuer Rechner": "新しいコンピューター",
+  "dockt an": "接続中",
+  " · Beitreten": " · 参加",
+  " · Abgleichen": " · 照合",
+  " · Selbsttest": " · 自己テスト",
+  "Am neuen Rechner läuft einmal ein Beitritts-Skript. Es öffnet den Zugang nur für das eigene Netz, legt den Schlüssel des Verteilers ab und meldet, was der Rechner kann.": "新しいコンピューターで参加スクリプトを一度だけ実行します。自分のネットワークにだけアクセスを開き、ディスパッチャーの鍵を置き、そのコンピューターにできることを報告します。",
+  "Der Verteiler vergleicht den gemeldeten Fingerabdruck mit dem, den der Rechner im Netz zeigt. Nur wenn beide gleich sind, wird er eingetragen. Ein fremder Abdruck wird nie übernommen.": "ディスパッチャーは報告されたフィンガープリントと、ネットワーク上でコンピューターが示すものを比べます。両方が一致したときだけ登録します。見知らぬフィンガープリントは決して受け入れません。",
+  "Der Verteiler schickt einen kleinen Testauftrag. Kommt die Antwort zurück, steht der Rechner in der Liste und bekommt ab jetzt Arbeit.": "ディスパッチャーは小さなテストジョブを送ります。応答が返ればコンピューターは一覧に載り、以後は仕事を受け取ります。"
 }

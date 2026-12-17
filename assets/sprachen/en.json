@@ -3745,5 +3745,15 @@
   "Bordstein am gepflasterten Gehweg": "Kerb beside the paved footpath",
   "Materialmuster in drei Farbtönen": "Material samples in three shades",
   "Pfütze auf der Fahrbahnmarkierung": "Puddle over a road marking",
-  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Figures from actual trials on 20 December 2026."
+  "Zahlen aus den echten Versuchen vom 20.12.2026.": "Figures from actual trials on 20 December 2026.",
+  "prüft den Fingerabdruck": "checks the fingerprint",
+  "schon dabei": "already in",
+  "Neuer Rechner": "New computer",
+  "dockt an": "docking",
+  " · Beitreten": " · Join",
+  " · Abgleichen": " · Compare",
+  " · Selbsttest": " · Self-test",
+  "Am neuen Rechner läuft einmal ein Beitritts-Skript. Es öffnet den Zugang nur für das eigene Netz, legt den Schlüssel des Verteilers ab und meldet, was der Rechner kann.": "A join script runs once on the new computer. It opens access only to the private network, stores the dispatcher's key and reports what the computer can do.",
+  "Der Verteiler vergleicht den gemeldeten Fingerabdruck mit dem, den der Rechner im Netz zeigt. Nur wenn beide gleich sind, wird er eingetragen. Ein fremder Abdruck wird nie übernommen.": "The dispatcher compares the reported fingerprint with the one the computer shows on the network. Only if both match is it added. An unknown fingerprint is never accepted.",
+  "Der Verteiler schickt einen kleinen Testauftrag. Kommt die Antwort zurück, steht der Rechner in der Liste und bekommt ab jetzt Arbeit.": "The dispatcher sends a small test job. Once the answer comes back, the computer is on the list and receives work from then on."
 }
