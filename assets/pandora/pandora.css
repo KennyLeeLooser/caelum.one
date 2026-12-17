@@ -225,3 +225,4 @@ body.pandora main.wrap { max-width: 1040px; }
 .pd-vb-schritte li { color: var(--text-soft); border-left: 2px solid var(--line); padding: 4px 0 4px 14px; }
 .pd-vb-schritte li b { display: block; font-size: 13px; letter-spacing: .04em; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-weight: 400; color: var(--accent); }
 .pd-vb-schritte li b i { font-style: normal; }
+.pd-vb-satz { display: block; }
