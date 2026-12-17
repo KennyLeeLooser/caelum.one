@@ -80,6 +80,7 @@
         { "pikto": "handy", "titel": "Caelum Vision", "untertitel": "Handy und PC zusammen", "text": "Das Handy als Scanner, Codeleser und Spiegel für den PC – was Vision heute kann und wie man koppelt.", "status": "Vorschau", "tags": ["Android", "Windows"], "link": "/labor/vision/", "knopf": "Zur Vision-Seite" },
         { "pikto": "messen", "titel": "Vermessung", "untertitel": "OCR im Vektorbereich", "text": "Wie genau liest Vision Text aus Schaltplänen? Wir messen jede Kante gegen die Vektoren der PDF – bis auf den Pixel.", "status": "Vorschau", "tags": ["Vision", "OCR"], "link": "/labor/vermessung/", "knopf": "Zur Vermessung" },
         { "pikto": "netz", "titel": "Bussysteme", "untertitel": "Telegramme verständlich", "text": "KNX, Modbus, CAN, I²C und acht weitere Busse: je ein echtes Telegramm, Byte für Byte erklärt, mit Baudrate, Pegel und Leitungsschnittstelle.", "status": "Vorschau", "tags": ["Bus", "Board"], "link": "/labor/busse/", "knopf": "Zu den Bussystemen" },
+        { "pikto": "funk", "titel": "Server", "untertitel": "Unsere Leitung", "text": "Wie unser Büro ins Internet kommt: Weg, Anbieter zum Wählen, Verfügbarkeit und Ausfälle – und wie unsere Rechner einander erreichen.", "status": "Vorschau", "tags": ["Netz", "Server"], "link": "/labor/server/", "knopf": "Zur Leitung" },
         { "pikto": "netz", "titel": "Rechnernetz", "untertitel": "Jeder erreicht jeden", "text": "Wie unsere Arbeitsrechner einander sicher erreichen: melden, freigeben, eintragen, prüfen – als Schaubild und Matrix.", "status": "Vorschau", "tags": ["SSH", "Netz"], "link": "/labor/netz/", "knopf": "Zum Rechnernetz" },
         { "pikto": "chip", "titel": "KI auf eigenen Rechnern", "untertitel": "Server gegen Laptop", "text": "Sprachmodelle ohne Cloud: Wie schnell schreibt ein Server nur mit Prozessor, wie schnell ein Laptop mit Grafikkarte? Gemessen, nicht geschätzt.", "status": "Vorschau", "tags": ["KI", "GPU"], "link": "/labor/ki/", "knopf": "Zum KI-Vergleich" },
         { "pikto": "pixel", "titel": "360°-Ansicht", "untertitel": "Ein Auto von allen Seiten", "text": "Ein Cabrio aus Blender, von allen Seiten gerendert: mit dem Finger drehen, zum Zoomen kneifen – auch am Handy. Bild und 3D-Modell liegen deckungsgleich übereinander.", "status": "Vorschau", "tags": ["Browser", "Handy"], "link": "/labor/360/cabrio/betrachter.html?bg=dunkel", "knopf": "360° ansehen" }
@@ -374,6 +375,33 @@
         ["Freigeben", "Ein Mensch an der Zentrale gibt die Liste frei, die Zentrale unterschreibt."],
         ["Eintragen", "Jeder Rechner prüft die Unterschrift und trägt die Schlüssel ein."],
         ["Prüfen", "Alle versuchen alle zu erreichen, die Matrix zeigt das Ergebnis."]
+      ]
+    },
+    {
+      "id": "labor/server",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 17.12.2026 „Visualisierungen nutzen, statt Swisscom Netzanbieter wählen, auf caelum.one unter Server“): Leitung aus /leitung.json (Pandora, Leitung öffentlich), Anbieter wählbar, darunter das Rechnernetz (Modul netz). Keine Adressen, Gerätenamen, Ports oder Pfade. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Server",
+      "info": "Unsere Leitung",
+      "farbe": "#7FA3D6",
+      "ueber": "/labor/server",
+      "h1": "Unsere Leitung und unser Netz",
+      "text": "Wie unser Büro ins Internet kommt, wie gut die Leitung gerade ist und wie unsere Rechner einander erreichen. Den Anbieter wählt man, er steckt nicht fest im Programm.",
+      "kartenTitel": "Was dahinter steckt",
+      "kartenId": "kern",
+      "karten": [
+        { "pikto": "funk", "titel": "Anbieter zum Wählen", "untertitel": "Nur der Name wechselt", "text": "Die Zentrale liest den Anbieter aus der eingelegten SIM. Wechselt der Vertrag, bleiben Messung und Auswertung gleich.", "status": "Vorschau", "tags": ["SIM"], "knopf": "Folgt bald" },
+        { "pikto": "messen", "titel": "Jede Minute gemessen", "untertitel": "Vom Arbeitsplatz aus", "text": "Caelum Pandora prüft die Leitung jede Minute und zeigt hier nur Zustand, Laufzeit, Verfügbarkeit und Ausfälle.", "status": "Vorschau", "tags": ["Pandora"], "knopf": "Folgt bald" },
+        { "pikto": "pruefen", "titel": "Nichts Internes", "untertitel": "Keine Adressen, keine Namen", "text": "Bevor etwas auf diese Seite kommt, prüft Pandora, dass keine Adressen, Gerätenamen oder Kennungen darin stehen.", "status": "Vorschau", "tags": ["Datenschutz"], "knopf": "Folgt bald" },
+        { "pikto": "terminal", "titel": "Linux-Server", "untertitel": "Aus Windows wird ein Server", "text": "Ein ausgedienter Arbeitsplatz arbeitet jetzt unter Linux als Server für die übrigen Rechner.", "status": "Vorschau", "tags": ["Linux"], "link": "/labor/linux/server/", "knopf": "Zum Serverprojekt" }
+      ],
+      "module": ["server", "netz"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-netz.css?v=1", "/assets/labor-server.css?v=1"], "skripte": ["/assets/labor-netz.js?v=1", "/assets/labor-server.js?v=1"],
+      "wieTitel": "So kommen die Werte auf diese Seite",
+      "wie": [
+        ["Messen", "Pandora prüft jede Minute, ob Router, Anbieter und Internet antworten."],
+        ["Verdichten", "Daraus werden Zustand, Laufzeit, Verfügbarkeit und Ausfälle."],
+        ["Prüfen", "Pandora lehnt alles ab, was Adressen, Gerätenamen oder Kennungen enthält."],
+        ["Freigeben", "Nur die Felder, die ein Mensch freigegeben hat, kommen auf die Webseite."]
       ]
     },
     {
