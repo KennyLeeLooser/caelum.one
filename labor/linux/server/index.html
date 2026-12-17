@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aus einem Windows-Rechner wird ein Linux-Server · Caelum GmbH</title>
+<meta name="description" content="Unser erstes gesteuertes Serverprojekt: ein X99-Arbeitsplatz wechselt von Windows zu Linux und arbeitet als Server für die übrigen Rechner.">
+<link rel="canonical" href="https://www.caelum.one/labor/linux/server/">
+<meta property="og:title" content="Linux-Server · Caelum GmbH">
+<meta property="og:description" content="Aus einem Windows-Rechner wird ein Linux-Server">
+<meta property="og:url" content="https://www.caelum.one/labor/linux/server/">
+<meta property="og:image" content="https://www.caelum.one/assets/logo-512.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=3">
+<link rel="stylesheet" href="/assets/developer.css?v=3">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/labor/linux/">Linux</a>
+      <a href="/labor/">Labor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/server</p>
+    <h1>Aus einem Windows-Rechner wird ein Linux-Server</h1>
+    <p>Unser erstes gesteuertes Serverprojekt: Ein X99-Arbeitsplatz wechselt von Windows zu Linux und arbeitet von da an als Server für die übrigen Caelum-Rechner.</p>
+  </section>
+
+  <section aria-labelledby="kapAusgang">
+    <h2 id="kapAusgang">Ausgangslage</h2>
+    <p>Bei Caelum arbeiten mehrere Windows-PCs zusammen. Einer davon, ein Rechner mit X99-Mainboard und Xeon-Prozessor, wurde als Arbeitsplatz nicht mehr gebraucht. Statt ihn stillzulegen, haben wir ihn umgebaut: Windows raus, Linux rein, neue Aufgabe als Server.</p>
+
+    <div class="box">
+      <h3>Der Rechner</h3>
+      <ul>
+        <li>Mainboard ASUS X99-S</li>
+        <li>Intel Xeon E5-2630 v3 mit 8 Kernen und 16 Threads</li>
+        <li>30 GB Arbeitsspeicher, NVMe-SSD als Systemplatte</li>
+        <li>Betriebssystem: Ubuntu 26.04 LTS, eingerichtet im Dezember 2026</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapGesteuert">
+    <h2 id="kapGesteuert">Was „gesteuert“ heißt</h2>
+    <p>Den Umbau und den Betrieb steuern wir von unserer Windows-Zentrale aus, zusammen mit den KI-Assistenten Claude und Codex.</p>
+    <ul>
+      <li>Der Mensch entscheidet und gibt frei, die KI führt aus und prüft.</li>
+      <li>Befehle mit Administratorrechten und alle Anmeldungen tippt der Mensch selbst.</li>
+      <li>Jeder Schritt wird dokumentiert: was geprüft ist und was noch offen ist.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapZusammen">
+    <h2 id="kapZusammen">Wie Linux und Windows zusammenarbeiten</h2>
+    <p>Alle Rechner sind über ein verschlüsseltes privates Netz verbunden. Der Linux-Server ist von außen nicht erreichbar, und auch im eigenen Netz dürfen nur ausgewählte Geräte auf seine Dienste zugreifen.</p>
+
+    <div class="box">
+      <h3>Terminal</h3>
+      <p>Die Windows-PCs und das Smartphone öffnen eine Konsole auf dem Server. Angemeldet wird nur mit Schlüssel, nie mit Passwort.</p>
+    </div>
+
+    <div class="box">
+      <h3>Bildschirm</h3>
+      <p>Der Desktop des Servers lässt sich von der Zentrale und vom Smartphone aus fernsteuern. Umgekehrt sieht der Server die Bildschirme der Windows-PCs.</p>
+    </div>
+
+    <div class="box">
+      <h3>Künstliche Intelligenz</h3>
+      <p>Der Server betreibt lokale Sprachmodelle, unter anderem Qwen und Mistral. Seine Grafikkarte ist dafür zu alt, deshalb rechnet er auf dem Prozessor. Er übernimmt große Modelle, die viel Arbeitsspeicher brauchen; schnelle Antworten liefert ein Windows-PC mit moderner Grafikkarte. Alles läuft lokal, ohne Cloud.</p>
+    </div>
+
+    <div class="box">
+      <h3>Rendern und Bauen haben Vorrang</h3>
+      <p>Der Server nimmt Aufträge der Zentrale an: Bilder mit Blender rendern und Unity-Projekte bauen. Diese Aufträge gehen vor. Ein Sprachmodell wird nur geladen, wenn der Server frei ist. Läuft gerade eine KI-Anfrage, wartet der Auftrag, bis sie fertig ist.</p>
+      <p>Danach prüft die Zentrale jedes Ergebnis selbst: Ist die Datei da, ist das Protokoll ohne Fehler? Erst dann holt sie es zurück.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapGelernt">
+    <h2 id="kapGelernt">Was wir dabei gelernt haben</h2>
+    <ul>
+      <li>Ältere Workstation-Hardware ist als Linux-Server gut nutzbar, auch für lokale KI, wenn man die Aufgaben passend verteilt.</li>
+      <li>Sicherheit zuerst: erst Zugang nur mit Schlüssel und privates Netz, dann die Dienste.</li>
+      <li>Ein fester Ablauf macht den nächsten Umbau einfacher: Linux installieren, sicheren Zugang einrichten, ins private Netz aufnehmen, Zugriffe beschränken, KI-Werkzeuge, Dienste, in die Verwaltung aufnehmen.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">Wie es weitergeht</h2>
+    <ul>
+      <li>Der Server erscheint in Pandora, unserer Verwaltungsoberfläche, neben allen anderen Rechnern – mit Live-Zustand, Bildschirm und Terminal.</li>
+      <li>Eine Live-Ansicht zeigt die Auslastung jedes Kerns, den Arbeitsspeicher und die laufenden Modelle.</li>
+      <li>Unsere Windows-Programme bekommen Linux-Fassungen, zuerst Pandora und GOOSE.</li>
+      <li>Kommen weitere Server dazu, verteilt die Zentrale die Aufträge auf den jeweils freien Rechner.</li>
+    </ul>
+    <p><a href="/labor/linux/">Zur Linux-Seite</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=9" defer></script>
+</body>
+</html>
