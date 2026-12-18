@@ -122,6 +122,43 @@
     </div>
   </section>
 
+  <section aria-labelledby="kapAnmelden">
+    <h2 id="kapAnmelden">Anmelden und Passwort ändern</h2>
+    <p>So melden wir uns an unseren Servern an, auch an den Testmaschinen für die Firmenserver. Die Werte in den Beispielen sind erfunden.</p>
+
+    <div class="box">
+      <h3>Zwei Wege hinein</h3>
+      <ul>
+        <li>Konsole am Bildschirm: Benutzername und Passwort. Bei einer Testmaschine ist das ihr Fenster auf dem Desktop.</li>
+        <li>Terminal über eine verschlüsselte Verbindung: angemeldet wird mit Schlüssel, ein Passwort ist dafür nicht nötig.</li>
+      </ul>
+      <p>Im Terminal sieht das so aus:</p>
+      <p><code>ssh benutzer@server.beispiel</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Die Passwort-Abfrage</h3>
+      <ul>
+        <li>Beim Tippen erscheinen keine Zeichen, auch keine Sternchen. Das ist unter Linux normal: einfach weitertippen und mit der Eingabetaste bestätigen.</li>
+        <li>Im Fenster einer virtuellen Maschine funktioniert Einfügen meist nicht. Das Passwort dann abtippen und auf Zeichen achten, die sich ähneln, etwa ein kleines L und ein großes I.</li>
+        <li>Im Terminal lässt sich das Passwort einfügen, unter Windows mit Rechtsklick oder Strg+Umschalt+V.</li>
+        <li>Befehle mit Administratorrechten beginnen mit sudo und fragen nach dem eigenen Passwort. Diese Befehle tippt bei uns immer der Mensch selbst.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Passwort ändern</h3>
+      <p>Angemeldet als der eigene Benutzer:</p>
+      <p><code>passwd</code></p>
+      <p>Zuerst fragt der Server nach dem aktuellen Passwort, dann zweimal nach dem neuen. Am Ende meldet er, dass das Passwort geändert ist.</p>
+    </div>
+
+    <div class="box">
+      <h3>Testmaschinen und echte Server</h3>
+      <p>Eine Testmaschine wird bei jedem Testlauf neu aufgesetzt. Ein dort geändertes Passwort ist danach wieder weg, und es gilt wieder das Testpasswort. Jeder echte Server soll beim ersten Start ein eigenes Passwort bekommen, das bei der ersten Anmeldung geändert werden muss. Daran arbeiten wir gerade.</p>
+    </div>
+  </section>
+
   <section aria-labelledby="kapArbeiten">
     <h2 id="kapArbeiten">So arbeiten wir mit dem Server</h2>
     <p>Der Server arbeitet Aufträge selbstständig ab. Wir schreiben auf, was zu tun ist. Der KI-Assistent Claude erledigt es auf dem Server und legt einen Bericht ab.</p>

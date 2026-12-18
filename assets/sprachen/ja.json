@@ -3231,5 +3231,21 @@
   "Unterwegs: weitere PCs als Zentrale": "外出先でも：ほかのPCを中央管理PCに",
   "Heute ist ein Desktop-PC die Zentrale. Als Nächstes sollen auch unsere anderen Windows-PCs diese Rolle übernehmen können, zum Beispiel wenn wir unterwegs arbeiten und die Zentrale nicht dabei ist. Jeder bekommt dafür einen eigenen Schlüssel und dieselbe Anleitung. Der Server arbeitet Aufträge weiterhin nacheinander ab, egal von welchem PC sie kommen.": "現在、中央管理PCは1台のデスクトップPCです。次の段階では、ほかのWindows PCもこの役割を担えるようにします。たとえば、中央管理PCがない外出先で作業するときです。各PCには専用の鍵と同じ手順書を用意します。どのPCから依頼されても、サーバーは作業を引き続き1件ずつ順番に処理します。",
   "Firmenserver bleiben unabhängig": "企業向けサーバーは独立したまま",
-  "Für die Server, die wir für Firmen aufbauen, gilt das nicht: Das Steuerprogramm kommt nicht in ihr Abbild, und unsere Zentrale steuert sie nicht. Fernwartung gibt es nur mit Einwilligung der Firma.": "企業向けに構築するサーバーには当てはまりません。操作用プログラムはそのイメージに含めず、私たちの中央管理PCが操作することもありません。リモート保守は企業の同意がある場合にのみ行います。"
+  "Für die Server, die wir für Firmen aufbauen, gilt das nicht: Das Steuerprogramm kommt nicht in ihr Abbild, und unsere Zentrale steuert sie nicht. Fernwartung gibt es nur mit Einwilligung der Firma.": "企業向けに構築するサーバーには当てはまりません。操作用プログラムはそのイメージに含めず、私たちの中央管理PCが操作することもありません。リモート保守は企業の同意がある場合にのみ行います。",
+  "Anmelden und Passwort ändern": "ログインとパスワードの変更",
+  "So melden wir uns an unseren Servern an, auch an den Testmaschinen für die Firmenserver. Die Werte in den Beispielen sind erfunden.": "私たちのサーバーへのログイン方法です。企業向けサーバーのテスト用マシンも同じです。例の値は架空のものです。",
+  "Zwei Wege hinein": "2つのログイン方法",
+  "Konsole am Bildschirm: Benutzername und Passwort. Bei einer Testmaschine ist das ihr Fenster auf dem Desktop.": "画面上のコンソール：ユーザー名とパスワードで入ります。テスト用マシンの場合は、デスクトップ上のそのウィンドウです。",
+  "Terminal über eine verschlüsselte Verbindung: angemeldet wird mit Schlüssel, ein Passwort ist dafür nicht nötig.": "暗号化接続でのターミナル：鍵でログインするので、パスワードは不要です。",
+  "Im Terminal sieht das so aus:": "ターミナルでは次のようになります：",
+  "Die Passwort-Abfrage": "パスワードの入力",
+  "Beim Tippen erscheinen keine Zeichen, auch keine Sternchen. Das ist unter Linux normal: einfach weitertippen und mit der Eingabetaste bestätigen.": "入力中は文字が表示されず、アスタリスクも出ません。Linuxではこれが普通です。そのまま入力を続け、Enterキーで確定します。",
+  "Im Fenster einer virtuellen Maschine funktioniert Einfügen meist nicht. Das Passwort dann abtippen und auf Zeichen achten, die sich ähneln, etwa ein kleines L und ein großes I.": "仮想マシンのウィンドウでは、たいてい貼り付けができません。その場合はパスワードを手で入力し、小文字のLと大文字のIのように似た文字に注意してください。",
+  "Im Terminal lässt sich das Passwort einfügen, unter Windows mit Rechtsklick oder Strg+Umschalt+V.": "ターミナルではパスワードを貼り付けられます。Windowsでは右クリックまたはCtrl+Shift+Vです。",
+  "Befehle mit Administratorrechten beginnen mit sudo und fragen nach dem eigenen Passwort. Diese Befehle tippt bei uns immer der Mensch selbst.": "管理者権限のコマンドは sudo で始まり、自分のパスワードを求められます。私たちの環境では、これらのコマンドは必ず人が自分で入力します。",
+  "Passwort ändern": "パスワードの変更",
+  "Angemeldet als der eigene Benutzer:": "自分のユーザーでログインした状態で：",
+  "Zuerst fragt der Server nach dem aktuellen Passwort, dann zweimal nach dem neuen. Am Ende meldet er, dass das Passwort geändert ist.": "サーバーはまず現在のパスワードを、次に新しいパスワードを2回尋ねます。最後に、パスワードが変更されたことを知らせます。",
+  "Testmaschinen und echte Server": "テスト用マシンと本番サーバー",
+  "Eine Testmaschine wird bei jedem Testlauf neu aufgesetzt. Ein dort geändertes Passwort ist danach wieder weg, und es gilt wieder das Testpasswort. Jeder echte Server soll beim ersten Start ein eigenes Passwort bekommen, das bei der ersten Anmeldung geändert werden muss. Daran arbeiten wir gerade.": "テスト用マシンはテストのたびに新しく構築されます。そこで変更したパスワードはその後消え、再びテスト用パスワードが有効になります。本番サーバーには、初回起動時にそれぞれ専用のパスワードを設定し、最初のログイン時に変更してもらう予定です。現在、その仕組みを作っています。"
 }

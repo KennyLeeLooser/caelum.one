@@ -3231,5 +3231,21 @@
   "Unterwegs: weitere PCs als Zentrale": "外出时：更多电脑充当控制中心",
   "Heute ist ein Desktop-PC die Zentrale. Als Nächstes sollen auch unsere anderen Windows-PCs diese Rolle übernehmen können, zum Beispiel wenn wir unterwegs arbeiten und die Zentrale nicht dabei ist. Jeder bekommt dafür einen eigenen Schlüssel und dieselbe Anleitung. Der Server arbeitet Aufträge weiterhin nacheinander ab, egal von welchem PC sie kommen.": "目前，控制中心是一台台式电脑。下一步，我们的其他 Windows 电脑也将能承担这一角色，例如在外出工作、控制中心不在身边时。每台电脑都会获得自己的密钥和同一份指南。无论任务来自哪台电脑，服务器仍会逐个依次处理。",
   "Firmenserver bleiben unabhängig": "企业服务器保持独立",
-  "Für die Server, die wir für Firmen aufbauen, gilt das nicht: Das Steuerprogramm kommt nicht in ihr Abbild, und unsere Zentrale steuert sie nicht. Fernwartung gibt es nur mit Einwilligung der Firma.": "这不适用于我们为企业搭建的服务器：操控程序不包含在其镜像中，我们的控制中心也不操控它们。远程维护仅在企业同意后进行。"
+  "Für die Server, die wir für Firmen aufbauen, gilt das nicht: Das Steuerprogramm kommt nicht in ihr Abbild, und unsere Zentrale steuert sie nicht. Fernwartung gibt es nur mit Einwilligung der Firma.": "这不适用于我们为企业搭建的服务器：操控程序不包含在其镜像中，我们的控制中心也不操控它们。远程维护仅在企业同意后进行。",
+  "Anmelden und Passwort ändern": "登录与修改密码",
+  "So melden wir uns an unseren Servern an, auch an den Testmaschinen für die Firmenserver. Die Werte in den Beispielen sind erfunden.": "这是我们登录服务器的方式，企业服务器的测试机也一样。示例中的值均为虚构。",
+  "Zwei Wege hinein": "两种登录方式",
+  "Konsole am Bildschirm: Benutzername und Passwort. Bei einer Testmaschine ist das ihr Fenster auf dem Desktop.": "屏幕上的控制台：输入用户名和密码。对于测试机，就是桌面上它的窗口。",
+  "Terminal über eine verschlüsselte Verbindung: angemeldet wird mit Schlüssel, ein Passwort ist dafür nicht nötig.": "通过加密连接使用终端：用密钥登录，不需要密码。",
+  "Im Terminal sieht das so aus:": "在终端中是这样的：",
+  "Die Passwort-Abfrage": "密码提示",
+  "Beim Tippen erscheinen keine Zeichen, auch keine Sternchen. Das ist unter Linux normal: einfach weitertippen und mit der Eingabetaste bestätigen.": "输入时不会显示任何字符，连星号也没有。这在 Linux 中是正常的：继续输入，然后按回车确认。",
+  "Im Fenster einer virtuellen Maschine funktioniert Einfügen meist nicht. Das Passwort dann abtippen und auf Zeichen achten, die sich ähneln, etwa ein kleines L und ein großes I.": "在虚拟机窗口中通常无法粘贴。这时请手动输入密码，并注意外形相似的字符，例如小写 L 和大写 I。",
+  "Im Terminal lässt sich das Passwort einfügen, unter Windows mit Rechtsklick oder Strg+Umschalt+V.": "在终端中可以粘贴密码；在 Windows 上用右键或 Ctrl+Shift+V。",
+  "Befehle mit Administratorrechten beginnen mit sudo und fragen nach dem eigenen Passwort. Diese Befehle tippt bei uns immer der Mensch selbst.": "具有管理员权限的命令以 sudo 开头，并会要求输入自己的密码。在我们这里，这类命令始终由人亲自输入。",
+  "Passwort ändern": "修改密码",
+  "Angemeldet als der eigene Benutzer:": "以自己的用户身份登录后：",
+  "Zuerst fragt der Server nach dem aktuellen Passwort, dann zweimal nach dem neuen. Am Ende meldet er, dass das Passwort geändert ist.": "服务器先要求输入当前密码，再要求两次输入新密码。最后它会提示密码已修改。",
+  "Testmaschinen und echte Server": "测试机与正式服务器",
+  "Eine Testmaschine wird bei jedem Testlauf neu aufgesetzt. Ein dort geändertes Passwort ist danach wieder weg, und es gilt wieder das Testpasswort. Jeder echte Server soll beim ersten Start ein eigenes Passwort bekommen, das bei der ersten Anmeldung geändert werden muss. Daran arbeiten wir gerade.": "测试机在每次测试时都会重新安装。在测试机上修改的密码之后会消失，重新使用测试密码。每台正式服务器在首次启动时都将获得自己的密码，并须在首次登录时修改。我们正在实现这一点。"
 }
