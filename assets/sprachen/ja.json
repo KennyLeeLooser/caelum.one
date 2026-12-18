@@ -3207,5 +3207,14 @@
   "Löscht die Seite etwas?": "このページは何かを削除しますか？",
   "Nein. Die Seite liest im Browser nur Namen, Grössen und Datum der Dateien, nie ihren Inhalt. Nichts wird hochgeladen, nichts verlässt deinen PC, nichts wird verändert oder gelöscht. Fragt der Browser beim Wählen nach „Hochladen“, ist das nur sein üblicher Text. Schliesst du die Seite, ist alles wieder vergessen.": "いいえ。このページはブラウザーの中でファイルの名前、サイズ、日付だけを読み、中身は読みません。何もアップロードされず、何も PC の外に出ず、何も変更・削除されません。選ぶときにブラウザーが「アップロード」と表示しても、それはいつもの文言にすぎません。ページを閉じれば、すべて忘れられます。",
   "Was macht der Platz-Wächter bei 10 % frei?": "空きが 10 % になると容量ガードは何をしますか？",
-  "Er hält an: Neue grosse Kopien und Exporte starten nicht mehr, und er meldet sich mit einem Vorschlag, was sich auslagern lässt. Alles andere läuft weiter, gelöscht wird nichts. Unter 3 % frei wird es ernst. Erst ab 12 % frei läuft wieder alles – so springt er nicht hin und her.": "一時停止します。新しい大きなコピーやエクスポートは始まらなくなり、どこへ移せるかの提案とともに知らせます。それ以外はそのまま動き、何も削除されません。空きが 3 % を切ると深刻です。空きが 12 % に戻って初めてすべてが再開します――こうして行ったり来たりしません。"
+  "Er hält an: Neue grosse Kopien und Exporte starten nicht mehr, und er meldet sich mit einem Vorschlag, was sich auslagern lässt. Alles andere läuft weiter, gelöscht wird nichts. Unter 3 % frei wird es ernst. Erst ab 12 % frei läuft wieder alles – so springt er nicht hin und her.": "一時停止します。新しい大きなコピーやエクスポートは始まらなくなり、どこへ移せるかの提案とともに知らせます。それ以外はそのまま動き、何も削除されません。空きが 3 % を切ると深刻です。空きが 12 % に戻って初めてすべてが再開します――こうして行ったり来たりしません。",
+  "Zweite Runde: neuere und andere Modelle": "第2ラウンド：より新しいモデルと別のモデル",
+  "Für unsere Server-Angebote für Firmen haben wir am selben Tag vier weitere Modelle geprüft: dieselben 20 Sätze, derselbe Server, nur der Prozessor.": "企業向けサーバーの提供に向けて、同じ日にさらに4つのモデルを試しました。同じ20文、同じサーバー、プロセッサーのみです。",
+  "Neuere Generation, 1,7 Milliarden Parameter: 13 von 20 mit Beispielen, 1,9 GB Arbeitsspeicher, 0,9 Sekunden je Satz.": "新世代、17億パラメーター：例ありで20文中13文、メモリ1.9 GB、1文あたり0.9秒。",
+  "Neuere Generation, 4 Milliarden Parameter: 19 von 20 mit Beispielen, 3,2 GB Arbeitsspeicher, 2,4 Sekunden je Satz.": "新世代、40億パラメーター：例ありで20文中19文、メモリ3.2 GB、1文あたり2.4秒。",
+  "Neuere Generation, 8 Milliarden Parameter: 20 von 20 mit Beispielen, 6,0 GB Arbeitsspeicher, 3,4 Sekunden je Satz.": "新世代、80億パラメーター：例ありで20文中20文、メモリ6.0 GB、1文あたり3.4秒。",
+  "Modell eines anderen Herstellers, 7 Milliarden Parameter: 17 von 20 mit Beispielen, 5,1 GB Arbeitsspeicher, 2,0 Sekunden je Satz.": "別メーカーのモデル、70億パラメーター：例ありで20文中17文、メモリ5.1 GB、1文あたり2.0秒。",
+  "Ohne Beispiele verstand jedes Modell der neueren Generation nur 13 von 20 Sätzen. Die Beispielliste wirkt bei ihnen am stärksten.": "例なしでは、新世代のどのモデルも20文中13文しか理解できませんでした。例のリストが最もよく効くのはこれらのモデルです。",
+  "Das 4-Milliarden-Modell versteht so viel wie das bisherige 7-Milliarden-Modell und braucht gut ein Drittel weniger Arbeitsspeicher. Es ist unser Kandidat für den kleinsten Server.": "40億パラメーターのモデルは、これまでの70億パラメーターのモデルと同じだけ理解し、メモリは約3分の1少なくて済みます。最小のサーバーの候補です。",
+  "Bei Servern für Firmen prüfen wir jede Lizenz: Das 3-Milliarden-Modell aus der ersten Runde ist nur für Forschung freigegeben und kommt deshalb nicht auf Kundenserver.": "企業向けサーバーではすべてのライセンスを確認します。第1ラウンドの30億パラメーターのモデルは研究用途に限られるため、お客様のサーバーには入れません。"
 }

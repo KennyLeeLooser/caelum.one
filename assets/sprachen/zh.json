@@ -3207,5 +3207,14 @@
   "Löscht die Seite etwas?": "这个页面会删除东西吗？",
   "Nein. Die Seite liest im Browser nur Namen, Grössen und Datum der Dateien, nie ihren Inhalt. Nichts wird hochgeladen, nichts verlässt deinen PC, nichts wird verändert oder gelöscht. Fragt der Browser beim Wählen nach „Hochladen“, ist das nur sein üblicher Text. Schliesst du die Seite, ist alles wieder vergessen.": "不会。页面只在浏览器中读取文件的名称、大小和日期，从不读取内容。什么都不会上传，什么都不会离开你的电脑，什么都不会被更改或删除。如果选择时浏览器提到“上传”，那只是它的惯用说法。关闭页面后，一切都会被忘掉。",
   "Was macht der Platz-Wächter bei 10 % frei?": "剩余 10% 时空间守护会做什么？",
-  "Er hält an: Neue grosse Kopien und Exporte starten nicht mehr, und er meldet sich mit einem Vorschlag, was sich auslagern lässt. Alles andere läuft weiter, gelöscht wird nichts. Unter 3 % frei wird es ernst. Erst ab 12 % frei läuft wieder alles – so springt er nicht hin und her.": "它会暂停：新的大型复制和导出不再启动，并提醒你哪些内容可以转存。其他一切照常运行，什么都不会删除。剩余低于 3% 时情况就严重了。只有剩余达到 12% 后一切才恢复——这样它不会来回切换。"
+  "Er hält an: Neue grosse Kopien und Exporte starten nicht mehr, und er meldet sich mit einem Vorschlag, was sich auslagern lässt. Alles andere läuft weiter, gelöscht wird nichts. Unter 3 % frei wird es ernst. Erst ab 12 % frei läuft wieder alles – so springt er nicht hin und her.": "它会暂停：新的大型复制和导出不再启动，并提醒你哪些内容可以转存。其他一切照常运行，什么都不会删除。剩余低于 3% 时情况就严重了。只有剩余达到 12% 后一切才恢复——这样它不会来回切换。",
+  "Zweite Runde: neuere und andere Modelle": "第二轮：更新的和其他的模型",
+  "Für unsere Server-Angebote für Firmen haben wir am selben Tag vier weitere Modelle geprüft: dieselben 20 Sätze, derselbe Server, nur der Prozessor.": "为了面向企业的服务器方案，我们在同一天又测试了四个模型：同样的 20 个句子、同一台服务器，只用处理器。",
+  "Neuere Generation, 1,7 Milliarden Parameter: 13 von 20 mit Beispielen, 1,9 GB Arbeitsspeicher, 0,9 Sekunden je Satz.": "新一代，17 亿参数：使用示例时 20 句中对 13 句，内存 1.9 GB，每句 0.9 秒。",
+  "Neuere Generation, 4 Milliarden Parameter: 19 von 20 mit Beispielen, 3,2 GB Arbeitsspeicher, 2,4 Sekunden je Satz.": "新一代，40 亿参数：使用示例时 20 句中对 19 句，内存 3.2 GB，每句 2.4 秒。",
+  "Neuere Generation, 8 Milliarden Parameter: 20 von 20 mit Beispielen, 6,0 GB Arbeitsspeicher, 3,4 Sekunden je Satz.": "新一代，80 亿参数：使用示例时 20 句全对，内存 6.0 GB，每句 3.4 秒。",
+  "Modell eines anderen Herstellers, 7 Milliarden Parameter: 17 von 20 mit Beispielen, 5,1 GB Arbeitsspeicher, 2,0 Sekunden je Satz.": "另一家厂商的模型，70 亿参数：使用示例时 20 句中对 17 句，内存 5.1 GB，每句 2.0 秒。",
+  "Ohne Beispiele verstand jedes Modell der neueren Generation nur 13 von 20 Sätzen. Die Beispielliste wirkt bei ihnen am stärksten.": "没有示例时，新一代的每个模型都只理解了 20 句中的 13 句。示例列表对它们的作用最大。",
+  "Das 4-Milliarden-Modell versteht so viel wie das bisherige 7-Milliarden-Modell und braucht gut ein Drittel weniger Arbeitsspeicher. Es ist unser Kandidat für den kleinsten Server.": "40 亿参数的模型理解能力与之前 70 亿参数的模型相同，内存却少用约三分之一。它是我们最小服务器的候选模型。",
+  "Bei Servern für Firmen prüfen wir jede Lizenz: Das 3-Milliarden-Modell aus der ersten Runde ist nur für Forschung freigegeben und kommt deshalb nicht auf Kundenserver.": "面向企业的服务器，我们会核查每一项许可：第一轮中 30 亿参数的模型仅限研究使用，因此不会装到客户服务器上。"
 }

@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/developer.css?v=3">
 </head>
 <body class="dev">
-<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Server und Smartphone: Termux in beide Richtungen“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Praxistest: Lernt die KI unsere Befehle?“ (Auftrag Kenny 18.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Server und Smartphone: Termux in beide Richtungen“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Praxistest: Lernt die KI unsere Befehle?“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Praxistest zweite Runde (Plan Server A/B/C, Auftrag Kenny 18.12.2026); Freigabe durch Kenny Looser (GB-8). -->
 <header>
   <div class="wrap">
     <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
@@ -195,6 +195,19 @@
         <li>Auch das beste Modell hat einen unklaren Satz als Befehl gedeutet. Darum fragt die KI vor allem, was etwas verändert, nach einem Ja.</li>
         <li>Ein sehr großes Modell haben wir wieder entfernt: Es belegte 18 GB und antwortete für diesen Zweck zu langsam.</li>
         <li>Der nächste Server bekommt 64 bis 128 GB Arbeitsspeicher und bei Bedarf eine leistungsfähige Grafikkarte.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Zweite Runde: neuere und andere Modelle</h3>
+      <p>Für unsere Server-Angebote für Firmen haben wir am selben Tag vier weitere Modelle geprüft: dieselben 20 Sätze, derselbe Server, nur der Prozessor.</p>
+      <ul>
+        <li>Neuere Generation, 1,7 Milliarden Parameter: 13 von 20 mit Beispielen, 1,9 GB Arbeitsspeicher, 0,9 Sekunden je Satz.</li>
+        <li>Neuere Generation, 4 Milliarden Parameter: 19 von 20 mit Beispielen, 3,2 GB Arbeitsspeicher, 2,4 Sekunden je Satz.</li>
+        <li>Neuere Generation, 8 Milliarden Parameter: 20 von 20 mit Beispielen, 6,0 GB Arbeitsspeicher, 3,4 Sekunden je Satz.</li>
+        <li>Modell eines anderen Herstellers, 7 Milliarden Parameter: 17 von 20 mit Beispielen, 5,1 GB Arbeitsspeicher, 2,0 Sekunden je Satz.</li>
+        <li>Ohne Beispiele verstand jedes Modell der neueren Generation nur 13 von 20 Sätzen. Die Beispielliste wirkt bei ihnen am stärksten.</li>
+        <li>Das 4-Milliarden-Modell versteht so viel wie das bisherige 7-Milliarden-Modell und braucht gut ein Drittel weniger Arbeitsspeicher. Es ist unser Kandidat für den kleinsten Server.</li>
+        <li>Bei Servern für Firmen prüfen wir jede Lizenz: Das 3-Milliarden-Modell aus der ersten Runde ist nur für Forschung freigegeben und kommt deshalb nicht auf Kundenserver.</li>
       </ul>
     </div>
     <p>Der Test ist wiederholbar: gleiche Sätze, gleiche Einstellungen, ohne Zufall. Nach jeder neuen Runde bestätigter Beispiele messen wir erneut und sehen so, was die KI dazugelernt hat.</p>
