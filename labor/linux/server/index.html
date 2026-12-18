@@ -87,6 +87,41 @@
     </div>
   </section>
 
+  <section aria-labelledby="kapZentrale">
+    <h2 id="kapZentrale">Die Zentrale: Wie ein PC den Server steuert</h2>
+    <p>Gesteuert wird der Server von einem Windows-PC aus, unserer Zentrale. Sie spricht über eine verschlüsselte Verbindung mit ihm, angemeldet wird nur mit Schlüssel.</p>
+
+    <div class="box">
+      <h3>Zwei Teile, eine Sprache</h3>
+      <p>Auf dem Server läuft ein kleines Programm, das Befehle annimmt und jede Antwort in einem festen, maschinenlesbaren Format zurückgibt. Sein Gegenstück auf der Zentrale schickt die Befehle, liest die Antworten und zeigt sie an. Der KI-Assistent nutzt dieselben Befehle wie wir.</p>
+    </div>
+
+    <div class="box">
+      <h3>Was die Zentrale kann</h3>
+      <ul>
+        <li>Zustand abfragen: Auslastung jedes Kerns, Arbeitsspeicher, geladene Modelle und ob der Server gerade frei ist.</li>
+        <li>Sprachmodelle laden und entladen, aber nur, wenn der Server frei ist.</li>
+        <li>Render- und Bauaufträge für Blender und Unity abgeben und Vorschaubilder holen.</li>
+        <li>Ergebnisse prüfen und erst dann zurückholen.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Festgehalten als Fähigkeit für die KI</h3>
+      <p>Wie die Zentrale mit dem Server arbeitet, ist als feste Anleitung für den KI-Assistenten hinterlegt: welche Befehle es gibt, was der Mensch selbst tippt und was nie ohne Ja geschieht. So arbeitet jeder neue Chat gleich, ohne dass wir es neu erklären müssen.</p>
+    </div>
+
+    <div class="box">
+      <h3>Unterwegs: weitere PCs als Zentrale</h3>
+      <p>Heute ist ein Desktop-PC die Zentrale. Als Nächstes sollen auch unsere anderen Windows-PCs diese Rolle übernehmen können, zum Beispiel wenn wir unterwegs arbeiten und die Zentrale nicht dabei ist. Jeder bekommt dafür einen eigenen Schlüssel und dieselbe Anleitung. Der Server arbeitet Aufträge weiterhin nacheinander ab, egal von welchem PC sie kommen.</p>
+    </div>
+
+    <div class="box">
+      <h3>Firmenserver bleiben unabhängig</h3>
+      <p>Für die Server, die wir für Firmen aufbauen, gilt das nicht: Das Steuerprogramm kommt nicht in ihr Abbild, und unsere Zentrale steuert sie nicht. Fernwartung gibt es nur mit Einwilligung der Firma.</p>
+    </div>
+  </section>
+
   <section aria-labelledby="kapArbeiten">
     <h2 id="kapArbeiten">So arbeiten wir mit dem Server</h2>
     <p>Der Server arbeitet Aufträge selbstständig ab. Wir schreiben auf, was zu tun ist. Der KI-Assistent Claude erledigt es auf dem Server und legt einen Bericht ab.</p>

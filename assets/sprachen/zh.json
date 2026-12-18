@@ -3216,5 +3216,20 @@
   "Modell eines anderen Herstellers, 7 Milliarden Parameter: 17 von 20 mit Beispielen, 5,1 GB Arbeitsspeicher, 2,0 Sekunden je Satz.": "另一家厂商的模型，70 亿参数：使用示例时 20 句中对 17 句，内存 5.1 GB，每句 2.0 秒。",
   "Ohne Beispiele verstand jedes Modell der neueren Generation nur 13 von 20 Sätzen. Die Beispielliste wirkt bei ihnen am stärksten.": "没有示例时，新一代的每个模型都只理解了 20 句中的 13 句。示例列表对它们的作用最大。",
   "Das 4-Milliarden-Modell versteht so viel wie das bisherige 7-Milliarden-Modell und braucht gut ein Drittel weniger Arbeitsspeicher. Es ist unser Kandidat für den kleinsten Server.": "40 亿参数的模型理解能力与之前 70 亿参数的模型相同，内存却少用约三分之一。它是我们最小服务器的候选模型。",
-  "Bei Servern für Firmen prüfen wir jede Lizenz: Das 3-Milliarden-Modell aus der ersten Runde ist nur für Forschung freigegeben und kommt deshalb nicht auf Kundenserver.": "面向企业的服务器，我们会核查每一项许可：第一轮中 30 亿参数的模型仅限研究使用，因此不会装到客户服务器上。"
+  "Bei Servern für Firmen prüfen wir jede Lizenz: Das 3-Milliarden-Modell aus der ersten Runde ist nur für Forschung freigegeben und kommt deshalb nicht auf Kundenserver.": "面向企业的服务器，我们会核查每一项许可：第一轮中 30 亿参数的模型仅限研究使用，因此不会装到客户服务器上。",
+  "Die Zentrale: Wie ein PC den Server steuert": "控制中心：一台电脑如何操控服务器",
+  "Gesteuert wird der Server von einem Windows-PC aus, unserer Zentrale. Sie spricht über eine verschlüsselte Verbindung mit ihm, angemeldet wird nur mit Schlüssel.": "服务器由一台 Windows 电脑——我们的控制中心——来操控。它通过加密连接与服务器通信，只能使用密钥登录。",
+  "Zwei Teile, eine Sprache": "两个部分，同一种语言",
+  "Auf dem Server läuft ein kleines Programm, das Befehle annimmt und jede Antwort in einem festen, maschinenlesbaren Format zurückgibt. Sein Gegenstück auf der Zentrale schickt die Befehle, liest die Antworten und zeigt sie an. Der KI-Assistent nutzt dieselben Befehle wie wir.": "服务器上运行着一个小程序，它接收指令，并以固定的、机器可读的格式返回每一个回复。控制中心上的对应程序负责发送指令、读取回复并加以显示。AI 助手使用的指令与我们相同。",
+  "Was die Zentrale kann": "控制中心能做什么",
+  "Zustand abfragen: Auslastung jedes Kerns, Arbeitsspeicher, geladene Modelle und ob der Server gerade frei ist.": "查询状态：每个核心的负载、内存、已加载的模型，以及服务器当前是否空闲。",
+  "Sprachmodelle laden und entladen, aber nur, wenn der Server frei ist.": "加载和卸载语言模型，但仅在服务器空闲时进行。",
+  "Render- und Bauaufträge für Blender und Unity abgeben und Vorschaubilder holen.": "提交 Blender 和 Unity 的渲染与构建任务，并获取预览图。",
+  "Ergebnisse prüfen und erst dann zurückholen.": "先检查结果，然后才取回。",
+  "Festgehalten als Fähigkeit für die KI": "记录为 AI 的一项技能",
+  "Wie die Zentrale mit dem Server arbeitet, ist als feste Anleitung für den KI-Assistenten hinterlegt: welche Befehle es gibt, was der Mensch selbst tippt und was nie ohne Ja geschieht. So arbeitet jeder neue Chat gleich, ohne dass wir es neu erklären müssen.": "控制中心如何与服务器协作，已作为固定指南提供给 AI 助手：有哪些指令、哪些由人亲自输入、哪些操作没有“同意”就绝不执行。这样每个新对话都按同样方式工作，无需我们重新解释。",
+  "Unterwegs: weitere PCs als Zentrale": "外出时：更多电脑充当控制中心",
+  "Heute ist ein Desktop-PC die Zentrale. Als Nächstes sollen auch unsere anderen Windows-PCs diese Rolle übernehmen können, zum Beispiel wenn wir unterwegs arbeiten und die Zentrale nicht dabei ist. Jeder bekommt dafür einen eigenen Schlüssel und dieselbe Anleitung. Der Server arbeitet Aufträge weiterhin nacheinander ab, egal von welchem PC sie kommen.": "目前，控制中心是一台台式电脑。下一步，我们的其他 Windows 电脑也将能承担这一角色，例如在外出工作、控制中心不在身边时。每台电脑都会获得自己的密钥和同一份指南。无论任务来自哪台电脑，服务器仍会逐个依次处理。",
+  "Firmenserver bleiben unabhängig": "企业服务器保持独立",
+  "Für die Server, die wir für Firmen aufbauen, gilt das nicht: Das Steuerprogramm kommt nicht in ihr Abbild, und unsere Zentrale steuert sie nicht. Fernwartung gibt es nur mit Einwilligung der Firma.": "这不适用于我们为企业搭建的服务器：操控程序不包含在其镜像中，我们的控制中心也不操控它们。远程维护仅在企业同意后进行。"
 }

@@ -3216,5 +3216,20 @@
   "Modell eines anderen Herstellers, 7 Milliarden Parameter: 17 von 20 mit Beispielen, 5,1 GB Arbeitsspeicher, 2,0 Sekunden je Satz.": "別メーカーのモデル、70億パラメーター：例ありで20文中17文、メモリ5.1 GB、1文あたり2.0秒。",
   "Ohne Beispiele verstand jedes Modell der neueren Generation nur 13 von 20 Sätzen. Die Beispielliste wirkt bei ihnen am stärksten.": "例なしでは、新世代のどのモデルも20文中13文しか理解できませんでした。例のリストが最もよく効くのはこれらのモデルです。",
   "Das 4-Milliarden-Modell versteht so viel wie das bisherige 7-Milliarden-Modell und braucht gut ein Drittel weniger Arbeitsspeicher. Es ist unser Kandidat für den kleinsten Server.": "40億パラメーターのモデルは、これまでの70億パラメーターのモデルと同じだけ理解し、メモリは約3分の1少なくて済みます。最小のサーバーの候補です。",
-  "Bei Servern für Firmen prüfen wir jede Lizenz: Das 3-Milliarden-Modell aus der ersten Runde ist nur für Forschung freigegeben und kommt deshalb nicht auf Kundenserver.": "企業向けサーバーではすべてのライセンスを確認します。第1ラウンドの30億パラメーターのモデルは研究用途に限られるため、お客様のサーバーには入れません。"
+  "Bei Servern für Firmen prüfen wir jede Lizenz: Das 3-Milliarden-Modell aus der ersten Runde ist nur für Forschung freigegeben und kommt deshalb nicht auf Kundenserver.": "企業向けサーバーではすべてのライセンスを確認します。第1ラウンドの30億パラメーターのモデルは研究用途に限られるため、お客様のサーバーには入れません。",
+  "Die Zentrale: Wie ein PC den Server steuert": "中央管理PC：1台のPCがサーバーを操作する仕組み",
+  "Gesteuert wird der Server von einem Windows-PC aus, unserer Zentrale. Sie spricht über eine verschlüsselte Verbindung mit ihm, angemeldet wird nur mit Schlüssel.": "サーバーは、中央管理PCである1台のWindows PCから操作します。暗号化された接続で通信し、ログインは鍵でのみ行います。",
+  "Zwei Teile, eine Sprache": "2つの部分、共通の言葉",
+  "Auf dem Server läuft ein kleines Programm, das Befehle annimmt und jede Antwort in einem festen, maschinenlesbaren Format zurückgibt. Sein Gegenstück auf der Zentrale schickt die Befehle, liest die Antworten und zeigt sie an. Der KI-Assistent nutzt dieselben Befehle wie wir.": "サーバー上では小さなプログラムが動いており、命令を受け取って、すべての応答を決まった機械可読の形式で返します。中央管理PC側の対になるプログラムが命令を送り、応答を読み取って表示します。AIアシスタントも私たちと同じ命令を使います。",
+  "Was die Zentrale kann": "中央管理PCでできること",
+  "Zustand abfragen: Auslastung jedes Kerns, Arbeitsspeicher, geladene Modelle und ob der Server gerade frei ist.": "状態の確認：各コアの負荷、メモリ、読み込み済みのモデル、そしてサーバーが今空いているかどうか。",
+  "Sprachmodelle laden und entladen, aber nur, wenn der Server frei ist.": "言語モデルの読み込みと解放。ただしサーバーが空いているときだけです。",
+  "Render- und Bauaufträge für Blender und Unity abgeben und Vorschaubilder holen.": "BlenderとUnityのレンダリングやビルドの作業を依頼し、プレビュー画像を取得する。",
+  "Ergebnisse prüfen und erst dann zurückholen.": "結果を確認し、それから取り戻す。",
+  "Festgehalten als Fähigkeit für die KI": "AIのスキルとして記録",
+  "Wie die Zentrale mit dem Server arbeitet, ist als feste Anleitung für den KI-Assistenten hinterlegt: welche Befehle es gibt, was der Mensch selbst tippt und was nie ohne Ja geschieht. So arbeitet jeder neue Chat gleich, ohne dass wir es neu erklären müssen.": "中央管理PCがサーバーとどう連携するかは、AIアシスタント向けの決まった手順書として保存されています。どんな命令があるか、人が自分で入力するのは何か、「はい」なしでは決して行わないことは何か。これにより、新しいチャットでも毎回説明し直さずに同じように作業できます。",
+  "Unterwegs: weitere PCs als Zentrale": "外出先でも：ほかのPCを中央管理PCに",
+  "Heute ist ein Desktop-PC die Zentrale. Als Nächstes sollen auch unsere anderen Windows-PCs diese Rolle übernehmen können, zum Beispiel wenn wir unterwegs arbeiten und die Zentrale nicht dabei ist. Jeder bekommt dafür einen eigenen Schlüssel und dieselbe Anleitung. Der Server arbeitet Aufträge weiterhin nacheinander ab, egal von welchem PC sie kommen.": "現在、中央管理PCは1台のデスクトップPCです。次の段階では、ほかのWindows PCもこの役割を担えるようにします。たとえば、中央管理PCがない外出先で作業するときです。各PCには専用の鍵と同じ手順書を用意します。どのPCから依頼されても、サーバーは作業を引き続き1件ずつ順番に処理します。",
+  "Firmenserver bleiben unabhängig": "企業向けサーバーは独立したまま",
+  "Für die Server, die wir für Firmen aufbauen, gilt das nicht: Das Steuerprogramm kommt nicht in ihr Abbild, und unsere Zentrale steuert sie nicht. Fernwartung gibt es nur mit Einwilligung der Firma.": "企業向けに構築するサーバーには当てはまりません。操作用プログラムはそのイメージに含めず、私たちの中央管理PCが操作することもありません。リモート保守は企業の同意がある場合にのみ行います。"
 }
