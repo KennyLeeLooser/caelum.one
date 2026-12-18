@@ -3081,9 +3081,9 @@
   "Bericht und Rückfrage aufs Smartphone": "報告と確認の質問をスマートフォンへ",
   "Ist ein Auftrag fertig, kommt eine Meldung aufs Smartphone. Der Bericht nennt zuerst das Ergebnis, dann was geprüft oder geändert wurde und was offen ist. Eine Rückfrage beantworten wir direkt am Smartphone mit Ja oder Nein.": "依頼が終わると、スマートフォンに通知が届きます。報告書はまず結果を述べ、次に何を検証または変更したか、何が未解決かを記します。確認の質問には、スマートフォンから直接「はい」か「いいえ」で答えます。",
   "Der Server schreibt nur in Projekten, die wir vorher eingetragen haben.": "サーバーが書き込むのは、事前に登録したプロジェクトだけです。",
-  "Auf die anderen Rechner schaut er nur lesend, über eine feste Liste von Prüfungen.": "他のコンピューターは、決まった確認項目の一覧を通じて読み取りのみで参照します。",
+  "Auf die anderen Rechner schaut er nur lesend, über eine feste Liste von Prüfungen.": "他のコンピューターには読み取り専用でアクセスし、あらかじめ決められた項目だけを確認します。",
   "Veröffentlichen, Zusammenführen, Neustarten und Löschen macht er nie von selbst.": "公開、統合、再起動、削除を自ら行うことは決してありません。",
-  "Aufträge aus dem gemeinsamen Ordner dürfen nur dann mehr als lesen, wenn sie von einem ausgewählten Gerät stammen. Auch ein Ja zählt nur von dort.": "共有フォルダーからの依頼が読み取り以上のことをできるのは、選ばれた端末から届いた場合だけです。「はい」の返事も、その端末からのものだけが有効です。",
+  "Aufträge aus dem gemeinsamen Ordner dürfen nur dann mehr als lesen, wenn sie von einem ausgewählten Gerät stammen. Auch ein Ja zählt nur von dort.": "共有フォルダーからの依頼で読み取り以外の操作が許可されるのは、選ばれた端末から届いた場合だけです。「はい」の返事も、その端末からのものだけが有効です。",
   "Zugangsdaten und Schlüssel liest er nicht.": "認証情報や鍵は読みません。",
   "Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.": "自律的な作業には明確な段階が必要です。読み取りが既定で、書き込みは検証付きでのみ行い、サーバーがプロジェクトに手を加えるのは「はい」の後だけです。"
 }
