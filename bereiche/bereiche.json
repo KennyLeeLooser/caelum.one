@@ -80,7 +80,10 @@
         { "pikto": "handy", "titel": "Caelum Vision", "untertitel": "Handy und PC zusammen", "text": "Das Handy als Scanner, Codeleser und Spiegel für den PC – was Vision heute kann und wie man koppelt.", "status": "Vorschau", "tags": ["Android", "Windows"], "link": "/labor/vision/", "knopf": "Zur Vision-Seite" },
         { "pikto": "messen", "titel": "Vermessung", "untertitel": "OCR im Vektorbereich", "text": "Wie genau liest Vision Text aus Schaltplänen? Wir messen jede Kante gegen die Vektoren der PDF – bis auf den Pixel.", "status": "Vorschau", "tags": ["Vision", "OCR"], "link": "/labor/vermessung/", "knopf": "Zur Vermessung" },
         { "pikto": "netz", "titel": "Bussysteme", "untertitel": "Telegramme verständlich", "text": "KNX, Modbus, CAN, I²C und acht weitere Busse: je ein echtes Telegramm, Byte für Byte erklärt, mit Baudrate, Pegel und Leitungsschnittstelle.", "status": "Vorschau", "tags": ["Bus", "Board"], "link": "/labor/busse/", "knopf": "Zu den Bussystemen" },
-        { "pikto": "netz", "titel": "Rechnernetz", "untertitel": "Jeder erreicht jeden", "text": "Wie unsere Arbeitsrechner einander sicher erreichen: melden, freigeben, eintragen, prüfen – als Schaubild und Matrix.", "status": "Vorschau", "tags": ["SSH", "Netz"], "link": "/labor/netz/", "knopf": "Zum Rechnernetz" }
+        { "pikto": "netz", "titel": "Rechnernetz", "untertitel": "Jeder erreicht jeden", "text": "Wie unsere Arbeitsrechner einander sicher erreichen: melden, freigeben, eintragen, prüfen – als Schaubild und Matrix.", "status": "Vorschau", "tags": ["SSH", "Netz"], "link": "/labor/netz/", "knopf": "Zum Rechnernetz" },
+        { "pikto": "chip", "titel": "KI auf eigenen Rechnern", "untertitel": "Server gegen Laptop", "text": "Sprachmodelle ohne Cloud: Wie schnell schreibt ein Server nur mit Prozessor, wie schnell ein Laptop mit Grafikkarte? Gemessen, nicht geschätzt.", "status": "Vorschau", "tags": ["KI", "GPU"], "link": "/labor/ki/", "knopf": "Zum KI-Vergleich" },
+        { "pikto": "messen", "titel": "Datei-Analyse", "untertitel": "Der Platz-Wächter", "text": "Eine volle Platte legt alles lahm. Der Wächter greift bei 10 % frei ein, findet doppelte Ordner und alte Versionen – und prüft einen Ordner direkt im Browser.", "status": "Vorschau", "tags": ["Windows", "Linux"], "link": "/labor/dateien/", "knopf": "Zur Datei-Analyse" },
+        { "pikto": "pixel", "titel": "360°-Ansicht", "untertitel": "Ein Auto von allen Seiten", "text": "Ein Cabrio aus Blender, von allen Seiten gerendert: mit dem Finger drehen, zum Zoomen kneifen – auch am Handy. Bild und 3D-Modell liegen deckungsgleich übereinander.", "status": "Vorschau", "tags": ["Browser", "Handy"], "link": "/labor/360/cabrio/betrachter.html?bg=dunkel", "knopf": "360° ansehen" }
       ],
       "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
@@ -187,6 +190,7 @@
         { "pikto": "handy", "titel": "Linux auf dem Handy", "untertitel": "Programmieren vom PC", "text": "Ein vollständiges Linux auf dem Android-Handy, ohne Eingriff ins System – am PC schreiben, auf dem Handy ausführen.", "status": "Vorschau", "tags": ["Linux", "Handy"], "link": "#handy-linux", "knopf": "Anleitung ansehen" },
         { "pikto": "fern", "titel": "Linux-Desktop per RDP", "untertitel": "Fernzugriff vom PC und Handy", "text": "Ein Ubuntu in der virtuellen Maschine, bedient mit dem Remotedesktop von Windows – nur über das private Tailscale-Netz.", "status": "Vorschau", "tags": ["Linux", "RDP"], "link": "#rdp-anleitung", "knopf": "Anleitung ansehen" },
         { "pikto": "bildschirm", "titel": "Linux-Desktop je PC", "untertitel": "Eigenes Linux im Browser", "text": "Jeder Rechner im Team bekommt ein eigenes Linux in WSL. Den Desktop öffnet man im Browser oder im Remotedesktop, einzelne Programme direkt als Windows-Fenster.", "status": "Vorschau", "tags": ["Linux", "Browser", "RDP"], "link": "#linux-desktop-wsl", "knopf": "Schaubild ansehen" },
+        { "pikto": "terminal", "titel": "Linux-Server", "untertitel": "Aus Windows wird ein Server", "text": "Ein ausgedienter Arbeitsplatz arbeitet jetzt unter Linux als Server für die übrigen Rechner: lokale KI, Rendern und Bauen.", "status": "Vorschau", "tags": ["Linux", "Server"], "link": "/labor/linux/server/", "knopf": "Zum Serverprojekt" },
         { "pikto": "messen", "titel": "Messwerte im Verbund", "untertitel": "Strom und Temperatur im Überblick", "text": "Der Linux-Knoten soll Strom- und Temperaturwerte zur gemeinsamen Übersicht des Teams beitragen.", "status": "Vorschau", "tags": ["Linux"], "knopf": "Folgt bald" },
         { "pikto": "chip", "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.", "status": "Folgt bald", "tags": ["Linux", "Raspberry Pi"], "knopf": "Folgt bald" },
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["Linux", "USB"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
@@ -371,6 +375,58 @@
         ["Freigeben", "Ein Mensch an der Zentrale gibt die Liste frei, die Zentrale unterschreibt."],
         ["Eintragen", "Jeder Rechner prüft die Unterschrift und trägt die Schlüssel ein."],
         ["Prüfen", "Alle versuchen alle zu erreichen, die Matrix zeigt das Ergebnis."]
+      ]
+    },
+    {
+      "id": "labor/dateien",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 18.12.2026 „Platz-Wächter … zeige ihn in caelum.one unter Labor und Datei-Analyse“). Regeln wie caelum_platzwaechter.mjs. Nur allgemeine Begriffe, keine Gerätenamen, Adressen, Ports oder Pfade. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Datei-Analyse",
+      "info": "Der Platz-Wächter",
+      "farbe": "#C9A54B",
+      "ueber": "/labor/dateien",
+      "h1": "Datei-Analyse und Platz-Wächter",
+      "text": "Eine volle Platte legt alles lahm. Unser Platz-Wächter greift ein, bevor es so weit ist: ab 10 % frei hält er grosse Kopien an, kopiert nie einen ganzen Vault und findet alte Versionen, die sich auslagern lassen.",
+      "kartenTitel": "Drei Regeln",
+      "kartenId": "regeln",
+      "karten": [
+        { "pikto": "messen", "titel": "10 % bleiben frei", "untertitel": "Eingreifen statt volllaufen", "text": "Unter 10 % frei starten keine grossen Kopien und Exporte mehr, und der Wächter meldet sich. Erst ab 12 % läuft wieder alles.", "status": "Live", "tags": ["Windows", "Linux"], "knopf": "Folgt bald" },
+        { "pikto": "chip", "titel": "Kein Vault doppelt", "untertitel": "Nur Teile kopieren", "text": "Ein ganzer Vault wird nie kopiert. Abgebrochene Vollkopien fressen still Hunderte Gigabyte – der Wächter findet sie.", "status": "Live", "tags": ["Vault"], "knopf": "Folgt bald" },
+        { "pikto": "terminal", "titel": "Alte Versionen auslagern", "untertitel": "Nicht stapeln", "text": "Je Programm bleiben die zwei neuesten Versionen. Ältere schlägt er zum Auslagern vor: zweite Platte, USB-Stick oder Cloud-Archiv.", "status": "Live", "tags": ["Ordnung"], "knopf": "Folgt bald" }
+      ],
+      "module": ["dateien"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-dateien.css?v=2"], "skripte": ["/assets/labor-dateien.js?v=2"],
+      "wieTitel": "So arbeitet der Wächter",
+      "wie": [
+        ["Nachsehen", "Alle fünf Minuten liest er den freien Platz jeder Platte, auf Arbeitsrechnern und dem Server."],
+        ["Anhalten", "Unter 10 % frei setzt er ein Stopp-Zeichen. Grosse Kopien und Exporte prüfen es vor dem Start."],
+        ["Melden", "Er meldet sich auf dem Rechner und in der Übersicht aller Rechner – mit Vorschlag, was ausgelagert werden kann."],
+        ["Entscheiden", "Gelöscht oder verschoben wird nur, was ein Mensch freigibt."]
+      ]
+    },
+    {
+      "id": "labor/ki",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 15.12.2026 „Seite für caelum.one“): Messung Server nur mit Prozessor gegen Laptop mit Grafikkarte, Ollama, 7B-Modelle. Nur Bauteile, keine Gerätenamen, Adressen, Ports oder Pfade. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "KI-Vergleich",
+      "info": "Server gegen Laptop",
+      "farbe": "#7FA3D6",
+      "ueber": "/labor/ki",
+      "h1": "KI auf eigenen Rechnern",
+      "text": "Wir lassen Sprachmodelle auf eigenen Rechnern laufen, ohne Cloud. Gemessen haben wir einen Server, der nur mit dem Prozessor rechnet, gegen einen Laptop mit Grafikkarte.",
+      "kartenTitel": "Was wir gelernt haben",
+      "kartenId": "kern",
+      "karten": [
+        { "pikto": "chip", "titel": "Grafikkarte zuerst", "untertitel": "Rund siebenmal schneller", "text": "Mit Grafikkarte schreibt ein Modell mit 7 Milliarden Parametern rund 68 Token pro Sekunde, schneller als man liest.", "status": "Vorschau", "tags": ["GPU"], "knopf": "Folgt bald" },
+        { "pikto": "terminal", "titel": "Server als Dauerläufer", "untertitel": "Rund 10 Token pro Sekunde", "text": "Ohne passende Grafikkarte rechnet der Server nur mit dem Prozessor. Das reicht für Aufgaben im Hintergrund, die nicht drängen.", "status": "Vorschau", "tags": ["CPU"], "knopf": "Folgt bald" },
+        { "pikto": "messen", "titel": "Nur echte Kerne", "untertitel": "Hyperthreading bremst", "text": "Mit 8 Threads ist der Server am schnellsten. Mit 16 sinkt das Tempo auf ein Sechstel, weil sich zwei Threads einen Kern teilen.", "status": "Vorschau", "tags": ["Threads"], "knopf": "Folgt bald" }
+      ],
+      "module": ["ki"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-ki.css?v=1"], "skripte": ["/assets/labor-ki.js?v=1"],
+      "wieTitel": "So haben wir gemessen",
+      "wie": [
+        ["Gleiche Frage", "Jeder Aufbau bekommt dieselbe Frage, mit festem Startwert und 160 Token Antwort."],
+        ["Warm messen", "Gezählt wird erst, wenn das Modell geladen ist. Die Ladezeit steht getrennt."],
+        ["Threads ändern", "Auf dem Server laufen 4 bis 16 Threads, um die beste Zahl zu finden."],
+        ["Hochrechnen", "Aus den Messungen schätzen wir, was mit 64 oder 128 GB möglich wird."]
       ]
     },
     {

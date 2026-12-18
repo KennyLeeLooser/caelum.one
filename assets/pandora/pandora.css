@@ -215,3 +215,14 @@ body.pandora main.wrap { max-width: 1040px; }
 @media (prefers-reduced-motion: reduce) {
   .pd-not-bild .nf-b, .pd-not-bild .nf-fluss, .pd-not-bild .nf-balken, .pd-not-bild .nf-fuellung, .pd-not-bild .nf-haken, .pd-not-bild .nf-rahmen { animation: none !important; }
 }
+
+/* --- Verbund (16.12.2026, KI-Beitrag Claude, GB-7) --------------------------------------------------------------- */
+.pd-verbund h3 { font-size: 17px; margin: 0 0 14px; }
+.pd-vb-fluss line { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 14; animation: pd-vb-fluss 1.6s linear infinite; }
+@keyframes pd-vb-fluss { to { stroke-dashoffset: -40; } }
+@media (prefers-reduced-motion: reduce) { .pd-vb-fluss line { animation: none; } }
+.pd-vb-schritte { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pd-vb-schritte li { color: var(--text-soft); border-left: 2px solid var(--line); padding: 4px 0 4px 14px; }
+.pd-vb-schritte li b { display: block; font-size: 13px; letter-spacing: .04em; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-weight: 400; color: var(--accent); }
+.pd-vb-schritte li b i { font-style: normal; }
+.pd-vb-satz { display: block; }

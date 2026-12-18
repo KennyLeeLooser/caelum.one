@@ -1,0 +1,64 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/ki/ – KI auf eigenen Rechnern (Messung 15.12.2026). KI-Beitrag (Claude, GB-7), 15.12.2026; Freigabe Kenny (GB-8) offen. */
+.ki { --ki-gpu: var(--sky, #7FA3D6); --ki-srv: #C9A54B; --ki-cpu: var(--text-soft); --ki-gut: #6BAF73; --ki-schlecht: #D06A5E; }
+.ki > h2 { margin: 28px 0 6px; font-size: 22px; }
+.ki > h2:first-child { margin-top: 0; }
+.ki h3 { margin: 0; font-size: 17px; }
+.ki-hinweis { margin: 0 0 14px; color: var(--text-soft); max-width: 46em; }
+.ki-klein { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+.ki-karte { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 18px; margin: 0 0 14px; }
+.ki-karte svg { width: 100%; height: auto; display: block; }
+
+.ki-schalter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.ki-wahl, .ki-knopf { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text-soft); cursor: pointer; }
+.ki-wahl:hover, .ki-wahl:focus-visible, .ki-knopf:hover, .ki-knopf:focus-visible { border-color: var(--accent); color: var(--text); }
+.ki-wahl.an { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+
+.ki-zeile { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 4em; gap: 12px; align-items: center; padding: 8px 0; }
+.ki-name { display: flex; flex-direction: column; min-width: 0; }
+.ki-name b { font-size: 15px; }
+.ki-name span { font-size: 13px; color: var(--muted); }
+.ki-spur { height: 14px; border-radius: 999px; background: color-mix(in srgb, var(--line) 50%, transparent); overflow: hidden; }
+.ki-spur i { display: block; height: 100%; border-radius: 999px; background: var(--ki-cpu); transition: width .4s ease; }
+.ki-zeile.gpu .ki-spur i { background: var(--ki-gpu); }
+.ki-zeile.srv .ki-spur i { background: var(--ki-srv); }
+.ki-wert { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 18px; }
+.ki-fazit { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); max-width: 46em; }
+
+.ki-probe-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+.ki-bahnen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ki-bahn { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 9.5em; border-top: 3px solid var(--ki-cpu); }
+.ki-bahn.gpu { border-top-color: var(--ki-gpu); }
+.ki-bahn.srv { border-top-color: var(--ki-srv); }
+.ki-bahn-kopf { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin: 0 0 6px; }
+.ki-uhr { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ki-text { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+
+.ki-gitter { stroke: var(--line); stroke-width: 1; }
+.ki-achse { fill: var(--muted); font-size: 13px; }
+.ki-sw { fill: var(--text); font-size: 14px; font-weight: 700; }
+.ki-saeule { fill: var(--ki-srv); opacity: .55; }
+.ki-saeule.best { opacity: 1; }
+.ki-saeule.schlecht { fill: var(--ki-schlecht); opacity: 1; }
+
+.ki-tabelle-hulle { overflow-x: auto; }
+.ki-tabelle { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.ki-tabelle caption { caption-side: bottom; text-align: left; font-size: 13px; color: var(--muted); padding-top: 8px; }
+.ki-tabelle th, .ki-tabelle td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: center; font-size: 15px; white-space: nowrap; }
+.ki-tabelle tr > :first-child { text-align: left; }
+.ki-tabelle tr:first-child th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.ki-gut { color: var(--ki-gut); }
+.ki-knapp { color: var(--ki-srv); }
+.ki-nein { color: var(--muted); }
+.ki-legende { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.ki-legende b { margin-right: 2px; }
+
+@media (max-width: 720px) {
+  .ki-karte { padding: 12px; }
+  .ki-zeile { grid-template-columns: minmax(0, 1fr) 3.5em; gap: 4px 10px; }
+  .ki-name { grid-column: 1 / -1; }
+  .ki-bahnen { grid-template-columns: minmax(0, 1fr); }
+  .ki-bahn { min-height: 0; }
+  .ki-tabelle th, .ki-tabelle td { padding: 6px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ki-spur i { transition: none; } }

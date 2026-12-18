@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aufbau und Begleitung · Caelum GmbH</title>
+<meta name="description" content="Wie wir einen neuen Rechner nach Caelum-Standard einrichten und danach begleiten: Sicherung mit rclone, Linux auf jedem PC, Sicherheits-Updates.">
+<link rel="canonical" href="https://www.caelum.one/aufbau/">
+<meta property="og:title" content="Aufbau und Begleitung · Caelum GmbH">
+<meta property="og:description" content="Einen Rechner nach Caelum-Standard einrichten und begleiten">
+<meta property="og:url" content="https://www.caelum.one/aufbau/">
+<meta property="og:image" content="https://www.caelum.one/assets/logo-512.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=3">
+<link rel="stylesheet" href="/assets/developer.css?v=3">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 16.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/partner/">Partner</a>
+      <a href="/community/">Community</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/aufbau</p>
+    <h1>Aufbau und Begleitung</h1>
+    <p>So richten wir einen neuen Rechner nach Caelum-Standard ein und begleiten ihn danach. Startup.one baut den Rechner auf, CAELUM Pandora übernimmt den Alltag. Anmeldungen und Passwörter gibt immer ein Mensch ein; das Programm zeigt den Schritt und prüft danach.</p>
+  </section>
+
+  <section aria-labelledby="kapCaelum">
+    <h2 id="kapCaelum">Kapitel Caelum</h2>
+    <p>Caelum steht für den Himmel: alles, was den Rechner mit der Cloud verbindet.</p>
+
+    <div class="box">
+      <h3>Sicherung in Google Drive mit rclone</h3>
+      <p>rclone verbindet den Rechner mit dem Google Drive der Firma. Pandora legt dort die verschlüsselte Sicherung ab.</p>
+      <p><strong>Pfad:</strong> Die Verbindung steht in der Datei rclone.conf im Ordner %APPDATA%\rclone, als Eintrag „caelum-drive“.</p>
+      <p><strong>Logik:</strong></p>
+      <ol>
+        <li>Startup.one installiert rclone (winget, für den angemeldeten Benutzer).</li>
+        <li>Fehlt der Eintrag „caelum-drive“, legt ein Pandora-Skript ihn an. Client-ID und Secret gibt die Person selbst ein, danach meldet sie sich im Browser bei Google an.</li>
+        <li>Der Schritt gilt erst als erledigt, wenn rclone über den Eintrag wirklich eine Antwort von Google bekommt. Eine vorhandene Datei allein reicht nicht.</li>
+        <li>Zugangsdaten stehen nie im Profil, im Bericht oder auf dieser Seite.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Linux auf jedem Rechner</h3>
+      <p>Jeder Rechner bekommt ein eigenes Linux in Windows (WSL), höchstens 30 GB, abgeschottet von Windows. Der Desktop öffnet sich im Browser und ist nur im eigenen Netz der Firma erreichbar.</p>
+      <p><strong>Automatische Updates:</strong> Linux spielt jeden Tag die Sicherheits-Updates von Ubuntu selbst ein und startet dafür nie von allein neu.</p>
+    </div>
+
+    <div class="box">
+      <h3>Arbeitsplatz oder Agent</h3>
+      <p>Bei jeder Installation wählt man in Startup.one den Einsatz des Rechners.</p>
+      <ul>
+        <li>Arbeitsplatz: alles für Gestaltung und Spielentwicklung – Unity mit den Modulen für Windows, Web und Android, Blender mit den Caelum-Erweiterungen und das Spielprojekt.</li>
+        <li>Agent: ein Rechner für Hintergrundaufgaben und KI – ein abgeschottetes Linux für den Agenten, ein lokaler KI-Server und der Beitritt zum Verbund der Rechner.</li>
+      </ul>
+      <p>Der Arbeitsplatz vereint, was auf den beiden ersten Rechnern der Firma gewachsen ist. Der Agent ist ein Abbild des Rechners, der heute die Aufgaben im Verbund verteilt.</p>
+    </div>
+
+    <div class="box">
+      <h3>Erfahrung an vier Rechnern</h3>
+      <p>Vier neue Rechner (A bis D) wurden mit Startup.one eingerichtet. Jeder Lauf wird als Bericht abgelegt, so lernt der nächste Rechner vom vorherigen.</p>
+      <ol>
+        <li>Rechner A war in einer Nacht fertig, bis auf die Schritte, die nur ein Mensch macht.</li>
+        <li>Rechner B und C liefen parallel. Dabei zeigte sich: Ohne Anmeldung bei GitHub lassen sich die Projekte nicht holen, und lokale Änderungen hält Startup.one bewusst an, statt sie zu überschreiben.</li>
+        <li>Rechner D brauchte mit diesen Erfahrungen nur einen Tag.</li>
+      </ol>
+      <p>Was immer der Mensch macht: Anmeldungen, Lizenzen, die Verschlüsselung des Laufwerks und das Passwort der Sicherung. Startup.one zeigt diese Schritte, tippt aber nie ein Passwort.</p>
+    </div>
+
+    <div class="box">
+      <h3>Begleitung</h3>
+      <p>Nach dem Aufbau prüft Startup.one jeden Schritt erneut und zeigt, was noch offen ist. Pandora sichert jeden Abend und hält die Programme aktuell.</p>
+      <p><a href="/pandora/">Zur Pandora-Seite</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=9" defer></script>
+</body>
+</html>

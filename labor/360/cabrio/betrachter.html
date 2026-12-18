@@ -1,0 +1,1195 @@
+<!doctype html>
+<!-- CAELUM 360°-Betrachter · Teil von CAELUM HD-Loop 1.2.0 · © 2026 Caelum GmbH, Kenny Looser
+     1.2.0 (15.12.2026): Objekt-Paket (caelum.objekt/1) – Bildkugel + GLB. Darstellung Auto (GLB in Bewegung,
+     Kugel-Bild im Stand), Kugel, GLB; stufenlose Hoehe, Bild von oben, Minikarte, GLB-Animation.
+     three.js r170 liegt lokal als three-caelum.js im Paket (klassisches Script, auch file://; kein CDN).
+     Spielt ein 360°-Paket (schema caelum.360/1) ab: drehen mit Schwung, Start/Stopp, Tempo, Richtung,
+     Zoom mit Rad/Kneifen und nachgeladenen Stufen, Hoehenreihen, Vollbild, Hintergrund, Bild exportieren.
+     Laden: 1) paket.js neben dieser Datei (Doppelklick, file://)  2) ?paket=<pfad>/<name>_360.json (http)
+            3) Paketordner waehlen oder hineinziehen.
+     URL-Parameter: auto=0|1  tempo=<s pro Umdrehung>  richtung=1|-1  bg=durchsichtig|hell|dunkel|schachbrett|#rrggbb
+                    zoom=<1..>  bild=<index>  reihe=<index>  ui=0 (nur Bild, zum Einbetten)
+                    darstellung=auto|kugel|glb (nur Objekt-Paket)
+                    zerlegen=0..100 (Explosion in %)  teile=1 (Zerlegen-Fenster offen)
+     1.4 (17.12.2026): Zerlegen – Explosionsansicht, Ab-/Aufbauen, Tippen waehlt Baugruppe und Einzelteil,
+     Herausnehmen, Ausblenden, Nur diese, Teileliste (aus der GLB-Hierarchie Assy_*/Fastener_*).  -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>CAELUM 360°</title>
+<style>
+:root{
+  --bg:#f3f1ec; --panel:rgba(255,255,255,.86); --text:#1d1c1a; --muted:#6b6760; --line:rgba(0,0,0,.12);
+  --accent:#b8562f; --accent-text:#fff; --chip:rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17171a; --panel:rgba(30,30,34,.86); --text:#eeece8; --muted:#a19d96; --line:rgba(255,255,255,.14);
+    --accent:#e07a4f; --accent-text:#17171a; --chip:rgba(255,255,255,.08);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17171a; --panel:rgba(30,30,34,.86); --text:#eeece8; --muted:#a19d96; --line:rgba(255,255,255,.14);
+  --accent:#e07a4f; --accent-text:#17171a; --chip:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}   /* sonst gewinnt button{display:inline-flex} gegen hidden */
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+body.bg-durchsichtig{background:transparent}
+#buehne{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#buehne.ziehen{cursor:grabbing}
+#buehne.schieben{cursor:move}
+canvas{display:block;width:100%;height:100%}
+#gl{position:absolute;inset:0;opacity:0;transition:opacity .22s ease;pointer-events:none}
+#gl.an{opacity:1}
+#karte{display:block;margin-top:6px;width:168px;height:64px;border-radius:6px;background:var(--chip);cursor:crosshair;touch-action:none}
+#quelle.glb{color:var(--accent)}
+.nur-objekt{display:none!important}
+body.objekt .nur-objekt{display:flex!important}
+body.objekt button.nur-objekt{display:inline-flex!important}
+/* width:max-content: mit left:50% waere die Leiste sonst nur halb so breit wie der Schirm und braeche in viele
+   Zeilen um (Fold quer: 5 Zeilen, 40 % der Hoehe; behoben 16.12.2026) */
+.leiste{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;align-items:center;
+  flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 32px);padding:8px;border-radius:14px;
+  background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);
+  box-shadow:0 6px 24px rgba(0,0,0,.15)}
+.leiste .gruppe{display:flex;gap:4px;align-items:center;padding:0 4px;border-left:1px solid var(--line)}
+.leiste .gruppe:first-child{border-left:0}
+button,select{font:inherit;color:var(--text);background:var(--chip);border:1px solid transparent;border-radius:9px;
+  height:34px;min-width:34px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,select:hover{border-color:var(--line)}
+button.an{background:var(--accent);color:var(--accent-text)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+input[type=range]{width:110px;accent-color:var(--accent)}
+.klein{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+#hud{position:fixed;left:16px;top:16px;padding:8px 12px;border-radius:12px;background:var(--panel);
+  border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:calc(100% - 32px)}
+#hud b{font-weight:600}
+#hud .zeile{display:flex;gap:12px;flex-wrap:wrap}
+#laden{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);transition:width .2s,opacity .4s}
+#info{position:fixed;right:16px;top:16px;width:min(360px,calc(100% - 32px));max-height:calc(100% - 120px);overflow:auto;
+  padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none}
+#info.offen{display:block}
+#info h2{font-size:15px;margin:0 0 6px}
+#info table{border-collapse:collapse;width:100%;font-size:12px}
+#info td{padding:3px 4px;border-top:1px solid var(--line);vertical-align:top;word-break:break-word}
+#info td:first-child{color:var(--muted);white-space:nowrap}
+#info code{font-size:11px}
+#start{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px}
+#start.offen{display:flex}
+#start .karte{max-width:460px;padding:24px;border-radius:16px;background:var(--panel);border:1px dashed var(--line);text-align:center}
+#start h1{font-size:20px;margin:0 0 8px}
+#start p{color:var(--muted);margin:0 0 14px}
+#hinweis{position:fixed;left:50%;top:16px;transform:translateX(-50%);padding:8px 14px;border-radius:10px;
+  background:var(--panel);border:1px solid var(--line);opacity:0;transition:opacity .3s;pointer-events:none}
+#hinweis.zeigen{opacity:1}
+body.ohne-ui .leiste,body.ohne-ui #hud,body.ohne-ui #info{display:none!important}
+@media (max-width:640px){
+  .leiste{bottom:calc(8px + env(safe-area-inset-bottom));gap:4px;padding:6px}
+  input[type=range]{width:80px}
+  .nur-breit{display:none}
+  #hud{top:8px;left:8px}
+}
+/* Handy quer und Fold: wenig Hoehe -> Leiste und HUD flacher, Kugel-Karte kleiner */
+@media (max-height:600px){
+  .leiste{bottom:calc(6px + env(safe-area-inset-bottom));gap:3px;padding:5px}
+  .leiste .gruppe{gap:3px;padding:0 3px}
+  button,select{height:32px;min-width:32px;padding:0 8px}
+  #hud{top:8px;left:8px;padding:6px 10px}
+  #karte{height:40px;width:132px}
+  #info{top:8px;right:8px;max-height:calc(100% - 90px)}
+}
+/* Schmale Handys (Fold aussen hochkant, 360 px): Leiste in 3 statt 5 Zeilen, HUD flacher */
+@media (max-width:420px){
+  button,select{height:32px;min-width:32px;padding:0 7px}
+  .leiste{gap:2px;padding:5px;border-radius:12px}
+  .leiste .gruppe{gap:2px;padding:0 2px}
+  input[type=range]{width:64px}
+  #hud{padding:6px 9px;font-size:13px}
+  #hud .zeile{gap:8px}
+  #karte{width:120px;height:40px}
+}
+/* Sehr flach (Fold aussen quer: ~840 x 230 CSS-px): Leiste einzeilig, Tempo und Hintergrund weg, HUD nur Titel,
+   Winkel, Hoehe, Zoom – sonst deckten HUD und Leiste das Auto fast ganz zu (gefunden 16.12.2026) */
+@media (max-height:420px){
+  .leiste{flex-wrap:nowrap;bottom:calc(4px + env(safe-area-inset-bottom));gap:2px;padding:3px;border-radius:10px}
+  .leiste .gruppe{gap:2px;padding:0 2px}
+  button,select{height:28px;min-width:28px;padding:0 6px;font-size:13px}
+  button svg{width:16px;height:16px}
+  #tempo,#tempo-txt,#hintergrund{display:none}
+  #hud{top:4px;left:4px;padding:3px 8px;font-size:12px;border-radius:8px}
+  #hud .zeile{gap:6px}
+  #karte,#sn,#h-bild,#h-stufe,#quelle{display:none}
+  #info{top:4px;right:4px;max-height:calc(100% - 50px)}
+}
+/* Zerlegen: Explosionsansicht und Teileauswahl (17.12.2026) */
+#teile{position:fixed;right:16px;top:16px;width:min(310px,calc(100% - 32px));max-height:calc(100% - 120px);
+  display:none;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:var(--panel);
+  border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#teile.offen{display:flex}
+#teile .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#teile .reihe{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#teile .reihe input[type=range]{flex:1;min-width:80px;width:auto}
+#teile button{height:30px;padding:0 9px;font-size:13px}
+#t-wahl{white-space:normal;line-height:1.35}
+#t-wahl b{color:var(--text)}
+#t-auf-liste summary{cursor:pointer;padding:2px 0}
+#t-auf-liste:not([open]) ~ #t-liste{display:none}
+#t-liste{list-style:none;margin:0;padding:0;overflow:auto;min-height:0;flex:1;border-top:1px solid var(--line)}
+#t-liste li{display:flex;align-items:center;gap:4px;padding:2px 0;border-bottom:1px solid var(--line)}
+#t-liste li button{height:26px;min-width:26px;padding:0 6px;background:transparent}
+#t-liste li .name{flex:1;justify-content:flex-start;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#t-liste li.an .name{background:var(--accent);color:var(--accent-text)}
+#t-liste li.weg .name{opacity:.45;text-decoration:line-through}
+#t-liste li .auge svg{width:15px;height:15px}
+#buehne.waehlen{cursor:pointer}
+@media (max-height:600px){ #teile{top:8px;right:8px;max-height:calc(100% - 64px);gap:5px;padding:7px 9px} }
+@media (max-height:420px){
+  #teile{top:4px;right:4px;max-height:calc(100% - 44px);width:min(270px,calc(100% - 8px));gap:3px;padding:5px 7px;font-size:12px}
+  #teile button{height:24px;padding:0 6px;font-size:12px}
+  #t-hilfe{display:none}
+}
+/* Finger: etwas groessere Flaechen, wenn Platz ist */
+@media (pointer:coarse) and (min-height:601px){
+  button,select{height:40px;min-width:40px}
+}
+</style>
+</head>
+<body>
+<div id="buehne" tabindex="0" aria-label="360°-Ansicht: ziehen zum Drehen, Rad oder Kneifen zum Zoomen"><canvas id="cv"></canvas><canvas id="gl"></canvas></div>
+<div id="laden"></div>
+
+<div id="hud" aria-live="polite">
+  <div><b id="titel">CAELUM 360°</b> <span class="klein" id="sn"></span></div>
+  <div class="zeile klein"><span id="h-winkel">0°</span><span id="h-bild">1/1</span><span id="h-reihe"></span>
+    <span id="h-zoom">100 %</span><span id="h-stufe"></span><span id="quelle"></span></div>
+  <canvas id="karte" hidden title="Kugel: Azimut × Höhe – klicken oder ziehen"></canvas>
+</div>
+
+<div id="info"></div>
+
+<div id="teile" role="dialog" aria-label="Zerlegen">
+  <div class="kopf"><b>Zerlegen</b><button id="t-zu" title="Schliessen (Z)" aria-label="Schliessen">×</button></div>
+  <div class="reihe">
+    <button id="t-auf" title="Zusammenbauen">Aufbauen</button>
+    <input id="t-explo" type="range" min="0" max="100" step="1" value="0" title="Explosion" aria-label="Explosion">
+    <button id="t-ab" title="Zerlegen, Schritt für Schritt">Abbauen</button>
+  </div>
+  <div id="t-wahl" class="klein"><span id="t-hilfe">Tippe auf ein Teil: erst die Baugruppe, nochmal tippen: das Einzelteil.</span></div>
+  <div class="reihe" id="t-aktionen" hidden>
+    <button id="t-raus" title="Herausnehmen / zurücksetzen (H)">Herausnehmen</button>
+    <button id="t-weg" title="Ausblenden">Ausblenden</button>
+    <button id="t-nur" title="Nur diese Baugruppe zeigen">Nur diese</button>
+  </div>
+  <div class="reihe">
+    <button id="t-alle" title="Alles wieder einblenden">Alle zeigen</button>
+    <button id="t-reset" title="Alles einbauen und einblenden">Alles zurück</button>
+    <span class="klein" id="t-zahl"></span>
+  </div>
+  <details id="t-auf-liste"><summary class="klein">Baugruppen-Liste</summary></details>
+  <ul id="t-liste"></ul>
+</div>
+
+<div id="start">
+  <div class="karte">
+    <h1>CAELUM 360°-Betrachter</h1>
+    <p>Kein Paket gefunden. Paketordner (mit <code>*_360.json</code>) hier hineinziehen oder wählen.</p>
+    <button id="ordner-waehlen" class="an">Paketordner wählen</button>
+    <input id="ordner" type="file" webkitdirectory directory multiple hidden>
+  </div>
+</div>
+
+<div id="hinweis"></div>
+
+<div class="leiste" role="toolbar" aria-label="Steuerung">
+  <div class="gruppe">
+    <button id="b-zurueck" title="Ein Bild zurück (←)" aria-label="Ein Bild zurück"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button id="b-play" title="Autodrehung Start/Stopp (Leertaste)" aria-label="Start/Stopp"><svg viewBox="0 0 24 24" id="i-play"><path d="M7 5v14l12-7z"/></svg></button>
+    <button id="b-vor" title="Ein Bild vor (→)" aria-label="Ein Bild vor"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="gruppe nur-objekt" role="group" aria-label="Darstellung">
+    <button id="d-auto" title="Auto: GLB in Bewegung, Kugel-Bild im Stand (M)">Auto</button>
+    <button id="d-kugel" title="Nur Kugel-Bilder (M)">Kugel</button>
+    <button id="d-glb" title="Nur GLB, echtes 3D (M)">GLB</button>
+    <button id="b-anim" hidden title="GLB-Animation abspielen (A)" aria-label="Animation"><svg viewBox="0 0 24 24"><path d="M4 16c3-6 13-6 16 0"/><path d="M4 16h16"/><path d="M12 8V4"/></svg></button>
+    <button id="b-teile" hidden title="Zerlegen: Explosionsansicht und Teile (Z)" aria-label="Zerlegen"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3"/><path d="M4 4h3M4 4v3M20 4h-3M20 4v3M4 20h3M4 20v-3M20 20h-3M20 20v-3"/></svg></button>
+  </div>
+  <div class="gruppe">
+    <button id="b-richtung" title="Drehrichtung umkehren (R)" aria-label="Richtung"><svg viewBox="0 0 24 24" id="i-richtung"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+    <input id="tempo" type="range" min="2" max="40" step="0.5" value="8" title="Tempo: Sekunden pro Umdrehung" aria-label="Tempo">
+    <span class="klein nur-breit" id="tempo-txt">8 s</span>
+  </div>
+  <div class="gruppe">
+    <button id="b-zoom-aus" title="Verkleinern (−)" aria-label="Verkleinern"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></svg></button>
+    <button id="b-zoom-ein" title="Vergrössern (+)" aria-label="Vergrössern"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/></svg></button>
+    <button id="b-reset" title="Ansicht zurücksetzen (0)" aria-label="Zurücksetzen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></button>
+    <button id="b-schieben" title="Verschieben statt Drehen (auch Shift-Ziehen, rechte Maustaste, zwei Finger)" aria-label="Verschieben"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+  </div>
+  <div class="gruppe">
+    <select id="hintergrund" title="Hintergrund (B)" aria-label="Hintergrund">
+      <option value="durchsichtig">Durchsichtig</option>
+      <option value="schachbrett">Schachbrett</option>
+      <option value="hell">Hell</option>
+      <option value="dunkel">Dunkel</option>
+      <option value="farbe">Farbe …</option>
+    </select>
+    <input id="farbe" type="color" value="#2b5d7a" hidden aria-label="Hintergrundfarbe">
+    <button id="b-ueberblenden" class="nur-breit" title="Weich überblenden zwischen zwei Bildern" aria-label="Überblenden"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></button>
+  </div>
+  <div class="gruppe">
+    <button id="b-export" class="nur-breit" title="Bild als PNG speichern, volle Auflösung des sichtbaren Ausschnitts (S)" aria-label="Bild speichern"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+    <button id="b-vollbild" title="Vollbild (F)" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button id="b-info" title="Angaben zum Paket (I)" aria-label="Angaben"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+  </div>
+</div>
+
+<script>
+"use strict";
+(() => {
+const $ = id => document.getElementById(id);
+const Q = new URLSearchParams(location.search);
+const cv = $("cv"), ctx = cv.getContext("2d"), buehne = $("buehne");
+
+// ---------------------------------------------------------------- Zustand
+let M = null;                  // Manifest (caelum.360/1)
+let aufloesen = rel => rel;    // relativer Pfad -> URL (Ordnerwahl: Blob-URLs)
+let N = 1, R = 1;
+const st = {
+  pos: 0, reihe: 0, zoom: 1, ox: 0, oy: 0,
+  spielt: true, richtung: 1, tempo: 8,          // Sekunden pro Umdrehung
+  vel: 0,                                       // Bilder pro ms (Schwung)
+  schieben: false, ueberblenden: false, bg: "durchsichtig", farbe: "#2b5d7a",
+  dirty: true, export: false,
+  hoehe: 20, darst: "auto",                     // Objekt-Paket: stufenlose Hoehe (Grad), Darstellung
+};
+const cache = new Map();       // "L|r|f" -> {img, ok}
+const atlasImg = new Map();    // reihe -> Image
+let warte = [], laufend = 0, geladen = 0, gesamt = 0;
+
+// ---------------------------------------------------------------- Laden
+function key(l, r, f) { return l + "|" + r + "|" + f; }
+function pfad(l, r, f) {
+  const s = M.stufen[l];
+  if (r === R) return s.ordner + "/oben." + s.format;          // virtuelle Reihe R = Bild von oben
+  return s.ordner + "/r" + r + "_f" + String(f).padStart(3, "0") + "." + s.format;
+}
+function anfordern(l, r, f, prio) {
+  const k = key(l, r, f);
+  if (cache.has(k)) return;
+  cache.set(k, { img: null, ok: false });
+  warte.push({ l, r, f, prio, k }); gesamt++;
+  pumpe();
+}
+function pumpe() {
+  while (laufend < 6 && warte.length) {
+    warte.sort((a, b) => a.prio - b.prio);
+    const j = warte.shift(); laufend++;
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).finally(() => {
+        cache.set(j.k, { img, ok: true }); fertig();
+      });
+    };
+    img.onerror = () => { cache.set(j.k, { img: null, ok: false, fehler: true }); fertig(); };
+    img.src = aufloesen(pfad(j.l, j.r, j.f));
+  }
+}
+function fertig() { laufend--; geladen++; st.dirty = true; balken(); pumpe(); }
+function balken() {
+  const b = $("laden");
+  const offen = gesamt - geladen;
+  b.style.width = (gesamt ? 100 * geladen / gesamt : 100) + "%";
+  b.style.opacity = offen > 0 ? 1 : 0;
+}
+function prioritaet(l, r, f) {    // laufende Warteschlange umsortieren (aktuelles Bild zuerst)
+  for (const j of warte) if (j.l === l && j.r === r && Math.abs(j.f - f) <= 1) j.prio = Math.min(j.prio, -1);
+}
+function vorladen() {
+  // Stufe 0 aller Bilder: Startreihe zuerst, dann die anderen Reihen
+  for (let f = 0; f < N; f++) anfordern(0, st.reihe, f, 5 + (f % 4) * 0.1);
+  for (let r = 0; r < R; r++) if (r !== st.reihe) for (let f = 0; f < N; f++) anfordern(0, r, f, 8);
+  if (M.oben) anfordern(0, R, 0, 6);
+  // Atlas der Reihen fuer das erste Bild sofort (eine Datei statt N)
+  for (const a of (M.atlas || [])) {
+    const img = new Image();
+    img.onload = () => { atlasImg.set(a.reihe, { img, a }); st.dirty = true; };
+    img.src = aufloesen(a.datei);
+  }
+}
+
+// ---------------------------------------------------------------- Zeichnen
+function groesse() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const w = Math.round(buehne.clientWidth * dpr), h = Math.round(buehne.clientHeight * dpr);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; st.dirty = true; }
+  return dpr;
+}
+function unten() {   // Platz, den die Leiste unten belegt (CSS-px)
+  if (document.body.classList.contains("ohne-ui")) return 0;
+  const l = document.querySelector(".leiste");
+  return l ? l.offsetHeight + 24 : 0;
+}
+// Sehr flache Buehne (Fold aussen quer in Chrome: ~714 x 163 CSS-px): Das Bild darf hinter die Leiste reichen,
+// sein Rand ist leer. Sonst bliebe fuer das Auto nur ~60 px (gefunden 17.12.2026).
+function flach() { return buehne.clientHeight < 300; }
+function mitteY() { return flach() ? -unten() / 4 : -unten() / 2; }   // Bildmitte ueber die Leiste heben
+function basis() {   // Kantenlaenge des Bildes bei Zoom 1 (CSS-px)
+  const w = buehne.clientWidth, h = buehne.clientHeight;
+  if (flach()) return Math.max(50, Math.min(w, h));
+  return Math.max(50, Math.min(w, h - unten()) * 0.96);
+}
+function zielStufe(dpr) {
+  const noetig = basis() * st.zoom * dpr;
+  for (let l = 0; l < M.stufen.length; l++) if (M.stufen[l].px >= noetig * 0.9) return l;
+  return M.stufen.length - 1;
+}
+function besteQuelle(f, ziel, r = aktReihe()) {
+  // hoechste geladene Stufe <= ziel, sonst irgendeine geladene, sonst Atlas-Kachel
+  for (let l = ziel; l >= 0; l--) { const c = cache.get(key(l, r, f)); if (c && c.ok) return { img: c.img, l }; }
+  for (let l = ziel + 1; l < M.stufen.length; l++) { const c = cache.get(key(l, r, f)); if (c && c.ok) return { img: c.img, l }; }
+  const at = atlasImg.get(r);
+  if (at) {
+    const a = at.a, sx = (f % a.spalten) * a.kachel_px, sy = Math.floor(f / a.spalten) * a.kachel_px;
+    return { img: at.img, l: -1, rect: [sx, sy, a.kachel_px, a.kachel_px] };
+  }
+  return null;
+}
+function bildIndex() { return aktReihe() === R ? 0 : ((Math.round(st.pos) % N) + N) % N; }
+// ---- Objekt-Paket: Hoehen der Kugel (Reihen + oben), aktuelle Reihe, Azimut
+let plus = false;                                  // Paket hat Modell oder Bild von oben -> stufenlose Hoehe
+function hoehen() { const h = M.reihen.map(r => r.hoehe_grad); if (M.oben) h.push(M.oben.hoehe_grad); return h; }
+function naechsteReihe(hd) { const h = hoehen(); let b = 0; h.forEach((v, i) => { if (Math.abs(v - hd) < Math.abs(h[b] - hd)) b = i; }); return b; }
+function aktReihe() { return plus ? naechsteReihe(st.hoehe) : st.reihe; }
+function hoeheGrenzen() { const h = hoehen(); return [Math.min(...h), Math.max(...h)]; }
+function azimut(pos) { const a = M.ansichten; return pos * a.schritt_grad + (a.azimut_start_grad || 0); }
+function begrenzen() {
+  const b = basis(), w = buehne.clientWidth, h = buehne.clientHeight;
+  const mx = Math.max(0, (b * st.zoom - w) / 2 + b * 0.25 * (st.zoom > 1 ? 1 : 0));
+  const my = Math.max(0, (b * st.zoom - h) / 2 + b * 0.25 * (st.zoom > 1 ? 1 : 0));
+  if (st.zoom <= 1.001) { st.ox = 0; st.oy = 0; return; }
+  st.ox = Math.max(-mx - b * .25, Math.min(mx + b * .25, st.ox));
+  st.oy = Math.max(-my - b * .25, Math.min(my + b * .25, st.oy));
+}
+function zeichneQuelle(q, x, y, s, alpha, drehGrad) {
+  ctx.globalAlpha = alpha;
+  if (drehGrad) {                                 // Bild von oben: um den Azimut drehen
+    ctx.save(); ctx.translate(x + s / 2, y + s / 2); ctx.rotate(drehGrad * Math.PI / 180);
+    ctx.drawImage(q.img, -s / 2, -s / 2, s, s); ctx.restore(); return;
+  }
+  if (q.rect) ctx.drawImage(q.img, q.rect[0], q.rect[1], q.rect[2], q.rect[3], x, y, s, s);
+  else ctx.drawImage(q.img, x, y, s, s);
+}
+const HG = { hell: "#f4f4f2", dunkel: "#141416" };
+let schach = null, schachDpr = 0;
+function hgFuellung(dpr) {
+  if (st.bg === "durchsichtig") return null;
+  if (st.bg === "farbe") return st.farbe;
+  if (st.bg === "schachbrett") {
+    if (!schach || schachDpr !== dpr) {
+      const k = Math.round(12 * dpr), t = document.createElement("canvas"); t.width = t.height = 2 * k;
+      const g = t.getContext("2d");
+      g.fillStyle = "#ffffff"; g.fillRect(0, 0, 2 * k, 2 * k);
+      g.fillStyle = "#d6d6d6"; g.fillRect(0, 0, k, k); g.fillRect(k, k, k, k);
+      schach = ctx.createPattern(t, "repeat"); schachDpr = dpr;
+    }
+    return schach;
+  }
+  return HG[st.bg] || null;
+}
+let letzteStufe = "";
+function zeichnen() {
+  const dpr = groesse();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  // Hintergrund in der Leinwand (unabhaengig vom CSS der einbettenden Seite)
+  const fuell = hgFuellung(dpr);
+  if (fuell) { ctx.fillStyle = fuell; ctx.fillRect(0, 0, cv.width, cv.height); }
+  if (!M) return;
+  const ziel = zielStufe(dpr);
+  const f = bildIndex(), r = aktReihe();
+  // gewuenschte Stufe fuer das aktuelle Bild und die Nachbarn anfordern
+  anfordern(ziel, r, f, 0);
+  if (ziel > 0 && r < R) { anfordern(ziel, r, (f + 1) % N, 1); anfordern(ziel, r, (f - 1 + N) % N, 1); }
+  prioritaet(ziel, r, f);
+  const s = basis() * st.zoom * dpr;
+  const x = cv.width / 2 + st.ox * dpr - s / 2, y = cv.height / 2 + (st.oy + mitteY()) * dpr - s / 2;
+  bildRect = [x, y, s];
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  const q = (G.bildVerdeckt()) ? null : besteQuelle(f, ziel, r);
+  if (q && r === R) zeichneQuelle(q, x, y, s, 1, azimut(Math.round(st.pos)));
+  else if (q) {
+    if (st.ueberblenden && Math.abs(st.pos - Math.round(st.pos)) > 0.02) {
+      const a = Math.floor(st.pos), t = st.pos - a;
+      const fa = ((a % N) + N) % N, fb = (fa + 1) % N;
+      const qa = besteQuelle(fa, ziel), qb = besteQuelle(fb, ziel);
+      if (qa && qb) { zeichneQuelle(qa, x, y, s, 1); zeichneQuelle(qb, x, y, s, t); }
+      else zeichneQuelle(q, x, y, s, 1);
+    } else zeichneQuelle(q, x, y, s, 1);
+    ctx.globalAlpha = 1;
+  }
+  if (q) {
+    const txt = q.l < 0 ? "Atlas " + q.rect[2] + " px" : M.stufen[q.l].px + " px";
+    if (txt !== letzteStufe) { $("h-stufe").textContent = txt; letzteStufe = txt; }
+  }
+  hud(f);
+}
+let bildRect = [0, 0, 1];
+function hud(f) {
+  const ans = M.ansichten;
+  const w = ((((plus ? Math.round(st.pos) : f) * ans.schritt_grad + (ans.azimut_start_grad || 0)) % 360) + 360) % 360;
+  $("h-winkel").textContent = w.toFixed(w % 1 ? 1 : 0) + "°";
+  const r = aktReihe();
+  $("h-bild").textContent = r === R ? "Bild oben" : "Bild " + (f + 1) + "/" + N;
+  $("h-reihe").textContent = (R > 1 || plus) ? "Höhe " + (r === R ? M.oben.hoehe_grad : M.reihen[r].hoehe_grad) + "°" : "";
+  $("h-zoom").textContent = Math.round(st.zoom * 100) + " %";
+  if (plus) {
+    const glb = G.sichtbar();
+    const q = $("quelle");
+    q.textContent = glb ? "GLB live · " + (((Math.round(azimut(st.pos)) % 360) + 360) % 360) + "° / " + Math.round(st.hoehe) + "°"
+                        : "Kugel-Bild " + (r === R ? "oben" : "r" + r + "_f" + String(f).padStart(3, "0"));
+    q.classList.toggle("glb", glb);
+    karteZeichnen();
+  }
+}
+// ---- Minikarte der Kugel (Azimut waagrecht, Hoehe senkrecht)
+const kv = $("karte"), kc = kv.getContext("2d");
+function karteY(hd, h) { const [lo, hi] = hoeheGrenzen(); return h - 6 - (hd - lo) / Math.max(1, hi - lo) * (h - 12); }
+function karteZeichnen() {
+  if (kv.hidden) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 3), w = 168 * dpr, h = 64 * dpr;
+  if (kv.width !== w) { kv.width = w; kv.height = h; }
+  kc.clearRect(0, 0, w, h);
+  const muted = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim() || "#888";
+  const akz = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#d97757";
+  kc.fillStyle = muted;
+  M.reihen.forEach(rr => { const y = karteY(rr.hoehe_grad, h); for (let i = 0; i < N; i += Math.max(1, Math.round(N / 48))) { kc.globalAlpha = .55; kc.fillRect(6 * dpr + i / N * (w - 12 * dpr), y - dpr, 1.6 * dpr, 1.6 * dpr); } });
+  if (M.oben) { kc.globalAlpha = .8; kc.fillRect(6 * dpr, karteY(M.oben.hoehe_grad, h) - .5 * dpr, w - 12 * dpr, dpr); }
+  kc.globalAlpha = 1; kc.strokeStyle = akz; kc.lineWidth = 1.5 * dpr;
+  const a = ((azimut(st.pos) % 360) + 360) % 360;
+  kc.beginPath(); kc.arc(6 * dpr + a / 360 * (w - 12 * dpr), karteY(st.hoehe, h), 4.5 * dpr, 0, 7); kc.stroke();
+}
+function karteZeiger(e) {
+  const b = kv.getBoundingClientRect(), [lo, hi] = hoeheGrenzen();
+  const fx = Math.max(0, Math.min(1, (e.clientX - b.left - 6) / (b.width - 12)));
+  const fy = Math.max(0, Math.min(1, (b.bottom - e.clientY - 6) / (b.height - 12)));
+  spielen(false); st.vel = 0;
+  st.pos = (fx * 360 - (M.ansichten.azimut_start_grad || 0)) / M.ansichten.schritt_grad;
+  st.hoehe = lo + fy * (hi - lo); G.anstossen(); st.dirty = true;
+}
+kv.addEventListener("pointerdown", e => { e.stopPropagation(); kv.setPointerCapture(e.pointerId); kv._z = true; karteZeiger(e); });
+kv.addEventListener("pointermove", e => { if (kv._z) karteZeiger(e); });
+kv.addEventListener("pointerup", () => { kv._z = false; });
+
+// ---------------------------------------------------------------- GLB-Ebene (Objekt-Paket, three.js)
+const G = (() => {
+  const gk = $("gl");
+  let T = null, renderer = null, szene = null, cam = null, mixer = null, clips = [], uhr = null;
+  let bereit = false, ziel = false, seit = 0, letzte = -1e9, animBis = 0, animRichtung = 1, verdecktAlt = false;
+  function hoeheUnruhig() {
+    if (!plus || st.darst === "glb") return false;
+    return Math.abs(st.hoehe - hoehen()[naechsteReihe(st.hoehe)]) > 0.15;
+  }
+  function bewegt() {
+    const t = performance.now();
+    return zug.aktiv || Math.abs(st.vel) > 0.00005 || st.spielt || t < animBis || t - letzte < 160 || hoeheUnruhig()
+      || Math.abs(st.pos - Math.round(st.pos)) > 0.02;
+  }
+  function soll() {
+    if (!bereit) return false;
+    if (st.darst === "glb" || zAktiv()) return true;   // zerlegt gibt es nur in echtem 3D
+    if (st.darst === "kugel") return false;
+    return bewegt();
+  }
+  async function daten() {
+    const url = aufloesen(M.modell.datei);
+    if (location.protocol !== "file:" || url.startsWith("blob:")) {
+      try { const r = await fetch(url); if (r.ok) return await r.arrayBuffer(); } catch (e) { /* weiter mit modell.js */ }
+    }
+    if (!M.modell.js) throw new Error("modell.js fehlt (über file:// nötig)");
+    await new Promise((ok, nein) => {
+      const sc = document.createElement("script"); sc.src = aufloesen(M.modell.js);
+      sc.onload = ok; sc.onerror = () => nein(new Error("modell.js nicht ladbar")); document.head.appendChild(sc);
+    });
+    const b = atob(window.CAELUM_GLB_B64 || ""); window.CAELUM_GLB_B64 = null;
+    const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u.buffer;
+  }
+  function sonne(rx, rz, energie, c, d) {   // wie RenderSitzung: Sonne mit Euler (rx, 0, rz) in Blender
+    const x = rx * Math.PI / 180, z = rz * Math.PI / 180;
+    const v = [Math.sin(z) * Math.sin(x), Math.cos(x), Math.cos(z) * Math.sin(x)];   // zum Licht, glTF
+    const l = new T.DirectionalLight(0xffffff, energie);
+    l.position.set(c[0] + v[0] * d, c[1] + v[1] * d, c[2] + v[2] * d);
+    l.target.position.set(c[0], c[1], c[2]);
+    szene.add(l, l.target);
+  }
+  async function laden() {
+    if (!M || !M.modell) return;
+    try {
+      if (!window.THREE || !window.THREE.GLTFLoader) {          // lokal: three-caelum.js neben dem Betrachter
+        await new Promise((ok, nein) => {
+          const sc = document.createElement("script"); sc.src = aufloesen(M.three || "three-caelum.js");
+          sc.onload = ok; sc.onerror = () => nein(new Error("three-caelum.js fehlt im Paket")); document.head.appendChild(sc);
+        });
+      }
+      T = window.THREE;
+      const gl = { GLTFLoader: T.GLTFLoader }, re = { RoomEnvironment: T.RoomEnvironment };
+      const buf = await daten();
+      renderer = new T.WebGLRenderer({ canvas: gk, alpha: true, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setClearColor(0x000000, 0);
+      // Farbdarstellung wie in der .blend (View Transform, Belichtung); Feineinstellung per URL glton=, glbel=, glenv=
+      const rd = (M.quelle && M.quelle.render) || {};
+      const ton = { "AgX": T.AgXToneMapping, "Standard": T.NoToneMapping, "Filmic": T.ACESFilmicToneMapping,
+                    "Khronos PBR Neutral": T.NeutralToneMapping }[Q.get("glton") || rd.ansicht || "AgX"];
+      renderer.toneMapping = ton === undefined ? T.AgXToneMapping : ton;
+      // -0,5 EV: Ausgleich three.js zu EEVEE, gemessen am Cabrio 15.12.2026 (Mittel 169/131/116 zu 163/118/101)
+      renderer.toneMappingExposure = Math.pow(2, Q.get("glbel") !== null ? +Q.get("glbel") || 0 : (+rd.belichtung || 0) - 0.5);
+      renderer.outputColorSpace = T.SRGBColorSpace;
+      szene = new T.Scene();
+      const pm = new T.PMREMGenerator(renderer);
+      szene.environment = pm.fromScene(new re.RoomEnvironment(), 0.04).texture;
+      szene.environmentIntensity = +(Q.get("glenv") ?? 0.15);
+      const k = M.kamera, c = M.modell.mitte_gltf;
+      if (!M.quelle || !M.quelle.render || M.quelle.render.auto_licht !== false) {
+        sonne(55, 35, 3.5, c, k.abstand); sonne(-55, 205, 2.5, c, k.abstand); sonne(60, -40, 1.2, c, k.abstand);
+      }
+      szene.add(new T.HemisphereLight(0xffffff, 0x444444, 0.12));
+      const gltf = await new Promise((ok, nein) => new gl.GLTFLoader().parse(buf, "", ok, nein));
+      szene.add(gltf.scene);
+      try { teileAufbauen(gltf.scene); } catch (e) { console.warn("Zerlegen nicht möglich", e); }
+      clips = gltf.animations || [];
+      if (clips.length) { mixer = new T.AnimationMixer(gltf.scene); $("b-anim").hidden = false; }
+      cam = new T.PerspectiveCamera(2 * Math.atan(18 / k.brennweite_mm) * 180 / Math.PI, 1, k.abstand * 0.01, k.abstand * 10);
+      uhr = new T.Clock();
+      bereit = true; st.dirty = true;
+      hinweis("GLB bereit · " + (M.modell.bytes / 1e6).toFixed(1) + " MB" + (clips.length ? " · " + clips.length + " Animation(en)" : ""));
+      if (Z.gruppen.length && Q.get("teile") === "1") oeffnen(true);
+      if (Z.gruppen.length && Q.get("zerlegen")) explosion(+Q.get("zerlegen") / 100);
+    } catch (err) {
+      console.warn(err);
+      hinweis("GLB nicht geladen – die Kugel bleibt. " + (err && err.message ? err.message : ""), 6000);
+      $("d-glb").disabled = true; darstellung("kugel");
+    }
+  }
+  function rendern() {
+    if (!bereit) return;
+    const W = cv.width, H = cv.height;
+    if (gk.width !== W || gk.height !== H) renderer.setSize(W, H, false);
+    const [x, y, s] = bildRect;
+    cam.setViewOffset(s, s, -x, -y, W, H);
+    const a = azimut(st.pos) * Math.PI / 180, e = Math.max(-89, Math.min(89.5, st.hoehe)) * Math.PI / 180;
+    // zerlegt: weiter weg, alles bleibt im Bild; „Nur diese“: Blick auf die eine Baugruppe
+    const d = M.kamera.abstand * (1 + weit() * glatt(Z.e)) * Z.bd, c = Z.bc || M.modell.mitte_gltf;
+    cam.position.set(c[0] + d * Math.cos(e) * Math.sin(a), c[1] + d * Math.sin(e), c[2] + d * Math.cos(e) * Math.cos(a));
+    cam.up.set(0, 1, 0); cam.lookAt(c[0], c[1], c[2]);
+    if (mixer) mixer.update(uhr.getDelta()); else uhr.getDelta();
+    renderer.render(szene, cam);
+  }
+  // ------------------------------------------------ Zerlegen: Explosionsansicht und Teileauswahl (17.12.2026)
+  // Baugruppen = Kinder der Modellwurzel mit Netz (Assy_*, Body, Wheel_*, Pivot_* …; ohne Collider_/Socket_).
+  // Einzelteile = Kinder einer Baugruppe. Regler 0–100 %: erst fliegen die Baugruppen nach aussen (gestaffelt,
+  // die Karosserie zuerst nach oben), ab 55 % spreizen sich die Einzelteile, Schrauben (Fastener_*) am weitesten.
+  const Z = { gruppen: [], vonNode: new Map(), e: 0, ziel: 0, C: null, S: 1, wahl: null, offen: false,
+              hell: new Map(), hellCache: new Map(), extra: 0, alt: performance.now(), rc: null,
+              fokus: null, bc: null, bd: 1 };
+  const WORT = { Engine: "Motor", Gearbox: "Getriebe", Suspension: "Fahrwerk", Exhaust: "Auspuff", Muffler: "Schalldämpfer",
+    Battery: "Batterie", Radiator: "Kühler", Condenser: "Kondensator", Brake: "Bremse", Booster: "Kraftverstärker",
+    Bumper: "Stossstange", Blade: "Leiste", Spare: "Ersatz", Spare_Wheel: "Ersatzrad", Bracket: "Halter", Flange: "Flansch", Overrider: "Hornstoss", Plate: "Kennzeichen", Strip: "Leiste", Shell: "Schale", Light: "Licht", Head: "Scheinwerfer", Glass: "Glas", Lens: "Linse", Tank: "Behälter", Cap: "Deckel", Line: "Leitung", Cyl: "Zylinder", Master: "Haupt", Fluid: "Flüssigkeit", Case: "Gehäuse", Lid: "Deckel", Cable: "Kabel", Clamp: "Klemme", Terminal: "Pol", Front: "vorne", Rear: "hinten", Frame: "Rahmen", Fuel: "Tank", Seat: "Sitz", Seats: "Sitze",
+    SeatBelts: "Gurte", SeatRails: "Sitzschienen", SteeringRack: "Lenkgetriebe", Hood: "Motorhaube", Trunk: "Kofferraum",
+    Interior: "Innenraum", Body: "Karosserie", Wheel: "Rad", Door: "Tür", Hinge: "Scharnier", Latch: "Schloss",
+    Propshaft: "Kardanwelle", RearDiff: "Differenzial", SwayBar: "Stabilisator", Underbody: "Unterboden", Washer: "Scheibenwaschanlage",
+    Horn: "Hupe", Ignition: "Zündung", FuseBox: "Sicherungskasten", Harness: "Kabelbaum", HarnessFront: "Kabelbaum vorne",
+    HarnessMain: "Hauptkabelbaum", HandbrakeCable: "Handbremsseil", CrashBeam: "Crashträger", Airbags: "Airbags",
+    ACCompressor: "Klimakompressor", Cat: "Katalysator", Down: "Hosenrohr", Mid: "Mittelrohr", Tail: "Endrohr",
+    SoftTop: "Verdeck", FuelCap: "Tankdeckel", QuarterWindow: "Seitenfenster", Windscreen: "Frontscheibe",
+    Wiper: "Wischer", WiperMotor: "Wischermotor", WiperLinkCover: "Wischerabdeckung", CamCover: "Ventildeckel", Cam: "Nocken", Cover: "Deckel", Underglow: "Unterbodenlicht",
+    Neon: "Neon", PillarFill: "Säulenblende", Trim: "Zierteil", Mount: "Halter", Fastener: "Schraube",
+    L: "links", R: "rechts", FL: "vorne links", FR: "vorne rechts", RL: "hinten links", RR: "hinten rechts" };
+  function nett(n) {
+    const w = String(n || "").replace(/^(Assy|Pivot|Slide|Mount|Trim)_/, "").split("_");
+    const wort = x => WORT[x] ?? (/^[A-Z][a-z]+[A-Z]/.test(x)        // BrakeBooster -> Bremse Kraftverstaerker
+      ? x.replace(/([a-z])([A-Z])/g, "$1 $2").split(" ").map(y => WORT[y] ?? y).join(" ") : x);
+    return w.map(wort).filter(Boolean).join(" ") || n;
+  }
+  function weit() { return buehne.clientHeight > buehne.clientWidth * 1.2 ? 1.25 : 0.85; }   // hochkant: mehr Abstand
+  function glatt(x) { return x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x); }
+  function hatNetz(o) { let m = false; o.traverse(x => { if (x.isMesh) m = true; }); return m; }
+  function lokal(o, vWelt) {        // Weltvektor -> Verschiebung im Raum des Elternknotens
+    const m = new T.Matrix4().copy(o.parent.matrixWorld).invert();
+    return vWelt.clone().applyMatrix3(new T.Matrix3().setFromMatrix4(m));
+  }
+  function teileAufbauen(sc) {
+    sc.updateMatrixWorld(true);
+    let root = sc; while (root.children.length === 1 && !root.isMesh) root = root.children[0];
+    const box = new T.Box3().setFromObject(root), V = T.Vector3;
+    Z.C = box.getCenter(new V()); Z.S = box.getSize(new V()).length() / 2;
+    const oben = new V(0, 1, 0);
+    const kinder = root.children.filter(o => !/^(Collider|Socket)_/.test(o.name) && hatNetz(o));
+    for (const o of kinder) {
+      const b = new T.Box3().setFromObject(o), c = b.getCenter(new V()), d = c.clone().sub(Z.C);
+      const mitte = d.length() < Z.S * 0.2;
+      const off = mitte ? oben.clone().multiplyScalar(Z.S * (/^Body/.test(o.name) ? 0.75 : 0.45))
+                        : d.clone().multiplyScalar(1.15).add(oben.clone().multiplyScalar(Z.S * 0.06 * Math.sign(d.y || 1)));
+      const raus = (mitte ? oben.clone() : d.clone().normalize().add(oben.clone().multiplyScalar(0.35)).normalize()).multiplyScalar(Z.S * 0.55);
+      const g = { o, name: o.name, titel: nett(o.name), c, r: b.getSize(new V()).length() / 2, basis: o.position.clone(),
+                  off: lokal(o, off), rausOff: lokal(o, raus), raus: 0, rausZiel: 0, mitte, teile: [], delay: 0 };
+      for (const p of o.children.filter(hatNetz)) {
+        const pc = new T.Box3().setFromObject(p).getCenter(new V()), pd = pc.clone().sub(c);
+        const schraube = /^Fastener/.test(p.name);
+        const v = pd.clone().multiplyScalar(schraube ? 1.2 : 0.7);
+        if (schraube || pd.length() < 1e-6) v.add((pd.length() < 1e-6 ? oben.clone() : pd.clone().normalize()).multiplyScalar(g.r * (schraube ? 0.6 : 0.3)));
+        const pr = (pd.length() < 1e-6 ? oben.clone() : pd.clone().normalize()).multiplyScalar(Math.max(g.r * 0.9, Z.S * 0.2));
+        const t = { o: p, name: p.name, titel: nett(p.name), g, basis: p.position.clone(), off: lokal(p, v), rausOff: lokal(p, pr), raus: 0, rausZiel: 0 };
+        g.teile.push(t); Z.vonNode.set(p, t);
+      }
+      Z.gruppen.push(g); Z.vonNode.set(o, g);
+    }
+    // Reihenfolge beim Abbauen: Mitte (Karosserie, Innenraum) zuerst, dann von aussen nach innen
+    const aussen = Z.gruppen.filter(g => !g.mitte).sort((a, b) => b.c.distanceTo(Z.C) - a.c.distanceTo(Z.C));
+    aussen.forEach((g, i) => g.delay = 0.08 + 0.27 * i / Math.max(1, aussen.length - 1));
+    const zahl = {}; for (const g of Z.gruppen) zahl[g.titel] = (zahl[g.titel] || 0) + 1;
+    for (const g of Z.gruppen) if (zahl[g.titel] > 1 && /^Pivot_/.test(g.name)) g.titel += " (Klappe)";
+    Z.gruppen.sort((a, b) => a.titel.localeCompare(b.titel, "de"));
+    Z.rc = new T.Raycaster();
+    teileListe(); anwenden();
+    $("b-teile").hidden = Z.gruppen.length < 2;
+  }
+  function anwenden() {
+    const e = Z.e, kB = glatt((e - 0.55) / 0.45);
+    for (const g of Z.gruppen) {
+      const kA = glatt((e / 0.7 - g.delay) / 0.65);
+      g.o.position.copy(g.basis).addScaledVector(g.off, kA).addScaledVector(g.rausOff, glatt(g.raus));
+      for (const t of g.teile) t.o.position.copy(t.basis).addScaledVector(t.off, kB).addScaledVector(t.rausOff, glatt(t.raus));
+    }
+  }
+  function zAktiv() { return Z.offen || Z.e > 0.001 || Z.ziel > 0 || Z.extra > 0; }
+  function zaehlen() {
+    let n = 0;
+    for (const g of Z.gruppen) { if (!g.o.visible || g.rausZiel || g.raus) n++; for (const t of g.teile) if (!t.o.visible || t.rausZiel || t.raus) n++; }
+    Z.extra = n;
+  }
+  function zTakt() {
+    const t = performance.now(), dt = Math.min(64, t - Z.alt); Z.alt = t;
+    let neu = false;
+    if (Z.e !== Z.ziel) {
+      const s = dt / 3200 * Math.sign(Z.ziel - Z.e);
+      Z.e = Math.abs(Z.ziel - Z.e) <= Math.abs(s) ? Z.ziel : Z.e + s; neu = true;
+      $("t-explo").value = Math.round(Z.e * 100);
+    }
+    const nah = (x) => { if (x.raus !== x.rausZiel) { const s = dt / 650 * Math.sign(x.rausZiel - x.raus); x.raus = Math.abs(x.rausZiel - x.raus) <= Math.abs(s) ? x.rausZiel : x.raus + s; neu = true; } };
+    for (const g of Z.gruppen) { nah(g); for (const p of g.teile) nah(p); }
+    if (neu) { anwenden(); letzte = t; st.dirty = true; if (Z.e === Z.ziel) zaehlen(); }
+    const m = M.modell.mitte_gltf, zc = new T.Vector3(m[0], m[1], m[2]);
+    let zd = 1;
+    if (Z.fokus) { new T.Box3().setFromObject(Z.fokus.o).getCenter(zc); zd = Math.max(0.22, Math.min(1, Z.fokus.r / Z.S * 1.5)) / (1 + weit() * glatt(Z.e)); }
+    if (!Z.bc) Z.bc = [m[0], m[1], m[2]];
+    const k = Math.min(1, dt / 220), b = Z.bc;
+    if (Math.abs(b[0] - zc.x) + Math.abs(b[1] - zc.y) + Math.abs(b[2] - zc.z) + Math.abs(Z.bd - zd) > 1e-5) {
+      b[0] += (zc.x - b[0]) * k; b[1] += (zc.y - b[1]) * k; b[2] += (zc.z - b[2]) * k; Z.bd += (zd - Z.bd) * k;
+      letzte = t; st.dirty = true;
+    }
+  }
+  function markieren(obj, an) {
+    obj.traverse(x => {
+      if (!x.isMesh) return;
+      if (an && !Z.hell.has(x)) { Z.hell.set(x, x.material); x.material = hellMat(x.material); }
+      else if (!an && Z.hell.has(x)) { x.material = Z.hell.get(x); Z.hell.delete(x); }
+    });
+  }
+  function hellMat(m) {
+    if (Array.isArray(m)) return m.map(hellMat);
+    let h = Z.hellCache.get(m);
+    if (!h) {
+      h = m.clone();
+      if (h.emissive) { h.emissive = new T.Color(0xe07a4f); h.emissiveMap = null; h.emissiveIntensity = 0.55; }
+      else if (h.color) h.color = h.color.clone().lerp(new T.Color(0xe07a4f), 0.5);
+      Z.hellCache.set(m, h);
+    }
+    return h;
+  }
+  function auswahl(g, t) {
+    if (Z.wahl) markieren((Z.wahl.t || Z.wahl.g).o, false);
+    Z.wahl = g ? { g, t: t || null } : null;
+    if (Z.wahl) markieren((t || g).o, true);
+    const w = $("t-wahl");
+    if (!Z.wahl) w.innerHTML = '<span id="t-hilfe">Tippe auf ein Teil: erst die Baugruppe, nochmal tippen: das Einzelteil.</span>';
+    else if (t) w.innerHTML = "<b>" + esc(t.titel) + "</b> · Teil von " + esc(g.titel) + "<br><code>" + esc(t.name) + "</code>";
+    else w.innerHTML = "<b>" + esc(g.titel) + "</b> · " + g.teile.length + " Teile<br><code>" + esc(g.name) + "</code>";
+    $("t-aktionen").hidden = !Z.wahl;
+    if (Z.wahl) { const x = t || g; $("t-raus").textContent = x.rausZiel ? "Zurücksetzen" : "Herausnehmen"; $("t-raus").classList.toggle("an", !!x.rausZiel); }
+    $("t-nur").hidden = !!t;
+    for (const li of $("t-liste").children) li.classList.toggle("an", !!Z.wahl && li._g === g);
+    if (Z.wahl) { const li = [...$("t-liste").children].find(l => l._g === g); if (li) li.scrollIntoView({ block: "nearest" }); }
+    letzte = performance.now(); st.dirty = true;
+  }
+  function teileListe() {
+    const ul = $("t-liste"); ul.innerHTML = "";
+    const auge = '<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    for (const g of Z.gruppen) {
+      const li = document.createElement("li"); li._g = g;
+      li.innerHTML = '<button class="auge" title="Ein-/ausblenden" aria-label="Ein-/ausblenden">' + auge + '</button>' +
+        '<button class="name" title="' + esc(g.name) + '">' + esc(g.titel) + ' <span class="klein">' + g.teile.length + '</span></button>';
+      li.children[0].onclick = () => sichtbar(g, !g.o.visible);
+      li.children[1].onclick = () => auswahl(g);
+      ul.appendChild(li);
+    }
+    $("t-zahl").textContent = Z.gruppen.length + " Baugruppen · " + Z.gruppen.reduce((s, g) => s + g.teile.length, 0) + " Teile";
+  }
+  function sichtbar(x, an) {
+    x.o.visible = an;
+    const g = x.g || x;
+    for (const li of $("t-liste").children) if (li._g === g) li.classList.toggle("weg", !g.o.visible);
+    if (!an && Z.wahl && (Z.wahl.t === x || Z.wahl.g === x)) auswahl(null);
+    const sicht = Z.gruppen.filter(g => g.o.visible);
+    Z.fokus = sicht.length === 1 ? sicht[0] : null;
+    zaehlen(); letzte = performance.now(); st.dirty = true;
+  }
+  function waehlenBei(cx, cy) {
+    if (!bereit || !Z.rc) return;
+    const r = gk.getBoundingClientRect();
+    rendern(); cam.updateMatrixWorld();
+    Z.rc.setFromCamera(new T.Vector2((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1), cam);
+    const treffer = Z.rc.intersectObjects(Z.gruppen.filter(g => g.o.visible).map(g => g.o), true);
+    const h = treffer.find(h => { for (let o = h.object; o; o = o.parent) if (!o.visible) return false; return true; });
+    if (!h) { auswahl(null); return; }
+    let o = h.object, teil = null;
+    while (o && !(Z.vonNode.get(o) && Z.vonNode.get(o).teile)) { if (Z.vonNode.get(o)) teil = Z.vonNode.get(o); o = o.parent; }
+    if (!o) return;
+    const g = Z.vonNode.get(o);
+    if (Z.wahl && Z.wahl.g === g && teil) auswahl(g, teil);   // zweites Tippen: Einzelteil
+    else auswahl(g);
+  }
+  function oeffnen(an) {
+    Z.offen = an; $("teile").classList.toggle("offen", an); $("b-teile").classList.toggle("an", an);
+    buehne.classList.toggle("waehlen", an);
+    if (an) { $("info").classList.remove("offen"); spielen(false); st.vel = 0;
+      $("t-auf-liste").open = buehne.clientWidth > 640 && buehne.clientHeight > 600; }   // Handy: Liste zu, das Auto bleibt frei
+    letzte = performance.now(); st.dirty = true;
+  }
+  function explosion(x) { Z.ziel = Math.max(0, Math.min(1, x)); letzte = performance.now(); st.dirty = true; }
+  $("b-teile").onclick = () => oeffnen(!Z.offen);
+  $("t-zu").onclick = () => oeffnen(false);
+  $("t-ab").onclick = () => explosion(1);
+  $("t-auf").onclick = () => explosion(0);
+  $("t-explo").oninput = e => { Z.ziel = Z.e = +e.target.value / 100; anwenden(); zaehlen(); letzte = performance.now(); st.dirty = true; };
+  $("t-raus").onclick = () => {
+    if (!Z.wahl) return; const x = Z.wahl.t || Z.wahl.g;
+    x.rausZiel = x.rausZiel ? 0 : 1; zaehlen(); auswahl(Z.wahl.g, Z.wahl.t);
+  };
+  $("t-weg").onclick = () => { if (Z.wahl) sichtbar(Z.wahl.t || Z.wahl.g, false); };
+  $("t-nur").onclick = () => { if (!Z.wahl) return; const w = Z.wahl.g; for (const g of Z.gruppen) sichtbar(g, g === w); auswahl(w); };
+  $("t-alle").onclick = () => { for (const g of Z.gruppen) { sichtbar(g, true); for (const t of g.teile) sichtbar(t, true); } };
+  $("t-reset").onclick = () => {
+    for (const g of Z.gruppen) { g.rausZiel = 0; sichtbar(g, true); for (const t of g.teile) { t.rausZiel = 0; sichtbar(t, true); } }
+    auswahl(null); explosion(0);
+  };
+
+  return {
+    laden, rendern,
+    get bereit() { return bereit; },
+    get teileOffen() { return Z.offen && Z.gruppen.length > 0; },
+    teile: oeffnen, explosion, waehlenBei,
+    get zerlegt() { return Z.e; },
+    zustand() { return { e: Z.e, ziel: Z.ziel, gruppen: Z.gruppen.length, teile: Z.gruppen.reduce((s, g) => s + g.teile.length, 0),
+      wahl: Z.wahl ? (Z.wahl.t || Z.wahl.g).name : null, extra: Z.extra, offen: Z.offen }; },
+    _waehleName(n) { for (const g of Z.gruppen) { if (g.name === n) return auswahl(g); for (const t of g.teile) if (t.name === n) return auswahl(g, t); } },
+    anstossen() { letzte = performance.now(); },
+    sichtbar() { return ziel; },
+    bildVerdeckt() { return ziel && performance.now() - seit > 230; },
+    takt() {
+      if (Z.gruppen.length) zTakt();
+      const z = soll();
+      if (z !== ziel) { ziel = z; seit = performance.now(); gk.classList.toggle("an", z); st.dirty = true; }
+      const v = this.bildVerdeckt();
+      if (v !== verdecktAlt) { verdecktAlt = v; st.dirty = true; }
+      if (bereit && (ziel || performance.now() - seit < 300)) rendern();
+    },
+    animation() {
+      if (!mixer) return;
+      mixer.stopAllAction();
+      let lang = 0;
+      for (const c of clips) {
+        const a = mixer.clipAction(c); a.reset(); a.setLoop(T.LoopOnce, 1); a.clampWhenFinished = true;
+        a.timeScale = animRichtung; if (animRichtung < 0) a.time = c.duration;
+        a.play(); lang = Math.max(lang, c.duration);
+      }
+      animRichtung = -animRichtung; animBis = performance.now() + lang * 1000 + 120;
+      if (st.darst === "kugel") hinweis("Animation läuft nur in der GLB – Darstellung Auto oder GLB wählen.");
+    },
+    png(name) {
+      rendern();
+      gk.toBlob(bl => {
+        if (!bl) { hinweis("Export fehlgeschlagen."); return; }
+        const a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        hinweis("Gespeichert: " + name + " (GLB-Ansicht)");
+      }, "image/png");
+    },
+  };
+})();
+function darstellung(d) {
+  if (d === "glb" && (!M || !M.modell || $("d-glb").disabled)) d = "kugel";
+  st.darst = d;
+  for (const k of ["auto", "kugel", "glb"]) $("d-" + k).classList.toggle("an", k === d);
+  G.anstossen(); st.dirty = true;
+}
+
+// ---------------------------------------------------------------- Takt
+let tAlt = performance.now(), ruheSeit = 0;
+function takt(t) {
+  const dt = Math.min(64, t - tAlt); tAlt = t;
+  const altPos = st.pos;
+  if (!zug.aktiv) {
+    if (Math.abs(st.vel) > 0.00005) {             // Schwung nach dem Loslassen
+      st.pos += st.vel * dt;
+      st.vel *= Math.exp(-dt / 420);
+    } else {
+      st.vel = 0;
+      if (st.spielt) st.pos += st.richtung * dt * N / (st.tempo * 1000);
+      else if (plus && st.darst !== "glb" && Math.abs(st.pos - Math.round(st.pos)) > 0.001) {
+        st.pos += (Math.round(st.pos) - st.pos) * Math.min(1, dt / 90);       // im Stand aufs naechste Kugel-Bild
+        if (Math.abs(st.pos - Math.round(st.pos)) <= 0.001) st.pos = Math.round(st.pos);
+      }
+    }
+    if (plus && st.darst !== "glb") {                                         // Hoehe aufs naechste Kugel-Bild
+      const zh = hoehen()[naechsteReihe(st.hoehe)];
+      if (Math.abs(zh - st.hoehe) > 0.01) { st.hoehe += (zh - st.hoehe) * Math.min(1, dt / 90); if (Math.abs(zh - st.hoehe) < 0.02) st.hoehe = zh; st.dirty = true; }
+    }
+  }
+  if (plus && G.sichtbar() && altPos !== st.pos) st.dirty = true;
+  if (!st.ueberblenden && Math.round(altPos) !== Math.round(st.pos)) st.dirty = true;
+  if (st.ueberblenden && altPos !== st.pos) st.dirty = true;
+  if (M) G.takt();
+  if (st.dirty) { st.dirty = false; zeichnen(); ruheSeit = t; }
+  else if (M && t - ruheSeit > 400 && st.zoom > 1.05) {       // in Ruhe: hohe Stufe fuer Nachbarn vorladen
+    ruheSeit = t + 1e9;
+    const z = zielStufe(Math.min(window.devicePixelRatio || 1, 3)), f = bildIndex();
+    for (let d = 2; d <= 8; d++) { const r = aktReihe(); if (r < R) { anfordern(z, r, (f + d) % N, 3 + d); anfordern(z, r, (f - d + N * 10) % N, 3 + d); } }
+  }
+  requestAnimationFrame(takt);
+}
+
+// ---------------------------------------------------------------- Eingabe: Ziehen, Schwung, Kneifen, Rad
+const zeiger = new Map();
+const zug = { aktiv: false, modus: "drehen", x: 0, y: 0, spur: [], dy: 0, pinch: null, warSpielend: false };
+function proPixel() { return N / (Math.max(320, buehne.clientWidth) * 0.9); }   // eine Umdrehung ~ 0.9 Breiten
+buehne.addEventListener("pointerdown", e => {
+  buehne.focus({ preventScroll: true });
+  buehne.setPointerCapture(e.pointerId);
+  zeiger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  st.vel = 0;
+  if (zeiger.size === 1) {
+    zug.t0 = performance.now(); zug.x0 = e.clientX; zug.y0 = e.clientY;
+    zug.aktiv = true; zug.x = e.clientX; zug.y = e.clientY; zug.dy = 0;
+    zug.spur = [{ t: performance.now(), x: e.clientX }];
+    zug.modus = (st.schieben || e.shiftKey || e.button === 2 || e.button === 1) ? "schieben" : "drehen";
+    buehne.classList.add(zug.modus === "schieben" ? "schieben" : "ziehen");
+  } else if (zeiger.size === 2) {
+    zug.modus = "kneifen"; zug.pinch = kneifStart();
+  }
+});
+function kneifStart() {
+  const [a, b] = [...zeiger.values()];
+  return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, z: st.zoom, ox: st.ox, oy: st.oy };
+}
+buehne.addEventListener("pointermove", e => {
+  if (!zeiger.has(e.pointerId)) return;
+  zeiger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (zug.modus === "kneifen" && zeiger.size >= 2) {
+    const [a, b] = [...zeiger.values()], p = zug.pinch;
+    const d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    zoomAuf(p.z * d / p.d, p.mx, p.my, p);
+    st.ox += mx - p.mx; st.oy += my - p.my; begrenzen(); st.dirty = true;
+    return;
+  }
+  if (!zug.aktiv) return;
+  const dx = e.clientX - zug.x, dy = e.clientY - zug.y;
+  zug.x = e.clientX; zug.y = e.clientY;
+  if (zug.modus === "schieben") { st.ox += dx; st.oy += dy; begrenzen(); st.dirty = true; return; }
+  st.pos -= dx * proPixel();                    // nach rechts ziehen = Vorderseite wandert nach rechts
+  st.dirty = true; G.anstossen();
+  if (plus) {                                   // stufenlos neigen; im Stand rastet die Kugel ein
+    const [lo, hi] = hoeheGrenzen();
+    st.hoehe = Math.max(lo, Math.min(hi, st.hoehe - dy * 0.35));   // wie 1.1.0: nach unten ziehen = tiefer
+  } else if (R > 1) {                                  // senkrecht ziehen = Hoehenreihe wechseln
+    zug.dy += dy;
+    const schwelle = Math.max(24, buehne.clientHeight / (R * 5));
+    while (zug.dy > schwelle && st.reihe > 0) { st.reihe--; zug.dy -= schwelle; }
+    while (zug.dy < -schwelle && st.reihe < R - 1) { st.reihe++; zug.dy += schwelle; }
+    if (Math.abs(zug.dy) > schwelle) zug.dy = Math.sign(zug.dy) * schwelle;
+  }
+  const t = performance.now();
+  zug.spur.push({ t, x: e.clientX });
+  while (zug.spur.length > 2 && t - zug.spur[0].t > 100) zug.spur.shift();
+});
+function loslassen(e) {
+  if (!zeiger.has(e.pointerId)) return;
+  zeiger.delete(e.pointerId);
+  if (zug.modus === "kneifen") {
+    if (zeiger.size === 1) {                     // ein Finger bleibt: weiter schieben, nicht springen
+      const [p] = [...zeiger.values()]; zug.x = p.x; zug.y = p.y; zug.modus = "schieben"; zug.spur = [];
+    } else if (zeiger.size === 0) { zug.aktiv = false; zug.modus = "drehen"; }
+    return;
+  }
+  if (zeiger.size === 0) {
+    if (zug.modus === "drehen" && zug.spur.length > 1) {
+      const a = zug.spur[0], b = zug.spur[zug.spur.length - 1], dt = b.t - a.t;
+      if (dt > 0 && performance.now() - b.t < 80) {
+        st.vel = Math.max(-0.08, Math.min(0.08, -(b.x - a.x) / dt * proPixel()));
+      }
+    }
+    zug.aktiv = false;
+    buehne.classList.remove("ziehen", "schieben");
+    if (G.teileOffen && zug.modus === "drehen" && performance.now() - zug.t0 < 450
+        && Math.hypot(e.clientX - zug.x0, e.clientY - zug.y0) < 8) { st.vel = 0; G.waehlenBei(e.clientX, e.clientY); }   // Tippen = Teil waehlen
+  }
+}
+buehne.addEventListener("pointerup", loslassen);
+buehne.addEventListener("pointercancel", loslassen);
+buehne.addEventListener("contextmenu", e => e.preventDefault());
+function zoomAuf(z, cx, cy, ref) {
+  const zmax = (M && M.zoom && M.zoom.max) || 4;
+  const neu = Math.max(1, Math.min(zmax, z));
+  const r = buehne.getBoundingClientRect();
+  const px = cx - r.left - r.width / 2, py = cy - r.top - r.height / 2 - mitteY();   // Punkt relativ zur Mitte
+  const z0 = ref ? ref.z : st.zoom, ox0 = ref ? ref.ox : st.ox, oy0 = ref ? ref.oy : st.oy;
+  st.ox = px - (px - ox0) * neu / z0;
+  st.oy = py - (py - oy0) * neu / z0;
+  st.zoom = neu; begrenzen(); st.dirty = true;
+}
+buehne.addEventListener("wheel", e => {
+  e.preventDefault();
+  const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+  zoomAuf(st.zoom * Math.exp(-d * 0.0015), e.clientX, e.clientY);
+}, { passive: false });
+buehne.addEventListener("dblclick", e => {
+  if (G.teileOffen) return;                       // beim Zerlegen waehlt zweites Tippen das Einzelteil
+  if (st.zoom > 1.05) zoomAuf(1, e.clientX, e.clientY); else zoomAuf(2.5, e.clientX, e.clientY);
+});
+
+// ---------------------------------------------------------------- Knoepfe und Tasten
+function spielen(an) {
+  st.spielt = an; $("b-play").classList.toggle("an", an);
+  $("i-play").innerHTML = an ? '<path d="M8 5v14M16 5v14"/>' : '<path d="M7 5v14l12-7z"/>';
+  $("b-play").title = (an ? "Stopp" : "Start") + " (Leertaste)";
+}
+function schritt(d) { spielen(false); st.vel = 0; st.pos = Math.round(st.pos) + d; st.dirty = true; }
+function richtung(r) {
+  st.richtung = r;
+  $("i-richtung").style.transform = r < 0 ? "scaleX(-1)" : "";
+  $("b-richtung").title = "Drehrichtung: " + (r > 0 ? "rechtsherum" : "linksherum") + " (R)";
+}
+function tempo(s) { st.tempo = +s; $("tempo").value = s; $("tempo-txt").textContent = (+s).toFixed(+s % 1 ? 1 : 0) + " s"; }
+function hintergrund(b) {
+  st.bg = b; $("hintergrund").value = b;
+  document.body.classList.toggle("bg-durchsichtig", b === "durchsichtig");
+  $("farbe").hidden = b !== "farbe";
+  st.dirty = true;
+}
+function zuruecksetzen() { st.zoom = 1; st.ox = 0; st.oy = 0; st.vel = 0; st.dirty = true; }
+function vollbild() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement);
+}
+function hinweis(t, ms = 2400) { const h = $("hinweis"); h.textContent = t; h.classList.add("zeigen"); clearTimeout(hinweis.t); hinweis.t = setTimeout(() => h.classList.remove("zeigen"), ms); }
+
+$("b-play").onclick = () => spielen(!st.spielt);
+$("b-zurueck").onclick = () => schritt(-1);
+$("b-vor").onclick = () => schritt(1);
+$("b-richtung").onclick = () => richtung(-st.richtung);
+$("tempo").oninput = e => tempo(e.target.value);
+const mitte = () => { const r = buehne.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2 + mitteY()]; };
+$("b-zoom-ein").onclick = () => zoomAuf(st.zoom * 1.4, ...mitte());
+$("b-zoom-aus").onclick = () => zoomAuf(st.zoom / 1.4, ...mitte());
+$("b-reset").onclick = zuruecksetzen;
+$("b-schieben").onclick = () => { st.schieben = !st.schieben; $("b-schieben").classList.toggle("an", st.schieben); };
+$("b-ueberblenden").onclick = () => { st.ueberblenden = !st.ueberblenden; $("b-ueberblenden").classList.toggle("an", st.ueberblenden); st.dirty = true; };
+$("hintergrund").onchange = e => hintergrund(e.target.value);
+$("farbe").oninput = e => { st.farbe = e.target.value; st.dirty = true; };
+$("b-vollbild").onclick = vollbild;
+$("b-info").onclick = () => { $("info").classList.toggle("offen"); if ($("info").classList.contains("offen")) G.teile(false); };
+$("b-export").onclick = exportieren;
+$("d-auto").onclick = () => darstellung("auto");
+$("d-kugel").onclick = () => darstellung("kugel");
+$("d-glb").onclick = () => darstellung("glb");
+$("b-anim").onclick = () => G.animation();
+window.addEventListener("resize", () => { begrenzen(); st.dirty = true; });
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" && e.target.type !== "range") return;
+  const k = e.key;
+  if (k === " ") { e.preventDefault(); spielen(!st.spielt); }
+  else if (k === "ArrowLeft") { e.preventDefault(); schritt(e.shiftKey ? -5 : -1); }
+  else if (k === "ArrowRight") { e.preventDefault(); schritt(e.shiftKey ? 5 : 1); }
+  else if ((k === "ArrowUp" || k === "ArrowDown") && plus) {
+    e.preventDefault(); const h = hoehen(), i = naechsteReihe(st.hoehe);
+    st.hoehe = h[Math.max(0, Math.min(h.length - 1, i + (k === "ArrowUp" ? 1 : -1)))]; G.anstossen(); st.dirty = true;
+  }
+  else if (k === "ArrowUp" && R > 1) { e.preventDefault(); st.reihe = Math.min(R - 1, st.reihe + 1); st.dirty = true; }
+  else if (k === "ArrowDown" && R > 1) { e.preventDefault(); st.reihe = Math.max(0, st.reihe - 1); st.dirty = true; }
+  else if ((k === "m" || k === "M") && M && M.modell) { const o = ["auto", "kugel", "glb"]; darstellung(o[(o.indexOf(st.darst) + 1) % 3]); }
+  else if (k === "a" || k === "A") G.animation();
+  else if ((k === "z" || k === "Z") && !$("b-teile").hidden) G.teile(!G.teileOffen);
+  else if (k === "Escape" && G.teileOffen) G.teile(false);
+  else if ((k === "h" || k === "H") && G.teileOffen) $("t-raus").click();
+  else if (k === "+" || k === "=") zoomAuf(st.zoom * 1.25, ...mitte());
+  else if (k === "-" || k === "_") zoomAuf(st.zoom / 1.25, ...mitte());
+  else if (k === "0") zuruecksetzen();
+  else if (k === "f" || k === "F") vollbild();
+  else if (k === "r" || k === "R") richtung(-st.richtung);
+  else if (k === "i" || k === "I") $("info").classList.toggle("offen");
+  else if (k === "s" || k === "S") exportieren();
+  else if (k === "b" || k === "B") {
+    const o = ["durchsichtig", "schachbrett", "hell", "dunkel", "farbe"];
+    hintergrund(o[(o.indexOf(st.bg) + 1) % o.length]);
+  }
+});
+
+// ---------------------------------------------------------------- Export (PNG, volle Aufloesung des sichtbaren Ausschnitts)
+function ladeBild(src) {
+  return new Promise((ok, nein) => { const i = new Image(); i.onload = () => ok(i); i.onerror = nein; i.src = src; });
+}
+async function exportieren() {
+  if (!M) return;
+  if (G.sichtbar()) { G.png((M.name || "caelum") + "_glb_" + Math.round(((azimut(st.pos) % 360) + 360) % 360) + "_" + Math.round(st.hoehe) + ".png"); return; }
+  const f = bildIndex(), L = M.stufen.length - 1, px = M.stufen[L].px;
+  const src = aufloesen(pfad(L, aktReihe(), f));
+  let img;
+  try { img = await ladeBild(src); } catch { hinweis("Bild konnte nicht geladen werden."); return; }
+  // sichtbarer Ausschnitt in Quellpixeln
+  const b = basis(), s = b * st.zoom, w = buehne.clientWidth, h = buehne.clientHeight;
+  const x0 = w / 2 + st.ox - s / 2, y0 = h / 2 + st.oy + mitteY() - s / 2;
+  const sx = Math.max(0, -x0 / s * px), sy = Math.max(0, -y0 / s * px);
+  const ex = Math.min(px, (w - x0) / s * px), ey = Math.min(px, (h - y0) / s * px);
+  const sw = Math.max(1, Math.round(ex - sx)), sh = Math.max(1, Math.round(ey - sy));
+  const c = document.createElement("canvas"); c.width = sw; c.height = sh;
+  const g = c.getContext("2d");
+  const farbe = st.bg === "hell" ? "#f4f4f2" : st.bg === "dunkel" ? "#141416" : st.bg === "farbe" ? st.farbe : null;
+  if (farbe) { g.fillStyle = farbe; g.fillRect(0, 0, sw, sh); }
+  g.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+  const name = (M.name || "caelum") + "_360_b" + String(f).padStart(3, "0") + (R > 1 || plus ? "_r" + aktReihe() : "") + (st.zoom > 1.01 ? "_zoom" : "") + ".png";
+  try {
+    c.toBlob(bl => {
+      if (!bl) { hinweis("Export fehlgeschlagen."); return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      hinweis("Gespeichert: " + name + " (" + sw + "×" + sh + ")");
+    }, "image/png");
+  } catch (err) {
+    // file:// sperrt das Auslesen der Leinwand: Originalbild in neuem Tab oeffnen
+    window.open(src, "_blank");
+    hinweis("Über file:// gesperrt – Originalbild im neuen Tab geöffnet (Rechtsklick → Speichern). Mit Ordnerwahl oder Server geht der direkte Export.", 6000);
+  }
+}
+
+// ---------------------------------------------------------------- Info
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function infoBauen() {
+  const q = M.quelle || {}, mats = M.materialien || [];
+  const zeilen = [
+    ["Seriennummer", M.seriennummer || "–"], ["Paket", M.paket], ["Erstellt", M.erstellt], ["Werkzeug", M.werkzeug],
+    ["Ansichten", N + " × " + R + " Reihe(n), alle " + M.ansichten.schritt_grad + "°"],
+    ["Reihen", (M.reihen || []).map(r => r.hoehe_grad + "°").join(", ")],
+    ["Stufen", M.stufen.map(s => s.px + " px").join(" / ") + " (" + M.bild.format + (M.bild.alpha ? ", Alpha" : "") + ")"],
+    ["Takt", M.takt.fps + " FPS, " + M.takt.sekunden_pro_umdrehung + " s/Umdrehung"],
+    ["Bild von oben", M.oben ? "ja (" + M.oben.hoehe_grad + "°)" : ""],
+    ["Modell", M.modell ? M.modell.datei + ", " + (M.modell.bytes / 1e6).toFixed(1) + " MB" + ((M.modell.aktionen || []).length ? ", Aktionen: " + M.modell.aktionen.join(", ") : "") : ""],
+    ["Quelle", q.blend], ["Segment", q.segment], ["Objekte", q.objekte_anzahl],
+    ["Render", q.render ? q.render.engine + ", " + q.render.samples + " Samples" : ""],
+  ].filter(z => z[1] !== undefined && z[1] !== "");
+  let h = "<h2>" + esc(M.name) + "</h2><table>" + zeilen.map(z => "<tr><td>" + esc(z[0]) + "</td><td>" + esc(z[1]) + "</td></tr>").join("") + "</table>";
+  if (mats.length) {
+    h += "<h2 style='margin-top:12px'>Materialien</h2><table>" +
+      mats.map(m => "<tr><td>" + esc(m.name) + "</td><td>" + (m.caelum_id ? "<code>" + esc(m.caelum_id) + "</code>" : "<span class='klein'>ohne caelum_id</span>") + "</td></tr>").join("") + "</table>";
+  }
+  h += "<p class='klein' style='margin:10px 0 0'>Ziehen: drehen · senkrecht: Höhe · Rad/Kneifen: Zoom · Shift/rechts/2 Finger: verschieben · Doppelklick: Zoom · Leertaste, ←/→, ↑/↓, +/−, 0, F, B, R, S, I" + (M.modell ? ", M (Darstellung), A (Animation), Z (Zerlegen: tippen wählt Baugruppe, nochmal tippen das Einzelteil)" : "") + "</p>";
+  $("info").innerHTML = h;
+}
+
+// ---------------------------------------------------------------- Start
+function starten(manifest) {
+  M = manifest;
+  if (!M || !M.ansichten || !M.stufen || !M.stufen.length) { hinweis("Kein gültiges 360°-Paket."); return; }
+  $("start").classList.remove("offen");
+  N = M.ansichten.anzahl; R = Math.max(1, (M.reihen || []).length);
+  document.title = (M.name || "CAELUM") + " · 360°";
+  $("titel").textContent = M.name || "CAELUM 360°";
+  $("sn").textContent = M.seriennummer || "";
+  st.reihe = Math.min(R - 1, +(Q.get("reihe") ?? M.start_reihe ?? 0) || 0);
+  plus = !!(M.modell || M.oben);
+  document.body.classList.toggle("objekt", !!M.modell);
+  $("karte").hidden = !plus;
+  st.hoehe = M.reihen[st.reihe].hoehe_grad;
+  darstellung(M.modell ? (["auto", "kugel", "glb"].includes(Q.get("darstellung")) ? Q.get("darstellung") : "auto") : "kugel");
+  st.pos = +(Q.get("bild") || 0) || 0;
+  tempo(Math.max(2, Math.min(40, +(Q.get("tempo") || Math.max(4, (M.takt && M.takt.sekunden_pro_umdrehung) || 8)))));
+  richtung(Q.get("richtung") === "-1" ? -1 : 1);
+  spielen(Q.get("auto") !== "0");
+  const bg = Q.get("bg");
+  if (bg && bg.startsWith("#")) { st.farbe = bg; $("farbe").value = bg; hintergrund("farbe"); }
+  else hintergrund(bg || "schachbrett");
+  if (Q.get("ui") === "0") document.body.classList.add("ohne-ui");
+  infoBauen(); vorladen(); G.laden();
+  if (Q.get("zoom")) zoomAuf(+Q.get("zoom"), ...mitte());
+  st.dirty = true;
+}
+function zeigeStart() { $("start").classList.add("offen"); hintergrund("schachbrett"); }
+
+// Ordnerwahl / Hineinziehen: Dateien -> Blob-URLs
+function ausDateien(dateien) {
+  const karte = new Map();
+  let json = null, basisPfad = "";
+  for (const d of dateien) {
+    const rel = (d.webkitRelativePath || d._rel || d.name).replace(/\\/g, "/");
+    karte.set(rel, d);
+    if (/_360\.json$/i.test(rel) && (!json || rel.length < json.rel.length)) json = { d, rel };
+  }
+  if (!json) { hinweis("Im Ordner liegt keine *_360.json."); return; }
+  basisPfad = json.rel.includes("/") ? json.rel.slice(0, json.rel.lastIndexOf("/") + 1) : "";
+  const urls = new Map();
+  aufloesen = rel => {
+    if (urls.has(rel)) return urls.get(rel);
+    const d = karte.get(basisPfad + rel); const u = d ? URL.createObjectURL(d) : rel;
+    urls.set(rel, u); return u;
+  };
+  json.d.text().then(t => { cache.clear(); atlasImg.clear(); warte = []; gesamt = geladen = 0; starten(JSON.parse(t)); });
+}
+$("ordner-waehlen").onclick = () => $("ordner").click();
+$("ordner").onchange = e => ausDateien([...e.target.files]);
+async function eintraege(entry, pfad, out) {
+  if (entry.isFile) { const f = await new Promise(ok => entry.file(ok)); f._rel = pfad + entry.name; out.push(f); }
+  else if (entry.isDirectory) {
+    const r = entry.createReader();
+    let teil;
+    do { teil = await new Promise(ok => r.readEntries(ok)); for (const e of teil) await eintraege(e, pfad + entry.name + "/", out); } while (teil.length);
+  }
+}
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", async e => {
+  e.preventDefault();
+  const out = [];
+  for (const it of e.dataTransfer.items) { const en = it.webkitGetAsEntry && it.webkitGetAsEntry(); if (en) await eintraege(en, "", out); }
+  if (out.length) ausDateien(out);
+});
+
+// Paket finden: ?paket=, sonst paket.js daneben, sonst Startkarte
+const paketUrl = Q.get("paket");
+if (paketUrl) {
+  const basisUrl = paketUrl.slice(0, paketUrl.lastIndexOf("/") + 1);
+  aufloesen = rel => basisUrl + rel;
+  fetch(paketUrl).then(r => r.json()).then(starten).catch(() => { hinweis("Paket nicht lesbar: " + paketUrl, 5000); zeigeStart(); });
+} else {
+  const s = document.createElement("script");
+  s.src = "paket.js";
+  s.onload = () => window.CAELUM_360 ? starten(window.CAELUM_360) : zeigeStart();
+  s.onerror = zeigeStart;
+  document.head.appendChild(s);
+}
+requestAnimationFrame(takt);
+})();
+</script>
+</body>
+</html>

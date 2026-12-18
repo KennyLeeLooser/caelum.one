@@ -16,12 +16,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css">
 <link rel="stylesheet" href="/assets/developer.css">
-<link rel="stylesheet" href="/assets/pandora/pandora.css?v=6">
+<link rel="stylesheet" href="/assets/pandora/pandora.css?v=8">
 </head>
 <body class="dev pandora">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. Bereich Pandora (Strang Pandora, WEBSEITE-STRANG-PANDORA.md): öffentlich, ohne Login.
      Erklärt nur das Prinzip, nie den echten Notfallplan. Fester Inhalt, bis der Eintrag in /bereiche/bereiche.json kommt (P2).
-     KI-Beitrag (Claude, GB-7), 23.11.2026 – Freigabe durch Kenny Looser offen (GB-8). -->
+     KI-Beitrag (Claude, GB-7), 23.11.2026; Abschnitt Verbund 16.12.2026 – Freigabe durch Kenny Looser offen (GB-8). -->
 <header>
   <div class="wrap">
     <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
@@ -201,6 +201,41 @@
       </div>
     </div>
     <p class="pd-regel"><b>Darum zählt jeder Kopf:</b> Kein Schritt braucht das verlorene Gerät. Alles kommt von den anderen.</p>
+  </section>
+  <section class="pd-verbund" aria-labelledby="pd-verbund-titel">
+    <h2 id="pd-verbund-titel">Der Verbund: viele Rechner, eine Arbeit</h2>
+    <p class="pd-lead">Grosse Arbeit wird in Teile zerlegt. Ein Verteiler gibt jedem Rechner, was er gut kann, und sammelt die Ergebnisse ein. So arbeiten alle Geräte zusammen, und keines muss alles allein tragen.</p>
+    <div class="pd-was-grid">
+      <figure class="pd-karte pd-vb-karte" aria-hidden="true">
+        <svg viewBox="0 0 440 400" focusable="false">
+          <g class="pd-adern">
+            <line x1="220" y1="160" x2="75" y2="300"/><line x1="220" y1="160" x2="220" y2="300"/><line x1="220" y1="160" x2="365" y2="300"/>
+          </g>
+          <g class="pd-vb-fluss">
+            <line x1="220" y1="160" x2="75" y2="300"/><line x1="220" y1="160" x2="220" y2="300"/><line x1="220" y1="160" x2="365" y2="300"/>
+          </g>
+          <g class="pd-mitte">
+            <rect x="140" y="100" width="160" height="60" rx="10"/>
+            <text x="220" y="127">Verteiler</text><text class="sub" x="220" y="146">nimmt an, verteilt, sammelt</text>
+          </g>
+          <g class="pd-kopf"><rect x="5" y="300" width="140" height="54" rx="10"/><text x="75" y="323">Arbeiter</text><text class="sub" x="75" y="340">Tests, Skripte</text></g>
+          <g class="pd-kopf"><rect x="150" y="300" width="140" height="54" rx="10"/><text x="220" y="323">Arbeiter</text><text class="sub" x="220" y="340">3D im Hintergrund</text></g>
+          <g class="pd-kopf"><rect x="295" y="300" width="140" height="54" rx="10"/><text x="365" y="323">Server</text><text class="sub" x="365" y="340">Linux, Ablage</text></g>
+        </svg>
+      </figure>
+      <div class="pd-was-text">
+        <h3>So läuft ein Auftrag</h3>
+        <ol class="pd-vb-schritte">
+          <li class="an"><b><i>1</i><span> · Auftrag</span></b><span class="pd-vb-satz">Ein Gerät legt eine Aufgabe beim Verteiler ab. Erlaubt sind nur Befehle aus einer freigegebenen Liste.</span></li>
+          <li class="an"><b><i>2</i><span> · Wählen</span></b><span class="pd-vb-satz">Der Verteiler sucht einen freien Rechner, der die Aufgabe kann und gerade Luft hat.</span></li>
+          <li class="an"><b><i>3</i><span> · Senden</span></b><span class="pd-vb-satz">Die Aufgabe geht verschlüsselt über das eigene Netz zum Rechner.</span></li>
+          <li class="an"><b><i>4</i><span> · Arbeiten</span></b><span class="pd-vb-satz">Der Rechner arbeitet und meldet laufend, wie weit er ist.</span></li>
+          <li class="an"><b><i>5</i><span> · Einsammeln</span></b><span class="pd-vb-satz">Der Verteiler holt das Ergebnis und legt es ab. Klappt etwas nicht, bekommt ein anderer Rechner die Aufgabe ein zweites Mal.</span></li>
+          <li class="an"><b><i>6</i><span> · Dazukommen</span></b><span class="pd-vb-satz">Ein neuer Rechner meldet sich mit seinem Fingerabdruck. Der Verteiler nimmt ihn nur auf, wenn der Abdruck stimmt, und prüft ihn mit einem Selbsttest.</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="pd-regel"><b>Darum hält der Verbund:</b> Fällt ein Rechner aus, übernimmt ein anderer. Wie die Köpfe der Hydra.</p>
   </section>
 </main>
 

@@ -1,0 +1,66 @@
+{
+ "schema": "caelum.objekt/1",
+ "name": "tp_abgasanlage",
+ "paket": "tp_abgasanlage_v001.caelum",
+ "erstellt": "2026-12-16T10:48:21+01:00",
+ "werkzeug": "CAELUM HD-Loop 1.2.0 (Blender 5.2.3 LTS)",
+ "register": {
+  "seriennummer": "CLM-FZ-26-00001-N",
+  "caelum_id": "fz.t01_cabrio",
+  "caelum_id_herkunft": "Scene",
+  "materialien_mit_caelum_id": 3
+ },
+ "kugel": {
+  "manifest": "tp_abgasanlage_360.json",
+  "schema": "caelum.360/1",
+  "ansichten": 36,
+  "reihen_grad": [
+   0,
+   20,
+   45
+  ],
+  "oben": true,
+  "stufen_px": [
+   360,
+   720
+  ],
+  "bilder": 109
+ },
+ "modell": {
+  "datei": "modell.glb",
+  "bytes": 534036,
+  "sha256": "c6168b4081c338fd10af97e76d56d6e933506d16d1c8abd1b61f91043a5ee47b",
+  "aktionen": [],
+  "mitte_gltf": [
+   0.05628,
+   0.36194,
+   -0.23174
+  ],
+  "achsen": "glTF Y oben; Blender (x,y,z) = glTF (x,-z,y)",
+  "js": "modell.js"
+ },
+ "ausrichtung": {
+  "kamera": {
+   "brennweite_mm": 55,
+   "abstand": 5.7046,
+   "mitte": [
+    0.0563,
+    0.2317,
+    0.3619
+   ],
+   "radius": 1.7286,
+   "rand_prozent": 4
+  },
+  "mitte_gltf": [
+   0.05628,
+   0.36194,
+   -0.23174
+  ],
+  "regel": "Kugel-Kamera bei Azimut a, Hoehe e (glTF): mitte_gltf + abstand * (cos e * sin a, sin e, cos e * cos a); senkrechter Bildwinkel 2*atan(18/brennweite_mm); Bild 0 = Blender-Vorderansicht (-Y)"
+ },
+ "betrachter": "betrachter.html",
+ "pruefsummen": {
+  "tp_abgasanlage_360.json": "4b18f21bee86f5061be6c076e4b283c003900c6955322bc7c56cacd2d7aa8317",
+  "modell.glb": "c6168b4081c338fd10af97e76d56d6e933506d16d1c8abd1b61f91043a5ee47b"
+ }
+}
