@@ -2835,5 +2835,17 @@
   "Jetzt im Browser koppeln": "立即在浏览器中配对",
   "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "如果浏览器随后显示证书警告，说明缺少 CA 证书。请不要继续，改用应用。",
   "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "此链接不完整。请重新扫描电脑上 Caelum Vision 窗口中的二维码。",
-  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "本页面自身不会建立任何连接，只会把你转到应用或你的电脑。"
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "本页面自身不会建立任何连接，只会把你转到应用或你的电脑。",
+  "Was als Nächstes kommt": "接下来的计划",
+  "Caelum Vision wächst in kleinen Schritten. So weit sind wir:": "Caelum Vision 正在一步步完善。目前的进展：",
+  "fertig": "已完成",
+  "in Erprobung": "测试中",
+  "geplant": "计划中",
+  "Handy und PC über diese Seite koppeln": "通过本页面配对手机和电脑",
+  "Codes auch als Karte, Punktraster und 3D-Objekt lesen": "还能读取卡片、点阵和三维物体形式的代码",
+  "Signierte Codes: Der PC zeigt, von wem ein Code stammt": "签名代码：电脑会显示代码来自谁",
+  "Karten auf einem Foto finden und lesen": "在照片中找到并读取卡片",
+  "Die App zeigt, ob ein Code signiert ist": "应用会显示代码是否已签名",
+  "Diese Seite erklärt einen gescannten Code in Worten": "本页面用文字说明扫描到的代码",
+  "Jede Aktion aus einem Code braucht weiterhin deine Bestätigung am PC.": "代码触发的每个操作仍需你在电脑上确认。"
 }

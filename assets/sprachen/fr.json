@@ -2834,5 +2834,17 @@
   "Jetzt im Browser koppeln": "Associer maintenant dans le navigateur",
   "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "Si le navigateur affiche ensuite un avertissement de certificat, le certificat CA manque. Ne continuez pas, utilisez l’application.",
   "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "Ce lien est incomplet. Veuillez scanner à nouveau le code QR dans la fenêtre Caelum Vision sur le PC.",
-  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "Cette page n’établit elle-même aucune connexion. Elle vous dirige seulement vers l’application ou vers votre PC."
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "Cette page n’établit elle-même aucune connexion. Elle vous dirige seulement vers l’application ou vers votre PC.",
+  "Was als Nächstes kommt": "La suite",
+  "Caelum Vision wächst in kleinen Schritten. So weit sind wir:": "Caelum Vision avance par petites étapes. Voici où nous en sommes :",
+  "fertig": "terminé",
+  "in Erprobung": "en test",
+  "geplant": "prévu",
+  "Handy und PC über diese Seite koppeln": "Coupler le téléphone et le PC via cette page",
+  "Codes auch als Karte, Punktraster und 3D-Objekt lesen": "Lire aussi les codes sous forme de carte, de trame de points et d’objet 3D",
+  "Signierte Codes: Der PC zeigt, von wem ein Code stammt": "Codes signés : le PC indique de qui provient un code",
+  "Karten auf einem Foto finden und lesen": "Trouver et lire des cartes sur une photo",
+  "Die App zeigt, ob ein Code signiert ist": "L’application indique si un code est signé",
+  "Diese Seite erklärt einen gescannten Code in Worten": "Cette page explique en clair un code scanné",
+  "Jede Aktion aus einem Code braucht weiterhin deine Bestätigung am PC.": "Chaque action issue d’un code nécessite toujours ta confirmation sur le PC."
 }

@@ -2834,5 +2834,17 @@
   "Jetzt im Browser koppeln": "Associa ora nel browser",
   "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "Se poi il browser mostra un avviso sul certificato, manca il certificato CA. Non proseguire, usa l’app.",
   "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "Questo link è incompleto. Scansiona di nuovo il codice QR nella finestra di Caelum Vision sul PC.",
-  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "Questa pagina non stabilisce da sé alcuna connessione. Ti indirizza soltanto all’app o al tuo PC."
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "Questa pagina non stabilisce da sé alcuna connessione. Ti indirizza soltanto all’app o al tuo PC.",
+  "Was als Nächstes kommt": "Cosa arriva dopo",
+  "Caelum Vision wächst in kleinen Schritten. So weit sind wir:": "Caelum Vision cresce a piccoli passi. Ecco a che punto siamo:",
+  "fertig": "fatto",
+  "in Erprobung": "in prova",
+  "geplant": "previsto",
+  "Handy und PC über diese Seite koppeln": "Accoppiare telefono e PC tramite questa pagina",
+  "Codes auch als Karte, Punktraster und 3D-Objekt lesen": "Leggere i codici anche come carta, griglia di punti e oggetto 3D",
+  "Signierte Codes: Der PC zeigt, von wem ein Code stammt": "Codici firmati: il PC mostra da chi proviene un codice",
+  "Karten auf einem Foto finden und lesen": "Trovare e leggere le carte in una foto",
+  "Die App zeigt, ob ein Code signiert ist": "L’app mostra se un codice è firmato",
+  "Diese Seite erklärt einen gescannten Code in Worten": "Questa pagina spiega a parole un codice scansionato",
+  "Jede Aktion aus einem Code braucht weiterhin deine Bestätigung am PC.": "Ogni azione da un codice richiede sempre la tua conferma sul PC."
 }

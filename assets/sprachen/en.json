@@ -2836,5 +2836,17 @@
   "Jetzt im Browser koppeln": "Pair in the browser now",
   "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "If the browser then shows a certificate warning, the CA certificate is missing. Do not continue; use the app instead.",
   "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "This link is incomplete. Please scan the QR code in the Caelum Vision window on your PC again.",
-  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "This page does not open any connection itself. It only hands you over to the app or to your PC."
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "This page does not open any connection itself. It only hands you over to the app or to your PC.",
+  "Was als Nächstes kommt": "What comes next",
+  "Caelum Vision wächst in kleinen Schritten. So weit sind wir:": "Caelum Vision grows in small steps. This is where we are:",
+  "fertig": "done",
+  "in Erprobung": "in testing",
+  "geplant": "planned",
+  "Handy und PC über diese Seite koppeln": "Pair phone and PC through this page",
+  "Codes auch als Karte, Punktraster und 3D-Objekt lesen": "Read codes as a card, a dot grid and a 3D object too",
+  "Signierte Codes: Der PC zeigt, von wem ein Code stammt": "Signed codes: the PC shows who a code comes from",
+  "Karten auf einem Foto finden und lesen": "Find and read cards in a photo",
+  "Die App zeigt, ob ein Code signiert ist": "The app shows whether a code is signed",
+  "Diese Seite erklärt einen gescannten Code in Worten": "This page explains a scanned code in words",
+  "Jede Aktion aus einem Code braucht weiterhin deine Bestätigung am PC.": "Every action from a code still needs your confirmation on the PC."
 }

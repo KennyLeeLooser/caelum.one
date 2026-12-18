@@ -2835,5 +2835,17 @@
   "Jetzt im Browser koppeln": "Выполнить сопряжение в браузере",
   "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "Если после этого браузер покажет предупреждение о сертификате, значит, сертификат ЦС не установлен. Не продолжайте, используйте приложение.",
   "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "Эта ссылка неполная. Отсканируйте QR-код в окне Caelum Vision на ПК ещё раз.",
-  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "Эта страница сама не устанавливает соединений. Она лишь передаёт вас приложению или вашему ПК."
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "Эта страница сама не устанавливает соединений. Она лишь передаёт вас приложению или вашему ПК.",
+  "Was als Nächstes kommt": "Что дальше",
+  "Caelum Vision wächst in kleinen Schritten. So weit sind wir:": "Caelum Vision развивается небольшими шагами. Вот что уже есть:",
+  "fertig": "готово",
+  "in Erprobung": "на испытаниях",
+  "geplant": "запланировано",
+  "Handy und PC über diese Seite koppeln": "Сопряжение телефона и ПК через эту страницу",
+  "Codes auch als Karte, Punktraster und 3D-Objekt lesen": "Чтение кодов также в виде карты, точечной сетки и 3D-объекта",
+  "Signierte Codes: Der PC zeigt, von wem ein Code stammt": "Подписанные коды: ПК показывает, от кого пришёл код",
+  "Karten auf einem Foto finden und lesen": "Поиск и чтение карт на фотографии",
+  "Die App zeigt, ob ein Code signiert ist": "Приложение показывает, подписан ли код",
+  "Diese Seite erklärt einen gescannten Code in Worten": "Эта страница объясняет отсканированный код словами",
+  "Jede Aktion aus einem Code braucht weiterhin deine Bestätigung am PC.": "Каждое действие из кода по-прежнему требует твоего подтверждения на ПК."
 }

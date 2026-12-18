@@ -2835,5 +2835,17 @@
   "Jetzt im Browser koppeln": "今すぐブラウザでペアリング",
   "Zeigt der Browser danach eine Zertifikatswarnung, fehlt das CA-Zertifikat. Dann nicht fortfahren, sondern die App nutzen.": "その後ブラウザに証明書の警告が出た場合は、CA 証明書が入っていません。続行せず、アプリを使ってください。",
   "Dieser Link ist unvollständig. Bitte den QR-Code im Caelum-Vision-Fenster am PC erneut scannen.": "このリンクは不完全です。パソコンの Caelum Vision ウィンドウの QR コードをもう一度読み取ってください。",
-  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "このページ自体は接続を行いません。アプリまたはあなたのパソコンへ案内するだけです。"
+  "Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.": "このページ自体は接続を行いません。アプリまたはあなたのパソコンへ案内するだけです。",
+  "Was als Nächstes kommt": "今後の予定",
+  "Caelum Vision wächst in kleinen Schritten. So weit sind wir:": "Caelum Vision は少しずつ成長しています。現在の状況:",
+  "fertig": "完了",
+  "in Erprobung": "試験中",
+  "geplant": "予定",
+  "Handy und PC über diese Seite koppeln": "このページでスマートフォンとPCをペアリング",
+  "Codes auch als Karte, Punktraster und 3D-Objekt lesen": "カード、ドットグリッド、3Dオブジェクトとしてもコードを読み取り",
+  "Signierte Codes: Der PC zeigt, von wem ein Code stammt": "署名付きコード:PCがコードの発行元を表示",
+  "Karten auf einem Foto finden und lesen": "写真の中のカードを見つけて読み取り",
+  "Die App zeigt, ob ein Code signiert ist": "アプリがコードの署名の有無を表示",
+  "Diese Seite erklärt einen gescannten Code in Worten": "このページがスキャンしたコードを言葉で説明",
+  "Jede Aktion aus einem Code braucht weiterhin deine Bestätigung am PC.": "コードによる操作には、引き続きPCでの確認が必要です。"
 }
