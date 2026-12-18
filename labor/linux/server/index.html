@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/developer.css?v=3">
 </head>
 <body class="dev">
-<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); Freigabe durch Kenny Looser (GB-8). -->
 <header>
   <div class="wrap">
     <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
@@ -87,11 +87,52 @@
     </div>
   </section>
 
+  <section aria-labelledby="kapArbeiten">
+    <h2 id="kapArbeiten">So arbeiten wir mit dem Server</h2>
+    <p>Der Server arbeitet Aufträge selbstständig ab. Wir schreiben auf, was zu tun ist. Der KI-Assistent Claude erledigt es auf dem Server und legt einen Bericht ab.</p>
+
+    <div class="box">
+      <h3>Auftrag abgeben</h3>
+      <p>Ein Auftrag ist ein kurzer Text. Er kommt von der Konsole, von einem der Windows-PCs oder als Textdatei vom Smartphone über einen gemeinsamen Ordner. Der Server sieht alle 15 Minuten nach und bearbeitet die Aufträge nacheinander.</p>
+    </div>
+
+    <div class="box">
+      <h3>Drei Stufen</h3>
+      <ul>
+        <li>Stufe 1, nur lesen: Der Server schaut nach und berichtet. Er ändert nichts. Das ist die Vorgabe.</li>
+        <li>Stufe 2, eigener Zweig: Änderungen entstehen in einer getrennten Arbeitskopie des Projekts. Zusammengeführt wird erst, wenn ein Mensch sie durchgesehen hat.</li>
+        <li>Stufe 3, Plan und Ja: Der Server legt zuerst einen Plan mit einer Ja-Nein-Frage vor. Erst nach dem Ja ändert er im Projekt, und jede Datei wird vorher gesichert.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Prüfen, bevor etwas gilt</h3>
+      <p>Für jedes Projekt ist ein fester Prüfbefehl hinterlegt, zum Beispiel die Tests. Er läuft in einer abgeschotteten Umgebung ohne Netzzugang, in der nur der Arbeitsordner beschreibbar ist. Am Ende prüft der Server selbst noch einmal. Das Ergebnis steht im Bericht.</p>
+    </div>
+
+    <div class="box">
+      <h3>Bericht und Rückfrage aufs Smartphone</h3>
+      <p>Ist ein Auftrag fertig, kommt eine Meldung aufs Smartphone. Der Bericht nennt zuerst das Ergebnis, dann was geprüft oder geändert wurde und was offen ist. Eine Rückfrage beantworten wir direkt am Smartphone mit Ja oder Nein.</p>
+    </div>
+
+    <div class="box">
+      <h3>Grenzen</h3>
+      <ul>
+        <li>Der Server schreibt nur in Projekten, die wir vorher eingetragen haben.</li>
+        <li>Auf die anderen Rechner schaut er nur lesend, über eine feste Liste von Prüfungen.</li>
+        <li>Veröffentlichen, Zusammenführen, Neustarten und Löschen macht er nie von selbst.</li>
+        <li>Aufträge aus dem gemeinsamen Ordner dürfen nur dann mehr als lesen, wenn sie von einem ausgewählten Gerät stammen. Auch ein Ja zählt nur von dort.</li>
+        <li>Zugangsdaten und Schlüssel liest er nicht.</li>
+      </ul>
+    </div>
+  </section>
+
   <section aria-labelledby="kapGelernt">
     <h2 id="kapGelernt">Was wir dabei gelernt haben</h2>
     <ul>
       <li>Ältere Workstation-Hardware ist als Linux-Server gut nutzbar, auch für lokale KI, wenn man die Aufgaben passend verteilt.</li>
       <li>Sicherheit zuerst: erst Zugang nur mit Schlüssel und privates Netz, dann die Dienste.</li>
+      <li>Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.</li>
       <li>Ein fester Ablauf macht den nächsten Umbau einfacher: Linux installieren, sicheren Zugang einrichten, ins private Netz aufnehmen, Zugriffe beschränken, KI-Werkzeuge einrichten, Dienste starten, den Server in die Verwaltung aufnehmen.</li>
     </ul>
   </section>
