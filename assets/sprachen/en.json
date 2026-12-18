@@ -3086,5 +3086,22 @@
   "Veröffentlichen, Zusammenführen, Neustarten und Löschen macht er nie von selbst.": "It never publishes, merges, restarts or deletes on its own.",
   "Aufträge aus dem gemeinsamen Ordner dürfen nur dann mehr als lesen, wenn sie von einem ausgewählten Gerät stammen. Auch ein Ja zählt nur von dort.": "Jobs from the shared folder may do more than read only if they come from a selected device. A yes also counts only from there.",
   "Zugangsdaten und Schlüssel liest er nicht.": "It does not read credentials or keys.",
-  "Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.": "Working autonomously needs clear levels: reading is the default, writing happens only with a check, and the server touches the project only after a yes."
+  "Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.": "Working autonomously needs clear levels: reading is the default, writing happens only with a check, and the server touches the project only after a yes.",
+  "Server und Smartphone: Termux in beide Richtungen": "Server and smartphone: Termux in both directions",
+  "Auf dem Smartphone läuft Termux, eine Linux-Konsole für Android. Damit ist das Smartphone im Verbund ein kleiner Linux-Rechner: Es erreicht den Server, und der Server erreicht es.": "The smartphone runs Termux, a Linux console for Android. This makes the smartphone a small Linux computer in our network: it reaches the server, and the server reaches it.",
+  "Vom Smartphone zum Server": "From the smartphone to the server",
+  "Konsole: Aus Termux öffnen wir eine Konsole auf dem Server, angemeldet mit Schlüssel.": "Console: from Termux we open a console on the server, signed in with a key.",
+  "Aufträge: Eine Textdatei im gemeinsamen Ordner genügt. Termux gleicht den Ordner selbst mit dem Server ab.": "Jobs: a text file in the shared folder is enough. Termux itself syncs the folder with the server.",
+  "Ja oder Nein: Die Rückfrage des Servers liegt als Datei im selben Ordner. Wir schreiben die Antwort hinein.": "Yes or no: the server's question is a file in the same folder. We write the answer into it.",
+  "Lebenszeichen: Termux meldet jede Minute, dass das Smartphone erreichbar ist.": "Sign of life: every minute, Termux reports that the smartphone can be reached.",
+  "Vom Server zum Smartphone": "From the server to the smartphone",
+  "Meldungen: Der Server legt eine Meldung nur für das Smartphone ab. Termux zeigt sie etwa eine Minute später als Android-Benachrichtigung.": "Notifications: the server leaves a message for the smartphone only. About a minute later, Termux shows it as an Android notification.",
+  "Konsole: Der Server öffnet eine Konsole in Termux, ebenfalls nur mit Schlüssel.": "Console: the server opens a console in Termux, again with a key only.",
+  "Einrichten und Pflegen: Hängt das Smartphone an einem unserer PCs, richtet der Server Termux über diesen PC ein, installiert Pakete und bringt die Skripte auf denselben Stand wie seine eigenen.": "Setup and maintenance: when the smartphone is connected to one of our PCs, the server sets up Termux through that PC, installs packages and brings the scripts to the same version as its own.",
+  "Bildschirm: Ein Windows-PC spiegelt den Bildschirm des Smartphones. So sehen wir nach, was dort ankommt.": "Screen: a Windows PC mirrors the smartphone's screen. That is how we check what arrives there.",
+  "Was das Smartphone schützt": "What protects the smartphone",
+  "Eine Meldung nennt nur, dass ein Bericht bereitliegt, nie seinen Inhalt.": "A notification only says that a report is ready, never what it contains.",
+  "Die Schutzfunktionen von Android umgehen wir nicht. Eine neue App bestätigt ein Mensch am Gerät.": "We do not bypass Android's protections. A person confirms a new app on the device.",
+  "Der Server prüft bei jeder Datei aus dem gemeinsamen Ordner, welches Gerät sie zuletzt geändert hat.": "For every file from the shared folder, the server checks which device changed it last.",
+  "Ein Smartphone mit Termux ist ein vollwertiges Mitglied im Verbund: Es gibt Aufträge ab, antwortet auf Rückfragen und bekommt Meldungen, ohne eigene App.": "A smartphone with Termux is a full member of the network: it submits jobs, answers questions and receives notifications, without an app of its own."
 }

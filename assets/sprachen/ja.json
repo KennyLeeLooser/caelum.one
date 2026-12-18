@@ -3085,5 +3085,22 @@
   "Veröffentlichen, Zusammenführen, Neustarten und Löschen macht er nie von selbst.": "公開、統合、再起動、削除を自ら行うことは決してありません。",
   "Aufträge aus dem gemeinsamen Ordner dürfen nur dann mehr als lesen, wenn sie von einem ausgewählten Gerät stammen. Auch ein Ja zählt nur von dort.": "共有フォルダーからの依頼で読み取り以外の操作が許可されるのは、選ばれた端末から届いた場合だけです。「はい」の返事も、その端末からのものだけが有効です。",
   "Zugangsdaten und Schlüssel liest er nicht.": "認証情報や鍵は読みません。",
-  "Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.": "自律的な作業には明確な段階が必要です。読み取りが既定で、書き込みは検証付きでのみ行い、サーバーがプロジェクトに手を加えるのは「はい」の後だけです。"
+  "Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.": "自律的な作業には明確な段階が必要です。読み取りが既定で、書き込みは検証付きでのみ行い、サーバーがプロジェクトに手を加えるのは「はい」の後だけです。",
+  "Server und Smartphone: Termux in beide Richtungen": "サーバーとスマートフォン：Termux で双方向に",
+  "Auf dem Smartphone läuft Termux, eine Linux-Konsole für Android. Damit ist das Smartphone im Verbund ein kleiner Linux-Rechner: Es erreicht den Server, und der Server erreicht es.": "スマートフォンでは Android 用の Linux コンソール Termux が動いています。これによりスマートフォンは私たちのネットワークの中の小さな Linux マシンになり、サーバーに接続でき、サーバーからも接続できます。",
+  "Vom Smartphone zum Server": "スマートフォンからサーバーへ",
+  "Konsole: Aus Termux öffnen wir eine Konsole auf dem Server, angemeldet mit Schlüssel.": "コンソール：Termux からサーバーのコンソールを開きます。ログインは鍵で行います。",
+  "Aufträge: Eine Textdatei im gemeinsamen Ordner genügt. Termux gleicht den Ordner selbst mit dem Server ab.": "依頼：共有フォルダーにテキストファイルを置くだけです。フォルダーは Termux 自身がサーバーと同期します。",
+  "Ja oder Nein: Die Rückfrage des Servers liegt als Datei im selben Ordner. Wir schreiben die Antwort hinein.": "はい・いいえ：サーバーからの確認の質問は同じフォルダー内のファイルです。そこに答えを書き込みます。",
+  "Lebenszeichen: Termux meldet jede Minute, dass das Smartphone erreichbar ist.": "生存通知：Termux は 1 分ごとに、スマートフォンに到達できることを知らせます。",
+  "Vom Server zum Smartphone": "サーバーからスマートフォンへ",
+  "Meldungen: Der Server legt eine Meldung nur für das Smartphone ab. Termux zeigt sie etwa eine Minute später als Android-Benachrichtigung.": "通知：サーバーはスマートフォンだけに宛てたメッセージを置きます。約 1 分後、Termux がそれを Android の通知として表示します。",
+  "Konsole: Der Server öffnet eine Konsole in Termux, ebenfalls nur mit Schlüssel.": "コンソール：サーバーは Termux のコンソールを開きます。こちらも鍵のみです。",
+  "Einrichten und Pflegen: Hängt das Smartphone an einem unserer PCs, richtet der Server Termux über diesen PC ein, installiert Pakete und bringt die Skripte auf denselben Stand wie seine eigenen.": "設定と保守：スマートフォンが私たちの PC のいずれかにつながっているとき、サーバーはその PC を経由して Termux を設定し、パッケージを入れ、スクリプトを自分のものと同じ版にそろえます。",
+  "Bildschirm: Ein Windows-PC spiegelt den Bildschirm des Smartphones. So sehen wir nach, was dort ankommt.": "画面：Windows PC がスマートフォンの画面をミラーリングします。届いた内容はこうして確かめます。",
+  "Was das Smartphone schützt": "スマートフォンを守るもの",
+  "Eine Meldung nennt nur, dass ein Bericht bereitliegt, nie seinen Inhalt.": "通知が伝えるのは報告書が用意できたことだけで、内容は含みません。",
+  "Die Schutzfunktionen von Android umgehen wir nicht. Eine neue App bestätigt ein Mensch am Gerät.": "Android の保護機能は回避しません。新しいアプリは人が端末で確認します。",
+  "Der Server prüft bei jeder Datei aus dem gemeinsamen Ordner, welches Gerät sie zuletzt geändert hat.": "サーバーは共有フォルダーのファイルごとに、最後に変更した端末を確認します。",
+  "Ein Smartphone mit Termux ist ein vollwertiges Mitglied im Verbund: Es gibt Aufträge ab, antwortet auf Rückfragen und bekommt Meldungen, ohne eigene App.": "Termux を入れたスマートフォンは、ネットワークの正式な一員です。専用アプリなしで、依頼を出し、確認の質問に答え、通知を受け取ります。"
 }

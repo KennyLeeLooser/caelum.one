@@ -3084,5 +3084,22 @@
   "Veröffentlichen, Zusammenführen, Neustarten und Löschen macht er nie von selbst.": "Nunca publica, integra, reinicia ni borra por sí mismo.",
   "Aufträge aus dem gemeinsamen Ordner dürfen nur dann mehr als lesen, wenn sie von einem ausgewählten Gerät stammen. Auch ein Ja zählt nur von dort.": "Los encargos de la carpeta compartida solo pueden hacer algo más que leer si proceden de un dispositivo seleccionado. Un sí también cuenta únicamente desde allí.",
   "Zugangsdaten und Schlüssel liest er nicht.": "No lee credenciales ni claves.",
-  "Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.": "Trabajar de forma autónoma requiere niveles claros: leer es lo predeterminado, solo se escribe con comprobación y el servidor interviene en el proyecto únicamente tras un sí."
+  "Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.": "Trabajar de forma autónoma requiere niveles claros: leer es lo predeterminado, solo se escribe con comprobación y el servidor interviene en el proyecto únicamente tras un sí.",
+  "Server und Smartphone: Termux in beide Richtungen": "Servidor y smartphone: Termux en ambas direcciones",
+  "Auf dem Smartphone läuft Termux, eine Linux-Konsole für Android. Damit ist das Smartphone im Verbund ein kleiner Linux-Rechner: Es erreicht den Server, und der Server erreicht es.": "En el smartphone funciona Termux, una consola Linux para Android. Así, el smartphone es un pequeño ordenador Linux dentro de nuestra red: llega al servidor y el servidor llega a él.",
+  "Vom Smartphone zum Server": "Del smartphone al servidor",
+  "Konsole: Aus Termux öffnen wir eine Konsole auf dem Server, angemeldet mit Schlüssel.": "Consola: desde Termux abrimos una consola en el servidor, con inicio de sesión mediante clave.",
+  "Aufträge: Eine Textdatei im gemeinsamen Ordner genügt. Termux gleicht den Ordner selbst mit dem Server ab.": "Encargos: basta un archivo de texto en la carpeta compartida. Termux sincroniza la carpeta con el servidor por sí mismo.",
+  "Ja oder Nein: Die Rückfrage des Servers liegt als Datei im selben Ordner. Wir schreiben die Antwort hinein.": "Sí o no: la consulta del servidor es un archivo en la misma carpeta. Escribimos la respuesta en él.",
+  "Lebenszeichen: Termux meldet jede Minute, dass das Smartphone erreichbar ist.": "Señal de vida: cada minuto, Termux comunica que el smartphone está accesible.",
+  "Vom Server zum Smartphone": "Del servidor al smartphone",
+  "Meldungen: Der Server legt eine Meldung nur für das Smartphone ab. Termux zeigt sie etwa eine Minute später als Android-Benachrichtigung.": "Avisos: el servidor deja un aviso solo para el smartphone. Aproximadamente un minuto después, Termux lo muestra como notificación de Android.",
+  "Konsole: Der Server öffnet eine Konsole in Termux, ebenfalls nur mit Schlüssel.": "Consola: el servidor abre una consola en Termux, también solo con clave.",
+  "Einrichten und Pflegen: Hängt das Smartphone an einem unserer PCs, richtet der Server Termux über diesen PC ein, installiert Pakete und bringt die Skripte auf denselben Stand wie seine eigenen.": "Configuración y mantenimiento: cuando el smartphone está conectado a uno de nuestros PC, el servidor configura Termux a través de ese PC, instala paquetes y pone los scripts en la misma versión que los suyos.",
+  "Bildschirm: Ein Windows-PC spiegelt den Bildschirm des Smartphones. So sehen wir nach, was dort ankommt.": "Pantalla: un PC con Windows refleja la pantalla del smartphone. Así comprobamos lo que llega allí.",
+  "Was das Smartphone schützt": "Qué protege al smartphone",
+  "Eine Meldung nennt nur, dass ein Bericht bereitliegt, nie seinen Inhalt.": "Un aviso solo indica que hay un informe listo, nunca su contenido.",
+  "Die Schutzfunktionen von Android umgehen wir nicht. Eine neue App bestätigt ein Mensch am Gerät.": "No eludimos las protecciones de Android. Una persona confirma cada aplicación nueva en el dispositivo.",
+  "Der Server prüft bei jeder Datei aus dem gemeinsamen Ordner, welches Gerät sie zuletzt geändert hat.": "Para cada archivo de la carpeta compartida, el servidor comprueba qué dispositivo lo modificó por última vez.",
+  "Ein Smartphone mit Termux ist ein vollwertiges Mitglied im Verbund: Es gibt Aufträge ab, antwortet auf Rückfragen und bekommt Meldungen, ohne eigene App.": "Un smartphone con Termux es un miembro de pleno derecho de la red: envía encargos, responde a consultas y recibe avisos, sin una aplicación propia."
 }

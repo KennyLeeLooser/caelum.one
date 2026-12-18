@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/developer.css?v=3">
 </head>
 <body class="dev">
-<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Server und Smartphone: Termux in beide Richtungen“ (Auftrag Kenny 18.12.2026); Freigabe durch Kenny Looser (GB-8). -->
 <header>
   <div class="wrap">
     <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
@@ -127,12 +127,47 @@
     </div>
   </section>
 
+  <section aria-labelledby="kapTermux">
+    <h2 id="kapTermux">Server und Smartphone: Termux in beide Richtungen</h2>
+    <p>Auf dem Smartphone läuft Termux, eine Linux-Konsole für Android. Damit ist das Smartphone im Verbund ein kleiner Linux-Rechner: Es erreicht den Server, und der Server erreicht es.</p>
+
+    <div class="box">
+      <h3>Vom Smartphone zum Server</h3>
+      <ul>
+        <li>Konsole: Aus Termux öffnen wir eine Konsole auf dem Server, angemeldet mit Schlüssel.</li>
+        <li>Aufträge: Eine Textdatei im gemeinsamen Ordner genügt. Termux gleicht den Ordner selbst mit dem Server ab.</li>
+        <li>Ja oder Nein: Die Rückfrage des Servers liegt als Datei im selben Ordner. Wir schreiben die Antwort hinein.</li>
+        <li>Lebenszeichen: Termux meldet jede Minute, dass das Smartphone erreichbar ist.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Vom Server zum Smartphone</h3>
+      <ul>
+        <li>Meldungen: Der Server legt eine Meldung nur für das Smartphone ab. Termux zeigt sie etwa eine Minute später als Android-Benachrichtigung.</li>
+        <li>Konsole: Der Server öffnet eine Konsole in Termux, ebenfalls nur mit Schlüssel.</li>
+        <li>Einrichten und Pflegen: Hängt das Smartphone an einem unserer PCs, richtet der Server Termux über diesen PC ein, installiert Pakete und bringt die Skripte auf denselben Stand wie seine eigenen.</li>
+        <li>Bildschirm: Ein Windows-PC spiegelt den Bildschirm des Smartphones. So sehen wir nach, was dort ankommt.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Was das Smartphone schützt</h3>
+      <ul>
+        <li>Eine Meldung nennt nur, dass ein Bericht bereitliegt, nie seinen Inhalt.</li>
+        <li>Die Schutzfunktionen von Android umgehen wir nicht. Eine neue App bestätigt ein Mensch am Gerät.</li>
+        <li>Der Server prüft bei jeder Datei aus dem gemeinsamen Ordner, welches Gerät sie zuletzt geändert hat.</li>
+      </ul>
+    </div>
+  </section>
+
   <section aria-labelledby="kapGelernt">
     <h2 id="kapGelernt">Was wir dabei gelernt haben</h2>
     <ul>
       <li>Ältere Workstation-Hardware ist als Linux-Server gut nutzbar, auch für lokale KI, wenn man die Aufgaben passend verteilt.</li>
       <li>Sicherheit zuerst: erst Zugang nur mit Schlüssel und privates Netz, dann die Dienste.</li>
       <li>Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.</li>
+      <li>Ein Smartphone mit Termux ist ein vollwertiges Mitglied im Verbund: Es gibt Aufträge ab, antwortet auf Rückfragen und bekommt Meldungen, ohne eigene App.</li>
       <li>Ein fester Ablauf macht den nächsten Umbau einfacher: Linux installieren, sicheren Zugang einrichten, ins private Netz aufnehmen, Zugriffe beschränken, KI-Werkzeuge einrichten, Dienste starten, den Server in die Verwaltung aufnehmen.</li>
     </ul>
   </section>

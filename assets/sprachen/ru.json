@@ -3085,5 +3085,22 @@
   "Veröffentlichen, Zusammenführen, Neustarten und Löschen macht er nie von selbst.": "Он никогда сам не публикует, не объединяет, не перезапускает и не удаляет.",
   "Aufträge aus dem gemeinsamen Ordner dürfen nur dann mehr als lesen, wenn sie von einem ausgewählten Gerät stammen. Auch ein Ja zählt nur von dort.": "Задания из общей папки могут делать больше, чем читать, только если они пришли с выбранного устройства. Ответ «да» тоже засчитывается только оттуда.",
   "Zugangsdaten und Schlüssel liest er nicht.": "Учётные данные и ключи он не читает.",
-  "Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.": "Самостоятельной работе нужны чёткие уровни: чтение — режим по умолчанию, запись выполняется только с проверкой, а в проект сервер вмешивается только после «да»."
+  "Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.": "Самостоятельной работе нужны чёткие уровни: чтение — режим по умолчанию, запись выполняется только с проверкой, а в проект сервер вмешивается только после «да».",
+  "Server und Smartphone: Termux in beide Richtungen": "Сервер и смартфон: Termux в обе стороны",
+  "Auf dem Smartphone läuft Termux, eine Linux-Konsole für Android. Damit ist das Smartphone im Verbund ein kleiner Linux-Rechner: Es erreicht den Server, und der Server erreicht es.": "На смартфоне работает Termux — консоль Linux для Android. Так смартфон становится небольшим Linux-компьютером в нашей сети: он достаёт до сервера, а сервер — до него.",
+  "Vom Smartphone zum Server": "Со смартфона на сервер",
+  "Konsole: Aus Termux öffnen wir eine Konsole auf dem Server, angemeldet mit Schlüssel.": "Консоль: из Termux мы открываем консоль на сервере, вход — по ключу.",
+  "Aufträge: Eine Textdatei im gemeinsamen Ordner genügt. Termux gleicht den Ordner selbst mit dem Server ab.": "Задания: достаточно текстового файла в общей папке. Termux сам синхронизирует папку с сервером.",
+  "Ja oder Nein: Die Rückfrage des Servers liegt als Datei im selben Ordner. Wir schreiben die Antwort hinein.": "Да или нет: вопрос сервера — это файл в той же папке. Мы записываем в него ответ.",
+  "Lebenszeichen: Termux meldet jede Minute, dass das Smartphone erreichbar ist.": "Признак жизни: каждую минуту Termux сообщает, что смартфон доступен.",
+  "Vom Server zum Smartphone": "С сервера на смартфон",
+  "Meldungen: Der Server legt eine Meldung nur für das Smartphone ab. Termux zeigt sie etwa eine Minute später als Android-Benachrichtigung.": "Уведомления: сервер оставляет сообщение только для смартфона. Примерно через минуту Termux показывает его как уведомление Android.",
+  "Konsole: Der Server öffnet eine Konsole in Termux, ebenfalls nur mit Schlüssel.": "Консоль: сервер открывает консоль в Termux, тоже только по ключу.",
+  "Einrichten und Pflegen: Hängt das Smartphone an einem unserer PCs, richtet der Server Termux über diesen PC ein, installiert Pakete und bringt die Skripte auf denselben Stand wie seine eigenen.": "Настройка и обслуживание: когда смартфон подключён к одному из наших ПК, сервер настраивает Termux через этот ПК, устанавливает пакеты и приводит скрипты к той же версии, что и у него.",
+  "Bildschirm: Ein Windows-PC spiegelt den Bildschirm des Smartphones. So sehen wir nach, was dort ankommt.": "Экран: ПК с Windows зеркалирует экран смартфона. Так мы проверяем, что туда приходит.",
+  "Was das Smartphone schützt": "Что защищает смартфон",
+  "Eine Meldung nennt nur, dass ein Bericht bereitliegt, nie seinen Inhalt.": "Уведомление сообщает только о том, что отчёт готов, но не его содержание.",
+  "Die Schutzfunktionen von Android umgehen wir nicht. Eine neue App bestätigt ein Mensch am Gerät.": "Защитные функции Android мы не обходим. Новое приложение подтверждает человек на устройстве.",
+  "Der Server prüft bei jeder Datei aus dem gemeinsamen Ordner, welches Gerät sie zuletzt geändert hat.": "Для каждого файла из общей папки сервер проверяет, какое устройство изменило его последним.",
+  "Ein Smartphone mit Termux ist ein vollwertiges Mitglied im Verbund: Es gibt Aufträge ab, antwortet auf Rückfragen und bekommt Meldungen, ohne eigene App.": "Смартфон с Termux — полноправный участник сети: он отправляет задания, отвечает на вопросы и получает уведомления без отдельного приложения."
 }

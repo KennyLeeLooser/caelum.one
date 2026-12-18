@@ -3085,5 +3085,22 @@
   "Veröffentlichen, Zusammenführen, Neustarten und Löschen macht er nie von selbst.": "它绝不会自行发布、合并、重启或删除。",
   "Aufträge aus dem gemeinsamen Ordner dürfen nur dann mehr als lesen, wenn sie von einem ausgewählten Gerät stammen. Auch ein Ja zählt nur von dort.": "来自共享文件夹的任务，只有出自选定的设备时才允许执行读取以外的操作。“是”的答复也只有从那里发出才算数。",
   "Zugangsdaten und Schlüssel liest er nicht.": "它不读取登录凭据和密钥。",
-  "Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.": "自主工作需要清晰的级别：默认为只读，写入必须经过检验，而服务器只有在得到“是”之后才会改动项目。"
+  "Selbstständiges Arbeiten braucht klare Stufen: Lesen ist die Vorgabe, geschrieben wird nur mit Prüfung, und ins Projekt greift der Server erst nach einem Ja ein.": "自主工作需要清晰的级别：默认为只读，写入必须经过检验，而服务器只有在得到“是”之后才会改动项目。",
+  "Server und Smartphone: Termux in beide Richtungen": "服务器与手机：Termux 双向连接",
+  "Auf dem Smartphone läuft Termux, eine Linux-Konsole für Android. Damit ist das Smartphone im Verbund ein kleiner Linux-Rechner: Es erreicht den Server, und der Server erreicht es.": "手机上运行着 Termux，一个面向 Android 的 Linux 控制台。这样，手机就成了我们网络中的一台小型 Linux 电脑：它能连到服务器，服务器也能连到它。",
+  "Vom Smartphone zum Server": "从手机到服务器",
+  "Konsole: Aus Termux öffnen wir eine Konsole auf dem Server, angemeldet mit Schlüssel.": "控制台：我们从 Termux 打开服务器上的控制台，使用密钥登录。",
+  "Aufträge: Eine Textdatei im gemeinsamen Ordner genügt. Termux gleicht den Ordner selbst mit dem Server ab.": "任务：在共享文件夹里放一个文本文件就够了。Termux 会自行把文件夹与服务器同步。",
+  "Ja oder Nein: Die Rückfrage des Servers liegt als Datei im selben Ordner. Wir schreiben die Antwort hinein.": "是或否：服务器的询问是同一文件夹里的一个文件。我们把答案写进去。",
+  "Lebenszeichen: Termux meldet jede Minute, dass das Smartphone erreichbar ist.": "在线信号：Termux 每分钟报告一次手机可以连通。",
+  "Vom Server zum Smartphone": "从服务器到手机",
+  "Meldungen: Der Server legt eine Meldung nur für das Smartphone ab. Termux zeigt sie etwa eine Minute später als Android-Benachrichtigung.": "通知：服务器留下一条只发给手机的消息。大约一分钟后，Termux 将其显示为 Android 通知。",
+  "Konsole: Der Server öffnet eine Konsole in Termux, ebenfalls nur mit Schlüssel.": "控制台：服务器在 Termux 中打开控制台，同样只用密钥。",
+  "Einrichten und Pflegen: Hängt das Smartphone an einem unserer PCs, richtet der Server Termux über diesen PC ein, installiert Pakete und bringt die Skripte auf denselben Stand wie seine eigenen.": "设置与维护：当手机连接到我们的某台电脑时，服务器通过这台电脑设置 Termux、安装软件包，并把脚本更新到与自己相同的版本。",
+  "Bildschirm: Ein Windows-PC spiegelt den Bildschirm des Smartphones. So sehen wir nach, was dort ankommt.": "屏幕：一台 Windows 电脑镜像手机的屏幕。我们就这样查看那里收到了什么。",
+  "Was das Smartphone schützt": "保护手机的措施",
+  "Eine Meldung nennt nur, dass ein Bericht bereitliegt, nie seinen Inhalt.": "通知只说明报告已经就绪，从不包含其内容。",
+  "Die Schutzfunktionen von Android umgehen wir nicht. Eine neue App bestätigt ein Mensch am Gerät.": "我们不绕过 Android 的保护功能。新应用由人在设备上确认。",
+  "Der Server prüft bei jeder Datei aus dem gemeinsamen Ordner, welches Gerät sie zuletzt geändert hat.": "对共享文件夹中的每个文件，服务器都会检查最后修改它的是哪台设备。",
+  "Ein Smartphone mit Termux ist ein vollwertiges Mitglied im Verbund: Es gibt Aufträge ab, antwortet auf Rückfragen und bekommt Meldungen, ohne eigene App.": "装有 Termux 的手机是网络中的正式成员：它提交任务、回答询问并接收通知，无需专门的应用。"
 }
