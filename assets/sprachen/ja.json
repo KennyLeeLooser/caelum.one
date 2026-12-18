@@ -3247,5 +3247,11 @@
   "Angemeldet als der eigene Benutzer:": "自分のユーザーでログインした状態で：",
   "Zuerst fragt der Server nach dem aktuellen Passwort, dann zweimal nach dem neuen. Am Ende meldet er, dass das Passwort geändert ist.": "サーバーはまず現在のパスワードを、次に新しいパスワードを2回尋ねます。最後に、パスワードが変更されたことを知らせます。",
   "Testmaschinen und echte Server": "テスト用マシンと本番サーバー",
-  "Eine Testmaschine wird bei jedem Testlauf neu aufgesetzt. Ein dort geändertes Passwort ist danach wieder weg, und es gilt wieder das Testpasswort. Jeder echte Server soll beim ersten Start ein eigenes Passwort bekommen, das bei der ersten Anmeldung geändert werden muss. Daran arbeiten wir gerade.": "テスト用マシンはテストのたびに新しく構築されます。そこで変更したパスワードはその後消え、再びテスト用パスワードが有効になります。本番サーバーには、初回起動時にそれぞれ専用のパスワードを設定し、最初のログイン時に変更してもらう予定です。現在、その仕組みを作っています。"
+  "Eine Testmaschine wird bei jedem Testlauf neu aufgesetzt. Ein dort geändertes Passwort ist danach wieder weg, und es gilt wieder das Testpasswort. Jeder echte Server soll beim ersten Start ein eigenes Passwort bekommen, das bei der ersten Anmeldung geändert werden muss. Daran arbeiten wir gerade.": "テスト用マシンはテストのたびに新しく構築されます。そこで変更したパスワードはその後消え、再びテスト用パスワードが有効になります。本番サーバーには、初回起動時にそれぞれ専用のパスワードを設定し、最初のログイン時に変更してもらう予定です。現在、その仕組みを作っています。",
+  "Testmaschine unter Windows: über WSL anmelden": "Windows上のテスト用マシン：WSL経由でログイン",
+  "Unsere Testmaschinen laufen unter Windows in WSL, dem Linux-Teil von Windows. Der Test-Schlüssel gehört dort dem Administrator root. Die Werte in spitzen Klammern sind Platzhalter.": "私たちのテスト用マシンは、WindowsのLinux部分であるWSLの中で動いています。そこではテスト用の鍵は管理者 root のものです。山括弧内の値はプレースホルダーです。",
+  "Aus einer Linux-Konsole in WSL, mit sudo, weil der Schlüssel root gehört:": "WSL内のLinuxコンソールから。鍵が root のものなので sudo を付けます：",
+  "Aus der Windows-PowerShell, ohne sudo, weil WSL hier direkt als root startet:": "WindowsのPowerShellから。ここではWSLが最初から root として起動するので、sudo は不要です：",
+  "Die beiden Optionen StrictHostKeyChecking und UserKnownHostsFile gelten nur für Testmaschinen: Sie werden bei jedem Lauf neu aufgesetzt und bekommen dabei einen neuen Hostschlüssel. Bei echten Servern bleibt die Prüfung des Hostschlüssels eingeschaltet.": "StrictHostKeyChecking と UserKnownHostsFile の2つのオプションはテスト用マシン専用です。テスト用マシンは毎回新しく構築され、そのたびに新しいホスト鍵を持つためです。本番サーバーではホスト鍵の確認を有効にしたままにします。",
+  "Im Windows Terminal legen wir für jede Testmaschine ein eigenes Profil an. Dann genügt ein Klick im Menü.": "Windows Terminal では、テスト用マシンごとに専用のプロファイルを作ります。そうすればメニューから1クリックで入れます。"
 }

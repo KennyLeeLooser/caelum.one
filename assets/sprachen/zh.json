@@ -3247,5 +3247,11 @@
   "Angemeldet als der eigene Benutzer:": "以自己的用户身份登录后：",
   "Zuerst fragt der Server nach dem aktuellen Passwort, dann zweimal nach dem neuen. Am Ende meldet er, dass das Passwort geändert ist.": "服务器先要求输入当前密码，再要求两次输入新密码。最后它会提示密码已修改。",
   "Testmaschinen und echte Server": "测试机与正式服务器",
-  "Eine Testmaschine wird bei jedem Testlauf neu aufgesetzt. Ein dort geändertes Passwort ist danach wieder weg, und es gilt wieder das Testpasswort. Jeder echte Server soll beim ersten Start ein eigenes Passwort bekommen, das bei der ersten Anmeldung geändert werden muss. Daran arbeiten wir gerade.": "测试机在每次测试时都会重新安装。在测试机上修改的密码之后会消失，重新使用测试密码。每台正式服务器在首次启动时都将获得自己的密码，并须在首次登录时修改。我们正在实现这一点。"
+  "Eine Testmaschine wird bei jedem Testlauf neu aufgesetzt. Ein dort geändertes Passwort ist danach wieder weg, und es gilt wieder das Testpasswort. Jeder echte Server soll beim ersten Start ein eigenes Passwort bekommen, das bei der ersten Anmeldung geändert werden muss. Daran arbeiten wir gerade.": "测试机在每次测试时都会重新安装。在测试机上修改的密码之后会消失，重新使用测试密码。每台正式服务器在首次启动时都将获得自己的密码，并须在首次登录时修改。我们正在实现这一点。",
+  "Testmaschine unter Windows: über WSL anmelden": "Windows 上的测试机：通过 WSL 登录",
+  "Unsere Testmaschinen laufen unter Windows in WSL, dem Linux-Teil von Windows. Der Test-Schlüssel gehört dort dem Administrator root. Die Werte in spitzen Klammern sind Platzhalter.": "我们的测试机在 Windows 的 WSL（Windows 中的 Linux 部分）里运行。在那里，测试密钥属于管理员 root。尖括号中的值是占位符。",
+  "Aus einer Linux-Konsole in WSL, mit sudo, weil der Schlüssel root gehört:": "在 WSL 的 Linux 控制台中，需要加 sudo，因为密钥属于 root：",
+  "Aus der Windows-PowerShell, ohne sudo, weil WSL hier direkt als root startet:": "在 Windows PowerShell 中，不需要 sudo，因为这里 WSL 直接以 root 身份启动：",
+  "Die beiden Optionen StrictHostKeyChecking und UserKnownHostsFile gelten nur für Testmaschinen: Sie werden bei jedem Lauf neu aufgesetzt und bekommen dabei einen neuen Hostschlüssel. Bei echten Servern bleibt die Prüfung des Hostschlüssels eingeschaltet.": "StrictHostKeyChecking 和 UserKnownHostsFile 这两个选项只用于测试机：测试机每次运行都会重新安装，并获得新的主机密钥。在正式服务器上，主机密钥检查保持开启。",
+  "Im Windows Terminal legen wir für jede Testmaschine ein eigenes Profil an. Dann genügt ein Klick im Menü.": "在 Windows Terminal 中，我们为每台测试机创建单独的配置文件。这样在菜单中点一下就够了。"
 }

@@ -154,6 +154,17 @@
     </div>
 
     <div class="box">
+      <h3>Testmaschine unter Windows: über WSL anmelden</h3>
+      <p>Unsere Testmaschinen laufen unter Windows in WSL, dem Linux-Teil von Windows. Der Test-Schlüssel gehört dort dem Administrator root. Die Werte in spitzen Klammern sind Platzhalter.</p>
+      <p>Aus einer Linux-Konsole in WSL, mit sudo, weil der Schlüssel root gehört:</p>
+      <p><code>sudo ssh -i &lt;schluesseldatei&gt; -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p &lt;port&gt; benutzer@127.0.0.1</code></p>
+      <p>Aus der Windows-PowerShell, ohne sudo, weil WSL hier direkt als root startet:</p>
+      <p><code>wsl.exe -d &lt;distribution&gt; -u root -- ssh -t -i &lt;schluesseldatei&gt; -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p &lt;port&gt; benutzer@127.0.0.1</code></p>
+      <p>Die beiden Optionen StrictHostKeyChecking und UserKnownHostsFile gelten nur für Testmaschinen: Sie werden bei jedem Lauf neu aufgesetzt und bekommen dabei einen neuen Hostschlüssel. Bei echten Servern bleibt die Prüfung des Hostschlüssels eingeschaltet.</p>
+      <p>Im Windows Terminal legen wir für jede Testmaschine ein eigenes Profil an. Dann genügt ein Klick im Menü.</p>
+    </div>
+
+    <div class="box">
       <h3>Testmaschinen und echte Server</h3>
       <p>Eine Testmaschine wird bei jedem Testlauf neu aufgesetzt. Ein dort geändertes Passwort ist danach wieder weg, und es gilt wieder das Testpasswort. Jeder echte Server soll beim ersten Start ein eigenes Passwort bekommen, das bei der ersten Anmeldung geändert werden muss. Daran arbeiten wir gerade.</p>
     </div>
