@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eine Linux-VM für jeden PC · Caelum GmbH</title>
+<meta name="description" content="Wie wir eine Ubuntu-VM in VMware Workstation einmal von Hand bauen, als versiegeltes Abbild exportieren und von einem PC aus auf die übrigen Rechner klonen.">
+<link rel="canonical" href="https://www.caelum.one/labor/linux/vm/">
+<meta property="og:title" content="Linux-VM · Caelum GmbH">
+<meta property="og:description" content="Eine Linux-VM für jeden PC: einmal bauen, dann klonen">
+<meta property="og:url" content="https://www.caelum.one/labor/linux/vm/">
+<meta property="og:image" content="https://www.caelum.one/assets/logo-512.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=3">
+<link rel="stylesheet" href="/assets/developer.css?v=3">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 19.12.2026 – Linux-VM klonen (Auftrag Kenny 19.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/labor/linux/">Linux</a>
+      <a href="/labor/">Labor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/vm</p>
+    <h1>Eine Linux-VM für jeden PC: einmal bauen, dann klonen</h1>
+    <p>Jeder unserer Windows-PCs trägt ein Ubuntu in einer virtuellen Maschine. Die ersten zwei haben wir von Hand gebaut. Seit Dezember 2026 entsteht die VM einmal als versiegeltes Abbild und geht von einem PC aus an die übrigen Rechner.</p>
+  </section>
+
+  <section aria-labelledby="kapPc">
+    <h2 id="kapPc">Ein PC und seine VM</h2>
+    <p>Auf dem Windows-PC läuft VMware Workstation, darin Ubuntu 26.04 LTS. Die VM hängt in einem eigenen Netz hinter dem PC und ist von außen nicht erreichbar.</p>
+
+    <div class="box">
+      <h3>Was die VM mit dem PC verbindet</h3>
+      <ul>
+        <li>Ein Terminal vom PC in die VM, angemeldet nur mit Schlüssel.</li>
+        <li>Ein gemeinsamer Ordner für Dateien in beide Richtungen.</li>
+        <li>Das verschlüsselte private Netz, über das auch die anderen Rechner und das Smartphone die VM erreichen.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Was in der VM eingerichtet ist</h3>
+      <ul>
+        <li>Anmeldung im Terminal nur mit Schlüssel, Administratorrechte nur mit dem eigenen Passwort.</li>
+        <li>Firefox als normales Paket und die Schweizer Tastatur.</li>
+        <li>Ein Lebenszeichen alle fünf Minuten und ein Dateiabgleich mit den Windows-PCs.</li>
+        <li>Die KI-Assistenten Claude und Codex.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapHand">
+    <h2 id="kapHand">Von Hand gebaut: die ersten zwei PCs</h2>
+    <p>Die ersten zwei VMs haben wir Schritt für Schritt aufgebaut. Daraus ist der Ablauf entstanden, den das Abbild heute auf einmal mitbringt.</p>
+
+    <div class="box">
+      <h3>Der Ablauf</h3>
+      <ol>
+        <li>VMware Workstation still installieren, nur mit geprüfter Prüfsumme und Signatur des Herstellers.</li>
+        <li>Ubuntu 24.04 aus der geprüften ISO-Datei installieren, nicht nur ausprobieren.</li>
+        <li>Netz, gemeinsamen Ordner und Schlüssel einrichten.</li>
+        <li>Ein Einrichtungsskript in der VM starten: Rechnername, privates Netz, sicherer Zugang, Lebenszeichen, Abgleich und Programme.</li>
+        <li>Auf Ubuntu 26.04 aktualisieren und die Paketquellen prüfen, die das Upgrade abschaltet.</li>
+        <li>Vom PC aus abnehmen: ein Terminal öffnen und eine feste Prüfzeile zurückbekommen.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Was dabei schiefging</h3>
+      <ul>
+        <li>Der stille Installer meldete Erfolg, hatte aber nichts installiert. Seither zählt nur, ob das Programm danach wirklich da ist.</li>
+        <li>Das Netz über die Netzwerkkarte des PCs scheiterte. Seither bekommt jede VM ein eigenes Netz hinter ihrem PC.</li>
+        <li>Das Upgrade auf die neue Ubuntu-Version schaltete zwei Paketquellen ab.</li>
+      </ul>
+      <p>Jede dieser Stellen kostete Zeit, und zwar auf jedem PC neu. Darum bauen wir nicht mehr jeden PC von vorn.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapMaster">
+    <h2 id="kapMaster">Vom PC zum Abbild: die Master-Kopie</h2>
+    <p>Statt jede VM neu zu bauen, kopieren wir eine fertige VM und machen daraus ein Abbild für alle.</p>
+
+    <div class="box">
+      <h3>In sechs Schritten zum Abbild</h3>
+      <ol>
+        <li>Kopieren: Die Platte der fertigen VM wird kopiert, die Quelle arbeitet weiter. Die Kopie bekommt einen eigenen Namen.</li>
+        <li>Als Kopie starten: VMware fragt, ob die VM verschoben oder kopiert wurde. Die Antwort „kopiert“ gibt ihr eine neue Hardware-Kennung und eine neue Netzwerkadresse. Die Netzwerkkarte bleibt beim ersten Start getrennt.</li>
+        <li>Dateisystem prüfen lassen: Weil die Quelle beim Kopieren noch schrieb, prüft Ubuntu beim ersten Start eventuell das Dateisystem. Das ist normal.</li>
+        <li>Versiegeln: Ein Skript entfernt in der Kopie alles, was nur zum Quell-PC gehört, etwa den Rechnernamen, die Geräteschlüssel und die Kennungen im privaten Netz und im Abgleich. Den Befehl tippt der Mensch, weil er Administratorrechte braucht.</li>
+        <li>Herunterfahren: Meldet das Skript „versiegelt“, wird die Kopie ausgeschaltet und danach nicht mehr gestartet.</li>
+        <li>Exportieren: Aus der ausgeschalteten Kopie entsteht eine OVA-Datei, ein offenes Format für virtuelle Maschinen, dazu ihre Prüfsumme.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Warum versiegeln</h3>
+      <p>Eine 1:1-Kopie hätte dieselben Schlüssel und Kennungen wie das Original. Zwei VMs mit derselben Kennung werfen sich im privaten Netz gegenseitig hinaus. In der Kopie einfach abzumelden wäre falsch, denn das meldet auch das Original ab. Darum entfernt das Siegel die Kennungen, solange die Kopie offline ist.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">Die Befehle im Einzelnen</h2>
+    <p>So sieht der Ablauf an unseren Rechnern aus. Die Werte in spitzen Klammern sind Platzhalter.</p>
+
+    <div class="box">
+      <h3>Die Kopie vorbereiten, am Windows-PC</h3>
+      <p>Zwei Zeilen in der Einstellungsdatei der Kopie, bevor sie zum ersten Mal startet. Die erste beantwortet die Frage „verschoben oder kopiert?“ im Voraus mit „kopiert“, die zweite hält die Netzwerkkarte beim Start getrennt:</p>
+      <p><code>uuid.action = "create"</code></p>
+      <p><code>ethernet0.startConnected = "FALSE"</code></p>
+      <p>Dann die Kopie mit Fenster einschalten:</p>
+      <p><code>vmrun -T ws start &lt;kopie&gt;.vmx gui</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Versiegeln, im Terminal der Kopie</h3>
+      <p>Der Mensch meldet sich in der Kopie an und startet das Siegel. sudo fragt nach dem eigenen Passwort:</p>
+      <p><code>sudo CAELUM_VM_KOPIE=ja ./vm-versiegeln.sh &lt;benutzer&gt;</code></p>
+      <p>Mit der Angabe CAELUM_VM_KOPIE=ja bestätigt der Mensch ausdrücklich, dass er in der Kopie arbeitet und nicht im Original. Meldet das Skript „versiegelt“, folgt:</p>
+      <p><code>sudo poweroff</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Exportieren, am Windows-PC</h3>
+      <p>Erst wenn die Kopie aus ist. Das Werkzeug ovftool liegt bei VMware Workstation dabei:</p>
+      <p><code>ovftool &lt;kopie&gt;.vmx &lt;abbild&gt;.ova</code></p>
+      <p><code>Get-FileHash &lt;abbild&gt;.ova</code></p>
+      <p>Die Prüfsumme kommt in eine eigene Datei neben das Abbild.</p>
+    </div>
+
+    <div class="box">
+      <h3>Verteilen und prüfen, vom selben PC aus</h3>
+      <p>Kopieren über die verschlüsselte Verbindung, danach am Ziel die Prüfsumme nachrechnen und vergleichen:</p>
+      <p><code>scp &lt;abbild&gt;.ova &lt;ziel-pc&gt;:&lt;ordner&gt;/</code></p>
+      <p><code>ssh &lt;ziel-pc&gt; Get-FileHash &lt;ordner&gt;\&lt;abbild&gt;.ova</code></p>
+      <p>Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs und mit getrennter Netzwerkkarte bis zum ersten Start:</p>
+      <p><code>ovftool --name=&lt;neuer-name&gt; &lt;abbild&gt;.ova &lt;vm-ordner&gt;</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZiel">
+    <h2 id="kapZiel">Vom Abbild zum nächsten PC</h2>
+
+    <div class="box">
+      <h3>Probe, dann verteilen</h3>
+      <ol>
+        <li>Probe-Import: Bevor wir verteilen, importieren wir das Abbild einmal für einen Ziel-PC und prüfen den ersten Start.</li>
+        <li>Erster Start: Die VM erzeugt neue Schlüssel und Kennungen und bekommt den Namen ihres PCs.</li>
+        <li>Melden: Ein kleiner Melder trägt die neue VM im Verbund ein. Erst dann erscheint sie in unserer Verwaltung.</li>
+        <li>Verteilen: Das Abbild geht über eine verschlüsselte Verbindung vom Quell-PC zu jedem Ziel-PC. Dort rechnen wir die Prüfsumme nach. Stimmt sie nicht, wird die Datei nicht verwendet.</li>
+        <li>Anmelden: Die Anmeldung im privaten Netz bestätigt der Mensch.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Alles von einem PC aus</h3>
+      <p>Der ganze Ablauf läuft von einem einzigen Windows-PC aus. Er öffnet die Terminals in die VMs und auf die Ziel-PCs, startet und stoppt VMs, exportiert das Abbild, verteilt es und prüft das Ergebnis. Der KI-Assistent führt die Schritte aus, der Mensch tippt die Passwörter und gibt frei.</p>
+    </div>
+
+    <div class="box">
+      <h3>Nicht über den Dateiabgleich</h3>
+      <p>Abbilder sind groß und sollen nicht dauerhaft auf allen Rechnern liegen. Darum geht ein Linux-Abbild nie über den Dateiabgleich, sondern gezielt über eine verschlüsselte Verbindung oder auf einem Stick.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapGelernt">
+    <h2 id="kapGelernt">Was wir dabei gelernt haben</h2>
+    <ul>
+      <li>Ein Erfolgscode beweist nichts. Wir prüfen immer, ob das Ergebnis wirklich da ist.</li>
+      <li>Eine VM, die gerade arbeitet, halten wir für einen Export nicht an. Wir kopieren sie und arbeiten mit der Kopie.</li>
+      <li>Eine Kopie braucht eine eigene Identität, bevor sie zum ersten Mal ins Netz geht.</li>
+      <li>Jede Datei, die von einem Rechner zum anderen geht, hat eine Prüfsumme, die am Ziel nachgerechnet wird.</li>
+    </ul>
+    <p>Stand 19. Dezember 2026: Die Master-Kopie ist angelegt und gestartet. Versiegeln, Export und Probe-Import folgen. Diese Seite wächst mit.</p>
+    <p><a href="/labor/linux/">Zur Linux-Seite</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=9" defer></script>
+</body>
+</html>
