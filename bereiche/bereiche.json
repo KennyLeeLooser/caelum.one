@@ -368,11 +368,11 @@
       "kartenTitel": "Was nie auf den Vault kommt",
       "kartenId": "regeln",
       "karten": [
-        { "pikto": "pruefen", "titel": "Keine Geheimnisse", "untertitel": "Schlüssel bleiben daheim", "text": "Passwörter, Wiederherstellungscodes und Zugangsschlüssel kommen nie auf einen Stick, in die Cloud oder ins Git. Vor jedem Abgleich werden die Dateinamen danach abgesucht.", "status": "Live", "tags": ["Sicherheit"], "knopf": "Folgt bald" },
-        { "pikto": "chip", "titel": "Keine KI-Modelle", "untertitel": "Lassen sich neu laden", "text": "Sprachmodelle sind gross und jederzeit neu herunterladbar. Sie bleiben auf dem Rechner, der sie braucht.", "status": "Live", "tags": ["KI"], "knopf": "Folgt bald" },
-        { "pikto": "messen", "titel": "Nur Projektdaten", "untertitel": "Was sich nicht neu erzeugen lässt", "text": "Zwischendaten, Protokolle, virtuelle Maschinen und Programmdaten entstehen neu. Auf den Vault kommt nur, was verloren wäre – und jedes nur einmal.", "status": "Live", "tags": ["500 GB"], "knopf": "Folgt bald" }
+        { "pikto": "pruefen", "titel": "Keine Geheimnisse", "untertitel": "Schlüssel bleiben daheim", "text": "Passwörter, Wiederherstellungscodes und Zugangsschlüssel kommen nie auf einen Stick, in die Cloud oder ins Git. Vor jedem Abgleich werden die Dateinamen danach abgesucht.", "status": "Live", "tags": ["Sicherheit"], "link": "/labor/abgleich/", "knopf": "Zur Lehre im Abgleich" },
+        { "pikto": "chip", "titel": "Keine KI-Modelle", "untertitel": "Lassen sich neu laden", "text": "Sprachmodelle sind gross und jederzeit neu herunterladbar. Sie bleiben auf dem Rechner, der sie braucht.", "status": "Live", "tags": ["KI"], "link": "/pandora/sticks/#inhalt", "knopf": "Was nie auf einen Stick gehört" },
+        { "pikto": "messen", "titel": "Nur Projektdaten", "untertitel": "Was sich nicht neu erzeugen lässt", "text": "Zwischendaten, Protokolle, virtuelle Maschinen und Programmdaten entstehen neu. Auf den Vault kommt nur, was verloren wäre – und jedes nur einmal.", "status": "Live", "tags": ["500 GB"], "link": "#rahmen", "knopf": "Zum Volumen-Rahmen" }
       ],
-      "module": ["vault"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vault.css?v=1"], "skripte": ["/assets/labor-vault.js?v=1"],
+      "module": ["vault"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vault.css?v=2"], "skripte": ["/assets/labor-vault.js?v=2"],
       "wieTitel": "So bleibt der Vault sauber",
       "wie": [
         ["Sammeln", "Jeder Rechner gibt nur seine Projektdaten weiter, die Rechner 1 bis 3 empfangen nur."],
@@ -391,7 +391,7 @@
       "ueber": "/labor/abgleich",
       "h1": "Zwei Vault-Sticks, ein Stand",
       "text": "Zwei Sticks sollten dasselbe tragen – und taten es nicht. Beim Abgleich zeigten sich sechs Unterschiede und drei eigene Fehler. Hier steht, was wir daraus gelernt haben.",
-      "module": ["abgleich"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vault.css?v=1"], "skripte": ["/assets/labor-abgleich.js?v=1"],
+      "module": ["abgleich"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vault.css?v=2"], "skripte": ["/assets/labor-abgleich.js?v=2"],
       "wieTitel": "So gleichen wir ab",
       "wie": [
         ["Nur lesen", "Beide Sticks vergleichen, ohne etwas zu ändern."],
@@ -490,11 +490,11 @@
       "text": "So sind die Projektdaten bei Pandora-Kunden gesichert: an mehreren Orten, geprüft, und keine Kopie wird unnötig doppelt aufgebaut oder gelöscht.",
       "kartenTitel": "Drei Grundsätze",
       "karten": [
-        { "pikto": "usb", "titel": "Ein Master", "untertitel": "Das A und O", "text": "Der Master-Stick am Server trägt immer den vollen Stand. Er bekommt nur dazu, dort wird nichts überschrieben oder gelöscht.", "status": "Live", "tags": ["Master"] },
-        { "pikto": "pruefen", "titel": "Name statt Buchstabe", "untertitel": "Jeder Stick hat einen Namen", "text": "Ein Stick wird immer an seinem Namen erkannt, nie am Laufwerksbuchstaben. Stecken zwei, können sich die Buchstaben vertauschen.", "status": "Live", "tags": ["Prüfen"] },
-        { "pikto": "messen", "titel": "Erst prüfen, dann löschen", "untertitel": "Gesichert ist nicht ungebraucht", "text": "Vor jedem Löschen wird nachgezählt und geprüft, wer den Ordner noch benutzt. Gelöscht wird erst mit dem Ja eines Menschen.", "status": "Live", "tags": ["Löschen"] }
+        { "pikto": "usb", "titel": "Ein Master", "untertitel": "Das A und O", "text": "Der Master-Stick am Server trägt immer den vollen Stand. Er bekommt nur dazu, dort wird nichts überschrieben oder gelöscht.", "status": "Live", "tags": ["Master"], "link": "#rollen", "knopf": "Zu den Rollen" },
+        { "pikto": "pruefen", "titel": "Name statt Buchstabe", "untertitel": "Jeder Stick hat einen Namen", "text": "Ein Stick wird immer an seinem Namen erkannt, nie am Laufwerksbuchstaben. Stecken zwei, können sich die Buchstaben vertauschen.", "status": "Live", "tags": ["Prüfen"], "link": "#ablauf-a", "knopf": "Zum Ablauf A" },
+        { "pikto": "messen", "titel": "Erst prüfen, dann löschen", "untertitel": "Gesichert ist nicht ungebraucht", "text": "Vor jedem Löschen wird nachgezählt und geprüft, wer den Ordner noch benutzt. Gelöscht wird erst mit dem Ja eines Menschen.", "status": "Live", "tags": ["Löschen"], "link": "#ablauf-c", "knopf": "Zum Ablauf C" }
       ],
-      "module": ["sticks"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vault.css?v=1", "/assets/pandora-sticks.css?v=1"], "skripte": ["/assets/pandora-sticks.js?v=1"],
+      "module": ["sticks"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vault.css?v=2", "/assets/pandora-sticks.css?v=2"], "skripte": ["/assets/pandora-sticks.js?v=2"],
       "wieTitel": "Immer dieselbe Reihenfolge",
       "wie": [
         ["Zählen", "Dateien und Grösse an der Quelle und am Ziel."],

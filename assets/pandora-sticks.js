@@ -14,19 +14,19 @@
 
   // Knoten: Titel, Unterzeile, Art, x, y, Breite, Erklärung
   var KNOTEN = [
-    [T('Master-Stick'), T('am Server, läuft immer'), 'master', 190, 46, 200,
+    [T('Master-Stick'), T('am Server, läuft immer'), 'master', 200, 116, 220,
       T('Die oberste Stelle. Der Master-Stick muss immer den vollen Master tragen – das ist das A und O. Er bekommt nur dazu, es wird dort nichts überschrieben oder gelöscht.')],
-    [T('Arbeits-Stick'), T('am Laptop'), 'vault', 110, 170, 180,
+    [T('Arbeits-Stick'), T('am Laptop'), 'vault', 200, 196, 220,
       T('Der Stick für jeden Tag. Hier läuft einmal pro Woche die verschlüsselte Sicherung, und von hier bekommen die Arbeitsrechner ihren Stand.')],
-    [T('Zweit-Stick'), T('zuhause, anderer Ort'), 'vault', 330, 170, 180,
+    [T('Zweit-Stick'), T('zuhause, anderer Ort'), 'vault', 200, 276, 220,
       T('Die zweite Kopie an einem anderen Ort, mit demselben Projektstand wie der Arbeits-Stick. Fällt ein Ort aus, ist der andere noch da.')],
-    [T('Arbeitsrechner'), T('nur empfangen'), '', 110, 280, 180,
+    [T('Arbeitsrechner'), T('nur empfangen'), '', 200, 356, 220,
       T('Die Rechner im Team holen sich den Stand vom Arbeits-Stick. Sie empfangen nur und schreiben nie zurück.')],
-    [T('Ausser Haus'), T('Cloud, nächste Stufe'), 'lager', 470, 46, 150,
+    [T('Ausser Haus'), T('Cloud, nächste Stufe'), 'lager', 200, 36, 220,
       T('Die dritte Kopie liegt verschlüsselt in der Cloud, weit weg von beiden Standorten. Nach dem ersten Hochladen gehen nur noch Änderungen hinüber.')]
   ];
-  // Wege: von, nach, Art
-  var WEGE = [[1, 0, 'hoch'], [1, 2, 'quer'], [1, 3, 'ab'], [0, 4, 'lager']];
+  // Wege: von, nach, Art, Pfad – nur waagrecht und senkrecht, Felder übereinander (Kenny 19.12.2026)
+  var WEGE = [[1, 0, 'hoch', 'M200 170 V142'], [1, 2, 'quer', 'M200 222 V250'], [1, 3, 'ab', 'M90 196 H50 V356 H90'], [0, 4, 'lager', 'M200 90 V62']];
 
   // Inhalt: Was, Master, Arbeits, Zweit
   var INHALT = [
@@ -76,7 +76,7 @@
 
   function mount(sektion) {
     // 1. Aufbau
-    var b1 = el('div', 'vt');
+    var b1 = el('div', 'vt'); b1.id = 'rollen';
     b1.appendChild(el('h2', null, T('Wer welche Rolle hat')));
     b1.appendChild(el('p', 'vt-hinweis', T('Jeder Stick hat eine feste Rolle. Ein Stick wird immer an seinem Namen erkannt, nie am Laufwerksbuchstaben – stecken zwei, können sich die Buchstaben vertauschen. Tippe auf ein Feld.')));
     var karte = el('div', 'vt-karte');
@@ -92,7 +92,7 @@
     sektion.appendChild(b1);
 
     // 2. Inhalt
-    var b2 = el('div', 'vt');
+    var b2 = el('div', 'vt'); b2.id = 'inhalt';
     b2.appendChild(el('h2', null, T('Was auf jedem Stick liegt')));
     b2.appendChild(el('p', 'vt-hinweis', T('Auf jedem Stick tragen die Ordner dieselben Namen. Privates liegt nie zwischen Projektdaten.')));
     var tb = el('div', 'ab-tabelle-box');
@@ -103,14 +103,14 @@
     sektion.appendChild(b2);
 
     // 3. Regel 3-2-1
-    var b3 = el('div', 'vt');
+    var b3 = el('div', 'vt'); b3.id = 'regel';
     b3.appendChild(el('h2', null, T('Die Regel 3-2-1')));
     var regel = el('div', 'sk-regel');
     b3.appendChild(regel);
     sektion.appendChild(b3);
 
     // 4. Abläufe
-    var b4 = el('div', 'vt');
+    var b4 = el('div', 'vt'); b4.id = 'ablaeufe';
     b4.appendChild(el('h2', null, T('Sticks verschieben, Schritt für Schritt')));
     b4.appendChild(el('p', 'vt-hinweis', T('Drei Abläufe, immer in derselben Reihenfolge: zählen, Probelauf, kopieren, Gegenprobe.')));
     var schalter = el('div', 'ab-schalter'); schalter.setAttribute('role', 'group'); schalter.setAttribute('aria-label', T('Ablauf wählen'));
@@ -120,17 +120,25 @@
     sektion.appendChild(b4);
 
     var gewaehlt = 0, ab = 0;
+    // Sprungziele aus den Grundsätzen: #ablauf-a, #ablauf-b, #ablauf-c wählen den Ablauf
+    function ausAnker() {
+      var m = /^#ablauf-([abc])$/.exec(location.hash);
+      if (!m) return false;
+      ab = 'abc'.indexOf(m[1]);
+      return true;
+    }
+    function zeigeAnker() {
+      if (ausAnker()) { baue(); b4.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', zeigeAnker);
+    ausAnker();
 
     function zeichne() {
       bild.textContent = '';
-      var svg = sv('svg', { viewBox: '0 0 640 330', role: 'img', 'aria-label': T('Drei Sticks, zwei Standorte') });
+      var svg = sv('svg', { viewBox: '0 0 400 390', role: 'img', 'aria-label': T('Drei Sticks, zwei Standorte') });
       WEGE.forEach(function (w) {
-        var a = KNOTEN[w[0]], z = KNOTEN[w[1]], x1, y1, x2, y2;
-        if (w[2] === 'quer' || w[2] === 'lager') { x1 = a[3] + a[5] / 2; y1 = a[4]; x2 = z[3] - z[5] / 2; y2 = z[4]; }
-        else if (w[2] === 'hoch') { x1 = a[3]; y1 = a[4] - 26; x2 = z[3] - 40; y2 = z[4] + 26; }
-        else { x1 = a[3]; y1 = a[4] + 26; x2 = z[3]; y2 = z[4] - 26; }
         var aktiv = gewaehlt === w[0] || gewaehlt === w[1];
-        svg.appendChild(sv('line', { x1: x1, y1: y1, x2: x2, y2: y2, 'class': 'vt-weg ' + w[2] + kl(!aktiv, 'leise') }));
+        svg.appendChild(sv('path', { d: w[3], 'class': 'vt-weg ' + w[2] + kl(!aktiv, 'leise') }));
       });
       KNOTEN.forEach(function (k, i) {
         var g = sv('g', { 'class': 'vt-knoten ' + k[2] + (i === gewaehlt ? ' an' : ''), tabindex: '0', role: 'button', 'aria-label': k[0] });
@@ -198,6 +206,7 @@
         schalter.appendChild(bt);
       });
       ablauf.textContent = '';
+      ablauf.id = 'ablauf-' + 'abc'.charAt(ab);
       var a = ABLAEUFE[ab];
       var kopfA = el('div', 'sk-a-kopf');
       kopfA.appendChild(el('b', null, String.fromCharCode(65 + ab) + '. ' + a[0]));
@@ -211,6 +220,9 @@
 
     document.addEventListener('caelum-sprache', baue);
     baue();
+    // Sprung von einer anderen Seite (z. B. #inhalt): Ziel entsteht erst jetzt
+    var ziel = location.hash && document.getElementById(location.hash.slice(1));
+    if (ziel) ziel.scrollIntoView();
   }
 
   function nachOben() {

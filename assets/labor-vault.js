@@ -1,7 +1,7 @@
 // Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
 // /labor/vault/ – Aufbau der Vault-Stufen (Schaubild) und Volumen-Rahmen 500 GB → 1 TB → 2 TB.
 // Nur allgemeine Rollen (Master, Vault Laptop, Vault Home, Rechner 1–3), keine Gerätenamen, Seriennummern, Adressen oder Pfade (AGENTS.md).
-// KI-Beitrag (Claude, GB-7), 18.12.2026 – Auftrag Kenny 18.12.2026 „auf caelum.one unter Vault und Abgleich separat zeigen“;
+// KI-Beitrag (Claude, GB-7), 18./19.12.2026 – Auftrag Kenny 18.12.2026 „auf caelum.one unter Vault und Abgleich separat zeigen“;
 // Freigabe durch Kenny Looser (GB-8) offen.
 (function () {
   'use strict';
@@ -13,23 +13,32 @@
 
   // Knoten des Schaubilds: x, y (Mitte), Breite, Titel, Untertitel, Erklärung
   var KNOTEN = [
-    { x: 230, y: 46, b: 200, art: 'master', t: T('Master'), u: T('Server im Dauerbetrieb'),
+    { x: 200, y: 116, b: 220, art: 'master', t: T('Master'), u: T('Server im Dauerbetrieb'),
       e: T('Ganz oben liegt der Master auf dem Server. Er sammelt alles von allen Rechnern und läuft ohne Pause. Niemand arbeitet direkt darauf – er empfängt nur.') },
-    { x: 140, y: 160, b: 180, art: 'vault', t: T('Vault Laptop'), u: T('Vorstufe zum Master'),
+    { x: 200, y: 196, b: 220, art: 'vault', t: T('Vault Laptop'), u: T('Vorstufe zum Master'),
       e: T('Der Vault der Laptops fasst zusammen und sichert doppelt: Zwei Laptops gleichen sich gegenseitig ab und geben den Stand an den Master weiter.') },
-    { x: 380, y: 160, b: 180, art: 'vault', t: T('Vault Home'), u: T('Der erste Rechner'),
+    { x: 200, y: 276, b: 220, art: 'vault', t: T('Vault Home'), u: T('Der erste Rechner'),
       e: T('Home ist der erste Rechner und hat Extras, die die anderen nicht haben. Sein Vault ist gleichwertig: Beide Vaults tragen denselben Projektstand, egal welcher gerade steckt.') },
-    { x: 140, y: 274, b: 112, art: 'rechner', t: T('Rechner 1'), u: T('empfängt nur'),
+    { x: 80, y: 376, b: 104, art: 'rechner', t: T('Rechner 1'), u: T('empfängt nur'),
       e: T('Die Arbeitsrechner 1 bis 3 sind im Vault enthalten. Sie empfangen den Stand nur und schicken nichts zurück in den Vault.') },
-    { x: 260, y: 274, b: 112, art: 'rechner', t: T('Rechner 2'), u: T('empfängt nur'),
+    { x: 200, y: 376, b: 104, art: 'rechner', t: T('Rechner 2'), u: T('empfängt nur'),
       e: T('Die Arbeitsrechner 1 bis 3 sind im Vault enthalten. Sie empfangen den Stand nur und schicken nichts zurück in den Vault.') },
-    { x: 380, y: 274, b: 112, art: 'rechner', t: T('Rechner 3'), u: T('empfängt nur'),
+    { x: 320, y: 376, b: 104, art: 'rechner', t: T('Rechner 3'), u: T('empfängt nur'),
       e: T('Die Arbeitsrechner 1 bis 3 sind im Vault enthalten. Sie empfangen den Stand nur und schicken nichts zurück in den Vault.') },
-    { x: 455, y: 46, b: 146, art: 'lager', t: T('Lager ausser Haus'), u: T('verschlüsselt'),
+    { x: 200, y: 36, b: 220, art: 'lager', t: T('Lager ausser Haus'), u: T('verschlüsselt'),
       e: T('Eine dritte Kopie liegt verschlüsselt in der Cloud. Sie ist nur Lager: Ohne den Schlüssel, der nie dorthin kommt, kann sie niemand lesen.') }
   ];
-  // Verbindungen: von, nach, Art (hoch = gibt Stand weiter, ab = empfängt, quer = gleichen sich ab)
-  var WEGE = [[1, 0, 'hoch'], [2, 0, 'hoch'], [1, 2, 'quer'], [1, 3, 'ab'], [1, 4, 'ab'], [1, 5, 'ab'], [0, 6, 'lager']];
+  // Verbindungen: von, nach, Art, Pfad – nur waagrecht und senkrecht (Kenny 19.12.2026: keine schrägen Linien, übereinander)
+  // hoch = gibt Stand weiter, ab = empfängt, quer = gleichen sich ab
+  var WEGE = [
+    [1, 0, 'hoch', 'M200 174 V138'],
+    [2, 0, 'hoch', 'M310 276 H350 V116 H310'],
+    [1, 2, 'quer', 'M200 218 V254'],
+    [1, 3, 'ab', 'M90 196 H50 V334 H80 V354'],
+    [1, 4, 'ab', 'M90 196 H50 V334 H200 V354'],
+    [1, 5, 'ab', 'M90 196 H50 V334 H320 V354'],
+    [0, 6, 'lager', 'M200 94 V58']
+  ];
 
   // Volumen-Rahmen
   var STUFEN = [
@@ -45,7 +54,7 @@
   function schaubild(sektion) {
     var box = el('div', 'vt');
     box.appendChild(el('h2', null, T('Vom Rechner bis zum Master')));
-    box.appendChild(el('p', 'vt-hinweis', T('Die Projektdaten fliessen von unten nach oben zusammen. Tippe auf eine Stufe, um zu sehen, was sie tut.')));
+    box.appendChild(el('p', 'vt-hinweis', T('Die Projektdaten fliessen von unten nach oben zusammen. Tippe auf ein Feld, um zu sehen, was es tut.')));
     var karte = el('div', 'vt-karte');
     var bild = el('div', 'vt-bild'), info = el('div', 'vt-info');
     karte.appendChild(bild); karte.appendChild(info);
@@ -60,15 +69,10 @@
     var wahl = 0;
     function baue() {
       bild.textContent = '';
-      var svg = sv('svg', { viewBox: '0 0 540 320', role: 'img', 'aria-label': T('Schaubild: Rechner, zwei Vaults und Master') }, bild);
+      var svg = sv('svg', { viewBox: '0 0 400 410', role: 'img', 'aria-label': T('Schaubild: Rechner, zwei Vaults und Master') }, bild);
       WEGE.forEach(function (w) {
-        var a = KNOTEN[w[0]], b = KNOTEN[w[1]];
         var hell = wahl === w[0] || wahl === w[1];
-        var y1 = a.y, y2 = b.y;
-        if (w[2] !== 'quer' && w[2] !== 'lager') { y1 = a.y > b.y ? a.y - 22 : a.y + 22; y2 = a.y > b.y ? b.y + 22 : b.y - 22; }
-        var x1 = a.x, x2 = b.x;
-        if (w[2] === 'quer' || w[2] === 'lager') { x1 = a.x + a.b / 2; x2 = b.x - b.b / 2; }
-        sv('line', { x1: x1, y1: y1, x2: x2, y2: y2, 'class': 'vt-weg ' + w[2] + wenn(!hell, ' leise') }, svg);
+        sv('path', { d: w[3], 'class': 'vt-weg ' + w[2] + wenn(!hell, ' leise') }, svg);
       });
       KNOTEN.forEach(function (k, i) {
         var g = sv('g', { 'class': 'vt-knoten ' + k.art + wenn(wahl === i, ' an'), tabindex: 0, role: 'button', 'aria-label': k.t }, svg);
@@ -90,7 +94,7 @@
   }
 
   function rahmen(sektion) {
-    var box = el('div', 'vt vt-rahmen');
+    var box = el('div', 'vt vt-rahmen'); box.id = 'rahmen';
     box.appendChild(el('h2', null, T('Volumen-Rahmen: 500 GB, 1 TB, 2 TB')));
     box.appendChild(el('p', 'vt-hinweis', T('Gezählt wird nur, was es einmal gibt. Doppeltes und alles, was sich neu erzeugen lässt, zählt nicht und kommt nicht auf die Sticks.')));
 
