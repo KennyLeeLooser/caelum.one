@@ -3513,5 +3513,11 @@
   "Zu den Rollen": "A los papeles",
   "Zum Ablauf A": "Al procedimiento A",
   "Zum Ablauf C": "Al procedimiento C",
-  "Die Projektdaten fliessen von unten nach oben zusammen. Tippe auf ein Feld, um zu sehen, was es tut.": "Los datos de proyecto confluyen de abajo arriba. Toca una casilla para ver qué hace."
+  "Die Projektdaten fliessen von unten nach oben zusammen. Tippe auf ein Feld, um zu sehen, was es tut.": "Los datos de proyecto confluyen de abajo arriba. Toca una casilla para ver qué hace.",
+  "Den Bau einer Testmaschine live mitverfolgen": "Seguir en directo la construcción de una máquina de prueba",
+  "Der Bau läuft in drei Schritten: installieren, den Server einrichten, prüfen. Zwischen den Schritten startet die Testmaschine neu. Eine offene Anmeldung bricht dabei ab, das ist normal. Die Werte in spitzen Klammern sind Platzhalter.": "La construcción se hace en tres pasos: instalar, configurar el servidor y comprobar. Entre un paso y otro la máquina de prueba se reinicia. Una sesión abierta se corta en ese momento, y es normal. Los valores entre corchetes angulares son marcadores de posición.",
+  "In der Testmaschine, angemeldet als eigener Benutzer. Das Bau-Protokoll gehört root, darum fragt sudo nach dem Passwort:": "Dentro de la máquina de prueba, con sesión iniciada con tu propio usuario. El registro de construcción pertenece a root, por eso sudo pide la contraseña:",
+  "Aus der Windows-PowerShell, ohne Anmeldung und ohne Passwort. Die Testmaschine schreibt ihre Ausgabe über eine serielle Schnittstelle in eine Datei in WSL, und diese Datei lesen wir mit:": "Desde Windows PowerShell, sin iniciar sesión y sin contraseña. La máquina de prueba escribe su salida a través de un puerto serie en un archivo de WSL, y ese archivo lo leemos con:",
+  "tail -f zeigt das Ende einer Datei und danach laufend jede neue Zeile. Mit Strg+C hört das Mitlesen auf, der Bau läuft weiter. Während des Baus ändern wir in der Testmaschine nichts.": "tail -f muestra el final de un archivo y después cada línea nueva a medida que llega. Con Ctrl+C se deja de leer; la construcción sigue. Mientras se construye, no cambiamos nada en la máquina de prueba.",
+  "Am Ende des Baus steht CAELUM-BAU-EXIT=0, wenn alles geklappt hat. Eine andere Zahl bedeutet, dass ein Schritt gescheitert ist. Welcher, steht im Protokoll darüber.": "Al final de la construcción aparece CAELUM-BAU-EXIT=0 si todo ha ido bien. Cualquier otro número significa que un paso ha fallado. Cuál, lo indica el registro que hay encima."
 }

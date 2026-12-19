@@ -165,6 +165,17 @@
     </div>
 
     <div class="box">
+      <h3>Den Bau einer Testmaschine live mitverfolgen</h3>
+      <p>Der Bau läuft in drei Schritten: installieren, den Server einrichten, prüfen. Zwischen den Schritten startet die Testmaschine neu. Eine offene Anmeldung bricht dabei ab, das ist normal. Die Werte in spitzen Klammern sind Platzhalter.</p>
+      <p>In der Testmaschine, angemeldet als eigener Benutzer. Das Bau-Protokoll gehört root, darum fragt sudo nach dem Passwort:</p>
+      <p><code>sudo tail -f /var/log/caelum/bau-*.log</code></p>
+      <p>Aus der Windows-PowerShell, ohne Anmeldung und ohne Passwort. Die Testmaschine schreibt ihre Ausgabe über eine serielle Schnittstelle in eine Datei in WSL, und diese Datei lesen wir mit:</p>
+      <p><code>wsl.exe -d &lt;distribution&gt; -u root -- tail -f &lt;ergebnisordner&gt;/2-bau.log</code></p>
+      <p>tail -f zeigt das Ende einer Datei und danach laufend jede neue Zeile. Mit Strg+C hört das Mitlesen auf, der Bau läuft weiter. Während des Baus ändern wir in der Testmaschine nichts.</p>
+      <p>Am Ende des Baus steht CAELUM-BAU-EXIT=0, wenn alles geklappt hat. Eine andere Zahl bedeutet, dass ein Schritt gescheitert ist. Welcher, steht im Protokoll darüber.</p>
+    </div>
+
+    <div class="box">
       <h3>Testmaschinen und echte Server</h3>
       <p>Eine Testmaschine wird bei jedem Testlauf neu aufgesetzt. Ein dort geändertes Passwort ist danach wieder weg, und es gilt wieder das Testpasswort. Jeder echte Server soll beim ersten Start ein eigenes Passwort bekommen, das bei der ersten Anmeldung geändert werden muss. Daran arbeiten wir gerade.</p>
     </div>

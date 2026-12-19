@@ -3514,5 +3514,11 @@
   "Zu den Rollen": "查看角色",
   "Zum Ablauf A": "查看流程 A",
   "Zum Ablauf C": "查看流程 C",
-  "Die Projektdaten fliessen von unten nach oben zusammen. Tippe auf ein Feld, um zu sehen, was es tut.": "项目数据自下而上汇集。点按一个方框，查看它的作用。"
+  "Die Projektdaten fliessen von unten nach oben zusammen. Tippe auf ein Feld, um zu sehen, was es tut.": "项目数据自下而上汇集。点按一个方框，查看它的作用。",
+  "Den Bau einer Testmaschine live mitverfolgen": "实时查看测试机的构建",
+  "Der Bau läuft in drei Schritten: installieren, den Server einrichten, prüfen. Zwischen den Schritten startet die Testmaschine neu. Eine offene Anmeldung bricht dabei ab, das ist normal. Die Werte in spitzen Klammern sind Platzhalter.": "构建分三步进行：安装、配置服务器、检查。每两步之间测试机会重启，这时已打开的登录会断开，这是正常的。尖括号中的值是占位符。",
+  "In der Testmaschine, angemeldet als eigener Benutzer. Das Bau-Protokoll gehört root, darum fragt sudo nach dem Passwort:": "在测试机内，以自己的用户登录。构建日志属于 root，因此 sudo 会询问密码：",
+  "Aus der Windows-PowerShell, ohne Anmeldung und ohne Passwort. Die Testmaschine schreibt ihre Ausgabe über eine serielle Schnittstelle in eine Datei in WSL, und diese Datei lesen wir mit:": "在 Windows PowerShell 中，无需登录，也无需密码。测试机通过串口把输出写入 WSL 中的一个文件，我们用下面的命令读取这个文件：",
+  "tail -f zeigt das Ende einer Datei und danach laufend jede neue Zeile. Mit Strg+C hört das Mitlesen auf, der Bau läuft weiter. Während des Baus ändern wir in der Testmaschine nichts.": "tail -f 显示文件的末尾，然后在每一行新内容到来时继续显示。按 Ctrl+C 停止查看，构建继续进行。构建期间我们不在测试机里做任何更改。",
+  "Am Ende des Baus steht CAELUM-BAU-EXIT=0, wenn alles geklappt hat. Eine andere Zahl bedeutet, dass ein Schritt gescheitert ist. Welcher, steht im Protokoll darüber.": "如果一切顺利，构建结束时会显示 CAELUM-BAU-EXIT=0。其他任何数字都表示某一步失败了。是哪一步，看上方的日志。"
 }

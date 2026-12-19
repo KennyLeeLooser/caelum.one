@@ -3514,5 +3514,11 @@
   "Zu den Rollen": "К ролям",
   "Zum Ablauf A": "К порядку A",
   "Zum Ablauf C": "К порядку C",
-  "Die Projektdaten fliessen von unten nach oben zusammen. Tippe auf ein Feld, um zu sehen, was es tut.": "Проектные данные стекаются снизу вверх. Нажми на блок, чтобы увидеть, что он делает."
+  "Die Projektdaten fliessen von unten nach oben zusammen. Tippe auf ein Feld, um zu sehen, was es tut.": "Проектные данные стекаются снизу вверх. Нажми на блок, чтобы увидеть, что он делает.",
+  "Den Bau einer Testmaschine live mitverfolgen": "Следить за сборкой тестовой машины в реальном времени",
+  "Der Bau läuft in drei Schritten: installieren, den Server einrichten, prüfen. Zwischen den Schritten startet die Testmaschine neu. Eine offene Anmeldung bricht dabei ab, das ist normal. Die Werte in spitzen Klammern sind Platzhalter.": "Сборка идёт в три этапа: установка, настройка сервера, проверка. Между этапами тестовая машина перезагружается. Открытый вход при этом обрывается, это нормально. Значения в угловых скобках — заполнители.",
+  "In der Testmaschine, angemeldet als eigener Benutzer. Das Bau-Protokoll gehört root, darum fragt sudo nach dem Passwort:": "Внутри тестовой машины, войдя под своим пользователем. Журнал сборки принадлежит root, поэтому sudo запрашивает пароль:",
+  "Aus der Windows-PowerShell, ohne Anmeldung und ohne Passwort. Die Testmaschine schreibt ihre Ausgabe über eine serielle Schnittstelle in eine Datei in WSL, und diese Datei lesen wir mit:": "Из Windows PowerShell, без входа и без пароля. Тестовая машина пишет свой вывод через последовательный порт в файл в WSL, и этот файл мы читаем командой:",
+  "tail -f zeigt das Ende einer Datei und danach laufend jede neue Zeile. Mit Strg+C hört das Mitlesen auf, der Bau läuft weiter. Während des Baus ändern wir in der Testmaschine nichts.": "tail -f показывает конец файла, а затем каждую новую строку по мере появления. Ctrl+C прекращает чтение, сборка продолжается. Во время сборки мы ничего не меняем в тестовой машине.",
+  "Am Ende des Baus steht CAELUM-BAU-EXIT=0, wenn alles geklappt hat. Eine andere Zahl bedeutet, dass ein Schritt gescheitert ist. Welcher, steht im Protokoll darüber.": "В конце сборки выводится CAELUM-BAU-EXIT=0, если всё прошло успешно. Любое другое число означает, что какой-то этап не удался. Какой именно, видно в журнале выше."
 }

@@ -3515,5 +3515,11 @@
   "Zu den Rollen": "To the roles",
   "Zum Ablauf A": "To procedure A",
   "Zum Ablauf C": "To procedure C",
-  "Die Projektdaten fliessen von unten nach oben zusammen. Tippe auf ein Feld, um zu sehen, was es tut.": "Project data flows together from bottom to top. Tap a box to see what it does."
+  "Die Projektdaten fliessen von unten nach oben zusammen. Tippe auf ein Feld, um zu sehen, was es tut.": "Project data flows together from bottom to top. Tap a box to see what it does.",
+  "Den Bau einer Testmaschine live mitverfolgen": "Following the build of a test machine live",
+  "Der Bau läuft in drei Schritten: installieren, den Server einrichten, prüfen. Zwischen den Schritten startet die Testmaschine neu. Eine offene Anmeldung bricht dabei ab, das ist normal. Die Werte in spitzen Klammern sind Platzhalter.": "The build runs in three steps: install, set up the server, check. Between the steps the test machine restarts. An open login is cut off when this happens, which is normal. The values in angle brackets are placeholders.",
+  "In der Testmaschine, angemeldet als eigener Benutzer. Das Bau-Protokoll gehört root, darum fragt sudo nach dem Passwort:": "Inside the test machine, signed in as your own user. The build log belongs to root, so sudo asks for the password:",
+  "Aus der Windows-PowerShell, ohne Anmeldung und ohne Passwort. Die Testmaschine schreibt ihre Ausgabe über eine serielle Schnittstelle in eine Datei in WSL, und diese Datei lesen wir mit:": "From Windows PowerShell, without signing in and without a password. The test machine writes its output through a serial port into a file in WSL, and we read that file with:",
+  "tail -f zeigt das Ende einer Datei und danach laufend jede neue Zeile. Mit Strg+C hört das Mitlesen auf, der Bau läuft weiter. Während des Baus ändern wir in der Testmaschine nichts.": "tail -f shows the end of a file and then every new line as it arrives. Ctrl+C stops the reading; the build keeps running. We change nothing in the test machine while it is being built.",
+  "Am Ende des Baus steht CAELUM-BAU-EXIT=0, wenn alles geklappt hat. Eine andere Zahl bedeutet, dass ein Schritt gescheitert ist. Welcher, steht im Protokoll darüber.": "At the end of the build it says CAELUM-BAU-EXIT=0 if everything worked. Any other number means a step failed. Which one is shown in the log above it."
 }
