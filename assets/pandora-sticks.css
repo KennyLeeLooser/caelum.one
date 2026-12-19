@@ -1,0 +1,28 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /pandora/sticks/ – Ergänzungen zu labor-vault.css: Inhaltstabelle, Regel 3-2-1, Abläufe A/B/C.
+   KI-Beitrag (Claude, GB-7), 19.12.2026; Freigabe Kenny (GB-8) offen. */
+.sk-h3 { margin: 20px 0 10px; font-size: 17px; }
+.sk-tabelle td.sk-ja { color: #6BAF73; font-weight: 700; }
+.sk-tabelle td.sk-eigen { color: var(--text-soft); font-size: 13px; }
+.sk-tabelle td:first-child { white-space: normal; }
+.sk-tabelle th:not(:first-child), .sk-tabelle td:not(:first-child) { text-align: center; }
+.sk-tabelle tbody tr { cursor: default; }
+.sk-regel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sk-ziffer { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 14px; display: grid; gap: 2px; }
+.sk-ziffer b { font-size: 40px; line-height: 1; color: var(--accent); }
+.sk-z-t { font-weight: 600; }
+.sk-z-u { font-size: 14px; color: var(--text-soft); }
+.sk-z-s { margin-top: 8px; font-size: 12px; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 2px 10px; justify-self: start; }
+.sk-ziffer.erfuellt .sk-z-s { color: #6BAF73; border: 1px solid #6BAF73; }
+.ab-schalter { flex-wrap: wrap; border-radius: 18px; }
+.sk-ablauf { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 16px 18px; }
+.sk-a-kopf { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: 0 0 8px; }
+.sk-a-kopf b { font-size: 18px; }
+.sk-a-kopf span { color: var(--muted); font-size: 14px; }
+.sk-schritte { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.sk-schritte li::marker { color: var(--accent); font-weight: 700; }
+.sk-fuss { margin-top: 14px; }
+@media (max-width: 720px) {
+  .sk-regel { grid-template-columns: minmax(0, 1fr); }
+  .ab-schalter button { flex: 1 1 100%; text-align: left; }
+}
