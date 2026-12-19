@@ -179,6 +179,16 @@
       <h3>Testmaschinen und echte Server</h3>
       <p>Eine Testmaschine wird bei jedem Testlauf neu aufgesetzt. Ein dort geändertes Passwort ist danach wieder weg, und es gilt wieder das Testpasswort. Jeder echte Server soll beim ersten Start ein eigenes Passwort bekommen, das bei der ersten Anmeldung geändert werden muss. Daran arbeiten wir gerade.</p>
     </div>
+
+    <div class="box">
+      <h3>Fehlerbehebung: Remotedesktop lehnt die Anmeldung ab</h3>
+      <p>Meldet sich der Server nach dem Start automatisch an, bleibt sein Schlüsselbund gesperrt. Die Fernsteuerung des Desktops findet dann ihre Zugangsdaten nicht, und Windows meldet, dass die Anmeldeinformationen nicht funktioniert haben. Deshalb richten wir den Fernzugriff als Remote-Anmeldung über das System ein. Seine Zugangsdaten hängen nicht am Schlüsselbund.</p>
+      <p>Zugangsdaten für den Fernzugriff neu setzen. sudo fragt zuerst nach dem eigenen Passwort, danach fragt der Server nach dem neuen Passwort für den Fernzugriff. Er fragt nur einmal, also langsam tippen:</p>
+      <p><code>sudo grdctl --system rdp set-credentials benutzer</code></p>
+      <p>Danach den Dienst neu starten, damit er die neuen Zugangsdaten übernimmt:</p>
+      <p><code>sudo systemctl restart gnome-remote-desktop.service</code></p>
+      <p>Ist derselbe Benutzer am Bildschirm des Servers schon angemeldet, lässt ihn die Remote-Anmeldung kein zweites Mal hinein. Dann die Sitzung am Bildschirm abmelden und die automatische Anmeldung ausschalten.</p>
+    </div>
   </section>
 
   <section aria-labelledby="kapArbeiten">

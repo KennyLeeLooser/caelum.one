@@ -3642,5 +3642,10 @@
   "Ein Arbeitsplatz, drei Helfer": "一个工位，三个助手",
   "Die Helfer bekommen nur Aufträge und arbeiten an Kopien. Den Master öffnen sie nie zum Schreiben.": "助手只接任务，在副本上工作。它们从不打开 Master 来写入。",
   "Die Regel des Masters:": "Master 的规则：",
-  "Jede Datei hat genau einen Schreiber. Fällt sein Rechner aus, wird sie nur gelesen, bis jemand sie bewusst übernimmt.": "每个文件只有一个写入者。它的电脑出故障时，文件只读，直到有人有意接手。"
+  "Jede Datei hat genau einen Schreiber. Fällt sein Rechner aus, wird sie nur gelesen, bis jemand sie bewusst übernimmt.": "每个文件只有一个写入者。它的电脑出故障时，文件只读，直到有人有意接手。",
+  "Fehlerbehebung: Remotedesktop lehnt die Anmeldung ab": "故障排除：远程桌面拒绝登录",
+  "Meldet sich der Server nach dem Start automatisch an, bleibt sein Schlüsselbund gesperrt. Die Fernsteuerung des Desktops findet dann ihre Zugangsdaten nicht, und Windows meldet, dass die Anmeldeinformationen nicht funktioniert haben. Deshalb richten wir den Fernzugriff als Remote-Anmeldung über das System ein. Seine Zugangsdaten hängen nicht am Schlüsselbund.": "如果服务器启动后自动登录，它的密钥环会保持锁定。桌面远程控制因此找不到它的凭据，Windows 会提示凭据无效。所以我们把远程访问设置为通过系统进行的远程登录。它的凭据不依赖密钥环。",
+  "Zugangsdaten für den Fernzugriff neu setzen. sudo fragt zuerst nach dem eigenen Passwort, danach fragt der Server nach dem neuen Passwort für den Fernzugriff. Er fragt nur einmal, also langsam tippen:": "重新设置远程访问的凭据。sudo 先询问你自己的密码，然后服务器询问远程访问的新密码。它只询问一次，所以请慢慢输入：",
+  "Danach den Dienst neu starten, damit er die neuen Zugangsdaten übernimmt:": "然后重启服务，使其采用新的凭据：",
+  "Ist derselbe Benutzer am Bildschirm des Servers schon angemeldet, lässt ihn die Remote-Anmeldung kein zweites Mal hinein. Dann die Sitzung am Bildschirm abmelden und die automatische Anmeldung ausschalten.": "如果同一用户已经在服务器屏幕上登录，远程登录不会让其再次登录。这时请注销屏幕上的会话，并关闭自动登录。"
 }
