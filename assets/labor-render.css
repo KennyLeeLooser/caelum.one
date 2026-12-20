@@ -1,0 +1,65 @@
+/* © 2026 Caelum GmbH · KI-Beitrag (Codex, GB-7) · Freigabe durch Kenny (GB-8) */
+body.bereich main#bereich {
+  width: calc(100% - 32px);
+  max-width: 1500px;
+  min-height: 0;
+  margin-block: 36px;
+  padding: clamp(20px, 3vw, 44px);
+  background: #f6f5f1;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  color: #55554f;
+  overflow-wrap: anywhere;
+}
+#bereich .kopf, #bereich .modul { padding: 0; margin: 0; border: 0; }
+#bereich .kopf .ueber {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #935633;
+  margin: 0;
+}
+#bereich .kopf h1 {
+  font-size: clamp(25px, 3vw, 30px);
+  font-weight: 600;
+  color: #1d1d1b;
+  margin: 6px 0 8px;
+}
+#bereich .kopf p:last-child { color: inherit; max-width: 760px; margin: 0 0 32px; font-size: 16px; }
+#bereich .modul { font-size: 13px; line-height: 1.5; }
+#bereich ol {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+#bereich li { color: #55554f; font-size: 13px; margin: 0; border-top: 3px solid #1d1d1b; padding: 12px 18px 0 0; position: relative; }
+#bereich li::before {
+  content: counter(list-item);
+  position: absolute;
+  top: -11px;
+  left: 0;
+  padding-right: 8px;
+  background: #f6f5f1;
+  font-size: 12px;
+  color: #935633;
+}
+#bereich b { display: block; color: #1d1d1b; font-size: 15px; margin-bottom: 4px; }
+.render-zahlen { display: flex; gap: 44px; margin-bottom: 22px; }
+#bereich .render-zahlen b { font-size: 28px; font-weight: 600; margin: 0; white-space: nowrap; }
+.render-bilder { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.render-bilder img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px; }
+#bereich .modul p { font-size: 12px; color: #676760; margin: 14px 0 0; }
+@media (max-width: 800px) {
+  #bereich ol { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
+  .render-zahlen { gap: 16px; }
+  .render-bilder { grid-template-columns: repeat(2, 1fr); }
+  .render-bilder img:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  #bereich ol { grid-template-columns: 1fr; }
+  .render-zahlen { display: grid; gap: 8px; }
+  .render-zahlen div { display: grid; grid-template-columns: 90px 1fr; align-items: center; }
+  #bereich .render-zahlen b { font-size: 21px; }
+}

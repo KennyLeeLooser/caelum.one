@@ -83,6 +83,7 @@
         { "pikto": "netz", "titel": "Rechnernetz", "untertitel": "Jeder erreicht jeden", "text": "Wie unsere Arbeitsrechner einander sicher erreichen: melden, freigeben, eintragen, prüfen – als Schaubild und Matrix.", "status": "Vorschau", "tags": ["SSH", "Netz"], "link": "/labor/netz/", "knopf": "Zum Rechnernetz" },
         { "pikto": "usb", "titel": "Vault", "untertitel": "Wo unsere Projektdaten wohnen", "text": "Von den Arbeitsrechnern über zwei gleichwertige Vault-Sticks in den Master auf dem Server – mit festem Rahmen von 500 GB über 1 TB bis 2 TB.", "status": "Vorschau", "tags": ["Vault", "500 GB"], "link": "/labor/vault/", "knopf": "Zum Vault" },
         { "pikto": "pruefen", "titel": "Abgleich", "untertitel": "Zwei Sticks, ein Stand", "text": "Zwei Vault-Sticks auf denselben Stand bringen: sechs Unterschiede, sechs Lehren und drei eigene Fehler als Stolpersteine.", "status": "Vorschau", "tags": ["Vault", "Stolpersteine"], "link": "/labor/abgleich/", "knopf": "Zum Abgleich" },
+        {"pikto": "pixel", "titel": "Render", "untertitel": "Tiefe Renderung im Verbund", "text": "Der Arbeitsplatz baut die Szene, eine Render-Station rechnet die Bilder. Jeder Versuch wird gemessen und protokolliert. So lernen wir aus jedem Lauf, und das Original wird nie angefasst.", "status": "Vorschau", "tags": ["GPU"], "link": "/labor/render/", "knopf": "Zum Render-Versuch"},
         {"pikto": "chip", "titel": "Goose", "untertitel": "KI-Assistent auf eigenen Rechnern", "text": "Wie unser Assistent Goose Aufträge von allen Rechnern annimmt, mit eigenem Sprachmodell nachliest und nur mit Beleg antwortet.", "status": "Vorschau", "tags": ["KI", "Goose"], "link": "/labor/goose/", "knopf": "Zu Goose"},
         { "pikto": "chip", "titel": "KI auf eigenen Rechnern", "untertitel": "Server gegen Laptop", "text": "Sprachmodelle ohne Cloud: Wie schnell schreibt ein Server nur mit Prozessor, wie schnell ein Laptop mit Grafikkarte? Gemessen, nicht geschätzt.", "status": "Vorschau", "tags": ["KI", "GPU"], "link": "/labor/ki/", "knopf": "Zum KI-Vergleich" },
         { "pikto": "messen", "titel": "Datei-Analyse", "untertitel": "Der Platz-Wächter", "text": "Eine volle Platte legt alles lahm. Der Wächter greift bei 10 % frei ein, findet doppelte Ordner und alte Versionen – und prüft einen Ordner direkt im Browser.", "status": "Vorschau", "tags": ["Windows", "Linux"], "link": "/labor/dateien/", "knopf": "Zur Datei-Analyse" },
@@ -452,6 +453,26 @@
         ["Anhalten", "Unter 10 % frei setzt er ein Stopp-Zeichen. Grosse Kopien und Exporte prüfen es vor dem Start."],
         ["Melden", "Er meldet sich auf dem Rechner und in der Übersicht aller Rechner – mit Vorschlag, was ausgelagert werden kann."],
         ["Entscheiden", "Gelöscht oder verschoben wird nur, was ein Mensch freigibt."]
+      ]
+    },
+    {
+      "id": "labor/render",
+      "unterseite": true,
+      "titel": "Render",
+      "info": "Tiefe Renderung im Verbund",
+      "farbe": "#B98AE0",
+      "ueber": "Labor · Render",
+      "h1": "Tiefe Renderung im Verbund",
+      "text": "Der Arbeitsplatz baut die Szene, eine Render-Station rechnet die Bilder. Jeder Versuch wird gemessen und protokolliert. So lernen wir aus jedem Lauf, und das Original wird nie angefasst.",
+      "module": [
+        "render"
+      ],
+      "stile": [
+        "/assets/labor-seiten.css?v=8",
+        "/assets/labor-render.css?v=1"
+      ],
+      "skripte": [
+        "/assets/labor-render.js?v=1"
       ]
     },
     {
