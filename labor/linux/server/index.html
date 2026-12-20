@@ -187,7 +187,10 @@
       <p><code>sudo grdctl --system rdp set-credentials benutzer</code></p>
       <p>Danach den Dienst neu starten, damit er die neuen Zugangsdaten übernimmt:</p>
       <p><code>sudo systemctl restart gnome-remote-desktop.service</code></p>
-      <p>Ist derselbe Benutzer am Bildschirm des Servers schon angemeldet, lässt ihn die Remote-Anmeldung kein zweites Mal hinein. Dann die Sitzung am Bildschirm abmelden und die automatische Anmeldung ausschalten.</p>
+      <p>Ist derselbe Benutzer am Bildschirm des Servers schon angemeldet, lässt ihn die Remote-Anmeldung kein zweites Mal hinein. Bei unserem Server geben wir deshalb zusätzlich die laufende Sitzung frei. Der Schlüsselbund bekommt ein leeres Passwort und ist nach der automatischen Anmeldung offen. Remotedesktop landet dann direkt auf dem Desktop, und die Remote-Anmeldung mit Anmeldefenster bleibt als Reserve auf einem eigenen Port.</p>
+      <p>Ein Schlüsselbund ohne Passwort liegt unverschlüsselt auf der Festplatte. Das vertreten wir nur, weil sich der Server ohnehin automatisch anmeldet und nur über unser privates Netz erreichbar ist.</p>
+      <p>Belegt ein älteres xrdp den Port für Remotedesktop, schalten wir es ab:</p>
+      <p><code>sudo systemctl disable --now xrdp-sesman xrdp &amp;&amp; sudo systemctl mask xrdp</code></p>
     </div>
   </section>
 
