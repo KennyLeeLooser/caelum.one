@@ -15,7 +15,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css">
-<link rel="stylesheet" href="/assets/vision-koppeln.css?v=2">
+<link rel="stylesheet" href="/assets/vision-koppeln.css?v=3">
 </head>
 <body>
 
@@ -60,6 +60,22 @@
 
     <p class="klein">Diese Seite stellt selbst keine Verbindung her. Sie reicht nur an die App oder an deinen PC weiter.</p>
 
+    <!-- Code einfügen (Stufe K-N): KI-Beitrag (Claude, GB-7), 20.12.2026 – Freigabe Kenny offen (GB-8); live erst nach Kennys Ja.
+         Erklärt den Text eines Caelum-Codes in Worten. Führt nichts aus, sendet nichts, speichert nichts (assets/vision-code.js). -->
+    <section class="karte lesen">
+      <h2>Code einfügen</h2>
+      <p class="klein">Hast du den Text eines Caelum-Codes vor dir, zum Beispiel aus der App kopiert? Füge ihn hier ein. Die Seite sagt dir in Worten, was darin steht.</p>
+      <label for="codeEin">Text des Codes</label>
+      <textarea id="codeEin" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      <div class="reihe">
+        <button type="button" class="knopf" id="codeBtn">Code erklären</button>
+        <button type="button" class="knopf leer" id="codeBsp">Beispiel einsetzen</button>
+        <button type="button" class="knopf leer" id="codeLeer">Leeren</button>
+      </div>
+      <div class="erklaert" id="codeAus" role="status" aria-live="polite" hidden></div>
+      <p class="klein">Diese Seite führt den Code nicht aus, sendet nichts und speichert nichts. Der Text bleibt in diesem Fenster.</p>
+    </section>
+
     <!-- Fahrplan: KI-Beitrag (Claude, GB-7), 18.12.2026 – Auftrag Kenny „Plan auf der Seite weiter ausbauen“; live erst nach Kennys Ja. -->
     <section class="karte plan">
       <details>
@@ -71,7 +87,7 @@
           <li><span class="stand probe">in Erprobung</span><span>Signierte Codes: Der PC zeigt, von wem ein Code stammt</span></li>
           <li><span class="stand probe">in Erprobung</span><span>Karten auf einem Foto finden und lesen</span></li>
           <li><span class="stand">geplant</span><span>Die App zeigt, ob ein Code signiert ist</span></li>
-          <li><span class="stand">geplant</span><span>Diese Seite erklärt einen gescannten Code in Worten</span></li>
+          <li><span class="stand probe">in Erprobung</span><span>Diese Seite erklärt einen gescannten Code in Worten</span></li>
         </ul>
         <p class="klein">Jede Aktion aus einem Code braucht weiterhin deine Bestätigung am PC.</p>
       </details>
@@ -87,6 +103,7 @@
 </footer>
 
 <script src="/assets/vision-koppeln.js?v=1" defer></script>
+<script src="/assets/vision-code.js?v=1" defer></script>
 <script src="/assets/sprache.js?v=9" defer></script>
 </body>
 </html>
