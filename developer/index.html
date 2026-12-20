@@ -50,6 +50,7 @@
     </div></article>
     <article class="demo"><div class="inhalt"><h2><a href="/produkte/goose/">Good Goose</a></h2></div></article>
     <article class="demo"><div class="inhalt"><h2><a href="/produkte/viewer/">Caelum 3D-Viewer</a></h2><p><a href="/#p-viewer">Im Browser ausprobieren</a></p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="#version-control">Unity Version Control</a></h2><p>Wie unsere Unity-Projekte ihren Stand halten</p></div></article>
     <article class="demo"><div class="inhalt"><h2><a href="/store/?von=developer">Hardware Store</a></h2><p>Verkauf noch nicht freigegeben</p></div></article>
   </section>
 
@@ -64,6 +65,17 @@
       <li><b>Bauen:</b> Das Spiel entsteht in Unity mit unseren Modulen (Caelum Physics, Caelum Master).</li>
       <li><b>Web-Fassung:</b> Aus demselben Projekt entsteht ein WebGL-Build für den Browser.</li>
       <li><b>Zeigen:</b> Der Build kommt auf diese Seite. Am Handy testen wir unsere Spiele über Caelum RE-PLAY.</li>
+    </ol>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 20.12.2026 – Freigabe Kenny (GB-8) offen. Auftrag Kenny: Version Control „auf caelum.one unter unity beschreiben“. -->
+  <section class="wie" id="version-control" aria-labelledby="uvcs-titel">
+    <h2 id="uvcs-titel">Unity Version Control</h2>
+    <p>Unsere Unity-Projekte liegen in Unity Version Control. Jede Eincheckung hält fest, was sich geändert hat, wer es war und warum. So bleibt jeder Stand erhalten, und alle Rechner arbeiten mit demselben Projekt.</p>
+    <ol>
+      <li><b>Arbeiten:</b> Ein KI-Agent checkt ein, legt Zweige für Versuche an und sperrt Szenen, solange er daran arbeitet.</li>
+      <li><b>Aufpassen:</b> CAELUM Pandora schaut alle 15 Minuten nach und meldet, wenn Unity-Zwischenspeicher im Projekt landet, eine Sperre liegen bleibt oder ein Rechner hinterherhinkt. Pandora liest nur – sie checkt nie ein und löscht nichts.</li>
+      <li><b>Zurückgehen:</b> Geht etwas kaputt, holen wir den Stand von gestern zurück.</li>
     </ol>
   </section>
 </main>

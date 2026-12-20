@@ -3649,5 +3649,14 @@
   "Danach den Dienst neu starten, damit er die neuen Zugangsdaten übernimmt:": "その後、新しい認証情報を反映させるためにサービスを再起動します：",
   "Ist derselbe Benutzer am Bildschirm des Servers schon angemeldet, lässt ihn die Remote-Anmeldung kein zweites Mal hinein. Bei unserem Server geben wir deshalb zusätzlich die laufende Sitzung frei. Der Schlüsselbund bekommt ein leeres Passwort und ist nach der automatischen Anmeldung offen. Remotedesktop landet dann direkt auf dem Desktop, und die Remote-Anmeldung mit Anmeldefenster bleibt als Reserve auf einem eigenen Port.": "同じユーザーがサーバーの画面ですでにサインインしている場合、リモートログインでは二重にサインインできません。そのため私たちのサーバーでは、実行中のセッションも共有しています。キーリングのパスワードを空にし、自動ログインの後に開いた状態にします。するとリモートデスクトップはそのままデスクトップにつながり、サインイン画面付きのリモートログインは専用のポートで予備として残ります。",
   "Ein Schlüsselbund ohne Passwort liegt unverschlüsselt auf der Festplatte. Das vertreten wir nur, weil sich der Server ohnehin automatisch anmeldet und nur über unser privates Netz erreichbar ist.": "パスワードのないキーリングは暗号化されずにディスクに保存されます。サーバーがもともと自動でサインインし、私たちのプライベートネットワークからしか接続できないため、これを許容しています。",
-  "Belegt ein älteres xrdp den Port für Remotedesktop, schalten wir es ab:": "古い xrdp がリモートデスクトップのポートを使っている場合は、無効にします："
+  "Belegt ein älteres xrdp den Port für Remotedesktop, schalten wir es ab:": "古い xrdp がリモートデスクトップのポートを使っている場合は、無効にします：",
+  "Unity Version Control": "Unity Version Control",
+  "Wie unsere Unity-Projekte ihren Stand halten": "Unity プロジェクトの履歴の守り方",
+  "Unsere Unity-Projekte liegen in Unity Version Control. Jede Eincheckung hält fest, was sich geändert hat, wer es war und warum. So bleibt jeder Stand erhalten, und alle Rechner arbeiten mit demselben Projekt.": "私たちの Unity プロジェクトは Unity Version Control で管理しています。チェックインのたびに、何が変わったか、誰が変えたか、なぜ変えたかが記録されます。すべての状態が残り、すべてのコンピューターが同じプロジェクトで作業します。",
+  "Arbeiten:": "作業：",
+  "Ein KI-Agent checkt ein, legt Zweige für Versuche an und sperrt Szenen, solange er daran arbeitet.": "AI エージェントがチェックインし、試作用のブランチを作り、作業中のシーンをロックします。",
+  "Aufpassen:": "見守り：",
+  "CAELUM Pandora schaut alle 15 Minuten nach und meldet, wenn Unity-Zwischenspeicher im Projekt landet, eine Sperre liegen bleibt oder ein Rechner hinterherhinkt. Pandora liest nur – sie checkt nie ein und löscht nichts.": "CAELUM Pandora は 15 分ごとに確認し、Unity のキャッシュがプロジェクトに入ったとき、ロックが残ったままのとき、コンピューターが遅れているときに知らせます。Pandora は読むだけで、チェックインも削除もしません。",
+  "Zurückgehen:": "元に戻す：",
+  "Geht etwas kaputt, holen wir den Stand von gestern zurück.": "何かが壊れたら、昨日の状態を取り戻します。"
 }

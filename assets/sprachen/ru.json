@@ -3649,5 +3649,14 @@
   "Danach den Dienst neu starten, damit er die neuen Zugangsdaten übernimmt:": "Затем перезапустите службу, чтобы она приняла новые учётные данные:",
   "Ist derselbe Benutzer am Bildschirm des Servers schon angemeldet, lässt ihn die Remote-Anmeldung kein zweites Mal hinein. Bei unserem Server geben wir deshalb zusätzlich die laufende Sitzung frei. Der Schlüsselbund bekommt ein leeres Passwort und ist nach der automatischen Anmeldung offen. Remotedesktop landet dann direkt auf dem Desktop, und die Remote-Anmeldung mit Anmeldefenster bleibt als Reserve auf einem eigenen Port.": "Если тот же пользователь уже вошёл в систему на экране сервера, удалённый вход не пустит его во второй раз. Поэтому на нашем сервере мы дополнительно открываем доступ к текущему сеансу. Связка ключей получает пустой пароль и после автоматического входа остаётся открытой. Удалённый рабочий стол тогда сразу попадает на рабочий стол, а удалённый вход с окном входа остаётся резервом на отдельном порту.",
   "Ein Schlüsselbund ohne Passwort liegt unverschlüsselt auf der Festplatte. Das vertreten wir nur, weil sich der Server ohnehin automatisch anmeldet und nur über unser privates Netz erreichbar ist.": "Связка ключей без пароля хранится на диске в незашифрованном виде. Мы допускаем это только потому, что сервер и так входит в систему автоматически и доступен только через нашу частную сеть.",
-  "Belegt ein älteres xrdp den Port für Remotedesktop, schalten wir es ab:": "Если старый xrdp занимает порт удалённого рабочего стола, мы его отключаем:"
+  "Belegt ein älteres xrdp den Port für Remotedesktop, schalten wir es ab:": "Если старый xrdp занимает порт удалённого рабочего стола, мы его отключаем:",
+  "Unity Version Control": "Unity Version Control",
+  "Wie unsere Unity-Projekte ihren Stand halten": "Как наши проекты Unity хранят свою историю",
+  "Unsere Unity-Projekte liegen in Unity Version Control. Jede Eincheckung hält fest, was sich geändert hat, wer es war und warum. So bleibt jeder Stand erhalten, und alle Rechner arbeiten mit demselben Projekt.": "Наши проекты Unity хранятся в Unity Version Control. Каждая фиксация записывает, что изменилось, кто это сделал и зачем. Так сохраняется каждое состояние, и все компьютеры работают с одним проектом.",
+  "Arbeiten:": "Работа:",
+  "Ein KI-Agent checkt ein, legt Zweige für Versuche an und sperrt Szenen, solange er daran arbeitet.": "ИИ-агент фиксирует изменения, создаёт ветки для экспериментов и блокирует сцены, пока работает с ними.",
+  "Aufpassen:": "Контроль:",
+  "CAELUM Pandora schaut alle 15 Minuten nach und meldet, wenn Unity-Zwischenspeicher im Projekt landet, eine Sperre liegen bleibt oder ein Rechner hinterherhinkt. Pandora liest nur – sie checkt nie ein und löscht nichts.": "CAELUM Pandora проверяет каждые 15 минут и сообщает, если в проект попал кэш Unity, осталась забытая блокировка или компьютер отстаёт. Pandora только читает: она никогда ничего не фиксирует и не удаляет.",
+  "Zurückgehen:": "Откат:",
+  "Geht etwas kaputt, holen wir den Stand von gestern zurück.": "Если что-то сломалось, мы возвращаем вчерашнее состояние."
 }

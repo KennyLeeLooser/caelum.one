@@ -3649,5 +3649,14 @@
   "Danach den Dienst neu starten, damit er die neuen Zugangsdaten übernimmt:": "然后重启服务，使其采用新的凭据：",
   "Ist derselbe Benutzer am Bildschirm des Servers schon angemeldet, lässt ihn die Remote-Anmeldung kein zweites Mal hinein. Bei unserem Server geben wir deshalb zusätzlich die laufende Sitzung frei. Der Schlüsselbund bekommt ein leeres Passwort und ist nach der automatischen Anmeldung offen. Remotedesktop landet dann direkt auf dem Desktop, und die Remote-Anmeldung mit Anmeldefenster bleibt als Reserve auf einem eigenen Port.": "如果同一用户已经在服务器屏幕上登录，远程登录不会让其再次登录。因此在我们的服务器上，我们还共享正在运行的会话。密钥环设为空密码，在自动登录后保持打开。远程桌面随后直接进入桌面，带登录界面的远程登录则作为备用保留在单独的端口上。",
   "Ein Schlüsselbund ohne Passwort liegt unverschlüsselt auf der Festplatte. Das vertreten wir nur, weil sich der Server ohnehin automatisch anmeldet und nur über unser privates Netz erreichbar ist.": "没有密码的密钥环以未加密的形式保存在磁盘上。我们之所以接受，只是因为服务器本来就会自动登录，而且只能通过我们的私有网络访问。",
-  "Belegt ein älteres xrdp den Port für Remotedesktop, schalten wir es ab:": "如果旧的 xrdp 占用了远程桌面端口，我们就将其关闭："
+  "Belegt ein älteres xrdp den Port für Remotedesktop, schalten wir es ab:": "如果旧的 xrdp 占用了远程桌面端口，我们就将其关闭：",
+  "Unity Version Control": "Unity Version Control",
+  "Wie unsere Unity-Projekte ihren Stand halten": "我们的 Unity 项目如何保存历史",
+  "Unsere Unity-Projekte liegen in Unity Version Control. Jede Eincheckung hält fest, was sich geändert hat, wer es war und warum. So bleibt jeder Stand erhalten, und alle Rechner arbeiten mit demselben Projekt.": "我们的 Unity 项目存放在 Unity Version Control 中。每次签入都会记录改了什么、谁改的以及为什么改。这样每个状态都会保留，所有电脑都使用同一个项目。",
+  "Arbeiten:": "工作：",
+  "Ein KI-Agent checkt ein, legt Zweige für Versuche an und sperrt Szenen, solange er daran arbeitet.": "AI 代理负责签入、为试验创建分支，并在处理场景时将其锁定。",
+  "Aufpassen:": "看护：",
+  "CAELUM Pandora schaut alle 15 Minuten nach und meldet, wenn Unity-Zwischenspeicher im Projekt landet, eine Sperre liegen bleibt oder ein Rechner hinterherhinkt. Pandora liest nur – sie checkt nie ein und löscht nichts.": "CAELUM Pandora 每 15 分钟检查一次，当 Unity 缓存进入项目、锁被遗留或某台电脑落后时发出提醒。Pandora 只读取——从不签入，也从不删除任何内容。",
+  "Zurückgehen:": "回退：",
+  "Geht etwas kaputt, holen wir den Stand von gestern zurück.": "如果出了问题，我们就恢复到昨天的状态。"
 }
