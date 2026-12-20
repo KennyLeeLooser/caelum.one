@@ -1,0 +1,22 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/goose/ – Goose, KI-Assistent auf eigenen Rechnern. KI-Beitrag (Claude, GB-7), 20.12.2026; Freigabe Kenny (GB-8) 20.12.2026. */
+.goose { --g-ok: #6BAF73; --g-kern: #B98AE0; --g-plan: #C9A54B; }
+.goose > h2 { margin: 28px 0 6px; font-size: 22px; }
+.goose > h2:first-child { margin-top: 0; }
+.goose-hinweis { margin: 0 0 14px; color: var(--text-soft); max-width: 46em; }
+.goose-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.goose-karte { border: 1px solid var(--line, rgba(255,255,255,.12)); border-left: 4px solid var(--g-ok); border-radius: 10px; padding: 10px 12px; }
+.goose-karte b { display: block; }
+.goose-karte span { color: var(--text-soft); font-size: 14px; }
+.goose-karte.kern { border-left-color: var(--g-kern); }
+.goose-karte.aus { border-left-color: var(--muted); opacity: .6; }
+.goose-karte.plan { border-style: dashed; border-left: 4px solid var(--g-plan); }
+.goose-menue { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.goose-menue span { flex: 1 1 140px; text-align: center; padding: 9px 6px; border-radius: 8px; font-weight: 600; border: 1px solid var(--line, rgba(255,255,255,.12)); }
+.goose-menue span.spaeter { border-style: dashed; opacity: .6; }
+.goose-tabelle { border-collapse: collapse; width: 100%; max-width: 46em; font-size: 15px; }
+.goose-tabelle td { padding: 6px 8px; border-bottom: 1px solid var(--line, rgba(255,255,255,.12)); }
+.goose-tabelle td:last-child { text-align: right; white-space: nowrap; }
+.goose-tabelle tr.ok td:last-child { color: var(--g-ok); }
+.goose-tabelle tr.aus td:last-child { color: var(--muted); }
+.goose-tabelle tr.plan td:last-child { color: var(--g-plan); }
