@@ -16,7 +16,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css">
-<link rel="stylesheet" href="/assets/developer.css?v=3">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
 <link rel="stylesheet" href="/assets/entwicklung.css?v=2">
 <link rel="stylesheet" href="/assets/devlog.css?v=1">
 </head>
@@ -68,6 +68,32 @@
       <p>Geländer, Leitplanken und Sperrung am richtigen Ort, aus offenen Geodaten.</p>
       <a class="btn" href="/developer/devlog/">Devlog lesen</a>
     </div>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 21.12.2026 – Online-Spiel und Skalierung. Freigabe Kenny (GB-8) offen. -->
+  <section class="wie online" aria-labelledby="online-titel">
+    <h2 id="online-titel">Online-Spiel: vom Rennen zu viert bis zum MMO</h2>
+    <p>Unser erstes Online-Spiel ist das RC-Rennen aus dem Spielprojekt. Ein gemeinsamer Kern ohne Grafik regelt Verbindung, Rennen und Rangliste. Jede Grafik-Engine des Studios kann ihn nutzen.</p>
+    <ol>
+      <li><b>Stufe 1 – vier Spieler:</b> Vier Rechner im Studio fahren gegeneinander. Jeder fährt sein Auto selbst, der Server prüft, ob die Fahrt plausibel ist.</li>
+      <li><b>Stufe 2 – eigener Server:</b> Der Server läuft als kleines Programm in einem Container, mit fester Grenze für Prozessor und Speicher.</li>
+      <li><b>Stufe 3 – Browser:</b> Dasselbe Rennen im Browser auf dieser Seite.</li>
+      <li><b>Stufe 4 – 250 Spieler:</b> Viele Spieler gleichzeitig auf Strecken aus unserer Spielwelt.</li>
+    </ol>
+    <h3>Gemessen</h3>
+    <ul>
+      <li>200 Testfahrer über das Netz: kein verlorenes Paket, ein Server-Takt dauert im Mittel 11 ms von 33 ms.</li>
+      <li>250 Testfahrer auf einem Server: im Mittel 10 ms je Takt.</li>
+    </ul>
+    <h3>So wächst das Spiel auf möglichst viele Spieler</h3>
+    <ul>
+      <li><b>Nur sehen, was nah ist:</b> Jeder Spieler bekommt nur die Autos in seinem Abschnitt und den Nachbarabschnitten, höchstens 32. Sein Datenstrom bleibt so bei rund 14 kB/s, egal wie viele mitspielen.</li>
+      <li><b>Die Welt in Abschnitte teilen:</b> Die Strecken sind in Abschnitte von 400 m geteilt. Ein Server-Prozess betreut mehrere Abschnitte. Wird er voll, gibt er Abschnitte an einen weiteren Prozess ab.</li>
+      <li><b>Mehr Rechner statt grösserer Rechner:</b> Ein Verteiler sagt jedem Spieler, welcher Server seinen Abschnitt führt. Über die Grenze nimmt der Spieler seinen Platz mit und fährt ohne Neustart weiter.</li>
+      <li><b>Volle Orte doppeln:</b> Drängen sich zu viele Spieler in einem Abschnitt, öffnet sich eine zweite Ebene desselben Abschnitts.</li>
+      <li><b>Fair bleiben:</b> Mit vielen Spielern rechnet der Server die Fahrt selbst nach, statt sie nur zu prüfen.</li>
+      <li><b>Rechnung:</b> Ein Prozess schafft nach unseren Messungen einige hundert Spieler bei 30 Takten pro Sekunde. Mit Abschnitten wächst die Zahl mit jedem Rechner. Die Grenze setzen dann Netz und Kosten, nicht das Spiel.</li>
+    </ul>
   </section>
 
   <section class="wie">
