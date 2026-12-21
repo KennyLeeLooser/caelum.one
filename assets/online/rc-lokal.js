@@ -227,7 +227,7 @@
     masse();
     var s = rahmen.s;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, rahmen.w, rahmen.h);
-    if (wackeln > 0 && !ruhig) g.translate((Math.random() - 0.5) * wackeln * s * 0.8, (Math.random() - 0.5) * wackeln * s * 0.8);
+    if (wackeln > 0 && !ruhig && zustand !== 'ziel') g.translate((Math.random() - 0.5) * wackeln * s * 0.8, (Math.random() - 0.5) * wackeln * s * 0.8);
     g.lineJoin = 'round'; g.lineCap = 'round';
     bahnPfad(); g.strokeStyle = 'rgba(233, 230, 220, .55)'; g.lineWidth = (strecke.breite + 0.9) * s; g.setLineDash([2 * s, 2 * s]); g.stroke();
     g.setLineDash([]); bahnPfad(); g.strokeStyle = '#3a3f45'; g.lineWidth = strecke.breite * s; g.stroke();
@@ -297,7 +297,8 @@
     var dt = Math.min(0.1, (t - letzt) / 1000); letzt = t;
     rest += dt;
     if (zustand === 'ziel') { rest = 0; for (var i = 0; i < 2; i++) if (!autos[i].bot) steuerung(i); }   // Ziel: Bild steht, nur A/B lesen
-    while (rest >= TAKT) { rest -= TAKT; schritt(TAKT); }
+    while (rest >= TAKT && zustand !== 'ziel') { rest -= TAKT; schritt(TAKT); }   // Codex: nach dem Zieleinlauf keine weiteren Schritte im selben Bild
+    if (zustand === 'ziel') { rest = 0; wackeln = 0; }
     zeichnen(); hud();
   }
 
