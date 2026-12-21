@@ -527,14 +527,14 @@
         }
       ],
       "module": [
-        "goose"
+        "gooseTerminal", "goose"
       ],
       "stile": [
         "/assets/labor-seiten.css?v=8",
-        "/assets/labor-goose.css?v=1"
+        "/assets/labor-goose.css?v=1", "/assets/labor-goose-terminal.css?v=1"
       ],
       "skripte": [
-        "/assets/labor-goose.js?v=1"
+        "/assets/labor-goose-terminal.js?v=1", "/assets/labor-goose.js?v=1"
       ],
       "wieTitel": "Der Weg eines Auftrags",
       "wie": [
