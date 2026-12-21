@@ -4074,5 +4074,18 @@
   "Ein Klick auf einen freien Platz holt einen Spieler dazu, ein Klick auf einen Spieler lässt ihn aufhören. Ohne Eingriff spielt sich der Ablauf von selbst ab.": "空き枠をクリックするとプレイヤーが加わり、プレイヤーをクリックするとそのプレイヤーが止まります。操作しなければ流れが自動で再生されます。",
   "Ein Spieler hört auf. Nach 60 Sekunden Stille beendet das Relais die Sitzung (im Bild nach 6 Sekunden).": "プレイヤーが止まりました。60 秒間無言が続くと、リレーはセッションを終了します（図では 6 秒）。",
   "Die Sitzung ist beendet, der Platz ist wieder frei.": "セッションが終了し、枠が空きました。",
-  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "新しいプレイヤーは再び X99 へ。ブロックが切れました。"
+  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "新しいプレイヤーは再び X99 へ。ブロックが切れました。",
+  "Die hellen Ringe sind die Sonde: Alle 2 Sekunden fragt das Relais jeden Server, ob er noch da ist.": "明るいリングはプローブです。リレーは 2 秒ごとに各サーバーへ、まだ応答できるかを問い合わせます。",
+  "Nachfragen": "問い合わせ",
+  "Alle 2 Sekunden schickt das Relais jedem Server eine kurze Frage. Der Server antwortet mit seiner Antwortzeit und den belegten Plätzen. So merkt das Relais einen Ausfall auch dann, wenn gerade niemand auf dem Server spielt, und kein neuer Spieler landet dort.": "リレーは 2 秒ごとに各サーバーへ短い問い合わせを送ります。サーバーは応答時間と使用中の枠を返します。そのため、そのサーバーで誰も遊んでいなくても障害に気づき、新しいプレイヤーがそこへ行くことはありません。",
+  "Sobald der Server wieder auf die Frage antwortet, darf er sofort wieder Spieler bekommen. Schweigt er weiter, bleibt er gesperrt: zuerst 15 Sekunden, dann jedes Mal doppelt so lange, höchstens 5 Minuten.": "サーバーが再び問い合わせに応答すると、すぐにまたプレイヤーを受け入れられます。応答がないままならブロックが続きます。最初は 15 秒、その後は毎回 2 倍、最長 5 分です。",
+  "automatische Tests mit echten Netzverbindungen: Weiterleiten, Ausfall, Sonde, Schutzgrenzen, Leerlauf, Stand und Monitor.": "件の実ネットワーク接続による自動テスト：転送、障害、プローブ、保護の上限、アイドル、状態、モニター。",
+  "8 von 8": "8 人中 8 人",
+  "Spielern nach höchstens 8 Sekunden wieder im Rennen, gemessen mit zwei echten Spielservern, von denen einer abgeschaltet wurde.": "のプレイヤーが最大 8 秒でレースに復帰。実際のゲームサーバー 2 台のうち 1 台を停止して測定しました。",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn und schickt die Spieler sofort zum Pi-Server.": "X99 がプローブに応答しません。リレーはブロックし、プレイヤーをすぐに Pi サーバーへ送ります。",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn, bevor ein Spieler dort landet.": "X99 がプローブに応答しません。プレイヤーが入る前にリレーがブロックします。",
+  "Der X99 antwortet wieder auf die Sonde. Er ist sofort frei für neue Spieler, laufende Spieler bleiben auf dem Pi-Server.": "X99 が再びプローブに応答しました。新しいプレイヤーをすぐに受け入れ、走行中のプレイヤーは Pi サーバーに残ります。",
+  "Der X99 läuft wieder. Sobald er auf die Sonde antwortet, bekommt er wieder neue Spieler.": "X99 が再び稼働しました。プローブに応答すれば、また新しいプレイヤーを受け入れます。",
+  "Der neue Spieler geht direkt zum Pi-Server: Der X99 ist gesperrt.": "新しいプレイヤーは直接 Pi サーバーへ。X99 はブロック中です。",
+  "Der neue Spieler kommt wieder auf den X99: Er antwortet auf die Sonde.": "新しいプレイヤーは再び X99 へ。プローブに応答しています。"
 }

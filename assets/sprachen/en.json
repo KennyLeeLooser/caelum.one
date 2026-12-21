@@ -4075,5 +4075,18 @@
   "Ein Klick auf einen freien Platz holt einen Spieler dazu, ein Klick auf einen Spieler lässt ihn aufhören. Ohne Eingriff spielt sich der Ablauf von selbst ab.": "Clicking a free slot brings in a player; clicking a player makes them stop. Without any input, the sequence plays by itself.",
   "Ein Spieler hört auf. Nach 60 Sekunden Stille beendet das Relais die Sitzung (im Bild nach 6 Sekunden).": "A player stops. After 60 seconds of silence the relay ends the session (in the picture after 6 seconds).",
   "Die Sitzung ist beendet, der Platz ist wieder frei.": "The session has ended; the slot is free again.",
-  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "The new player goes to the X99 again: the block has expired."
+  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "The new player goes to the X99 again: the block has expired.",
+  "Die hellen Ringe sind die Sonde: Alle 2 Sekunden fragt das Relais jeden Server, ob er noch da ist.": "The bright rings are the probe: every 2 seconds the relay asks each server whether it is still there.",
+  "Nachfragen": "Asking",
+  "Alle 2 Sekunden schickt das Relais jedem Server eine kurze Frage. Der Server antwortet mit seiner Antwortzeit und den belegten Plätzen. So merkt das Relais einen Ausfall auch dann, wenn gerade niemand auf dem Server spielt, und kein neuer Spieler landet dort.": "Every 2 seconds the relay sends each server a short question. The server replies with its response time and the occupied slots. This way the relay notices a failure even when nobody is playing on that server, and no new player ends up there.",
+  "Sobald der Server wieder auf die Frage antwortet, darf er sofort wieder Spieler bekommen. Schweigt er weiter, bleibt er gesperrt: zuerst 15 Sekunden, dann jedes Mal doppelt so lange, höchstens 5 Minuten.": "As soon as the server answers the question again, it may receive players again right away. If it stays silent, it remains blocked: first for 15 seconds, then twice as long each time, at most 5 minutes.",
+  "automatische Tests mit echten Netzverbindungen: Weiterleiten, Ausfall, Sonde, Schutzgrenzen, Leerlauf, Stand und Monitor.": "automated tests with real network connections: forwarding, failure, probe, protection limits, idle time, status and monitor.",
+  "8 von 8": "8 of 8",
+  "Spielern nach höchstens 8 Sekunden wieder im Rennen, gemessen mit zwei echten Spielservern, von denen einer abgeschaltet wurde.": "players back in the race after at most 8 seconds, measured with two real game servers, one of which was switched off.",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn und schickt die Spieler sofort zum Pi-Server.": "The X99 does not answer the probe: the relay blocks it and sends the players to the Pi server right away.",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn, bevor ein Spieler dort landet.": "The X99 does not answer the probe: the relay blocks it before any player ends up there.",
+  "Der X99 antwortet wieder auf die Sonde. Er ist sofort frei für neue Spieler, laufende Spieler bleiben auf dem Pi-Server.": "The X99 answers the probe again. It is immediately free for new players; players already racing stay on the Pi server.",
+  "Der X99 läuft wieder. Sobald er auf die Sonde antwortet, bekommt er wieder neue Spieler.": "The X99 is running again. As soon as it answers the probe, it gets new players again.",
+  "Der neue Spieler geht direkt zum Pi-Server: Der X99 ist gesperrt.": "The new player goes straight to the Pi server: the X99 is blocked.",
+  "Der neue Spieler kommt wieder auf den X99: Er antwortet auf die Sonde.": "The new player goes to the X99 again: it answers the probe."
 }

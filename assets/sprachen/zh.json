@@ -4074,5 +4074,18 @@
   "Ein Klick auf einen freien Platz holt einen Spieler dazu, ein Klick auf einen Spieler lässt ihn aufhören. Ohne Eingriff spielt sich der Ablauf von selbst ab.": "点击空位即可加入一名玩家，点击玩家则让其停止。不操作时，流程会自动播放。",
   "Ein Spieler hört auf. Nach 60 Sekunden Stille beendet das Relais die Sitzung (im Bild nach 6 Sekunden).": "一名玩家停止了。静默 60 秒后，中继会结束该会话（图中为 6 秒）。",
   "Die Sitzung ist beendet, der Platz ist wieder frei.": "会话已结束，位置再次空出。",
-  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "新玩家再次进入 X99：锁定已到期。"
+  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "新玩家再次进入 X99：锁定已到期。",
+  "Die hellen Ringe sind die Sonde: Alle 2 Sekunden fragt das Relais jeden Server, ob er noch da ist.": "浅色圆环是探测：中继每 2 秒询问每台服务器是否仍在线。",
+  "Nachfragen": "询问",
+  "Alle 2 Sekunden schickt das Relais jedem Server eine kurze Frage. Der Server antwortet mit seiner Antwortzeit und den belegten Plätzen. So merkt das Relais einen Ausfall auch dann, wenn gerade niemand auf dem Server spielt, und kein neuer Spieler landet dort.": "中继每 2 秒向每台服务器发送一个简短询问。服务器回复其响应时间和已占用的位置。这样即使该服务器上无人游戏，中继也能发现故障，新玩家不会落到那里。",
+  "Sobald der Server wieder auf die Frage antwortet, darf er sofort wieder Spieler bekommen. Schweigt er weiter, bleibt er gesperrt: zuerst 15 Sekunden, dann jedes Mal doppelt so lange, höchstens 5 Minuten.": "服务器一旦重新回复询问，就能立即再次接收玩家。若仍无响应，则保持锁定：先 15 秒，之后每次加倍，最长 5 分钟。",
+  "automatische Tests mit echten Netzverbindungen: Weiterleiten, Ausfall, Sonde, Schutzgrenzen, Leerlauf, Stand und Monitor.": "项使用真实网络连接的自动测试：转发、故障、探测、保护限制、空闲、状态和监视器。",
+  "8 von 8": "8 / 8",
+  "Spielern nach höchstens 8 Sekunden wieder im Rennen, gemessen mit zwei echten Spielservern, von denen einer abgeschaltet wurde.": "名玩家最多 8 秒后重回比赛，使用两台真实游戏服务器测得，其中一台被关闭。",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn und schickt die Spieler sofort zum Pi-Server.": "X99 没有回应探测：中继将其锁定，并立即把玩家送往 Pi 服务器。",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn, bevor ein Spieler dort landet.": "X99 没有回应探测：中继在任何玩家进入之前就将其锁定。",
+  "Der X99 antwortet wieder auf die Sonde. Er ist sofort frei für neue Spieler, laufende Spieler bleiben auf dem Pi-Server.": "X99 再次回应探测。它立即可接收新玩家，正在比赛的玩家留在 Pi 服务器上。",
+  "Der X99 läuft wieder. Sobald er auf die Sonde antwortet, bekommt er wieder neue Spieler.": "X99 已恢复运行。一旦它回应探测，就会再次接收新玩家。",
+  "Der neue Spieler geht direkt zum Pi-Server: Der X99 ist gesperrt.": "新玩家直接前往 Pi 服务器：X99 已被锁定。",
+  "Der neue Spieler kommt wieder auf den X99: Er antwortet auf die Sonde.": "新玩家再次进入 X99：它回应了探测。"
 }

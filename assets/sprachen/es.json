@@ -4073,5 +4073,18 @@
   "Ein Klick auf einen freien Platz holt einen Spieler dazu, ein Klick auf einen Spieler lässt ihn aufhören. Ohne Eingriff spielt sich der Ablauf von selbst ab.": "Un clic en un puesto libre añade un jugador; un clic en un jugador hace que se detenga. Sin intervención, la secuencia se reproduce sola.",
   "Ein Spieler hört auf. Nach 60 Sekunden Stille beendet das Relais die Sitzung (im Bild nach 6 Sekunden).": "Un jugador se detiene. Tras 60 segundos de silencio, el relé cierra la sesión (en el esquema tras 6 segundos).",
   "Die Sitzung ist beendet, der Platz ist wieder frei.": "La sesión ha terminado; el puesto vuelve a estar libre.",
-  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "El nuevo jugador vuelve al X99: el bloqueo ha caducado."
+  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "El nuevo jugador vuelve al X99: el bloqueo ha caducado.",
+  "Die hellen Ringe sind die Sonde: Alle 2 Sekunden fragt das Relais jeden Server, ob er noch da ist.": "Los anillos claros son la sonda: cada 2 segundos el relé pregunta a cada servidor si sigue ahí.",
+  "Nachfragen": "Preguntar",
+  "Alle 2 Sekunden schickt das Relais jedem Server eine kurze Frage. Der Server antwortet mit seiner Antwortzeit und den belegten Plätzen. So merkt das Relais einen Ausfall auch dann, wenn gerade niemand auf dem Server spielt, und kein neuer Spieler landet dort.": "Cada 2 segundos el relé envía a cada servidor una pregunta breve. El servidor responde con su tiempo de respuesta y los puestos ocupados. Así el relé detecta una caída aunque nadie esté jugando en ese servidor, y ningún jugador nuevo acaba allí.",
+  "Sobald der Server wieder auf die Frage antwortet, darf er sofort wieder Spieler bekommen. Schweigt er weiter, bleibt er gesperrt: zuerst 15 Sekunden, dann jedes Mal doppelt so lange, höchstens 5 Minuten.": "En cuanto el servidor vuelve a responder a la pregunta, puede recibir jugadores de inmediato. Si sigue en silencio, permanece bloqueado: primero 15 segundos, luego cada vez el doble, como máximo 5 minutos.",
+  "automatische Tests mit echten Netzverbindungen: Weiterleiten, Ausfall, Sonde, Schutzgrenzen, Leerlauf, Stand und Monitor.": "pruebas automáticas con conexiones de red reales: reenvío, caída, sonda, límites de protección, inactividad, estado y monitor.",
+  "8 von 8": "8 de 8",
+  "Spielern nach höchstens 8 Sekunden wieder im Rennen, gemessen mit zwei echten Spielservern, von denen einer abgeschaltet wurde.": "jugadores de vuelta en la carrera tras 8 segundos como máximo, medido con dos servidores de juego reales, uno de los cuales se apagó.",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn und schickt die Spieler sofort zum Pi-Server.": "El X99 no responde a la sonda: el relé lo bloquea y envía de inmediato a los jugadores al servidor Pi.",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn, bevor ein Spieler dort landet.": "El X99 no responde a la sonda: el relé lo bloquea antes de que un jugador acabe allí.",
+  "Der X99 antwortet wieder auf die Sonde. Er ist sofort frei für neue Spieler, laufende Spieler bleiben auf dem Pi-Server.": "El X99 vuelve a responder a la sonda. Queda libre al instante para jugadores nuevos; los que ya juegan siguen en el servidor Pi.",
+  "Der X99 läuft wieder. Sobald er auf die Sonde antwortet, bekommt er wieder neue Spieler.": "El X99 vuelve a funcionar. En cuanto responda a la sonda, recibirá de nuevo jugadores.",
+  "Der neue Spieler geht direkt zum Pi-Server: Der X99 ist gesperrt.": "El nuevo jugador va directamente al servidor Pi: el X99 está bloqueado.",
+  "Der neue Spieler kommt wieder auf den X99: Er antwortet auf die Sonde.": "El nuevo jugador vuelve al X99: responde a la sonda."
 }

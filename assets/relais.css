@@ -46,3 +46,5 @@
 .relais-bild .kasten.puls { stroke: #7cffb2; }
 .relais-bild .leucht { filter: drop-shadow(0 0 4px currentColor); }
 @media (prefers-reduced-motion: reduce) { .relais-bild .weg, .relais-bild .kasten, .relais-bild .platz { transition: none; } }
+/* Sonde (Relais 0.2.0): helle Ringe = Ping an jeden Server alle 2 s */
+.relais-bild .sonde { fill: none; stroke: #e8f0ea; stroke-width: 2; stroke-opacity: .9; filter: drop-shadow(0 0 3px #e8f0ea); }

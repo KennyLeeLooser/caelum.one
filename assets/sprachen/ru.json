@@ -4074,5 +4074,18 @@
   "Ein Klick auf einen freien Platz holt einen Spieler dazu, ein Klick auf einen Spieler lässt ihn aufhören. Ohne Eingriff spielt sich der Ablauf von selbst ab.": "Щелчок по свободному месту добавляет игрока, щелчок по игроку останавливает его. Без вмешательства сценарий идёт сам.",
   "Ein Spieler hört auf. Nach 60 Sekunden Stille beendet das Relais die Sitzung (im Bild nach 6 Sekunden).": "Игрок прекращает игру. После 60 секунд тишины реле закрывает сессию (на схеме через 6 секунд).",
   "Die Sitzung ist beendet, der Platz ist wieder frei.": "Сессия завершена, место снова свободно.",
-  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "Новый игрок снова попадает на X99: блокировка истекла."
+  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "Новый игрок снова попадает на X99: блокировка истекла.",
+  "Die hellen Ringe sind die Sonde: Alle 2 Sekunden fragt das Relais jeden Server, ob er noch da ist.": "Светлые кольца — это зонд: каждые 2 секунды реле спрашивает каждый сервер, на месте ли он.",
+  "Nachfragen": "Опрос",
+  "Alle 2 Sekunden schickt das Relais jedem Server eine kurze Frage. Der Server antwortet mit seiner Antwortzeit und den belegten Plätzen. So merkt das Relais einen Ausfall auch dann, wenn gerade niemand auf dem Server spielt, und kein neuer Spieler landet dort.": "Каждые 2 секунды реле отправляет каждому серверу короткий запрос. Сервер отвечает временем отклика и числом занятых мест. Так реле замечает сбой, даже когда на сервере никто не играет, и новые игроки туда не попадают.",
+  "Sobald der Server wieder auf die Frage antwortet, darf er sofort wieder Spieler bekommen. Schweigt er weiter, bleibt er gesperrt: zuerst 15 Sekunden, dann jedes Mal doppelt so lange, höchstens 5 Minuten.": "Как только сервер снова отвечает на запрос, он сразу может получать игроков. Если он продолжает молчать, он остаётся заблокированным: сначала на 15 секунд, затем каждый раз вдвое дольше, максимум 5 минут.",
+  "automatische Tests mit echten Netzverbindungen: Weiterleiten, Ausfall, Sonde, Schutzgrenzen, Leerlauf, Stand und Monitor.": "автоматических тестов с настоящими сетевыми соединениями: пересылка, сбой, зонд, защитные пределы, простой, состояние и монитор.",
+  "8 von 8": "8 из 8",
+  "Spielern nach höchstens 8 Sekunden wieder im Rennen, gemessen mit zwei echten Spielservern, von denen einer abgeschaltet wurde.": "игроков снова в гонке не позже чем через 8 секунд; измерено на двух настоящих игровых серверах, один из которых выключили.",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn und schickt die Spieler sofort zum Pi-Server.": "X99 не отвечает на зонд: реле блокирует его и сразу отправляет игроков на Pi-сервер.",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn, bevor ein Spieler dort landet.": "X99 не отвечает на зонд: реле блокирует его до того, как туда попадёт игрок.",
+  "Der X99 antwortet wieder auf die Sonde. Er ist sofort frei für neue Spieler, laufende Spieler bleiben auf dem Pi-Server.": "X99 снова отвечает на зонд. Он сразу свободен для новых игроков, а играющие остаются на Pi-сервере.",
+  "Der X99 läuft wieder. Sobald er auf die Sonde antwortet, bekommt er wieder neue Spieler.": "X99 снова работает. Как только он ответит на зонд, он снова получит новых игроков.",
+  "Der neue Spieler geht direkt zum Pi-Server: Der X99 ist gesperrt.": "Новый игрок идёт сразу на Pi-сервер: X99 заблокирован.",
+  "Der neue Spieler kommt wieder auf den X99: Er antwortet auf die Sonde.": "Новый игрок снова попадает на X99: он отвечает на зонд."
 }

@@ -2,6 +2,7 @@
 // Caelum Relais – Schaubild zum Ausprobieren (developer/multiplayer/relais/). Die Regeln sind dieselben wie im Programm
 // Tools/online/relais (Relais.cs, RelaisKern.cs): 3 s ohne Antwort = gesperrt, Sperre 15 s doppelt bis 300 s, Ratenbegrenzer je Spieler.
 // Leitungen als Kabelbaum nach Kennys Skizze (21.12.2026): waagrecht → Sammelleitung → ins Relais; 8 Plätze, freie als leere Kreise.
+// Sonde wie in Relais 0.2.0 (Sonde.cs): alle 2 s Ping an jeden Server, 3 s ohne Pong = gesperrt, Pong = sofort wieder frei.
 // Nur im Browser, keine Verbindung irgendwohin. KI-Beitrag (Claude, GB-7), 21.12.2026 – Freigabe durch Kenny Looser offen (GB-8).
 (function () {
   'use strict';
@@ -13,6 +14,7 @@
   var PLAETZE = 8, FRIST = 3000, SPERRE = 15000, SPERRE_MAX = 300000, STILLE = 6000;   // Stille im Bild 6 s statt 60 s
   var TAKT = 650, FLUT_TAKT = 60, RATE = 4, EIMER = 8;         // Bild: 1 Punkt ≈ viele Pakete; 4/s im Bild ≈ 120/s echt
   var TEMPO = ruhig ? 0.25 : 0.5;                              // Bildpunkte je ms
+  var SONDE_TAKT = 2000, PLAETZE_SERVER = 16, SONDE_FARBE = { farbe: '#e8f0ea' };
   var RELAIS = { x: 430, y: 165, b: 160, h: 120 };
   var ZIELE = [
     { name: 'x99', titel: 'X99', unter: 'Spielserver', ort: '100.118.246.24:7777', x: 780, y: 40, b: 160, h: 100, aus: 30, spur: 676 },
@@ -71,6 +73,7 @@
   var relaisZahl = text(RELAIS.x + 16, RELAIS.y + 100, '', 'zustand gruen', kastenEbene);
   ZIELE.forEach(function (z) {
     z.an = true; z.gesperrtBis = 0; z.ausfaelle = 0; z.letzte = null; z.treffer = 0;
+    z.sondeBekannt = false; z.sondeAntwort = null; z.ping = null; z.sondeNr = 0;
     z.w = zielWeg(z);
     z.linie = el('polyline', { points: punkte(z.w.p), 'class': 'weg' }, wegeEbene);
     z.kasten = el('rect', { x: z.x, y: z.y, width: z.b, height: z.h, rx: 10, 'class': 'kasten' }, kastenEbene);
@@ -100,10 +103,10 @@
     var rest = ZIELE.filter(function (z) { return z !== ohne; });
     return rest.sort(function (a, b) { return a.gesperrtBis - b.gesperrtBis; })[0];
   }
-  function ausfall(z) {
+  function ausfall(z, durchSonde) {
     z.ausfaelle++;
     z.gesperrtBis = jetzt + Math.min(SPERRE * Math.pow(2, z.ausfaelle - 1), SPERRE_MAX);
-    notiere(z.name + ' antwortet nicht – gesperrt bis ' + uhr(new Date(Date.now() + (z.gesperrtBis - jetzt))));
+    notiere(z.name + ' antwortet nicht' + (durchSonde ? ' auf die sonde' : '') + ' – gesperrt bis ' + uhr(new Date(Date.now() + (z.gesperrtBis - jetzt))));
   }
   function antwort(z) { z.letzte = jetzt; z.ausfaelle = 0; z.gesperrtBis = 0; }
   function nehmen(s) {
@@ -126,15 +129,33 @@
     return s;
   }
   function klickPlatz(pl) {
-    if (!pl.s) { beitreten(pl); sage(pl.s.ziel.name === 'x99' && ZIELE[0].ausfaelle === 0 && ereignisse.some(function (e) { return e.indexOf('x99 antwortet nicht') >= 0; })
-      ? 'Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.' : 'Ein neuer Spieler ist dazugekommen.'); return; }
+    if (!pl.s) {
+      beitreten(pl);
+      sage(pl.s.ziel.name === 'pi' && gesperrt(ZIELE[0]) ? 'Der neue Spieler geht direkt zum Pi-Server: Der X99 ist gesperrt.'
+        : pl.s.ziel.name === 'x99' && ZIELE[0].ausfaelle === 0 && ereignisse.some(function (e) { return e.indexOf('x99 antwortet nicht') >= 0; })
+        ? 'Der neue Spieler kommt wieder auf den X99: Er antwortet auf die Sonde.' : 'Ein neuer Spieler ist dazugekommen.');
+      return;
+    }
     if (!pl.s.sendet) return;
     pl.s.sendet = false;
     if (flutS === pl.s) flutAus();
     sage('Ein Spieler hört auf. Nach 60 Sekunden Stille beendet das Relais die Sitzung (im Bild nach 6 Sekunden).');
   }
   function waechter() {
+    ZIELE.forEach(function (z) {                     // Sonde: auch ein Server ohne Spieler wird gesperrt
+      if (!z.sondeBekannt || gesperrt(z) || jetzt - z.sondeAntwort <= FRIST) return;
+      ausfall(z, true);
+      if (z.name === 'x99') sage(spieler().some(function (s) { return s.ziel === z; })
+        ? 'Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn und schickt die Spieler sofort zum Pi-Server.'
+        : 'Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn, bevor ein Spieler dort landet.');
+    });
     spieler().forEach(function (s) {
+      if (gesperrt(s.ziel) && waehlen(s.ziel) !== s.ziel && !gesperrt(waehlen(s.ziel))) {   // Ziel gesperrt: sofort weiter
+        var vorher = s.ziel; s.ziel = waehlen(vorher); s.wechsel++; s.unbeantwortet = null;
+        ring(s.pl, '#ffb547');
+        notiere('spieler ' + s.adresse + ': ' + vorher.name + ' → ' + s.ziel.name);
+        return;
+      }
       if (jetzt - s.zuletzt > STILLE) {
         notiere('spieler ' + s.adresse + ' still seit 60 s – Sitzung beendet');
         var pl = s.pl; pl.s = null;
@@ -158,9 +179,12 @@
   // ---------------------------------------------------------------- Pakete mit Leuchtspur
   function fahre(s, w, art, weiter) {
     var p = { s: s, w: w, art: art, t0: jetzt, weiter: weiter, teile: [] };
-    var r = art === 'zurueck' ? 3.5 : 5;
-    for (var k = 0; k < (ruhig ? 1 : 3); k++)
-      p.teile.push(el('circle', { cx: w.p[0].x, cy: w.p[0].y, r: r - k * 1.2, fill: s.farbe, 'fill-opacity': (art === 'zurueck' ? 0.7 : 1) * (1 - k * 0.32), 'class': k ? '' : 'leucht' }, punktEbene));
+    if (art === 'sonde') p.teile.push(el('circle', { cx: w.p[0].x, cy: w.p[0].y, r: 7, 'class': 'sonde' }, punktEbene));
+    else {
+      var r = art === 'zurueck' ? 3.5 : 5;
+      for (var k = 0; k < (ruhig ? 1 : 3); k++)
+        p.teile.push(el('circle', { cx: w.p[0].x, cy: w.p[0].y, r: r - k * 1.2, fill: s.farbe, 'fill-opacity': (art === 'zurueck' ? 0.7 : 1) * (1 - k * 0.32), 'class': k ? '' : 'leucht' }, punktEbene));
+    }
     pakete.push(p);
   }
   function senden(s) {
@@ -184,6 +208,26 @@
       });
     });
   }
+  function sonde() {
+    ZIELE.forEach(function (z) {
+      var nr = z.sondeNr, ab = jetzt;                                      // sondeNr ändert sich nur beim Neustart des Bilds
+      fahre(SONDE_FARBE, z.w, 'sonde', function () {
+        if (!z.an) return;                                                   // Server aus: kein Pong
+        z.treffer = jetzt;
+        fahre(SONDE_FARBE, rueck(z.w), 'sonde', function () {
+          if (nr !== z.sondeNr) return;                                      // Antwort aus der Zeit vor dem Neustart
+          var warGesperrt = gesperrt(z) && z.sondeBekannt;
+          z.sondeBekannt = true; z.sondeAntwort = jetzt;
+          z.ping = (z.name === 'x99' ? 28 : 12) + Math.round(Math.random() * 6 + (jetzt - ab) / 400);
+          antwort(z);
+          if (warGesperrt) {
+            notiere(z.name + ' antwortet wieder – frei für neue spieler');
+            if (z.name === 'x99') sage('Der X99 antwortet wieder auf die Sonde. Er ist sofort frei für neue Spieler, laufende Spieler bleiben auf dem Pi-Server.');
+          }
+        });
+      });
+    });
+  }
   function blitz(x, y, klasse) { pakete.push({ blitz: true, kreis: el('circle', { cx: x, cy: y, r: 8, 'class': klasse }, punktEbene), t0: jetzt, dauer: 500 }); }
   function ring(pl, farbe) {
     var p = platzOrt(pl.i);
@@ -200,7 +244,8 @@
       z.linie.setAttribute('class', 'weg' + (aktiv[z.name] ? ' aktiv' : ''));
       if (z.zustandText.textContent !== zust) z.zustandText.textContent = zust;
       z.zustandText.setAttribute('class', 'zustand ' + (zust === 'aktiv' ? 'gruen' : zust === 'bereit' ? 'grau' : zust === 'gesperrt' ? 'gelb' : 'rot'));
-      z.zahlText.textContent = (aktiv[z.name] || 0) + ' P' + (gesperrt(z) ? ' · ' + Math.ceil((z.gesperrtBis - jetzt) / 1000) + ' s' : '');
+      z.zahlText.textContent = (aktiv[z.name] || 0) + '/' + PLAETZE_SERVER + ' P' + (gesperrt(z) ? ' · ' + Math.ceil((z.gesperrtBis - jetzt) / 1000) + ' s'
+        : z.sondeBekannt ? ' · ' + z.ping + ' ms' : '');
     });
     plaetze.forEach(function (pl) {
       var s = pl.s;
@@ -218,7 +263,10 @@
 
   function schritt(t) {
     var dt = t - jetzt; jetzt = t;
-    if (dt > 1000) spieler().forEach(function (s) { s.naechstes = jetzt; s.zuletzt = jetzt; });   // Tab war im Hintergrund
+    if (dt > 1000) {                                                    // Tab war im Hintergrund
+      spieler().forEach(function (s) { s.naechstes = jetzt; s.zuletzt = jetzt; s.unbeantwortet = null; });
+      ZIELE.forEach(function (z) { if (z.sondeBekannt) z.sondeAntwort = jetzt; });
+    }
     spieler().forEach(function (s) {
       var takt = s === flutS ? FLUT_TAKT : TAKT;
       while (s.naechstes <= jetzt) { if (s.sendet) senden(s); s.naechstes += takt; }
@@ -259,7 +307,7 @@
     var lz = Math.floor((jetzt - start) / 1000), o = [], alle = spieler();
     o.push(sp('d', 'goose@relais:~$ caelum-relais monitor'), '');
     o.push('<span class="logo">' + LOGO.join('\n') + '</span>');
-    o.push('', sp('d', 'caelum relais 0.1.0 · eingang ') + '0.0.0.0:7777/udp' + sp('d', ' · läuft ') + Math.floor(lz / 3600) + 'h ' + zwei(Math.floor(lz / 60) % 60) + 'm' +
+    o.push('', sp('d', 'caelum relais 0.2.0 · eingang ') + '0.0.0.0:7777/udp' + sp('d', ' · läuft ') + Math.floor(lz / 3600) + 'h ' + zwei(Math.floor(lz / 60) % 60) + 'm' +
       sp('d', ' · modus ') + modus.toUpperCase() + sp('d', ' · desktop ') + sp('g', 'aus'), '');
     o.push(sp('g', '┤ ROUTEN ├'), '  ' + alle.length + ' Spieler ──► RELAIS');
     ZIELE.forEach(function (z) {
@@ -268,7 +316,8 @@
       var k = zust === 'aktiv' ? 'g' : zust === 'gesperrt' ? 'a' : 'd';
       var zeichen = zust === 'aktiv' ? '●' : zust === 'gesperrt' ? '✕' : '○';
       var seit = z.letzte ? 'antwort vor ' + ((jetzt - z.letzte) / 1000).toFixed(1) + ' s' : 'noch keine antwort';
-      o.push('     └─► ' + sp(k, zeichen + ' ' + links(z.name, 10)) + ' ' + sp('d', links(z.ort, 22)) + ' ' + sp(k, links(zust, 9)) + ' ' + sp('d', seit + ' · ' + n + ' spieler' + (z.ausfaelle ? ' · ' + z.ausfaelle + ' ausfälle' : '')));
+      var sondeT = z.sondeBekannt ? 'ping ' + z.ping + ' ms · im raum ' + n + '/' + PLAETZE_SERVER : 'sonde ?';
+      o.push('     └─► ' + sp(k, zeichen + ' ' + links(z.name, 10)) + ' ' + sp('d', links(z.ort, 22)) + ' ' + sp(k, links(zust, 9)) + ' ' + sp('d', seit + ' · ' + sondeT + (z.ausfaelle ? ' · ' + z.ausfaelle + ' ausfälle' : '')));
     });
     o.push('', sp('g', '┤ SPIELER ├'), sp('d', '  SPIELER                 ZIEL        SEIT    HIN      ZURÜCK   VERWORFEN'));
     if (!alle.length) o.push(sp('d', '  – noch niemand verbunden –'));
@@ -297,7 +346,7 @@
     kX99.textContent = an ? 'X99 ausschalten' : 'X99 einschalten';
     kX99.classList.toggle('an', !an);
     notiere(an ? 'x99 wieder am netz' : 'x99 vom netz (probe)');
-    sage(an ? 'Der X99 läuft wieder. Laufende Spieler bleiben auf dem Pi-Server, neue Spieler kommen wieder auf den X99, sobald die Sperre abgelaufen ist.'
+    sage(an ? 'Der X99 läuft wieder. Sobald er auf die Sonde antwortet, bekommt er wieder neue Spieler.'
             : 'Der X99 ist aus. Die Pakete kommen dort nicht mehr an, das Relais wartet 3 Sekunden auf eine Antwort.');
   }
   function flutAn(s) {
@@ -336,7 +385,7 @@
     pakete.forEach(function (p) { (p.teile || [p.kreis]).forEach(function (c) { c.remove(); }); });
     pakete = []; flutS = null; kFlut.textContent = 'Ein Spieler sendet zu viel'; kFlut.classList.remove('an');
     plaetze.forEach(function (pl) { pl.s = null; pl.kreis.setAttribute('class', 'platz frei'); pl.kreis.removeAttribute('fill'); });
-    ZIELE.forEach(function (z) { z.an = true; z.gesperrtBis = 0; z.ausfaelle = 0; z.letzte = null; });
+    ZIELE.forEach(function (z) { z.an = true; z.gesperrtBis = 0; z.ausfaelle = 0; z.letzte = null; z.sondeBekannt = false; z.sondeAntwort = null; z.ping = null; z.sondeNr++; });
     kX99.textContent = 'X99 ausschalten'; kX99.classList.remove('an');
     modus = 'auto'; kModus.textContent = 'Modus: auto';
     for (var n = 0; n < 4; n++) beitreten(plaetze[n]);
@@ -351,7 +400,11 @@
     [2000, function () { x99(true); }],
     [4000, function () { klickPlatz(plaetze[2]); }],
     [9000, function () { klickPlatz(plaetze[6]); }],
-    [9000, function () { zuruecksetzen(); notiere('ablauf von vorn'); }]
+    [9000, function () { klickPlatz(plaetze[0]); klickPlatz(plaetze[1]); klickPlatz(plaetze[3]); klickPlatz(plaetze[4]); klickPlatz(plaetze[5]); klickPlatz(plaetze[6]); }],
+    [8000, function () { x99(false); }],
+    [6000, function () { klickPlatz(plaetze[7]); }],
+    [6000, function () { x99(true); }],
+    [6000, function () { zuruecksetzen(); notiere('ablauf von vorn'); }]
   ];
   function abspielen(k) {
     ablauf = setTimeout(function () { SCHRITTE[k][1](); abspielen((k + 1) % SCHRITTE.length); }, SCHRITTE[k][0]);
@@ -367,9 +420,10 @@
     zuruecksetzen(); notiere('ablauf von vorn'); ablaufKnopf(true); abspielen(0);
   });
 
-  notiere('relais bereit · lauscht auf 0.0.0.0:7777/udp · Ziele x99=100.118.246.24:7777, pi=127.0.0.1:7778 · Modus auto');
+  notiere('relais bereit · lauscht auf 0.0.0.0:7777/udp · Ziele x99=100.118.246.24:7777, pi=127.0.0.1:7778 · Modus auto · sonde alle 2 s');
   zuruecksetzen();
   setInterval(waechter, 200);
+  setInterval(sonde, SONDE_TAKT); sonde();
   setInterval(zeichne, 80);
   setInterval(monitor, 1000);
   zeichne(); monitor();

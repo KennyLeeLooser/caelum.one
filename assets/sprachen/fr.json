@@ -4073,5 +4073,18 @@
   "Ein Klick auf einen freien Platz holt einen Spieler dazu, ein Klick auf einen Spieler lässt ihn aufhören. Ohne Eingriff spielt sich der Ablauf von selbst ab.": "Un clic sur une place libre ajoute un joueur ; un clic sur un joueur le fait arrêter. Sans intervention, la démo se déroule toute seule.",
   "Ein Spieler hört auf. Nach 60 Sekunden Stille beendet das Relais die Sitzung (im Bild nach 6 Sekunden).": "Un joueur s’arrête. Après 60 secondes de silence, le relais ferme la session (dans le schéma après 6 secondes).",
   "Die Sitzung ist beendet, der Platz ist wieder frei.": "La session est terminée, la place est de nouveau libre.",
-  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "Le nouveau joueur va de nouveau sur le X99 : le blocage a expiré."
+  "Der neue Spieler kommt wieder auf den X99: Die Sperre ist abgelaufen.": "Le nouveau joueur va de nouveau sur le X99 : le blocage a expiré.",
+  "Die hellen Ringe sind die Sonde: Alle 2 Sekunden fragt das Relais jeden Server, ob er noch da ist.": "Les anneaux clairs sont la sonde : toutes les 2 secondes, le relais demande à chaque serveur s’il est toujours là.",
+  "Nachfragen": "Interroger",
+  "Alle 2 Sekunden schickt das Relais jedem Server eine kurze Frage. Der Server antwortet mit seiner Antwortzeit und den belegten Plätzen. So merkt das Relais einen Ausfall auch dann, wenn gerade niemand auf dem Server spielt, und kein neuer Spieler landet dort.": "Toutes les 2 secondes, le relais envoie une courte question à chaque serveur. Le serveur répond avec son temps de réponse et les places occupées. Ainsi, le relais remarque une panne même si personne ne joue sur ce serveur, et aucun nouveau joueur n’y atterrit.",
+  "Sobald der Server wieder auf die Frage antwortet, darf er sofort wieder Spieler bekommen. Schweigt er weiter, bleibt er gesperrt: zuerst 15 Sekunden, dann jedes Mal doppelt so lange, höchstens 5 Minuten.": "Dès que le serveur répond de nouveau à la question, il peut immédiatement recevoir des joueurs. S’il reste muet, il reste bloqué : d’abord 15 secondes, puis chaque fois deux fois plus longtemps, au maximum 5 minutes.",
+  "automatische Tests mit echten Netzverbindungen: Weiterleiten, Ausfall, Sonde, Schutzgrenzen, Leerlauf, Stand und Monitor.": "tests automatiques avec de vraies connexions réseau : transfert, panne, sonde, limites de protection, inactivité, état et moniteur.",
+  "8 von 8": "8 sur 8",
+  "Spielern nach höchstens 8 Sekunden wieder im Rennen, gemessen mit zwei echten Spielservern, von denen einer abgeschaltet wurde.": "joueurs de retour dans la course après 8 secondes au plus, mesuré avec deux vrais serveurs de jeu, dont l’un a été éteint.",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn und schickt die Spieler sofort zum Pi-Server.": "Le X99 ne répond pas à la sonde : le relais le bloque et envoie aussitôt les joueurs au serveur Pi.",
+  "Der X99 antwortet nicht auf die Sonde: Das Relais sperrt ihn, bevor ein Spieler dort landet.": "Le X99 ne répond pas à la sonde : le relais le bloque avant qu’un joueur n’y atterrisse.",
+  "Der X99 antwortet wieder auf die Sonde. Er ist sofort frei für neue Spieler, laufende Spieler bleiben auf dem Pi-Server.": "Le X99 répond de nouveau à la sonde. Il est aussitôt libre pour de nouveaux joueurs ; les joueurs en cours restent sur le serveur Pi.",
+  "Der X99 läuft wieder. Sobald er auf die Sonde antwortet, bekommt er wieder neue Spieler.": "Le X99 fonctionne de nouveau. Dès qu’il répond à la sonde, il reçoit de nouveau des joueurs.",
+  "Der neue Spieler geht direkt zum Pi-Server: Der X99 ist gesperrt.": "Le nouveau joueur va directement au serveur Pi : le X99 est bloqué.",
+  "Der neue Spieler kommt wieder auf den X99: Er antwortet auf die Sonde.": "Le nouveau joueur va de nouveau sur le X99 : il répond à la sonde."
 }
