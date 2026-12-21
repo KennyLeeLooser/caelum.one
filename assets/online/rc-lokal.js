@@ -85,7 +85,7 @@
     var jx = j * nx + jt * tx, jy = j * ny + jt * ty;
     paar.gestossen = jetzt;
     return { x: px, y: py, neu: neu, dv: -vn, impuls: Math.sqrt(jx * jx + jy * jy),
-      dvax: -jx * m, dvay: -jy * m, dvbx: jx * m, dvby: jy * m, dwa: (rax * jy - ray * jx) * ti, dwb: (rbx * jy - rby * jx) * ti };
+      dvax: -jx * m, dvay: -jy * m, dvbx: jx * m, dvby: jy * m, dwa: -(rax * jy - ray * jx) * ti, dwb: (rbx * jy - rby * jx) * ti };
   }
 
   // ---------- Spieler ----------
@@ -150,7 +150,7 @@
       if (Math.abs(ax) > Math.abs(lenk)) lenk = -ax;
       var a = !!(b[0] && b[0].pressed), bb = !!(b[1] && b[1].pressed);
       if (zustand === 'ziel' && a && !padAlt[i].a) start(modus);
-      if (bb && !padAlt[i].b && zustand !== 'fahrt') zurueck();
+      if (bb && !padAlt[i].b && zustand === 'ziel') zurueck();   // sonst ist B die Bremse (auch im Auslauf)
       padAlt[i] = { a: a, b: bb };
     }
     return [gas, lenk];
@@ -165,7 +165,7 @@
       var a = autos[i], f = a.f, e = [0, 0];
       var mensch = a.bot ? null : steuerung(i);   // auch im Countdown und im Ziel lesen (Gamepad A = nochmal, B = Menü)
       if (laeuft && a.fertigBei === null) { e = a.bot ? f.autopilot() : mensch; if (a.bot) e[0] *= 0.9; }
-      if (a.fertigBei !== null) e = [-0.4, 0];
+      if (a.fertigBei !== null) e = [f.v > 0.3 ? -0.4 : 0, 0];   // ausrollen, nicht rückwärts fahren
       f.x += a.schubX * dt; f.y += a.schubY * dt; f.richtung += a.drall * dt;
       var abkling = Math.exp(-5 * dt); a.schubX *= abkling; a.schubY *= abkling; a.drall *= Math.exp(-4 * dt);
       a.altR = f.richtung;
@@ -181,7 +181,7 @@
         anwenden(autos[0], s.dvax, s.dvay, s.dwa); anwenden(autos[1], s.dvbx, s.dvby, s.dwb);
         if (s.neu) {
           stoesse++; wackeln = Math.min(0.6, s.dv / 20);
-          for (var k = 0; k < Math.min(26, 6 + s.dv * 2); k++) {
+          if (!ruhig) for (var k = 0; k < Math.min(26, 6 + s.dv * 2); k++) {
             var w = Math.random() * Math.PI * 2, v = 4 + Math.random() * (4 + s.dv);
             funken.push({ x: s.x, y: s.y, vx: Math.cos(w) * v, vy: Math.sin(w) * v, t: 0.35 + Math.random() * 0.3 });
           }
@@ -296,6 +296,7 @@
     if (zustand === 'aus') return;
     var dt = Math.min(0.1, (t - letzt) / 1000); letzt = t;
     rest += dt;
+    if (zustand === 'ziel') { rest = 0; for (var i = 0; i < 2; i++) if (!autos[i].bot) steuerung(i); }   // Ziel: Bild steht, nur A/B lesen
     while (rest >= TAKT) { rest -= TAKT; schritt(TAKT); }
     zeichnen(); hud();
   }

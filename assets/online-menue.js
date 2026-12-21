@@ -39,6 +39,12 @@
   menue.addEventListener('click', function (ev) {
     var z = ev.target.closest('[data-ziel]'); if (z) { ev.preventDefault(); wechsel(z.getAttribute('data-ziel')); }
   });
+  menue.addEventListener('focusin', function (ev) {
+    var i = punkte().indexOf(ev.target.closest('.om-kachel, .om-zeile')); if (i >= 0 && i !== sel) { sel = i; zeigen(); }
+  });
+  // Reduzierte Bewegung: animierte Schema-Autos anhalten (SMIL lässt sich nicht per CSS stoppen)
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    menue.querySelectorAll('.om-schema animateMotion').forEach(function (a) { var c = a.parentNode; c.removeChild(a); c.setAttribute('transform', c.getAttribute('data-ruhe') || ''); });
   menue.addEventListener('mousemove', function (ev) {
     var e = ev.target.closest('.om-kachel, .om-zeile'); if (!e) return;
     var i = punkte().indexOf(e); if (i >= 0 && i !== sel) { sel = i; zeigen(); }
@@ -74,6 +80,7 @@
       if (t[15] && t[15].pressed || p.axes[0] > .6) jetzt.x = 1;
     }
     var now = performance.now();
+    if (seite === 'spiel') { alt = jetzt; requestAnimationFrame(pads); return; }   // im Spiel liest rc-lokal.js die Gamepads
     if ((jetzt.x || jetzt.y) && (jetzt.x !== alt.x || jetzt.y !== alt.y || now > wiederholen)) {
       bewegen(jetzt.x, jetzt.y); wiederholen = now + (jetzt.x !== alt.x || jetzt.y !== alt.y ? 400 : 250);
     }

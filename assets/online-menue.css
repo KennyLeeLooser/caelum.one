@@ -172,3 +172,7 @@ body.om-spielt .om-strecke { opacity: .18; }
 .om-t1 text { fill: #45b8ad; } .om-t2 text { fill: #e8833a; }
 .om-chip { fill: #12171c; font-size: 12px; font-weight: 700; text-anchor: middle; }
 @media (max-aspect-ratio: 4 / 3) { .rc-spiel { min-height: 60vh; } .rc-hud { min-width: 0; } .rc-hud dl dt:nth-of-type(n+3), .rc-hud dl dd:nth-of-type(n+3) { display: none; } }
+
+/* Codex-Prüfung 21.12.: sichtbarer Tastaturfokus (auch bei erzwungenen Farben) */
+.om-kachel:focus-visible, .om-zeile:focus-visible { outline: max(3px, calc(var(--f) * .16)) solid var(--akzent); outline-offset: 2px; }
+@media (forced-colors: active) { .om-kachel:focus-visible, .om-zeile:focus-visible { outline: 4px solid Highlight; } }
