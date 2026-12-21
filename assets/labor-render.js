@@ -98,7 +98,7 @@
     [
       ['Schlange', 'Aufträge warten mit Datei, Szene, Kameras und Güte'],
       ['Messen', 'Alle 15 Sekunden: Prozessor, Grafikkarte und Arbeitsspeicher jedes Rechners'],
-      ['Holen', 'Ein freier Rechner holt sich den nächsten passenden Auftrag – den schnellsten laut Verlauf'],
+      ['Holen', 'Jeder Auftrag geht an den freien Rechner, der ihn laut Verlauf am schnellsten fertig hat'],
       ['Abgeben', 'Ab 90 % Last nimmt ein Rechner nichts mehr an und gibt Wartendes an freie Rechner ab']
     ].forEach(function (step) {
       var item = el('li');
@@ -109,7 +109,7 @@
     var stats = el('div');
     stats.className = 'render-zahlen';
     [
-      ['90 %', 'höchste Last, einstellbar ab 50 %'],
+      ['90 %', 'Lastgrenze für neue Arbeit, einstellbar ab 50 %'],
       ['15 s', 'Takt der Messung'],
       ['16 / 16', 'Strassenstücke in 216 s, von drei Büro-Rechnern selbst geholt']
     ].forEach(function (stat) {
@@ -123,7 +123,7 @@
     regeln.append(
       karte('Render-Station', 'Immer im Dienst', [
         'Rendert dauernd, solange die Last unter der Grenze bleibt',
-        'Nimmt bevorzugt die Aufträge in voller Güte'
+        'Hat die Grafikkarte für Aufträge in voller Güte'
       ]),
       karte('Arbeitsplatz', 'Der Mensch hat Vorrang', [
         'Läuft ein Spiel oder arbeitet jemand am Bildschirm, nimmt er nichts an',
@@ -131,7 +131,7 @@
       ])
     );
     teil.append(el('h2', 'Dauerbetrieb: freie Rechner holen sich Arbeit'),
-      el('p', 'Die Rechner sollen immer rendern, wenn sie Kapazität haben – aber nie über 90 % Last.'),
+      el('p', 'Die Rechner sollen immer rendern, wenn sie Kapazität haben – ab 90 % Last nehmen sie keine neue Arbeit an.'),
       steps, stats, regeln,
       el('p', 'Laufendes wird nie abgebrochen. Zahlen aus dem Versuch vom 21.12.2026.'));
     return teil;
