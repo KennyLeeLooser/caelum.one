@@ -469,10 +469,10 @@
       ],
       "stile": [
         "/assets/labor-seiten.css?v=8",
-        "/assets/labor-render.css?v=1"
+        "/assets/labor-render.css?v=2"
       ],
       "skripte": [
-        "/assets/labor-render.js?v=1"
+        "/assets/labor-render.js?v=2"
       ]
     },
     {

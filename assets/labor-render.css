@@ -51,11 +51,23 @@ body.bereich main#bereich {
 .render-bilder { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .render-bilder img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px; }
 #bereich .modul p { font-size: 12px; color: #676760; margin: 14px 0 0; }
+/* KI-Beitrag (Claude, GB-7), 21.12.2026: Güten und Dauerbetrieb */
+.render-teil { margin-top: 44px; padding-top: 28px; border-top: 1px solid #ddd; }
+#bereich .render-teil h2 { font-size: 21px; font-weight: 600; color: #1d1d1b; margin: 0 0 4px; }
+#bereich .render-teil > p:first-of-type { font-size: 14px; color: #55554f; margin: 0 0 22px; }
+.render-karten { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.render-karte { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px 18px; }
+#bereich .render-karte b { margin: 0; }
+.render-karte > span { display: block; font-size: 12px; color: #935633; margin-bottom: 8px; }
+.render-karte ul { margin: 0; padding-left: 18px; }
+#bereich .render-karte li { border: 0; padding: 0; margin: 0 0 4px; font-size: 13px; }
+#bereich .render-karte li::before { content: none; }
 @media (max-width: 800px) {
   #bereich ol { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
   .render-zahlen { gap: 16px; }
   .render-bilder { grid-template-columns: repeat(2, 1fr); }
   .render-bilder img:first-child { grid-column: 1 / -1; }
+  .render-karten { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   #bereich ol { grid-template-columns: 1fr; }
