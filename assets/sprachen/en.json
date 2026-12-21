@@ -3966,5 +3966,20 @@
   "Sonst hilft er mit, bis zur Lastgrenze": "Otherwise it helps, up to the load limit",
   "Dauerbetrieb: freie Rechner holen sich Arbeit": "Continuous operation: free computers fetch work",
   "Die Rechner sollen immer rendern, wenn sie Kapazität haben – ab 90 % Last nehmen sie keine neue Arbeit an.": "The computers should always render when they have capacity – from 90 % load they take on no new work.",
-  "Laufendes wird nie abgebrochen. Zahlen aus dem Versuch vom 21.12.2026.": "Running jobs are never cancelled. Figures from the test of 21.12.2026."
+  "Laufendes wird nie abgebrochen. Zahlen aus dem Versuch vom 21.12.2026.": "Running jobs are never cancelled. Figures from the test of 21.12.2026.",
+  "Wo der öffentliche Server steht": "Where the public server stands",
+  "Für Spieler von aussen braucht es einen Rechner, der rund um die Uhr erreichbar ist. Zur Wahl standen ein Raspberry Pi im Studio und ein Gratis-Rechner bei Oracle Cloud.": "Players from outside need a computer that can be reached around the clock. The choice was between a Raspberry Pi in the studio and a free computer at Oracle Cloud.",
+  "Raspberry Pi im Studio · gewählt": "Raspberry Pi in the studio · chosen",
+  "Der Pi steht neben dem Server und baut die Verbindung nach aussen selbst auf. Kein Konto bei einem Anbieter, keine Kreditkarte, keine offene Tür am Router. Er braucht etwa 5 Watt.": "The Pi stands next to the server and opens the connection to the outside itself. No account with a provider, no credit card, no open door on the router. It uses about 5 watts.",
+  "Oracle Cloud · Reserve": "Oracle Cloud · reserve",
+  "Ein Gratis-Rechner im Rechenzentrum Zürich mit schneller Leitung. Oracle verlangt beim Anmelden eine Kreditkarte, und der Rechner liegt bei einem fremden Anbieter. Beim ersten Versuch gab es Schwierigkeiten mit der Kartenprüfung und der Sicherheit.": "A free computer in the Zurich data centre with a fast line. Oracle requires a credit card when signing up, and the computer sits with an outside provider. On the first attempt there were difficulties with the card check and with security.",
+  "Notweg ohne Pi": "Emergency route without a Pi",
+  "Steht kein Pi bereit, hält ein Dienst über unser Google-Konto den Zugang offen. Das ist nur für den Notfall gedacht, bis der Pi wieder läuft.": "If no Pi is ready, a service via our Google account keeps access open. This is meant only for emergencies, until the Pi is running again.",
+  "Unsere Lösung": "Our solution",
+  "Pi zuerst:": "Pi first:",
+  "Der Server bleibt im Studio, und alles gehört uns. Für die ersten Rennen mit vier bis einigen Dutzend Spielern reicht die Leitung des Studios gut.": "The server stays in the studio, and everything belongs to us. For the first races with four to a few dozen players, the studio's line is quite enough.",
+  "Oracle später, wenn nötig:": "Oracle later, if needed:",
+  "Erst wenn Hunderte gleichzeitig fahren und die Leitung des Studios nicht mehr reicht, versuchen wir Oracle noch einmal. Dann mit einer Karte nur für diesen Zweck und einem Kostenalarm ab 1 Franken.": "Only when hundreds drive at the same time and the studio's line is no longer enough will we try Oracle again. Then with a card used only for this purpose and a cost alert from 1 franc.",
+  "Gleicher Schutz überall:": "The same protection everywhere:",
+  "Ob Pi, Oracle oder Notweg: Der Länderfilter, die Grenzen des Servers und die Prüfung jeder Nachricht bleiben gleich.": "Whether Pi, Oracle or emergency route: the country filter, the server's limits and the check of every message stay the same."
 }

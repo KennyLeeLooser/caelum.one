@@ -3965,5 +3965,20 @@
   "Sonst hilft er mit, bis zur Lastgrenze": "それ以外は負荷の上限まで手伝う",
   "Dauerbetrieb: freie Rechner holen sich Arbeit": "常時運転：空いているPCが仕事を取りに行く",
   "Die Rechner sollen immer rendern, wenn sie Kapazität haben – ab 90 % Last nehmen sie keine neue Arbeit an.": "PCは余力があるときは常にレンダーする――負荷90 %からは新しい作業を受けない。",
-  "Laufendes wird nie abgebrochen. Zahlen aus dem Versuch vom 21.12.2026.": "実行中のジョブは決して中断しません。数値は2026年12月21日の試験より。"
+  "Laufendes wird nie abgebrochen. Zahlen aus dem Versuch vom 21.12.2026.": "実行中のジョブは決して中断しません。数値は2026年12月21日の試験より。",
+  "Wo der öffentliche Server steht": "公開サーバーの置き場所",
+  "Für Spieler von aussen braucht es einen Rechner, der rund um die Uhr erreichbar ist. Zur Wahl standen ein Raspberry Pi im Studio und ein Gratis-Rechner bei Oracle Cloud.": "外部のプレイヤーには、24時間つながるコンピューターが必要です。候補はスタジオ内のRaspberry PiとOracle Cloudの無料コンピューターでした。",
+  "Raspberry Pi im Studio · gewählt": "スタジオのRaspberry Pi · 採用",
+  "Der Pi steht neben dem Server und baut die Verbindung nach aussen selbst auf. Kein Konto bei einem Anbieter, keine Kreditkarte, keine offene Tür am Router. Er braucht etwa 5 Watt.": "Piはサーバーの隣に置かれ、外部への接続を自分から張ります。事業者のアカウントもクレジットカードも不要で、ルーターに開いた扉もありません。消費電力は約5ワットです。",
+  "Oracle Cloud · Reserve": "Oracle Cloud · 予備",
+  "Ein Gratis-Rechner im Rechenzentrum Zürich mit schneller Leitung. Oracle verlangt beim Anmelden eine Kreditkarte, und der Rechner liegt bei einem fremden Anbieter. Beim ersten Versuch gab es Schwierigkeiten mit der Kartenprüfung und der Sicherheit.": "チューリッヒのデータセンターにある、回線の速い無料コンピューターです。Oracleは登録時にクレジットカードを求め、コンピューターは外部の事業者のもとにあります。最初の試みでは、カード確認とセキュリティで問題がありました。",
+  "Notweg ohne Pi": "Piがないときの緊急ルート",
+  "Steht kein Pi bereit, hält ein Dienst über unser Google-Konto den Zugang offen. Das ist nur für den Notfall gedacht, bis der Pi wieder läuft.": "Piが用意できないときは、当社のGoogleアカウント経由のサービスが入口を開けておきます。これはPiが再び動くまでの緊急用です。",
+  "Unsere Lösung": "私たちの解決策",
+  "Pi zuerst:": "まずはPi：",
+  "Der Server bleibt im Studio, und alles gehört uns. Für die ersten Rennen mit vier bis einigen Dutzend Spielern reicht die Leitung des Studios gut.": "サーバーはスタジオに置いたまま、すべて自分たちのものです。4人から数十人規模の最初のレースなら、スタジオの回線で十分です。",
+  "Oracle später, wenn nötig:": "必要ならOracleは後で：",
+  "Erst wenn Hunderte gleichzeitig fahren und die Leitung des Studios nicht mehr reicht, versuchen wir Oracle noch einmal. Dann mit einer Karte nur für diesen Zweck und einem Kostenalarm ab 1 Franken.": "何百人もが同時に走り、スタジオの回線では足りなくなったときに初めて、Oracleをもう一度試します。その際はこの用途専用のカードを使い、1フランからの費用アラームを設定します。",
+  "Gleicher Schutz überall:": "どこでも同じ保護：",
+  "Ob Pi, Oracle oder Notweg: Der Länderfilter, die Grenzen des Servers und die Prüfung jeder Nachricht bleiben gleich.": "Pi、Oracle、緊急ルートのどれでも、国別フィルター、サーバーの上限、すべてのメッセージの確認は変わりません。"
 }

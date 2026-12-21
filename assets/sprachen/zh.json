@@ -3965,5 +3965,20 @@
   "Sonst hilft er mit, bis zur Lastgrenze": "否则在负载上限内协助",
   "Dauerbetrieb: freie Rechner holen sich Arbeit": "持续运行：空闲电脑自行领取工作",
   "Die Rechner sollen immer rendern, wenn sie Kapazität haben – ab 90 % Last nehmen sie keine neue Arbeit an.": "电脑只要有余力就应一直渲染——负载达到 90 % 后不再接收新工作。",
-  "Laufendes wird nie abgebrochen. Zahlen aus dem Versuch vom 21.12.2026.": "正在运行的任务从不中断。数据来自 2026 年 12 月 21 日的试验。"
+  "Laufendes wird nie abgebrochen. Zahlen aus dem Versuch vom 21.12.2026.": "正在运行的任务从不中断。数据来自 2026 年 12 月 21 日的试验。",
+  "Wo der öffentliche Server steht": "公共服务器放在哪里",
+  "Für Spieler von aussen braucht es einen Rechner, der rund um die Uhr erreichbar ist. Zur Wahl standen ein Raspberry Pi im Studio und ein Gratis-Rechner bei Oracle Cloud.": "外部玩家需要一台全天候可访问的计算机。可选方案是工作室里的 Raspberry Pi 和 Oracle Cloud 上的免费计算机。",
+  "Raspberry Pi im Studio · gewählt": "工作室里的 Raspberry Pi · 已选定",
+  "Der Pi steht neben dem Server und baut die Verbindung nach aussen selbst auf. Kein Konto bei einem Anbieter, keine Kreditkarte, keine offene Tür am Router. Er braucht etwa 5 Watt.": "Pi 放在服务器旁边，自己向外建立连接。无需服务商账户，无需信用卡，路由器上也不开任何门。功耗约 5 瓦。",
+  "Oracle Cloud · Reserve": "Oracle Cloud · 备用",
+  "Ein Gratis-Rechner im Rechenzentrum Zürich mit schneller Leitung. Oracle verlangt beim Anmelden eine Kreditkarte, und der Rechner liegt bei einem fremden Anbieter. Beim ersten Versuch gab es Schwierigkeiten mit der Kartenprüfung und der Sicherheit.": "苏黎世数据中心里的一台免费计算机，线路很快。Oracle 注册时要求信用卡，而且计算机放在外部服务商那里。第一次尝试时，信用卡验证和安全方面都出了问题。",
+  "Notweg ohne Pi": "没有 Pi 时的应急方案",
+  "Steht kein Pi bereit, hält ein Dienst über unser Google-Konto den Zugang offen. Das ist nur für den Notfall gedacht, bis der Pi wieder läuft.": "如果没有可用的 Pi，就由我们 Google 账户中的一项服务保持入口开放。这只用于应急，直到 Pi 恢复运行。",
+  "Unsere Lösung": "我们的方案",
+  "Pi zuerst:": "Pi 优先：",
+  "Der Server bleibt im Studio, und alles gehört uns. Für die ersten Rennen mit vier bis einigen Dutzend Spielern reicht die Leitung des Studios gut.": "服务器留在工作室，一切归我们所有。对于四人到几十人的首批比赛，工作室的线路完全够用。",
+  "Oracle später, wenn nötig:": "需要时再用 Oracle：",
+  "Erst wenn Hunderte gleichzeitig fahren und die Leitung des Studios nicht mehr reicht, versuchen wir Oracle noch einmal. Dann mit einer Karte nur für diesen Zweck und einem Kostenalarm ab 1 Franken.": "只有当数百人同时驾驶、工作室线路不再够用时，我们才会再试 Oracle。届时使用一张专用卡，并设置 1 瑞郎起的费用警报。",
+  "Gleicher Schutz überall:": "处处同样的防护：",
+  "Ob Pi, Oracle oder Notweg: Der Länderfilter, die Grenzen des Servers und die Prüfung jeder Nachricht bleiben gleich.": "无论是 Pi、Oracle 还是应急方案：国家过滤、服务器限制和对每条消息的检查都保持不变。"
 }

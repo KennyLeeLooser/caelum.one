@@ -3965,5 +3965,20 @@
   "Sonst hilft er mit, bis zur Lastgrenze": "Иначе помогает – до предела нагрузки",
   "Dauerbetrieb: freie Rechner holen sich Arbeit": "Непрерывная работа: свободные компьютеры сами берут работу",
   "Die Rechner sollen immer rendern, wenn sie Kapazität haben – ab 90 % Last nehmen sie keine neue Arbeit an.": "Компьютеры должны рендерить всегда, когда есть мощность, – с нагрузки 90 % они не берут новую работу.",
-  "Laufendes wird nie abgebrochen. Zahlen aus dem Versuch vom 21.12.2026.": "Запущенное никогда не прерывается. Цифры из опыта 21.12.2026."
+  "Laufendes wird nie abgebrochen. Zahlen aus dem Versuch vom 21.12.2026.": "Запущенное никогда не прерывается. Цифры из опыта 21.12.2026.",
+  "Wo der öffentliche Server steht": "Где стоит публичный сервер",
+  "Für Spieler von aussen braucht es einen Rechner, der rund um die Uhr erreichbar ist. Zur Wahl standen ein Raspberry Pi im Studio und ein Gratis-Rechner bei Oracle Cloud.": "Игрокам извне нужен компьютер, доступный круглосуточно. Выбирали между Raspberry Pi в студии и бесплатным компьютером в Oracle Cloud.",
+  "Raspberry Pi im Studio · gewählt": "Raspberry Pi в студии · выбран",
+  "Der Pi steht neben dem Server und baut die Verbindung nach aussen selbst auf. Kein Konto bei einem Anbieter, keine Kreditkarte, keine offene Tür am Router. Er braucht etwa 5 Watt.": "Pi стоит рядом с сервером и сам устанавливает соединение наружу. Никакого аккаунта у провайдера, никакой кредитной карты, никакой открытой двери на роутере. Потребляет около 5 ватт.",
+  "Oracle Cloud · Reserve": "Oracle Cloud · резерв",
+  "Ein Gratis-Rechner im Rechenzentrum Zürich mit schneller Leitung. Oracle verlangt beim Anmelden eine Kreditkarte, und der Rechner liegt bei einem fremden Anbieter. Beim ersten Versuch gab es Schwierigkeiten mit der Kartenprüfung und der Sicherheit.": "Бесплатный компьютер в цюрихском дата-центре с быстрым каналом. При регистрации Oracle требует кредитную карту, а компьютер находится у стороннего провайдера. При первой попытке возникли трудности с проверкой карты и с безопасностью.",
+  "Notweg ohne Pi": "Запасной путь без Pi",
+  "Steht kein Pi bereit, hält ein Dienst über unser Google-Konto den Zugang offen. Das ist nur für den Notfall gedacht, bis der Pi wieder läuft.": "Если Pi не готов, доступ держит открытым сервис через наш аккаунт Google. Это только на крайний случай, пока Pi снова не заработает.",
+  "Unsere Lösung": "Наше решение",
+  "Pi zuerst:": "Сначала Pi:",
+  "Der Server bleibt im Studio, und alles gehört uns. Für die ersten Rennen mit vier bis einigen Dutzend Spielern reicht die Leitung des Studios gut.": "Сервер остаётся в студии, и всё принадлежит нам. Для первых гонок — от четырёх до нескольких десятков игроков — канала студии вполне хватает.",
+  "Oracle später, wenn nötig:": "Oracle позже, если понадобится:",
+  "Erst wenn Hunderte gleichzeitig fahren und die Leitung des Studios nicht mehr reicht, versuchen wir Oracle noch einmal. Dann mit einer Karte nur für diesen Zweck und einem Kostenalarm ab 1 Franken.": "Только когда сотни игроков будут ездить одновременно и канала студии перестанет хватать, мы снова попробуем Oracle. Тогда — с картой только для этой цели и оповещением о расходах от 1 франка.",
+  "Gleicher Schutz überall:": "Одинаковая защита везде:",
+  "Ob Pi, Oracle oder Notweg: Der Länderfilter, die Grenzen des Servers und die Prüfung jeder Nachricht bleiben gleich.": "Pi, Oracle или запасной путь: фильтр по странам, ограничения сервера и проверка каждого сообщения остаются теми же."
 }

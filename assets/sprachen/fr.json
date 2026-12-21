@@ -3964,5 +3964,20 @@
   "Sonst hilft er mit, bis zur Lastgrenze": "Sinon il aide, jusqu’à la limite de charge",
   "Dauerbetrieb: freie Rechner holen sich Arbeit": "Fonctionnement continu : les ordinateurs libres prennent du travail",
   "Die Rechner sollen immer rendern, wenn sie Kapazität haben – ab 90 % Last nehmen sie keine neue Arbeit an.": "Les ordinateurs doivent toujours calculer quand ils ont de la capacité – à partir de 90 % de charge, ils n’acceptent plus de nouveau travail.",
-  "Laufendes wird nie abgebrochen. Zahlen aus dem Versuch vom 21.12.2026.": "Ce qui tourne n’est jamais interrompu. Chiffres de l’essai du 21.12.2026."
+  "Laufendes wird nie abgebrochen. Zahlen aus dem Versuch vom 21.12.2026.": "Ce qui tourne n’est jamais interrompu. Chiffres de l’essai du 21.12.2026.",
+  "Wo der öffentliche Server steht": "Où se trouve le serveur public",
+  "Für Spieler von aussen braucht es einen Rechner, der rund um die Uhr erreichbar ist. Zur Wahl standen ein Raspberry Pi im Studio und ein Gratis-Rechner bei Oracle Cloud.": "Les joueurs de l'extérieur ont besoin d'un ordinateur joignable jour et nuit. Le choix se faisait entre un Raspberry Pi au studio et un ordinateur gratuit chez Oracle Cloud.",
+  "Raspberry Pi im Studio · gewählt": "Raspberry Pi au studio · choisi",
+  "Der Pi steht neben dem Server und baut die Verbindung nach aussen selbst auf. Kein Konto bei einem Anbieter, keine Kreditkarte, keine offene Tür am Router. Er braucht etwa 5 Watt.": "Le Pi se trouve à côté du serveur et établit lui-même la connexion vers l'extérieur. Pas de compte chez un fournisseur, pas de carte de crédit, pas de porte ouverte sur le routeur. Il consomme environ 5 watts.",
+  "Oracle Cloud · Reserve": "Oracle Cloud · réserve",
+  "Ein Gratis-Rechner im Rechenzentrum Zürich mit schneller Leitung. Oracle verlangt beim Anmelden eine Kreditkarte, und der Rechner liegt bei einem fremden Anbieter. Beim ersten Versuch gab es Schwierigkeiten mit der Kartenprüfung und der Sicherheit.": "Un ordinateur gratuit dans le centre de données de Zurich, avec une ligne rapide. Oracle exige une carte de crédit à l'inscription, et l'ordinateur se trouve chez un fournisseur externe. Lors du premier essai, il y a eu des difficultés avec la vérification de la carte et la sécurité.",
+  "Notweg ohne Pi": "Solution de secours sans Pi",
+  "Steht kein Pi bereit, hält ein Dienst über unser Google-Konto den Zugang offen. Das ist nur für den Notfall gedacht, bis der Pi wieder läuft.": "Si aucun Pi n'est prêt, un service passant par notre compte Google maintient l'accès ouvert. C'est prévu uniquement pour les urgences, jusqu'à ce que le Pi fonctionne à nouveau.",
+  "Unsere Lösung": "Notre solution",
+  "Pi zuerst:": "D'abord le Pi :",
+  "Der Server bleibt im Studio, und alles gehört uns. Für die ersten Rennen mit vier bis einigen Dutzend Spielern reicht die Leitung des Studios gut.": "Le serveur reste au studio, et tout nous appartient. Pour les premières courses, de quatre à quelques dizaines de joueurs, la ligne du studio suffit largement.",
+  "Oracle später, wenn nötig:": "Oracle plus tard, si nécessaire :",
+  "Erst wenn Hunderte gleichzeitig fahren und die Leitung des Studios nicht mehr reicht, versuchen wir Oracle noch einmal. Dann mit einer Karte nur für diesen Zweck und einem Kostenalarm ab 1 Franken.": "Ce n'est que lorsque des centaines rouleront en même temps et que la ligne du studio ne suffira plus que nous réessaierons Oracle. Alors avec une carte réservée à cet usage et une alerte de coûts dès 1 franc.",
+  "Gleicher Schutz überall:": "La même protection partout :",
+  "Ob Pi, Oracle oder Notweg: Der Länderfilter, die Grenzen des Servers und die Prüfung jeder Nachricht bleiben gleich.": "Pi, Oracle ou solution de secours : le filtre par pays, les limites du serveur et la vérification de chaque message restent les mêmes."
 }
