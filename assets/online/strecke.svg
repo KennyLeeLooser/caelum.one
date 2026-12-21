@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Caelum Online: RC-Strecke von oben, Hintergrund des Startmenüs (Claude, 21.12.2026) -->
+  <rect width="1600" height="900" fill="#2c4a2f"/>
+  <g fill="#244026" opacity=".9">
+    <circle cx="240" cy="160" r="38"/><circle cx="330" cy="120" r="26"/><circle cx="1320" cy="140" r="34"/><circle cx="1420" cy="230" r="28"/>
+    <circle cx="180" cy="720" r="40"/><circle cx="1390" cy="760" r="36"/><circle cx="820" cy="470" r="30"/><circle cx="700" cy="420" r="22"/>
+  </g>
+  <path id="s" d="M300 450 C300 230 520 170 760 210 C980 245 1040 130 1250 170 C1420 205 1440 420 1300 520 C1170 615 1010 560 900 640 C780 730 520 760 400 680 C320 625 300 560 300 450 Z"
+        fill="none" stroke="#3a3f45" stroke-width="86" stroke-linejoin="round"/>
+  <use href="#s" fill="none" stroke="#e9e6dc" stroke-width="92" stroke-dasharray="18 18" opacity=".55"/>
+  <use href="#s" fill="none" stroke="#3a3f45" stroke-width="80"/>
+  <use href="#s" fill="none" stroke="#e9e6dc" stroke-width="3" stroke-dasharray="30 26" opacity=".7"/>
+  <rect x="262" y="440" width="76" height="16" fill="#e9e6dc"/><rect x="262" y="440" width="12" height="8" fill="#1d2126"/>
+  <rect x="286" y="440" width="12" height="8" fill="#1d2126"/><rect x="310" y="440" width="12" height="8" fill="#1d2126"/>
+  <rect x="274" y="448" width="12" height="8" fill="#1d2126"/><rect x="298" y="448" width="12" height="8" fill="#1d2126"/><rect x="322" y="448" width="12" height="8" fill="#1d2126"/>
+</svg>

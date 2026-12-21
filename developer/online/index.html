@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Startmenü Caelum Online wie im Spiel. Freigabe Kenny (GB-8) offen. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caelum Online · Startmenü · Caelum GmbH</title>
+<meta name="description" content="Das Startmenü von Caelum Online im Browser – so wie im Spiel: Online-Rennen, Lokal zu zweit, Einstellungen.">
+<link rel="canonical" href="https://www.caelum.one/developer/online/">
+<meta property="og:title" content="Caelum Online · Startmenü">
+<meta property="og:description" content="Das Startmenü von Caelum Online im Browser – so wie im Spiel.">
+<meta property="og:url" content="https://www.caelum.one/developer/online/">
+<meta property="og:image" content="https://www.caelum.one/assets/logo-512.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/online-menue.css?v=1">
+</head>
+<body class="om">
+<div class="om-buehne">
+  <img class="om-strecke" src="/assets/online/strecke.svg" alt="" aria-hidden="true">
+  <main class="om-bild" id="menue" data-format="handheld">
+    <header class="om-kopf">
+      <h1 class="om-titel" id="om-titel">CAELUM ONLINE</h1>
+      <p class="om-unter" data-fuer="start">RC-Rennen · bis 250 Spieler</p>
+      <p class="om-unter" data-fuer="online" hidden>Studio-Server</p>
+    </header>
+
+    <!-- Start: Kacheln -->
+    <section class="om-seite om-kacheln" data-seite="start" aria-label="Startmenü">
+      <button class="om-kachel" data-ziel="online"><span class="om-gross">ONLINE</span><span class="om-text"><b>Online-Rennen</b><br>Studio-Server · bis 250 Spieler</span></button>
+      <button class="om-kachel" data-ziel="lokal"><span class="om-gross">2P</span><span class="om-text"><b>Lokal · 2 Spieler</b><br>Joy-Con oder Tastatur</span></button>
+      <button class="om-kachel" data-ziel="einstellungen"><span class="om-gross">SET</span><span class="om-text"><b>Einstellungen</b><br>Name, Format</span></button>
+      <a class="om-kachel" href="/developer/"><span class="om-gross">ENDE</span><span class="om-text"><b>Beenden</b><br>zurück zu Development</span></a>
+    </section>
+
+    <!-- Online-Rennen -->
+    <section class="om-seite om-zwei" data-seite="online" hidden>
+      <div class="om-liste">
+        <button class="om-zeile" disabled><span>Rennen beitreten</span><span class="om-wert">ab Stufe 3</span></button>
+        <a class="om-zeile" href="/developer/multiplayer/"><span>So kommt man auf den Server</span><span class="om-wert">▶</span></a>
+        <button class="om-zeile" data-ziel="start"><span>Zurück</span><span class="om-wert"></span></button>
+      </div>
+      <div class="om-tafel">
+        <p class="om-zustand">Studio-Server · Dauerbetrieb</p>
+        <p class="om-leise">Im Studio-Netz fahren wir mit dem Windows-Spiel. Im Browser folgt das Rennen mit Stufe 3.</p>
+        <p class="om-leise om-klein">Gemessen</p>
+        <ul class="om-werte">
+          <li><span>Takt</span><span>30 pro Sekunde</span></li>
+          <li><span>200 Testfahrer übers Netz</span><span>11 ms von 33 ms</span></li>
+          <li><span>Verlorene Pakete</span><span>0</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Lokal -->
+    <section class="om-seite om-zwei" data-seite="lokal" hidden>
+      <div class="om-liste">
+        <a class="om-zeile" href="/developer/#demos"><span>Demos ansehen</span><span class="om-wert">▶</span></a>
+        <button class="om-zeile" data-ziel="start"><span>Zurück</span><span class="om-wert"></span></button>
+      </div>
+      <div class="om-tafel">
+        <p class="om-zustand">Lokal · 2 Spieler</p>
+        <p class="om-leise">Zwei Spieler an einem Rechner, jeder mit einem Joy-Con quer oder an der Tastatur. Im Spiel liegt das Menü des RC-Rennens unter Einstellungen: Land, Kamera, Fahrzeuge, Gyro, Flip-Mode.</p>
+      </div>
+    </section>
+
+    <!-- Einstellungen -->
+    <section class="om-seite om-zwei" data-seite="einstellungen" hidden>
+      <div class="om-liste">
+        <label class="om-zeile om-eingabe"><span>Name</span><input id="om-name" maxlength="24" autocomplete="nickname" aria-label="Name"></label>
+        <button class="om-zeile" id="om-format"><span>Format</span><span class="om-wert" data-format-text="handheld">Handheld 1280×720</span><span class="om-wert" data-format-text="tv" hidden>TV 1920×1080</span></button>
+        <button class="om-zeile" data-ziel="start"><span>Zurück</span><span class="om-wert"></span></button>
+      </div>
+      <div class="om-tafel">
+        <p class="om-leise">So sehen dich die anderen in der Rangliste. Der Name bleibt in diesem Browser.</p>
+        <p class="om-leise">Handheld wie die Switch unterwegs, TV wie im Dock.</p>
+      </div>
+    </section>
+
+    <footer class="om-fuss">
+      <span>↑↓←→ Wählen · Enter / A OK · Esc / B Zurück</span>
+      <span data-format-text="handheld">Handheld · 1280×720</span><span data-format-text="tv" hidden>TV · 1920×1080</span>
+    </footer>
+  </main>
+</div>
+<script src="/assets/online-menue.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=9" defer></script>
+</body>
+</html>
