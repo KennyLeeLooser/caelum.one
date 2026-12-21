@@ -15,6 +15,9 @@
     var p = punkte();
     if (sel >= p.length) sel = p.length - 1;
     p.forEach(function (e, i) { e.classList.toggle('an', i === sel); });
+    // Wahl im Online-Rennen: die Tafel rechts zeigt, was die gewählte Zeile bedeutet (Browser-Referenz, Windows, Server).
+    var t = p[sel] && p[sel].getAttribute('data-tafel');
+    if (t) menue.querySelectorAll('[data-tafel-fuer]').forEach(function (x) { x.hidden = x.getAttribute('data-tafel-fuer') !== t; });
   }
   function wechsel(s) { seite = s; sel = 0; zeigen(); var p = punkte(); if (p[0] && p[0].focus) p[0].focus({ preventScroll: true }); }
   function waehlen() {

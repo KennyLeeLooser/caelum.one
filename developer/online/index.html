@@ -38,11 +38,22 @@
     <!-- Online-Rennen -->
     <section class="om-seite om-zwei" data-seite="online" hidden>
       <div class="om-liste">
-        <button class="om-zeile" disabled><span>Rennen beitreten</span><span class="om-wert">ab Stufe 3</span></button>
-        <a class="om-zeile" href="/developer/multiplayer/"><span>So kommt man auf den Server</span><span class="om-wert">▶</span></a>
+        <a class="om-zeile" data-tafel="browser" href="https://oneunitedflower.ch/?rennen=1" target="_blank" rel="noopener"><span>Im Browser fahren</span><span class="om-wert">Referenz ▶</span></a>
+        <button class="om-zeile" data-tafel="windows"><span>Windows-Spiel</span><span class="om-wert">Studio-Netz</span></button>
+        <a class="om-zeile" data-tafel="server" href="/developer/multiplayer/"><span>So kommt man auf den Server</span><span class="om-wert">▶</span></a>
         <button class="om-zeile" data-ziel="start"><span>Zurück</span><span class="om-wert"></span></button>
       </div>
-      <div class="om-tafel">
+      <div class="om-tafel" data-tafel-fuer="browser">
+        <p class="om-zustand">Im Browser · Referenz</p>
+        <p class="om-leise">Das RC-Rennen läuft im Browser auf der Weltkarte oneunitedflower.ch, mit derselben Fahrphysik wie im Spiel. Dort die Miniatur Bern öffnen, dann startet das Rennen von selbst.</p>
+        <p class="om-leise">Im Browser fährst du vorerst allein. Gemeinsam mit den Windows-Spielern folgt mit Stufe 3.</p>
+      </div>
+      <div class="om-tafel" data-tafel-fuer="windows" hidden>
+        <p class="om-zustand">Windows-Spiel · Studio-Netz</p>
+        <p class="om-leise">Bis zu vier Spieler fahren im Studio-Netz gegen den Studio-Server. Zusammenstösse rechnet der Server, für alle gleich, und hält sie als Crashtest fest.</p>
+        <p class="om-leise">Start über die Verknüpfung „Caelum Online“ auf dem Desktop.</p>
+      </div>
+      <div class="om-tafel" data-tafel-fuer="server" hidden>
         <p class="om-zustand">Studio-Server · Dauerbetrieb</p>
         <p class="om-leise">Im Studio-Netz fahren wir mit dem Windows-Spiel. Im Browser folgt das Rennen mit Stufe 3.</p>
         <p class="om-leise om-klein">Gemessen</p>
@@ -85,7 +96,7 @@
     </footer>
   </main>
 </div>
-<script src="/assets/online-menue.js?v=1" defer></script>
+<script src="/assets/online-menue.js?v=2" defer></script>
 <script src="/assets/sprache.js?v=9" defer></script>
 </body>
 </html>
