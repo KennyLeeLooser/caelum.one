@@ -32,7 +32,9 @@
     zeigen();
     var e = punkte()[sel]; if (e && e.focus && !e.querySelector('input')) e.focus({ preventScroll: true });
   }
-  function zurueck() { if (seite !== 'start') wechsel('start'); }
+  function zurueck() { if (seite === 'spiel') wechsel('lokal'); else if (seite !== 'start') wechsel('start'); }
+  // Für das Spiel (rc-lokal.js): zurück ins Menü, Auswahl auf der Zeile, mit der es gestartet wurde.
+  window.CaelumOnlineMenue = { wechsel: function (s, auf) { wechsel(s); var p = punkte(), i = auf ? p.indexOf(auf) : -1; if (i >= 0) { sel = i; zeigen(); auf.focus({ preventScroll: true }); } } };
 
   menue.addEventListener('click', function (ev) {
     var z = ev.target.closest('[data-ziel]'); if (z) { ev.preventDefault(); wechsel(z.getAttribute('data-ziel')); }

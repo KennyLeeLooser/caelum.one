@@ -128,3 +128,47 @@ button, .om-kachel, .om-zeile { font: inherit; color: inherit; text-decoration: 
 @media (max-aspect-ratio: 4 / 3) { .om-stufen { grid-template-columns: 1fr 1fr; } }
 .om-werte li.om-balken { display: block; border-bottom: 0; padding-top: 0; }
 .om-balken .om-budget { display: block; height: calc(var(--f) * .3); margin: 0; }
+
+/* Spiel Lokal (rc-lokal.js): Strecke von oben, Anzeige je Spieler, Countdown, Ziel */
+.om-fuss-spiel { display: none; }
+body.om-spielt .om-fuss-menue { display: none; }
+body.om-spielt .om-fuss-spiel { display: inline; }
+body.om-spielt .om-autos { display: none; }
+body.om-spielt .om-strecke { opacity: .18; }
+.rc-spiel { position: relative; min-height: 0; background: rgba(28, 52, 30, .78); box-shadow: inset 0 0 0 1px rgba(122, 140, 155, .25); overflow: hidden; }
+.rc-leinwand { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rc-hud { position: absolute; top: calc(var(--f) * .5); min-width: calc(var(--f) * 8.5); background: rgba(18, 23, 28, .78); padding: calc(var(--f) * .4) calc(var(--f) * .6);
+  border-top: max(3px, calc(var(--f) * .14)) solid; font-size: calc(var(--f) * .72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.rc-hud-1 { left: calc(var(--f) * .5); border-color: #45b8ad; }
+.rc-hud-2 { right: calc(var(--f) * .5); border-color: #e8833a; }
+.rc-name { margin: 0 0 calc(var(--f) * .25); display: flex; gap: .6em; align-items: baseline; color: var(--gedaempft); }
+.rc-name b { color: var(--schrift); font-size: calc(var(--f) * .9); }
+.rc-hud dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: calc(var(--f) * .1) calc(var(--f) * .8); }
+.rc-hud dt { color: var(--gedaempft); }
+.rc-hud dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; color: var(--schrift); }
+.rc-stoesse { position: absolute; left: 50%; top: calc(var(--f) * .5); transform: translateX(-50%); margin: 0; padding: calc(var(--f) * .2) calc(var(--f) * .6);
+  background: rgba(18, 23, 28, .7); color: var(--gedaempft); font-size: calc(var(--f) * .72); }
+.rc-stoesse b { color: #ffd27a; font-variant-numeric: tabular-nums; }
+.rc-mitte { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
+.rc-countdown span { display: block; font-size: calc(var(--f) * 4.5); font-weight: 800; color: var(--schrift); text-shadow: 0 4px 24px rgba(0, 0, 0, .6); }
+.rc-countdown .rc-los { color: var(--akzent); }
+.rc-auslauf { top: 22%; background: rgba(18, 23, 28, .78); padding: calc(var(--f) * .3) calc(var(--f) * .8); }
+.rc-auslauf b { color: var(--akzent); font-size: calc(var(--f) * 1.2); }
+.rc-ziel { background: rgba(18, 23, 28, .9); border-top: max(3px, calc(var(--f) * .16)) solid var(--akzent); padding: calc(var(--f) * .8) calc(var(--f) * 1.4);
+  min-width: calc(var(--f) * 16); animation: om-rein .25s ease-out; }
+.rc-titel { margin: 0 0 calc(var(--f) * .5); font-size: calc(var(--f) * 1.6); font-weight: 800; letter-spacing: .04em; }
+.rc-ergebnis { list-style: none; margin: 0 0 calc(var(--f) * .7); padding: 0; counter-reset: platz; }
+.rc-ergebnis li { counter-increment: platz; display: grid; grid-template-columns: auto auto 1fr auto auto; gap: calc(var(--f) * .6); align-items: center;
+  padding: calc(var(--f) * .3) 0; border-bottom: 1px solid rgba(122, 140, 155, .25); font-variant-numeric: tabular-nums; text-align: left; }
+.rc-ergebnis li::before { content: counter(platz) "."; color: var(--gedaempft); }
+.rc-chip { padding: 0 .6em; border-radius: 1em; color: #12171c; font-size: calc(var(--f) * .8); }
+.rc-chip span { display: none; }
+.rc-p1 .rc-chip { background: #45b8ad; } .rc-p1 .rc-n1 { display: inline; }
+.rc-p2 .rc-chip { background: #e8833a; } .rc-p2:not(.rc-bot) .rc-n2 { display: inline; } .rc-p2.rc-bot .rc-nb { display: inline; }
+.rc-klein { color: var(--gedaempft); font-size: calc(var(--f) * .7); margin: 0; }
+.rc-spiel:not([data-modus="bot"]) .rc-nur-bot, .rc-spiel[data-modus="bot"] .rc-nur-2p { display: none; }
+.om-tasten rect { fill: rgba(10, 14, 18, .7); stroke: rgba(122, 140, 155, .6); stroke-width: 1.5; }
+.om-tasten text { fill: var(--schrift); font-size: 15px; font-weight: 700; text-anchor: middle; }
+.om-t1 text { fill: #45b8ad; } .om-t2 text { fill: #e8833a; }
+.om-chip { fill: #12171c; font-size: 12px; font-weight: 700; text-anchor: middle; }
+@media (max-aspect-ratio: 4 / 3) { .rc-spiel { min-height: 60vh; } .rc-hud { min-width: 0; } .rc-hud dl dt:nth-of-type(n+3), .rc-hud dl dd:nth-of-type(n+3) { display: none; } }
