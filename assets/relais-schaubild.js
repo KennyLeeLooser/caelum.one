@@ -305,7 +305,7 @@
   function monitor() {
     if (!mon) return;
     var lz = Math.floor((jetzt - start) / 1000), o = [], alle = spieler();
-    o.push(sp('d', 'goose@relais:~$ caelum-relais monitor'), '');
+    o.push(sp('d', 'caelum-pi@caelum-x99-pi:~$ caelum-relais monitor'), '');
     o.push('<span class="logo">' + LOGO.join('\n') + '</span>');
     o.push('', sp('d', 'caelum relais 0.2.0 · eingang ') + '0.0.0.0:7777/udp' + sp('d', ' · läuft ') + Math.floor(lz / 3600) + 'h ' + zwei(Math.floor(lz / 60) % 60) + 'm' +
       sp('d', ' · modus ') + modus.toUpperCase() + sp('d', ' · desktop ') + sp('g', 'aus'), '');
