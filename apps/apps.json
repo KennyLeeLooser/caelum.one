@@ -56,6 +56,19 @@
       "nimmt": []
     },
     {
+      "id": "spielkasten",
+      "produkt": "Caelum Spielkasten",
+      "titel": "Fahrzeug zerlegen",
+      "karte": "p-spielkasten",
+      "version": "0.1.0",
+      "status": "vorschau",
+      "einstieg": "spielkasten-mini.js",
+      "hash": "7d9f206c9b48",
+      "vollversion": "#p-spielkasten",
+      "liefert": [],
+      "nimmt": []
+    },
+    {
       "id": "viewer",
       "produkt": "Caelum 3D-Viewer",
       "titel": "3D-Datei ansehen",
@@ -63,7 +76,7 @@
       "version": "1.3.0",
       "status": "vorschau",
       "einstieg": "viewer-mini.js",
-      "hash": "4eda4dcfa1d3",
+      "hash": "6534083c2a05",
       "vollversion": "#downloads",
       "liefert": [],
       "nimmt": [

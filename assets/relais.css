@@ -1,0 +1,48 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   Caelum Relais – Schaubild und Monitor (developer/multiplayer/relais/). KI-Beitrag (Claude, GB-7), 21.12.2026. */
+.relais-buehne { background: #12140f; border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 16px; }
+.relais-bild { display: block; width: 100%; height: auto; }
+.relais-bild text { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; fill: #c9d6cf; font-size: 15px; }
+.relais-bild .klein { font-size: 12px; fill: #8fa198; }
+.relais-bild .kasten { fill: #1a1d17; stroke: #3a4a40; stroke-width: 1.5; }
+.relais-bild .kasten.relais { stroke: #7cffb2; stroke-width: 2; }
+.relais-bild .kasten.aus { stroke: #5a3a32; fill: #1c1514; }
+.relais-bild .kasten.gesperrt { stroke: #ffb547; stroke-dasharray: 6 4; }
+.relais-bild .weg { fill: none; stroke: #2c3a31; stroke-width: 2; }
+.relais-bild .weg.aktiv { stroke: #3f6b52; }
+.relais-bild .punkt { stroke: none; }
+.relais-bild .verworfen { fill: #ff6b5a; }
+.relais-bild .zustand { font-size: 13px; }
+.relais-bild .gruen { fill: #7cffb2; }
+.relais-bild .gelb { fill: #ffb547; }
+.relais-bild .rot { fill: #ff6b5a; }
+.relais-bild .grau { fill: #8fa198; }
+.relais-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.relais-knoepfe button { font: inherit; font-size: 15px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.relais-knoepfe button:hover { border-color: var(--accent); }
+.relais-knoepfe button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.relais-knoepfe button.an { background: var(--accent); color: #1F1E1D; border-color: var(--accent); }
+.relais-lage { margin: 12px 0 0; color: var(--text-soft); min-height: 1.6em; }
+.relais-monitor { margin: 16px 0 24px; }
+.relais-monitor pre { background: #0d0f0b; color: #c9d6cf; border: 1px solid #2c3a31; border-radius: 10px; padding: 16px 18px; margin: 0;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; line-height: 1.35; overflow-x: auto; white-space: pre; }
+.relais-monitor .g { color: #7cffb2; }
+.relais-monitor .a { color: #ffb547; }
+.relais-monitor .b { color: #6fb3ff; }
+.relais-monitor .d { color: #8fa198; }
+@media (max-width: 640px) { .relais-monitor pre { font-size: 10px; padding: 10px; } .relais-bild text { font-size: 17px; } }
+.relais-monitor .logo { display: block; color: #7cffb2; line-height: 1.02; margin-bottom: -0.2em; }
+/* Kabelbaum, freie Plätze, Aufleuchten (Kenny 21.12.2026 „etwas dynamischer“) */
+.relais-bild .weg { stroke-linejoin: round; transition: stroke-opacity .15s; }
+.relais-bild .weg.frei { stroke: #2c3a31; stroke-dasharray: 4 6; stroke-opacity: .7; }
+.relais-bild .weg.aktiv { stroke-opacity: .38; }
+.relais-bild .weg.puls { stroke-opacity: .85; stroke-width: 2.6; }
+.relais-bild .weg.flut { stroke: #ff6b5a !important; stroke-opacity: .7; }
+.relais-bild .platz { cursor: pointer; transition: fill-opacity .2s; }
+.relais-bild .platz.frei { fill: #12140f; stroke: #4a5a50 !important; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.relais-bild .platz:hover, .relais-bild .platz:focus-visible { outline: none; stroke: #d97757 !important; stroke-width: 3; }
+.relais-bild .kasten { transition: stroke .12s, fill .12s; }
+.relais-bild .kasten.relais.puls { fill: #1c2a20; }
+.relais-bild .kasten.puls { stroke: #7cffb2; }
+.relais-bild .leucht { filter: drop-shadow(0 0 4px currentColor); }
+@media (prefers-reduced-motion: reduce) { .relais-bild .weg, .relais-bild .kasten, .relais-bild .platz { transition: none; } }

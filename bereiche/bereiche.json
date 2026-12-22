@@ -79,7 +79,16 @@
         { "pikto": "klammern", "titel": "Python", "untertitel": "Wie Caelum lesen lernt", "text": "Wie ein Modell Typenschilder und Schaltpläne lesen lernt – mit Python, PyTorch, PaddleOCR, CUDA und ONNX, je mit einem kurzen Beispiel.", "status": "Vorschau", "tags": ["Python", "OCR"], "link": "/labor/python/", "knopf": "Zur Python-Seite" },
         { "pikto": "handy", "titel": "Caelum Vision", "untertitel": "Handy und PC zusammen", "text": "Das Handy als Scanner, Codeleser und Spiegel für den PC – was Vision heute kann und wie man koppelt.", "status": "Vorschau", "tags": ["Android", "Windows"], "link": "/labor/vision/", "knopf": "Zur Vision-Seite" },
         { "pikto": "messen", "titel": "Vermessung", "untertitel": "OCR im Vektorbereich", "text": "Wie genau liest Vision Text aus Schaltplänen? Wir messen jede Kante gegen die Vektoren der PDF – bis auf den Pixel.", "status": "Vorschau", "tags": ["Vision", "OCR"], "link": "/labor/vermessung/", "knopf": "Zur Vermessung" },
-        { "pikto": "netz", "titel": "Bussysteme", "untertitel": "Telegramme verständlich", "text": "KNX, Modbus, CAN, I²C und acht weitere Busse: je ein echtes Telegramm, Byte für Byte erklärt, mit Baudrate, Pegel und Leitungsschnittstelle.", "status": "Vorschau", "tags": ["Bus", "Board"], "link": "/labor/busse/", "knopf": "Zu den Bussystemen" }
+        { "pikto": "netz", "titel": "Bussysteme", "untertitel": "Telegramme verständlich", "text": "KNX, Modbus, CAN, I²C und acht weitere Busse: je ein echtes Telegramm, Byte für Byte erklärt, mit Baudrate, Pegel und Leitungsschnittstelle.", "status": "Vorschau", "tags": ["Bus", "Board"], "link": "/labor/busse/", "knopf": "Zu den Bussystemen" },
+        { "pikto": "funk", "titel": "Server", "untertitel": "Unsere Leitung", "text": "Wie unser Büro ins Internet kommt: Weg, Anbieter zum Wählen, Verfügbarkeit und Ausfälle – und wie unsere Rechner einander erreichen.", "status": "Vorschau", "tags": ["Netz", "Server"], "link": "/labor/server/", "knopf": "Zur Leitung" },
+        { "pikto": "netz", "titel": "Rechnernetz", "untertitel": "Jeder erreicht jeden", "text": "Wie unsere Arbeitsrechner einander sicher erreichen: melden, freigeben, eintragen, prüfen – als Schaubild und Matrix.", "status": "Vorschau", "tags": ["SSH", "Netz"], "link": "/labor/netz/", "knopf": "Zum Rechnernetz" },
+        { "pikto": "usb", "titel": "Vault", "untertitel": "Wo unsere Projektdaten wohnen", "text": "Von den Arbeitsrechnern über zwei gleichwertige Vault-Sticks in den Master auf dem Server – mit festem Rahmen von 500 GB über 1 TB bis 2 TB.", "status": "Vorschau", "tags": ["Vault", "500 GB"], "link": "/labor/vault/", "knopf": "Zum Vault" },
+        { "pikto": "pruefen", "titel": "Abgleich", "untertitel": "Zwei Sticks, ein Stand", "text": "Zwei Vault-Sticks auf denselben Stand bringen: sechs Unterschiede, sechs Lehren und drei eigene Fehler als Stolpersteine.", "status": "Vorschau", "tags": ["Vault", "Stolpersteine"], "link": "/labor/abgleich/", "knopf": "Zum Abgleich" },
+        {"pikto": "pixel", "titel": "Render", "untertitel": "Tiefe Renderung im Verbund", "text": "Der Arbeitsplatz baut die Szene, eine Render-Station rechnet die Bilder. Jeder Versuch wird gemessen und protokolliert. So lernen wir aus jedem Lauf, und das Original wird nie angefasst.", "status": "Vorschau", "tags": ["GPU"], "link": "/labor/render/", "knopf": "Zum Render-Versuch"},
+        {"pikto": "chip", "titel": "Goose", "untertitel": "KI-Assistent auf eigenen Rechnern", "text": "Wie unser Assistent Goose Aufträge von allen Rechnern annimmt, mit eigenem Sprachmodell nachliest und nur mit Beleg antwortet.", "status": "Vorschau", "tags": ["KI", "Goose"], "link": "/labor/goose/", "knopf": "Zu Goose"},
+        { "pikto": "chip", "titel": "KI auf eigenen Rechnern", "untertitel": "Server gegen Laptop", "text": "Sprachmodelle ohne Cloud: Wie schnell schreibt ein Server nur mit Prozessor, wie schnell ein Laptop mit Grafikkarte? Gemessen, nicht geschätzt.", "status": "Vorschau", "tags": ["KI", "GPU"], "link": "/labor/ki/", "knopf": "Zum KI-Vergleich" },
+        { "pikto": "messen", "titel": "Datei-Analyse", "untertitel": "Der Platz-Wächter", "text": "Eine volle Platte legt alles lahm. Der Wächter greift bei 10 % frei ein, findet doppelte Ordner und alte Versionen – und prüft einen Ordner direkt im Browser.", "status": "Vorschau", "tags": ["Windows", "Linux"], "link": "/labor/dateien/", "knopf": "Zur Datei-Analyse" },
+        { "pikto": "pixel", "titel": "360°-Ansicht", "untertitel": "Ein Auto von allen Seiten", "text": "Ein Cabrio aus Blender, von allen Seiten gerendert: mit dem Finger drehen, zum Zoomen kneifen – auch am Handy. Bild und 3D-Modell liegen deckungsgleich übereinander.", "status": "Vorschau", "tags": ["Browser", "Handy"], "link": "/labor/360/cabrio/betrachter.html?bg=dunkel", "knopf": "360° ansehen" }
       ],
       "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
@@ -104,7 +113,9 @@
         { "titel": "Kontakt", "untertitel": "Direkt zu uns", "text": "Fragen, Wünsche, neue Projekte – wir melden uns.", "status": "Live", "tags": ["E-Mail"], "link": "/#kontakt", "knopf": "Schreiben" },
         { "_hinweis": "Kategorie Verbindung (Auftrag Kenny 08.12.2026): Leitungs-Live-Track aus Pandora + Speedtest auf /speedtest/ (Cloudflare, seit 09.12.2026). Öffentlich ohne Gerätenamen, Adressen oder Anbieterdaten.", "zwischen": "Verbindung" },
         { "titel": "Leitung im Blick", "untertitel": "Live-Track je Router", "text": "Pandora prüft jede Minute vom PC aus, ob Router und Internet antworten. Fällt die Leitung aus, sieht man sofort, ob es am eigenen Netz oder beim Anbieter liegt – und bekommt einen Bericht zum Mitschicken.", "status": "Vorschau", "tags": ["Pandora", "Bericht"], "link": "/pandora/", "knopf": "Zur Pandora-Seite" },
-        { "titel": "Speedtest", "untertitel": "Bandbreite messen", "text": "Download, Upload, Ping und Jitter direkt auf caelum.one messen – im Browser, gegen das nächste Rechenzentrum von Cloudflare. Ohne Konto, ohne Speichern bei uns.", "status": "Live", "tags": ["Cloudflare", "Browser"], "link": "/speedtest/", "knopf": "Speedtest starten" }
+        { "titel": "Speedtest", "untertitel": "Bandbreite messen", "text": "Download, Upload, Ping und Jitter direkt auf caelum.one messen – im Browser, gegen das nächste Rechenzentrum von Cloudflare. Ohne Konto, ohne Speichern bei uns.", "status": "Live", "tags": ["Cloudflare", "Browser"], "link": "/speedtest/", "knopf": "Speedtest starten" },
+        { "zwischen": "Pandora" },
+        { "titel": "Drei Sticks", "untertitel": "Daten sichern", "text": "Drei Sticks an zwei Standorten: wer Master ist, welche Rolle jeder Stick hat und wie man Sticks sicher verschiebt – erst prüfen, dann löschen.", "status": "Vorschau", "tags": ["Pandora", "3-2-1"], "link": "/pandora/sticks/", "knopf": "Zur Anleitung" }
       ],
       "wieTitel": "So arbeiten wir zusammen",
       "wie": [
@@ -160,7 +171,7 @@
         { "titel": "Caelum Station", "untertitel": "Zusammen spielen", "text": "Der nächste Schritt nach Motion: mit dem Team in Runden spielen und live im Radio hören.", "status": "In Planung", "tags": ["Team", "Radio"], "link": "/sounddesign/station/", "knopf": "Als Nächstes: Station →" },
         { "titel": "Caelum Cut", "untertitel": "Ton im Schnitt", "text": "Lautstärke und weiche oder harte Übergänge – der Ton läuft im Videoschnitt mit.", "status": "In Planung", "tags": ["Windows", "Video"] }
       ],
-      "module": ["motion-web", "motion-fenster", "drum808"], "zusammen": ["motion-web", "motion-fenster"], "stile": ["/assets/schaubild.css?v=5", "/assets/motion-fenster.css?v=24", "/assets/drum808.css?v=5"], "skripte": ["/assets/motion-web.js?v=4", "/assets/motion-fenster.js?v=27", "/assets/drum808.js?v=7"],
+      "module": ["motion-web", "motion-fenster", "drum808"], "zusammen": ["motion-web", "motion-fenster"], "stile": ["/assets/schaubild.css?v=5", "/assets/motion-fenster.css?v=24", "/assets/drum808.css?v=5"], "skripte": ["/assets/motion-web.js?v=4", "/assets/motion-fenster.js?v=28", "/assets/drum808.js?v=8"],
       "wieTitel": "Wie ein Klang entsteht",
       "wie": [
         ["Bewegen", "Handy oder Joy-Con liefern die Bewegung."],
@@ -186,8 +197,10 @@
         { "pikto": "handy", "titel": "Linux auf dem Handy", "untertitel": "Programmieren vom PC", "text": "Ein vollständiges Linux auf dem Android-Handy, ohne Eingriff ins System – am PC schreiben, auf dem Handy ausführen.", "status": "Vorschau", "tags": ["Linux", "Handy"], "link": "#handy-linux", "knopf": "Anleitung ansehen" },
         { "pikto": "fern", "titel": "Linux-Desktop per RDP", "untertitel": "Fernzugriff vom PC und Handy", "text": "Ein Ubuntu in der virtuellen Maschine, bedient mit dem Remotedesktop von Windows – nur über das private Tailscale-Netz.", "status": "Vorschau", "tags": ["Linux", "RDP"], "link": "#rdp-anleitung", "knopf": "Anleitung ansehen" },
         { "pikto": "bildschirm", "titel": "Linux-Desktop je PC", "untertitel": "Eigenes Linux im Browser", "text": "Jeder Rechner im Team bekommt ein eigenes Linux in WSL. Den Desktop öffnet man im Browser oder im Remotedesktop, einzelne Programme direkt als Windows-Fenster.", "status": "Vorschau", "tags": ["Linux", "Browser", "RDP"], "link": "#linux-desktop-wsl", "knopf": "Schaubild ansehen" },
+        { "pikto": "terminal", "titel": "Linux-Server", "untertitel": "Aus Windows wird ein Server", "text": "Ein ausgedienter Arbeitsplatz arbeitet jetzt unter Linux als Server für die übrigen Rechner: lokale KI, Rendern und Bauen.", "status": "Vorschau", "tags": ["Linux", "Server"], "link": "/labor/linux/server/", "knopf": "Zum Serverprojekt" },
+        { "pikto": "fenster", "titel": "Linux-VM klonen", "untertitel": "Einmal bauen, auf jeden PC", "text": "Eine fertige Ubuntu-VM wird versiegelt, als Abbild exportiert und von einem PC aus auf die übrigen Rechner verteilt.", "status": "Vorschau", "tags": ["Linux", "VMware"], "link": "/labor/linux/vm/", "knopf": "Zum Ablauf" },
         { "pikto": "messen", "titel": "Messwerte im Verbund", "untertitel": "Strom und Temperatur im Überblick", "text": "Der Linux-Knoten soll Strom- und Temperaturwerte zur gemeinsamen Übersicht des Teams beitragen.", "status": "Vorschau", "tags": ["Linux"], "knopf": "Folgt bald" },
-        { "pikto": "chip", "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Auch ein Raspberry Pi soll Teil unserer Linux-Projekte werden. Weitere Einblicke folgen bald.", "status": "Folgt bald", "tags": ["Linux", "Raspberry Pi"], "knopf": "Folgt bald" },
+        { "pikto": "chip", "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Ein Raspberry Pi 5 neben dem PC: per SSH in Betrieb genommen, am Gerät gemessen und eingerichtet, Schritt für Schritt.", "status": "Vorschau", "tags": ["Linux", "Raspberry Pi"], "link": "/labor/linux/raspberry-pi/", "knopf": "Anleitung ansehen" },
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["Linux", "USB"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
       ],
       "module": ["linux"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"]
@@ -347,6 +360,317 @@
       ]
     },
     {
+      "id": "labor/vault",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 18.12.2026 „auf caelum.one unter Vault und Abgleich separat zeigen“). Nur allgemeine Rollen (Master, Vault Laptop, Vault Home, Rechner 1–3), keine Gerätenamen, Seriennummern, Adressen oder Pfade. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Vault",
+      "info": "Wo unsere Projektdaten wohnen",
+      "farbe": "#6BAF73",
+      "ueber": "/labor/vault",
+      "h1": "Ein Vault, drei Stufen",
+      "text": "Unsere Projektdaten fliessen von den Arbeitsrechnern in zwei gleichwertige Vault-Sticks und von dort in den Master auf dem Server. Ein fester Rahmen hält das Ganze klein: zuerst 500 GB, dann 1 TB, dann 2 TB.",
+      "kartenTitel": "Was nie auf den Vault kommt",
+      "kartenId": "regeln",
+      "karten": [
+        { "pikto": "pruefen", "titel": "Keine Geheimnisse", "untertitel": "Schlüssel bleiben daheim", "text": "Passwörter, Wiederherstellungscodes und Zugangsschlüssel kommen nie auf einen Stick, in die Cloud oder ins Git. Vor jedem Abgleich werden die Dateinamen danach abgesucht.", "status": "Live", "tags": ["Sicherheit"], "link": "/labor/abgleich/", "knopf": "Zur Lehre im Abgleich" },
+        { "pikto": "chip", "titel": "Keine KI-Modelle", "untertitel": "Lassen sich neu laden", "text": "Sprachmodelle sind gross und jederzeit neu herunterladbar. Sie bleiben auf dem Rechner, der sie braucht.", "status": "Live", "tags": ["KI"], "link": "/pandora/sticks/#inhalt", "knopf": "Was nie auf einen Stick gehört" },
+        { "pikto": "messen", "titel": "Nur Projektdaten", "untertitel": "Was sich nicht neu erzeugen lässt", "text": "Zwischendaten, Protokolle, virtuelle Maschinen und Programmdaten entstehen neu. Auf den Vault kommt nur, was verloren wäre – und jedes nur einmal.", "status": "Live", "tags": ["500 GB"], "link": "#rahmen", "knopf": "Zum Volumen-Rahmen" }
+      ],
+      "module": ["vault"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vault.css?v=2"], "skripte": ["/assets/labor-vault.js?v=2"],
+      "wieTitel": "So bleibt der Vault sauber",
+      "wie": [
+        ["Sammeln", "Jeder Rechner gibt nur seine Projektdaten weiter, die Rechner 1 bis 3 empfangen nur."],
+        ["Prüfen", "Vor dem Kopieren: Geheimnisse, Doppeltes und neu Erzeugbares aussortieren."],
+        ["Abgleichen", "Beide Vault-Sticks tragen denselben Stand – jeder ist allein vollwertig."],
+        ["Auslagern", "Eine verschlüsselte Kopie liegt ausser Haus. Der Schlüssel dazu nie."]
+      ]
+    },
+    {
+      "id": "labor/abgleich",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 18.12.2026, Stolpersteine Abgleich der zwei Vault-Sticks). Abstrakt: keine Seriennummern, Pfade, Namen von Geheimnisdateien oder privaten Ordnern. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Abgleich",
+      "info": "Zwei Sticks, ein Stand",
+      "farbe": "#C9A54B",
+      "ueber": "/labor/abgleich",
+      "h1": "Zwei Vault-Sticks, ein Stand",
+      "text": "Zwei Sticks sollten dasselbe tragen – und taten es nicht. Beim Abgleich zeigten sich sechs Unterschiede und drei eigene Fehler. Hier steht, was wir daraus gelernt haben.",
+      "module": ["abgleich"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vault.css?v=2"], "skripte": ["/assets/labor-abgleich.js?v=2"],
+      "wieTitel": "So gleichen wir ab",
+      "wie": [
+        ["Nur lesen", "Beide Sticks vergleichen, ohne etwas zu ändern."],
+        ["Zeigen", "Ein Mensch sieht, was fehlt, was doppelt ist und was abweicht."],
+        ["Eine Richtung", "Nach der Freigabe jede Richtung einzeln kopieren und danach messen."],
+        ["Gleich", "Am Ende 0 Unterschiede bei den Projektdaten, ohne Geheimnisse und ohne Modelle."]
+      ]
+    },
+    {
+      "id": "labor/netz",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 10.12.2026 „Visualisierung unter Labor“): SSH-Netz jeder Rechner zu jedem, nur allgemeine Rollen, keine Gerätenamen, Adressen, Ports oder Pfade. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Rechnernetz",
+      "info": "Jeder erreicht jeden",
+      "farbe": "#7FA3D6",
+      "ueber": "/labor/netz",
+      "h1": "Jeder Rechner erreicht jeden",
+      "text": "Unsere Arbeitsrechner sollen einander direkt und sicher erreichen, ohne dass jemand Schlüssel von Hand kopiert. Vier Schritte genügen, und ein Mensch gibt frei.",
+      "kartenTitel": "Was dahinter steckt",
+      "kartenId": "kern",
+      "karten": [
+        { "pikto": "pruefen", "titel": "Private Schlüssel bleiben daheim", "untertitel": "Nur öffentliche wandern", "text": "Jeder Rechner erzeugt sein Schlüsselpaar selbst. Weitergegeben wird nur der öffentliche Teil.", "status": "Vorschau", "tags": ["ed25519"], "knopf": "Folgt bald" },
+        { "pikto": "pruefen", "titel": "Unterschriebene Liste", "untertitel": "Ein Mensch gibt frei", "text": "Nur die Zentrale unterschreibt die Liste, und nur nach der Freigabe durch einen Menschen. Kein Programm kann sich selbst Zugang geben.", "status": "Vorschau", "tags": ["Signatur"], "knopf": "Folgt bald" },
+        { "pikto": "netz", "titel": "Neue Rechner in Minuten", "untertitel": "Dieselben vier Schritte", "text": "Ein neuer Rechner meldet sich, wird freigegeben und ist danach mit allen anderen verbunden.", "status": "Vorschau", "tags": ["Netz"], "knopf": "Folgt bald" }
+      ],
+      "module": ["netz"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-netz.css?v=1"], "skripte": ["/assets/labor-netz.js?v=1"],
+      "wieTitel": "So kommt ein Rechner dazu",
+      "wie": [
+        ["Melden", "Der Rechner meldet seinen öffentlichen Schlüssel und seine Adresse."],
+        ["Freigeben", "Ein Mensch an der Zentrale gibt die Liste frei, die Zentrale unterschreibt."],
+        ["Eintragen", "Jeder Rechner prüft die Unterschrift und trägt die Schlüssel ein."],
+        ["Prüfen", "Alle versuchen alle zu erreichen, die Matrix zeigt das Ergebnis."]
+      ]
+    },
+    {
+      "id": "labor/dateien",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 18.12.2026 „Platz-Wächter … zeige ihn in caelum.one unter Labor und Datei-Analyse“). Regeln wie caelum_platzwaechter.mjs. Nur allgemeine Begriffe, keine Gerätenamen, Adressen, Ports oder Pfade. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Datei-Analyse",
+      "info": "Der Platz-Wächter",
+      "farbe": "#C9A54B",
+      "ueber": "/labor/dateien",
+      "h1": "Datei-Analyse und Platz-Wächter",
+      "text": "Eine volle Platte legt alles lahm. Unser Platz-Wächter greift ein, bevor es so weit ist: ab 10 % frei hält er grosse Kopien an, kopiert nie einen ganzen Vault und findet alte Versionen, die sich auslagern lassen.",
+      "kartenTitel": "Drei Regeln",
+      "kartenId": "regeln",
+      "karten": [
+        { "pikto": "messen", "titel": "10 % bleiben frei", "untertitel": "Eingreifen statt volllaufen", "text": "Unter 10 % frei starten keine grossen Kopien und Exporte mehr, und der Wächter meldet sich. Erst ab 12 % läuft wieder alles.", "status": "Live", "tags": ["Windows", "Linux"], "knopf": "Folgt bald" },
+        { "pikto": "chip", "titel": "Kein Vault doppelt", "untertitel": "Nur Teile kopieren", "text": "Ein ganzer Vault wird nie kopiert. Abgebrochene Vollkopien fressen still Hunderte Gigabyte – der Wächter findet sie.", "status": "Live", "tags": ["Vault"], "knopf": "Folgt bald" },
+        { "pikto": "terminal", "titel": "Alte Versionen auslagern", "untertitel": "Nicht stapeln", "text": "Je Programm bleiben die zwei neuesten Versionen. Ältere schlägt er zum Auslagern vor: zweite Platte, USB-Stick oder Cloud-Archiv.", "status": "Live", "tags": ["Ordnung"], "knopf": "Folgt bald" }
+      ],
+      "module": ["dateien"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-dateien.css?v=2"], "skripte": ["/assets/labor-dateien.js?v=2"],
+      "wieTitel": "So arbeitet der Wächter",
+      "wie": [
+        ["Nachsehen", "Alle fünf Minuten liest er den freien Platz jeder Platte, auf Arbeitsrechnern und dem Server."],
+        ["Anhalten", "Unter 10 % frei setzt er ein Stopp-Zeichen. Grosse Kopien und Exporte prüfen es vor dem Start."],
+        ["Melden", "Er meldet sich auf dem Rechner und in der Übersicht aller Rechner – mit Vorschlag, was ausgelagert werden kann."],
+        ["Entscheiden", "Gelöscht oder verschoben wird nur, was ein Mensch freigibt."]
+      ]
+    },
+    {
+      "id": "labor/render",
+      "unterseite": true,
+      "titel": "Render",
+      "info": "Tiefe Renderung im Verbund",
+      "farbe": "#B98AE0",
+      "ueber": "Labor · Render",
+      "h1": "Tiefe Renderung im Verbund",
+      "text": "Der Arbeitsplatz baut die Szene, eine Render-Station rechnet die Bilder. Jeder Versuch wird gemessen und protokolliert. So lernen wir aus jedem Lauf, und das Original wird nie angefasst.",
+      "module": [
+        "render"
+      ],
+      "stile": [
+        "/assets/labor-seiten.css?v=8",
+        "/assets/labor-render.css?v=2"
+      ],
+      "skripte": [
+        "/assets/labor-render.js?v=2"
+      ]
+    },
+    {
+      "id": "labor/goose",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 19./20.12.2026 „Workflow Goose auf caelum.one zeigen“, „anstelle Dell 2 Online-PC 1/2 nennen“). Rechner nur als Online-PC 1, 2 …, keine Gerätenamen, Adressen, Ports oder Pfade. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Goose",
+      "info": "KI-Assistent auf eigenen Rechnern",
+      "farbe": "#B98AE0",
+      "ueber": "/labor/goose",
+      "h1": "Goose – so arbeitet unser KI-Assistent",
+      "text": "Ein Satz von irgendeinem unserer Rechner geht an Goose auf Online-PC 1. Goose denkt mit einem eigenen Sprachmodell, liest nur über eine Brücke mit Positivliste und antwortet mit Beleg. Was etwas ändert, wartet auf das Ja eines Menschen.",
+      "kartenTitel": "Was Goose ausmacht",
+      "kartenId": "kern",
+      "karten": [
+        {
+          "pikto": "chip",
+          "titel": "Eigenes Sprachmodell",
+          "untertitel": "14 Milliarden Parameter",
+          "text": "Seit dem 19.12.2026 denkt Goose mit dem grösseren Modell. In unserem Test beantwortete es alle Prüffragen, das kleinere nur zwei von dreien.",
+          "status": "Live",
+          "tags": [
+            "KI",
+            "Ollama"
+          ],
+          "link": "/labor/ki/",
+          "knopf": "Zum KI-Vergleich"
+        },
+        {
+          "pikto": "pruefen",
+          "titel": "Nur mit Beleg",
+          "untertitel": "Lieber ehrlich als erfunden",
+          "text": "Hat Goose keine Quelle gelesen, sagt es „keine belegte Antwort“, statt etwas zu erfinden.",
+          "status": "Live",
+          "tags": [
+            "Belegprüfung"
+          ],
+          "link": "/labor/",
+          "knopf": "Zum Labor"
+        },
+        {
+          "pikto": "terminal",
+          "titel": "Dein Ja zählt",
+          "untertitel": "Freigabe-Tor",
+          "text": "Lesen darf Goose frei. Alles, was etwas ändert, wartet auf die Freigabe eines Menschen und steht im Journal.",
+          "status": "Live",
+          "tags": [
+            "Freigabe"
+          ],
+          "link": "/labor/",
+          "knopf": "Zum Labor"
+        }
+      ],
+      "module": [
+        "gooseTerminal", "goose"
+      ],
+      "stile": [
+        "/assets/labor-seiten.css?v=8",
+        "/assets/labor-goose.css?v=1", "/assets/labor-goose-terminal.css?v=1"
+      ],
+      "skripte": [
+        "/assets/labor-goose-terminal.js?v=2", "/assets/labor-goose.js?v=2"
+      ],
+      "wieTitel": "Der Weg eines Auftrags",
+      "wie": [
+        [
+          "Satz",
+          "Von einem Online-PC, vom Handy oder aus der Leitstelle im Browser."
+        ],
+        [
+          "Netz",
+          "Über ein privates Netz und SSH zu Online-PC 1, dort in eine abgeschottete Linux-Umgebung."
+        ],
+        [
+          "Verstehen",
+          "Lexikon und Hauswörter in vier Sprachen, dann das Sprachmodell auf der Grafikkarte."
+        ],
+        [
+          "Lesen",
+          "Werkzeuge nur über die Brücke: Firmenwissen, Projektkarte, Unity, Apps."
+        ],
+        [
+          "Antwort",
+          "Mit Beleg oder ehrlich ohne. Schreibendes erst nach Freigabe."
+        ]
+      ]
+    },
+    {
+      "id": "labor/server",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 17.12.2026 „Visualisierungen nutzen, statt Swisscom Netzanbieter wählen, auf caelum.one unter Server“): Leitung aus /leitung.json (Pandora, Leitung öffentlich), Anbieter wählbar, darunter das Rechnernetz (Modul netz). Keine Adressen, Gerätenamen, Ports oder Pfade. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Server",
+      "info": "Unsere Leitung",
+      "farbe": "#7FA3D6",
+      "ueber": "/labor/server",
+      "h1": "Unsere Leitung und unser Netz",
+      "text": "Wie unser Büro ins Internet kommt, wie gut die Leitung gerade ist und wie unsere Rechner einander erreichen. Den Anbieter wählt man, er steckt nicht fest im Programm.",
+      "kartenTitel": "Was dahinter steckt",
+      "kartenId": "kern",
+      "karten": [
+        { "pikto": "funk", "titel": "Anbieter zum Wählen", "untertitel": "Nur der Name wechselt", "text": "Die Zentrale liest den Anbieter aus der eingelegten SIM. Wechselt der Vertrag, bleiben Messung und Auswertung gleich.", "status": "Vorschau", "tags": ["SIM"], "knopf": "Folgt bald" },
+        { "pikto": "messen", "titel": "Jede Minute gemessen", "untertitel": "Vom Arbeitsplatz aus", "text": "Caelum Pandora prüft die Leitung jede Minute und zeigt hier nur Zustand, Laufzeit, Verfügbarkeit und Ausfälle.", "status": "Vorschau", "tags": ["Pandora"], "knopf": "Folgt bald" },
+        { "pikto": "pruefen", "titel": "Nichts Internes", "untertitel": "Keine Adressen, keine Namen", "text": "Bevor etwas auf diese Seite kommt, prüft Pandora, dass keine Adressen, Gerätenamen oder Kennungen darin stehen.", "status": "Vorschau", "tags": ["Datenschutz"], "knopf": "Folgt bald" },
+        { "pikto": "terminal", "titel": "Linux-Server", "untertitel": "Aus Windows wird ein Server", "text": "Ein ausgedienter Arbeitsplatz arbeitet jetzt unter Linux als Server für die übrigen Rechner.", "status": "Vorschau", "tags": ["Linux"], "link": "/labor/linux/server/", "knopf": "Zum Serverprojekt" }
+      ],
+      "module": ["server", "netz"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-netz.css?v=1", "/assets/labor-server.css?v=1"], "skripte": ["/assets/labor-netz.js?v=1", "/assets/labor-server.js?v=1"],
+      "wieTitel": "So kommen die Werte auf diese Seite",
+      "wie": [
+        ["Messen", "Pandora prüft jede Minute, ob Router, Anbieter und Internet antworten."],
+        ["Verdichten", "Daraus werden Zustand, Laufzeit, Verfügbarkeit und Ausfälle."],
+        ["Prüfen", "Pandora lehnt alles ab, was Adressen, Gerätenamen oder Kennungen enthält."],
+        ["Freigeben", "Nur die Felder, die ein Mensch freigegeben hat, kommen auf die Webseite."]
+      ]
+    },
+    {
+      "id": "labor/ki",
+      "_hinweis": "Unterseite vom Labor (Auftrag Kenny 15.12.2026 „Seite für caelum.one“): Messung Server nur mit Prozessor gegen Laptop mit Grafikkarte, Ollama, 7B-Modelle. Nur Bauteile, keine Gerätenamen, Adressen, Ports oder Pfade. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "KI-Vergleich",
+      "info": "Server gegen Laptop",
+      "farbe": "#7FA3D6",
+      "ueber": "/labor/ki",
+      "h1": "KI auf eigenen Rechnern",
+      "text": "Wir lassen Sprachmodelle auf eigenen Rechnern laufen, ohne Cloud. Gemessen haben wir einen Server, der nur mit dem Prozessor rechnet, gegen einen Laptop mit Grafikkarte.",
+      "kartenTitel": "Was wir gelernt haben",
+      "kartenId": "kern",
+      "karten": [
+        { "pikto": "chip", "titel": "Grafikkarte zuerst", "untertitel": "Rund siebenmal schneller", "text": "Mit Grafikkarte schreibt ein Modell mit 7 Milliarden Parametern rund 68 Token pro Sekunde, schneller als man liest.", "status": "Vorschau", "tags": ["GPU"], "knopf": "Folgt bald" },
+        { "pikto": "terminal", "titel": "Server als Dauerläufer", "untertitel": "Rund 10 Token pro Sekunde", "text": "Ohne passende Grafikkarte rechnet der Server nur mit dem Prozessor. Das reicht für Aufgaben im Hintergrund, die nicht drängen.", "status": "Vorschau", "tags": ["CPU"], "knopf": "Folgt bald" },
+        { "pikto": "messen", "titel": "Nur echte Kerne", "untertitel": "Hyperthreading bremst", "text": "Mit 8 Threads ist der Server am schnellsten. Mit 16 sinkt das Tempo auf ein Sechstel, weil sich zwei Threads einen Kern teilen.", "status": "Vorschau", "tags": ["Threads"], "knopf": "Folgt bald" }
+      ],
+      "module": ["ki"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-ki.css?v=1"], "skripte": ["/assets/labor-ki.js?v=1"],
+      "wieTitel": "So haben wir gemessen",
+      "wie": [
+        ["Gleiche Frage", "Jeder Aufbau bekommt dieselbe Frage, mit festem Startwert und 160 Token Antwort."],
+        ["Warm messen", "Gezählt wird erst, wenn das Modell geladen ist. Die Ladezeit steht getrennt."],
+        ["Threads ändern", "Auf dem Server laufen 4 bis 16 Threads, um die beste Zahl zu finden."],
+        ["Hochrechnen", "Aus den Messungen schätzen wir, was mit 64 oder 128 GB möglich wird."]
+      ]
+    },
+    {
+      "id": "developer/switch",
+      "_hinweis": "Unterseite von Development (Auftrag Kenny 22.12.2026: Funktionen unter Thema „Konsole Nintendo Switch“). Nur öffentliche Inhalte (Entscheid Kenny 22.12.2026): keine Geräte, Adressen, Ports oder Pfade, keine Nintendo-Logos. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Nintendo Switch",
+      "info": "Konsole",
+      "farbe": "#E4646B",
+      "ueber": "/developer/switch",
+      "h1": "Konsole · Nintendo Switch",
+      "text": "Wir entwickeln unsere Spiele zuerst für die Nintendo Switch: mit Unity, festen Budgets für den Handheld und einer KI, die auf unseren eigenen Servern läuft. Den offiziellen Weg über das Entwicklerprogramm von Nintendo bereiten wir vor.",
+      "kartenTitel": "Was wir dafür bauen",
+      "kartenId": "kern",
+      "karten": [
+        { "pikto": "handy", "titel": "Switch zuerst", "untertitel": "Der Handheld als Massstab", "text": "Jedes Spiel richten wir zuerst auf den Handheld aus: 1280 × 720, 30 oder 60 Bilder pro Sekunde, wenig Speicher. Was dort flüssig läuft, läuft überall.", "status": "Vorschau", "tags": ["Unity", "Handheld"], "knopf": "Folgt bald" },
+        { "pikto": "messen", "titel": "Budgets mit Ampel", "untertitel": "Messen statt raten", "text": "Bildzeit, Speicher und Zuweisungen pro Bild prüfen wir in jedem Build mit einer Ampel aus Grün, Gelb und Rot. Erster Befund: Die Physik bremst öfter als die Grafik.", "status": "Vorschau", "tags": ["Messen", "Unity"], "knopf": "Folgt bald" },
+        { "pikto": "handy", "titel": "Zwei Formate", "untertitel": "Handheld und Fernseher", "text": "Menüs und Oberflächen passen sich an 720p im Handheld und 1080p am Fernseher an, mit gleicher Bedienung.", "status": "Vorschau", "tags": ["Oberfläche"], "knopf": "Folgt bald" },
+        { "pikto": "chip", "titel": "Joy-Con im Spiel", "untertitel": "Tasten nach Lage", "text": "Bestätigen und Zurück liegen dort, wo Switch-Spieler sie erwarten. Bewegung und Vibration sind eine Ergänzung, nie Pflicht.", "status": "Vorschau", "tags": ["Joy-Con", "Eingabe"], "knopf": "Folgt bald" },
+        { "pikto": "terminal", "titel": "KI auf unserem Server", "untertitel": "Die Konsole fragt, der Server rechnet", "text": "Die Konsole stellt die Frage, unser Server antwortet. Zugangsdaten bleiben auf dem Server, und jede Antwort wird vor dem Versand geprüft.", "status": "Vorschau", "tags": ["KI", "Server"], "knopf": "Folgt bald" },
+        { "pikto": "klammern", "titel": "KI, die mitlernt", "untertitel": "Ein Lernprofil je Spieler", "text": "Die KI merkt sich nur Zahlen: was gelang, was schwerfiel und wann eine Wiederholung fällig ist. Daraus passt sie Tempo und Schwierigkeit an.", "status": "Vorschau", "tags": ["KI", "Lernen"], "knopf": "Folgt bald" },
+        { "pikto": "messen", "titel": "RC-Racer mit KI-Coach", "untertitel": "In Planung", "text": "Joy-Con als Fernsteuerung, online mit vielen Spielern. Ein Coach wertet deine Runden aus, ein Kommentator begleitet das Rennen.", "status": "Folgt bald", "tags": ["Spiel", "Online"], "knopf": "Folgt bald" }
+      ],
+      "stile": ["/assets/labor-seiten.css?v=8"],
+      "wieTitel": "So arbeiten wir",
+      "wie": [
+        ["Am PC bauen", "Gebaut wird in Unity am PC, geprüft mit den Budgets des Handhelds."],
+        ["Messen", "Jeder Build schreibt Bildzeit, Speicher und Eingaben mit. Messreihen zeigen, wo die Grenze liegt."],
+        ["Offizieller Weg", "Eine Veröffentlichung planen wir über das Entwicklerprogramm von Nintendo, sofern Nintendo zustimmt: mit Zugang, Prüfung, Altersfreigabe und eShop."],
+        ["Sorgfalt bei KI", "KI-Antworten werden vor dem Versand geprüft. Gespeichert wird nur, was das Spiel wirklich braucht."],
+        ["Marken", "Nintendo Switch und Joy-Con sind Marken von Nintendo. Die Caelum GmbH ist mit Nintendo nicht verbunden."]
+      ]
+    },
+    {
+      "id": "pandora/sticks",
+      "_hinweis": "Unterseite für Kunden – Pandora (Auftrag Kenny 18.12.2026 „Webseite caelum.one“): drei Sticks, Rollen, Abläufe A/B/C. Öffentlich entschärft: keine Geräte- oder Stick-Namen, Kennungen, Adressen, Benutzer, Laufwerksbuchstaben, Pfade, Geheimnisdateien, Ausschlusslisten. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Drei Sticks",
+      "info": "Daten sichern mit Pandora",
+      "farbe": "#D97757",
+      "ueber": "/pandora/sticks",
+      "h1": "Drei Sticks, zwei Standorte",
+      "text": "So sind die Projektdaten bei Pandora-Kunden gesichert: an mehreren Orten, geprüft, und keine Kopie wird unnötig doppelt aufgebaut oder gelöscht.",
+      "kartenTitel": "Drei Grundsätze",
+      "karten": [
+        { "pikto": "usb", "titel": "Ein Master", "untertitel": "Das A und O", "text": "Der Master-Stick am Server trägt immer den vollen Stand. Er bekommt nur dazu, dort wird nichts überschrieben oder gelöscht.", "status": "Live", "tags": ["Master"], "link": "#rollen", "knopf": "Zu den Rollen" },
+        { "pikto": "pruefen", "titel": "Name statt Buchstabe", "untertitel": "Jeder Stick hat einen Namen", "text": "Ein Stick wird immer an seinem Namen erkannt, nie am Laufwerksbuchstaben. Stecken zwei, können sich die Buchstaben vertauschen.", "status": "Live", "tags": ["Prüfen"], "link": "#ablauf-a", "knopf": "Zum Ablauf A" },
+        { "pikto": "messen", "titel": "Erst prüfen, dann löschen", "untertitel": "Gesichert ist nicht ungebraucht", "text": "Vor jedem Löschen wird nachgezählt und geprüft, wer den Ordner noch benutzt. Gelöscht wird erst mit dem Ja eines Menschen.", "status": "Live", "tags": ["Löschen"], "link": "#ablauf-c", "knopf": "Zum Ablauf C" }
+      ],
+      "module": ["sticks"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-vault.css?v=2", "/assets/pandora-sticks.css?v=2"], "skripte": ["/assets/pandora-sticks.js?v=2"],
+      "wieTitel": "Immer dieselbe Reihenfolge",
+      "wie": [
+        ["Zählen", "Dateien und Grösse an der Quelle und am Ziel."],
+        ["Probelauf", "Zeigen, was kopiert würde. Weicht die Menge mehr als 10 % ab, wird nicht kopiert."],
+        ["Kopieren", "Eine Richtung pro Lauf, ohne Geheimnisse und ohne Neu-Erzeugbares."],
+        ["Gegenprobe", "Am Ende 0 offen – nachgezählt, nicht angenommen."]
+      ]
+    },
+    {
       "id": "sounddesign/station",
       "_hinweis": "Unterseite von Sound Design (Kategorie Station, eigenes Projekt nach Motion, Kenny 23.11.2026) – kein eigenes Zeichen im Fusslogo. Hülle von Hand.",
       "unterseite": true,
@@ -356,7 +680,7 @@
       "ueber": "/sounddesign/station",
       "h1": "Bewegung wird Musik. Gemeinsam, in Runden.",
       "text": "Die Caelum Station ist der nächste Schritt nach Caelum Motion: Mehrere Leute spielen mit Handy, Joy-Con oder im Browser zusammen, die Station mischt alle Runden, und das Radio sendet den Mix live an alle, die zuhören.",
-      "module": ["station-web"], "stile": ["/assets/station.css?v=4"], "skripte": ["/assets/station-web.js?v=4"]
+      "module": ["station-web"], "stile": ["/assets/station.css?v=5"], "skripte": ["/assets/station-web.js?v=4"]
     }
   ]
 }

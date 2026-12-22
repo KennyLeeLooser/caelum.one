@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devlog · Strassenwelt Bern · Caelum GmbH</title>
+<meta name="description" content="Entwicklertagebuch: Wie wir eine echte Berner Strasse aus offenen Geodaten zur Spielstrecke machen – Geländer, Leitplanken und Sperrung am richtigen Ort.">
+<link rel="canonical" href="https://www.caelum.one/developer/devlog/">
+<meta property="og:title" content="Devlog · Strassenwelt Bern · Caelum GmbH">
+<meta property="og:description" content="Eine echte Berner Strasse wird zur Spielstrecke.">
+<meta property="og:url" content="https://www.caelum.one/developer/devlog/">
+<meta property="og:image" content="https://www.caelum.one/developer/devlog/bilder/r4_fahrer.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css">
+<link rel="stylesheet" href="/assets/developer.css?v=3">
+<link rel="stylesheet" href="/assets/devlog.css?v=1">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/developer/">Alle Demos</a>
+      <a class="dev-schalter an" href="/" aria-label="Developer verlassen, zurück zur Firmenseite" title="Zurück zur Firmenseite"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/developer/devlog</p>
+    <p class="datum">Devlog · 21. Dezember 2026</p>
+    <h1>Eine echte Berner Strasse wird zur Spielstrecke</h1>
+    <p>Wir bauen eine Spielwelt aus echten Geodaten: Strassen aus OpenStreetMap, Höhen von swisstopo. Diese Woche ging es um die Details am Strassenrand: Brückengeländer, Leitplanken und eine Sperrung am Streckenende, verteilt entlang der 7,5 km vom Bärengraben bis nach Wabern.</p>
+  </section>
+
+  <figure class="held">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="Kurvige Strasse in Wabern, am Ende eine rot-weisse Sperrung quer über die Fahrbahn" width="1600" height="900">
+    <figcaption>Wabern, Anfahrt auf die Sperrung am Streckenende.</figcaption>
+  </figure>
+  <p class="hinweis">Das sind Testrenders. Gelände und Materialien fehlen noch. Das dunkle Blau unter der Strasse ist kein Wasser, sondern leerer Raum, wo später das Gelände liegt. Gerendert mit Blender Cycles.</p>
+
+  <h2>Die Daten entscheiden, wo was steht</h2>
+  <div class="fakten">
+    <div><p class="gross">0</p><p>Leitplanken kennt OpenStreetMap an den 7,5 km dieser Strecke. Am Aargauerstalden steht darum keine.</p></div>
+    <div><p class="gross">60 m</p><p>Leitplanke rechts nach der Kornhausbrücke setzt eine Ersatzregel: Liegt das Gelände 12 m neben der Strasse mindestens 3 m tiefer, kommt eine hin.</p></div>
+    <div><p class="gross">372 m</p><p>Geländer auf beiden Seiten der Kornhausbrücke, aus 2-m-Modulen, ohne Lücke über die Naht zweier 400-m-Abschnitte.</p></div>
+  </div>
+
+  <h2>Unterwegs auf der Strecke</h2>
+  <div class="galerie" id="galerie">
+    <figure><button type="button" class="zoom" aria-label="Kornhausbrücke · Gehweg vergrössern"><img src="/developer/devlog/bilder/r2_gelaender.jpg" alt="Kornhausbrücke · Gehweg" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Kornhausbrücke · Gehweg</b> Geländer aus 2-m-Modulen an der Aussenkante des Gehwegs, auf beiden Seiten durchgehend.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Kornhausbrücke · Fahrersicht vergrössern"><img src="/developer/devlog/bilder/r2_fahrer.jpg" alt="Kornhausbrücke · Fahrersicht" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Kornhausbrücke · Fahrersicht</b> Auffahrt auf die Brücke. Das Geländer läuft ohne Lücke über die Naht zwischen zwei Abschnitten.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Aargauerstalden · bergauf vergrössern"><img src="/developer/devlog/bilder/r3_bergauf.jpg" alt="Aargauerstalden · bergauf" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Aargauerstalden · bergauf</b> Keine Leitplanke: OpenStreetMap kennt hier keine, und das Gelände fällt nicht steil genug ab.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Hang nach der Brücke · nah vergrössern"><img src="/developer/devlog/bilder/r3b_naeher.jpg" alt="Hang nach der Brücke · nah" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Hang nach der Brücke · nah</b> Leitplanke mit Pfosten aus der Ersatzregel, zwischen Bordstein und Gehweg.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Hang nach der Brücke · Fahrersicht vergrössern"><img src="/developer/devlog/bilder/r3b_fahrer.jpg" alt="Hang nach der Brücke · Fahrersicht" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Hang nach der Brücke · Fahrersicht</b> Die 60 m Leitplanke rechts, mit Endstück am Anfang.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Wabern · Streckenende vergrössern"><img src="/developer/devlog/bilder/r4_sperrung.jpg" alt="Wabern · Streckenende" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Wabern · Streckenende</b> Rot-weisse Sperrung über die ganze Fahrbahn, aus vier einzelnen Feldern.</figcaption></figure>
+  </div>
+
+  <h2>Ein Bild, drei Rechner</h2>
+  <div class="zwei">
+    <figure class="verbund">
+      <img src="/developer/devlog/bilder/verbund.jpg" alt="Kornhausbrücke mit Geländer, aus drei waagrechten Streifen zusammengesetzt" loading="lazy" width="1280" height="720">
+      <span class="streifen s1">Rechner 1 · oben</span>
+      <span class="streifen s2">Rechner 2 · Mitte</span>
+      <span class="streifen s3">Rechner 3 · unten</span>
+      <i class="naht n1"></i><i class="naht n2"></i>
+    </figure>
+    <div>
+      <p>Dasselbe Bild in drei Streifen auf drei Rechnern gerendert und danach zusammengesetzt. Die Nähte sieht man nicht: Die Abweichung zum ganz gerenderten Bild beträgt 0,05 von 255.</p>
+      <div class="zeiten">
+        <div class="zeile"><span>Ein Rechner</span><i class="balken b100"></i><b>93 s</b></div>
+        <div class="zeile"><span>Drei zusammen</span><i class="balken akzent b86"></i><b>80 s</b></div>
+        <div class="zeile"><span>Rechner 1</span><i class="balken b19"></i><b>17,8 s</b></div>
+        <div class="zeile"><span>Rechner 2</span><i class="balken b86"></i><b>79,9 s</b></div>
+        <div class="zeile"><span>Rechner 3</span><i class="balken b46"></i><b>42,9 s</b></div>
+      </div>
+      <p class="hinweis">Der Streifen in der Mitte mit dem Geländer braucht am längsten. Darum teilen wir die Arbeit künftig in kleine Kacheln: Wer frei ist, nimmt die nächste.</p>
+    </div>
+  </div>
+
+  <h2>Strassen aus Bausteinen</h2>
+  <div class="zwei">
+    <img src="/developer/devlog/bilder/r5_kette.jpg" alt="Zwei Strassenketten aus Geraden, Kurven und Kreuzung, von oben" loading="lazy" width="1600" height="900">
+    <p>Neben der echten Strecke gibt es vorgefertigte 3D-Stücke: Gerade, Kurven, Kreuzung. Aneinandergereiht ergeben sie eigene Strecken, die zur gleichen Welt passen.</p>
+  </div>
+
+  <h2>Was noch fehlt</h2>
+  <div class="offen">
+    <div><b>Gelände</b><p>Die Strasse schwebt noch im leeren Raum. Das Gelände aus den Höhendaten kommt als Nächstes dazu.</p></div>
+    <div><b>Materialien</b><p>Asphalt, Beton und Metall sind noch einfarbig. Die Materialien aus unserer Bibliothek folgen.</p></div>
+    <div><b>Brückendeck</b><p>Unter der Kornhausbrücke steht noch ein voller Sockel. Dort kommt ein schlankes Deck über dem Tal hin.</p></div>
+  </div>
+
+  <h2>Wie es weitergeht</h2>
+  <ol class="weiter">
+    <li><b>Gelände und Materialien</b> Die nächsten Renders zeigen die Strecke in ihrer Landschaft.</li>
+    <li><b>Ins Spiel</b> Die Sperrung besteht aus vier einzelnen Feldern. In Unity kann jedes Feld einzeln weggeschleudert werden.</li>
+    <li><b>Mehr Teile</b> Geländer, Pylonen und Schilder einzeln verfeinern, mehrere Varianten pro Teil.</li>
+    <li><b>Verteilt rendern</b> Freie Rechner holen sich selbst die nächste Kachel. Ein laufendes Spiel hat Vorrang.</li>
+  </ol>
+
+  <p class="quelle">Kartendaten © OpenStreetMap-Mitwirkende · Höhen © swisstopo</p>
+</main>
+
+<dialog class="gross" id="gross">
+  <button type="button" class="zu" id="zu" aria-label="Schliessen">×</button>
+  <img id="gbild" alt="">
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/devlog.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=10" defer></script>
+</body>
+</html>

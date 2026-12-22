@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Caelum Online: vier RC-Autos fahren die Strecke aus strecke.svg (gleicher Pfad), je Platz eine Farbe wie in der Lobby (Claude, 21.12.2026) -->
+  <defs>
+    <path id="s" d="M300 450 C300 230 520 170 760 210 C980 245 1040 130 1250 170 C1420 205 1440 420 1300 520 C1170 615 1010 560 900 640 C780 730 520 760 400 680 C320 625 300 560 300 450 Z"/>
+    <g id="auto">
+      <rect x="-21" y="-12" width="42" height="24" rx="7" fill="#000" opacity=".28" transform="translate(3 4)"/>
+      <rect x="-20" y="-11" width="40" height="22" rx="6"/>
+      <rect x="2" y="-8" width="10" height="16" rx="3" fill="#1d2126" opacity=".75"/>
+      <rect x="-19" y="-13" width="9" height="4" rx="1.5" fill="#1d2126"/><rect x="10" y="-13" width="9" height="4" rx="1.5" fill="#1d2126"/>
+      <rect x="-19" y="9" width="9" height="4" rx="1.5" fill="#1d2126"/><rect x="10" y="9" width="9" height="4" rx="1.5" fill="#1d2126"/>
+    </g>
+  </defs>
+  <g fill="#45b8ad"><use xlink:href="#auto" href="#auto" transform="translate(0 -14)"/>
+    <animateMotion dur="15s" begin="-1s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#s" href="#s"/></animateMotion></g>
+  <g fill="#e8833a"><use xlink:href="#auto" href="#auto" transform="translate(0 16)"/>
+    <animateMotion dur="15.6s" begin="-2.2s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#s" href="#s"/></animateMotion></g>
+  <g fill="#9b7fd1"><use xlink:href="#auto" href="#auto" transform="translate(0 -12)"/>
+    <animateMotion dur="16.4s" begin="-6.5s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#s" href="#s"/></animateMotion></g>
+  <g fill="#e3c454"><use xlink:href="#auto" href="#auto" transform="translate(0 14)"/>
+    <animateMotion dur="17.1s" begin="-11s" repeatCount="indefinite" rotate="auto"><mpath xlink:href="#s" href="#s"/></animateMotion></g>
+</svg>

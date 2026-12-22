@@ -1,0 +1,27 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/goose/ – Goose-Terminal zum Ausprobieren. KI-Beitrag (Claude, GB-7), 21.12.2026 – Freigabe Kenny (GB-8) ausstehend. */
+.goose-term-box { --g-ok: #6BAF73; --g-tor: #C9A54B; --g-frage: #8AB4E0; --g-akzent: #D97757; margin-top: 8px; }
+.goose-term-box > h2 { margin: 28px 0 6px; font-size: 22px; }
+.goose-term-box > h2:first-child { margin-top: 0; }
+.goose-term-wahl, .goose-term-beispiele { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; align-items: center; }
+.goose-term-wahl button, .goose-term-beispiele button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line, rgba(255,255,255,.18)); background: transparent; color: inherit; }
+.goose-term-wahl button.an { border-color: var(--g-akzent); background: rgba(217,119,87,.16); font-weight: 600; }
+.goose-term-beispiele button { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.goose-term { background: #1d1d1b; color: #ece9e1; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; overflow: hidden; max-width: 52em; }
+.goose-term-aus { font: 14px/1.5 ui-monospace, Consolas, monospace; padding: 12px 14px; height: 300px; overflow-y: auto; overflow-wrap: anywhere; }
+.goose-term-aus .gt-sys { color: #a3a097; }
+.goose-term-aus .gt-ein { color: #fff; margin-top: 8px; }
+.goose-term-aus .gt-zeile b { color: var(--g-akzent); }
+.goose-term-aus .gt-folge.ok { color: var(--g-ok); }
+.goose-term-aus .gt-folge.tor { color: var(--g-tor); }
+.goose-term-aus .gt-folge.frage { color: var(--g-frage); }
+.goose-term-beispiele .gt-sys { color: var(--text-soft); font-size: 14px; }
+.goose-term-ein { display: flex; align-items: center; gap: 8px; border-top: 1px solid rgba(255,255,255,.12); padding: 8px 12px; }
+.goose-term-ein .gt-prompt { font: 600 14px ui-monospace, Consolas, monospace; color: var(--g-akzent); }
+.goose-term-ein input { flex: 1; min-width: 0; font: 15px ui-monospace, Consolas, monospace; background: transparent; color: #fff; border: 0; outline: none; padding: 6px 0; }
+.goose-term-ein button { font: inherit; background: var(--g-akzent); color: #1d1d1b; border: 0; border-radius: 8px; padding: 5px 12px; cursor: pointer; font-weight: 700; }
+.goose-term-ein:focus-within { box-shadow: inset 0 0 0 1px var(--g-akzent); }
+@media (max-width: 520px) { .goose-term-aus { height: 260px; font-size: 13px; } }
+@media (forced-colors: active) { .goose-term-wahl button.an { outline: 2px solid CanvasText; } }
+@media (prefers-reduced-motion: no-preference) { .goose-term-aus { scroll-behavior: smooth; } }

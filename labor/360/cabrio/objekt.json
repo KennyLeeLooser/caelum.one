@@ -1,0 +1,71 @@
+{
+ "schema": "caelum.objekt/1",
+ "name": "RC_Vehicle_02_Cabriolet",
+ "paket": "RC_Vehicle_02_Cabriolet_v002.caelum",
+ "erstellt": "2026-12-16T13:04:15+01:00",
+ "werkzeug": "CAELUM HD-Loop 1.2.0 (Blender 5.2.3 LTS)",
+ "mitglied": "Caelum",
+ "register": {
+  "seriennummer": "CLM-FZ-26-00001-N",
+  "seriennummer_herkunft": "Caelum-Register",
+  "caelum_id": "fz.t01_cabrio",
+  "caelum_id_herkunft": "Scene",
+  "quelle": "vehicle_02_cabriolet.blend",
+  "materialien_mit_caelum_id": 14
+ },
+ "kugel": {
+  "manifest": "RC_Vehicle_02_Cabriolet_360.json",
+  "schema": "caelum.360/1",
+  "ansichten": 72,
+  "reihen_grad": [
+   -15.0,
+   0.0,
+   20.0,
+   45.0,
+   70.0
+  ],
+  "oben": true,
+  "stufen_px": [
+   360,
+   720,
+   1440
+  ],
+  "bilder": 361
+ },
+ "modell": {
+  "datei": "modell.glb",
+  "bytes": 15191176,
+  "sha256": "9dfdf3004fbd53a8298e1b2e2b29de5e358787dfbe96446b4b05c31b31787418",
+  "aktionen": [],
+  "mitte_gltf": [
+   0.0,
+   0.60032,
+   0.02
+  ],
+  "achsen": "glTF Y oben; Blender (x,y,z) = glTF (x,-z,y)"
+ },
+ "ausrichtung": {
+  "kamera": {
+   "brennweite_mm": 55.0,
+   "abstand": 7.4271,
+   "mitte": [
+    0.0,
+    -0.02,
+    0.6003
+   ],
+   "radius": 2.2315,
+   "rand_prozent": 4
+  },
+  "mitte_gltf": [
+   0.0,
+   0.60032,
+   0.02
+  ],
+  "regel": "Kugel-Kamera bei Azimut a, Hoehe e (glTF): mitte_gltf + abstand * (cos e * sin a, sin e, cos e * cos a); senkrechter Bildwinkel 2*atan(18/brennweite_mm); Bild 0 = Blender-Vorderansicht (-Y)"
+ },
+ "betrachter": "betrachter.html",
+ "pruefsummen": {
+  "RC_Vehicle_02_Cabriolet_360.json": "33d723f41b6ecc023f04c8de1264e2d81939a0166a3f0eac5cb146d3a7729847",
+  "modell.glb": "9dfdf3004fbd53a8298e1b2e2b29de5e358787dfbe96446b4b05c31b31787418"
+ }
+}

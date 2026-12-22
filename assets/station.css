@@ -20,7 +20,7 @@
 .st-bahn { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 2px 4px; border-radius: 14px; }
 .st-bahn::-webkit-scrollbar { display: none; }
-.st-bahn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.st-bahn:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, #fff); outline-offset: 3px; }
 .st-karte { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; min-width: 0;
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 16px; }
 .st-kopf { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 14px; }
@@ -29,14 +29,14 @@
 .st-kopf p { margin: 0; color: var(--text-soft); font-size: 15px; }
 .st-bild { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; }
 .st-bild img { display: block; width: 100%; height: auto; }
-.st-bild:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-bild:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, #fff); outline-offset: 2px; }
 
 .st-mehr { margin: 14px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }
 .st-mehr summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--text); padding: 4px 0; }
 .st-mehr summary::-webkit-details-marker { display: none; }
 .st-mehr summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg) translateY(-2px); transition: transform .25s; }
 .st-mehr[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
-.st-mehr summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.st-mehr summary:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, #fff); outline-offset: 2px; border-radius: 4px; }
 .st-mehr p { margin: 6px 0 10px; color: var(--text-soft); max-width: 46em; }
 .st-mehr ul { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; padding: 0; margin: 0; font-size: 14px; color: var(--text-soft); }
 .st-mehr li { display: flex; align-items: center; gap: 8px; }
@@ -51,12 +51,12 @@
 .st-pfeil { all: unset; cursor: pointer; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--text); font-size: 22px; line-height: 1; background: var(--bg); }
 .st-pfeil:hover:not(:disabled) { border-color: var(--accent); }
 .st-pfeil:disabled { opacity: .35; cursor: default; }
-.st-pfeil:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-pfeil:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, #fff); outline-offset: 2px; }
 .st-punkte { display: flex; gap: 4px; }
 .st-punkte button { all: unset; cursor: pointer; width: 28px; height: 28px; display: grid; place-items: center; }
 .st-punkte button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--line); transition: background .2s, width .2s; }
 .st-punkte button[aria-current="true"]::before { background: var(--accent); width: 22px; border-radius: 999px; }
-.st-punkte button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 50%; }
+.st-punkte button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, #fff); outline-offset: -2px; border-radius: 50%; }
 .st-wisch { text-align: center; color: var(--muted); font-size: 12px; margin: 0; }
 @media (hover: hover) and (pointer: fine) { .st-wisch { display: none; } }
 /* Grossansicht (dialog): am Handy volle Bildgrösse zum Verschieben, .st-ganz = ganzes Bild eingepasst */
@@ -73,8 +73,10 @@ html.st-gross-auf { overflow: hidden; }
 .st-gross-zu { all: unset; position: absolute; top: 10px; right: 12px; z-index: 1; cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center;
   border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; }
 .st-gross-zu:hover { border-color: var(--accent); }
-.st-gross-zu:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-gross-zu:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, #fff); outline-offset: 2px; }
 .st-gross-tipp { margin: 0; padding: 8px 16px 14px; text-align: center; color: var(--muted); font-size: 12px; }
 @media (hover: hover) and (pointer: fine) { .st-gross-tipp { display: none; } }
 @media (max-width: 560px) { .st-karte { padding: 14px 14px 12px; } .st-kopf h2 { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .st-mehr summary::after, .st-punkte button::before { transition: none; } .st-mehr::details-content { transition: none !important; } }
+/* 16.12.2026 Fokusrahmen heller: Purpur #C8479A hat auf dunkel nur ≈ 3:1 – auch Kopf und „Zurück“ (Grundregel recht.css) bekommen die helle Mischung */
+body[data-bereich="sounddesign/station"] :focus-visible { outline-color: color-mix(in srgb, var(--accent) 70%, #fff); }

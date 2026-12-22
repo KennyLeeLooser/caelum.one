@@ -1,11 +1,14 @@
 // Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
 // KI-Beitrag (Claude, GB-7), 19.11.2026 – Freigabe durch einen Menschen ausstehend (GB-8).
+// 15.12.2026 (Claude, Auftrag Kenny): Darstellung mit three.js r170 als erste Wahl (drei.js, vendor/three-caelum.js, lokal, kein CDN),
+// mit PBR, Umgebungslicht und Animationen; der Renderer des Widgets (kern.js) bleibt wählbar und ist der Rückfall.
 // Caelum 3D-Viewer · Web-Modul „3D-Datei ansehen“ (CAELUM-STANDARD.md C2). Renderer = Widget der App (kern.js, erzeugt),
 // Lader = laden.js (nach Loaders.cs), GIF = gif.js (nach GifEncoder.cs). Bedienung wie im Widget: ziehen dreht,
 // Rad/zwei Finger zoomen, Doppelklick/Doppeltippen passt ein; am Handy ohne Endungs-Filter in der Dateiauswahl. Nimmt Schilder aus Caelum Gravur an („schild-glb“). Nichts wird hochgeladen.
 import { VIEWS, VIEW_ANGLES, BG, viewerErzeugen } from "./kern.js";
 import { laden, netz, dreiecke, drehungX, FormatFehler } from "./laden.js";
 import { gifSchreiben, ausRgba } from "./gif.js";
+import { threeLaden, dreiErzeugen } from "./drei.js";
 
 const css = `
 .vw-stage { position:relative; background:var(--bg-deep); border:1px solid var(--line); border-radius:10px; overflow:hidden; aspect-ratio:16/10;
@@ -23,6 +26,7 @@ const css = `
 .cw .vw-leiste button { padding:5px 10px; font-size:13px; }
 .cw .vw-leiste button.an { border-color:var(--accent); color:var(--accent); }
 .vw-info { color:var(--muted); font-size:13px; margin-top:8px; }
+.vw-stage canvas.vw-aus { display:none; }
 `;
 
 function h(tag, attrs = {}, ...kinder) {
@@ -39,7 +43,9 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
 
 export async function mount(root, ctx) {
   const hier = new URL("./", import.meta.url);
-  root.append(h("style", {}, css));
+  // Strenge CSP auf caelum.one (style-src 'self', ohne 'unsafe-inline'): Stil als Constructable Stylesheet, alte Browser <style>
+  try { const blatt = new CSSStyleSheet(); blatt.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, blatt]; }
+  catch { root.append(h("style", {}, css)); }
 
   const state = { yaw: 35, pitch: 28, bg: "dunkel", ortho: false, animation: "", animation_time: 0 };
   try { const b = localStorage.getItem("caelum.viewer.web.bg"); if (b && BG[b]) state.bg = b; } catch { /* privat */ }
@@ -60,8 +66,32 @@ export async function mount(root, ctx) {
     h("span", { style: "font-size:12.5px" }, "Tipp: In Caelum Gravur ein Schild gestalten und „Im 3D-Viewer ansehen“ wählen."));
   const stage = h("div", { class: "vw-stage" }, canvas, winkel, busy, leer);
   const $ = id => (id === "gl" ? canvas : id === "angle" ? winkel : null);
-  const viewer = viewerErzeugen($, state);
-  if (!viewer.ready) { root.append(h("p", { class: "caelum-try-err" }, "Dieser Browser kann kein WebGL2 – bitte einen aktuellen Browser nutzen oder die App verwenden.")); return; }
+  const kernV = viewerErzeugen($, state);
+  let viewer = kernV;
+  if (!kernV.ready) { root.append(h("p", { class: "caelum-try-err" }, "Dieser Browser kann kein WebGL2 – bitte einen aktuellen Browser nutzen oder die App verwenden.")); return; }
+
+  // ── three.js (erste Wahl) ──
+  const canvas3 = h("canvas", { "aria-label": "3D-Ansicht (three.js)", class: "vw-aus" });
+  stage.insertBefore(canvas3, winkel);
+  let darst = "three"; try { if (localStorage.getItem("caelum.viewer.web.darstellung") === "kern") darst = "kern"; } catch { /* privat */ }
+  let dreiV = null, dreiFehler = "";
+  const dreiBereit = threeLaden(hier).then(T => { dreiV = dreiErzeugen(T, canvas3, winkel, state); if (!dreiV) dreiFehler = "three.js: kein WebGL2"; })
+    .catch(e => { dreiFehler = e?.message || String(e); });
+  const aktiveFlaeche = () => (viewer === dreiV ? canvas3 : canvas);
+  function zeigeRenderer(v) {
+    viewer = v; canvas.classList.toggle("vw-aus", v !== kernV); canvas3.classList.toggle("vw-aus", v === kernV);
+    darstWahl.value = v === kernV ? "kern" : "three";
+    knAnim.hidden = animWahl.hidden = !(v === dreiV && dreiV?.clips.length);
+  }
+  const darstWahl = h("select", { "aria-label": "Darstellung", onchange: async e => {
+    darst = e.target.value; try { localStorage.setItem("caelum.viewer.web.darstellung", darst); } catch { /* privat */ }
+    if (modell) await zeigen(); } },
+    h("option", { value: "three" }, "three.js · PBR, Animationen (Standard)"), h("option", { value: "kern" }, "Caelum-Renderer (wie App und Chat)"));
+  darstWahl.value = darst;
+  const animWahl = h("select", { "aria-label": "Animation", hidden: true });
+  const knAnim = h("button", { type: "button", hidden: true, onclick: () => {
+    if (!dreiV) return; const i = dreiV.aktiv >= 0 ? -1 : +animWahl.value; dreiV.spielen(i);
+    knAnim.textContent = i >= 0 ? "Animation stoppen ■" : "Animation abspielen ▶"; knAnim.classList.toggle("an", i >= 0); } }, "Animation abspielen ▶");
 
   const info = h("div", { class: "vw-info", "aria-live": "polite" });
   const hinweise = h("ul", { class: "cw-note" });
@@ -79,28 +109,31 @@ export async function mount(root, ctx) {
   const knGlb = h("button", { type: "button", onclick: alsGlb, hidden: true }, "GLB speichern");
   const ausgabe = h("div", {},
     h("h4", {}, "Ansicht"), ansichten, werkzeug,
+    h("label", { class: "cw-f cw-2", style: "margin-top:12px" }, h("span", {}, "Darstellung"), darstWahl),
+    h("div", { class: "vw-leiste" }, animWahl, knAnim),
     h("label", { class: "cw-f cw-2", style: "margin-top:12px" }, h("span", {}, "Hintergrund"), bgWahl),
     h("h4", {}, "Ausgabe"),
     h("p", { class: "cw-hint" }, "Das Bild zeigt die aktuelle Ansicht. Das GIF dreht einmal ganz herum, ohne abzuschneiden."),
     h("div", { class: "cw-row" }, knPng, knGif, knGlb),
-    h("p", { class: "cw-hint", style: "margin-top:16px" }, "Nur in der App: FBX, USDZ, BLEND und DXF, Animationen abspielen, Bild-Stopps, PDF-Datenblatt, 3D-Suche und der Anschluss an Claude und ChatGPT."));
+    h("p", { class: "cw-hint", style: "margin-top:16px" }, "Nur in der App: FBX, USDZ, BLEND und DXF, Draco-komprimierte GLB, Bild-Stopps, PDF-Datenblatt, 3D-Suche und der Anschluss an Claude und ChatGPT."));
   root.append(h("div", { class: "cw cw-grid" }, h("div", {}, stage, info, hinweise), ausgabe), datei);
   aktiv(false);
 
   // ── Laden ──
-  let modell = null, original = null, drehung = 0;
+  let modell = null, original = null, drehung = 0, roh = [];
   function aktiv(an) { for (const b of [...ansichten.children, ...werkzeug.children, knPng, knGif]) b.disabled = !an && b.textContent !== "Andere Datei"; leer.style.display = an ? "none" : ""; }
   async function oeffnen(liste) {
     busy.style.display = "block";
     try {
       const dateien = await Promise.all(liste.map(async f => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })));
       const m = await laden(dateien);
-      modell = m; drehung = 0;
+      modell = m; drehung = 0; roh = dateien;
       original = /\.glb$/i.test(dateien[0].name) ? { name: dateien[0].name, bytes: dateien[0].bytes } : null;
       Object.assign(state, { yaw: VIEW_ANGLES.Iso[0], pitch: VIEW_ANGLES.Iso[1] });
-      viewer.mesh = null; neuZeigen();
+      kernV.mesh = null;
       info.textContent = `${m.name} · ${m.format} · ${dreiecke(m).toLocaleString("de-CH")} Dreiecke · ${m.parts.length} Teil${m.parts.length === 1 ? "" : "e"}`;
       hinweise.replaceChildren(...m.notes.map(t => h("li", {}, t)));
+      await zeigen();
       knGlb.hidden = !original;
       aktiv(true);
     } catch (e) {
@@ -108,11 +141,33 @@ export async function mount(root, ctx) {
       hinweise.replaceChildren(h("li", { style: "color:#E5484D" }, e instanceof FormatFehler ? e.message : "Die Datei liess sich nicht lesen: " + (e?.message || e)));
     } finally { busy.style.display = "none"; }
   }
+  // Darstellung wählen: three.js zuerst; scheitert es, bleibt der Renderer des Widgets (kern.js)
+  async function zeigen() {
+    if (!modell) return;
+    if (darst === "three") {
+      await dreiBereit;
+      if (dreiV) {
+        try {
+          const haupt = roh.find(d => /\.(glb|gltf|obj|stl|3mf)$/i.test(d.name)) || roh[0];
+          await dreiV.load([haupt, ...roh.filter(d => d !== haupt)], modell, drehung);
+          animWahl.replaceChildren(...dreiV.clips.map((c, i) => h("option", { value: i }, c)));
+          knAnim.textContent = "Animation abspielen ▶"; knAnim.classList.remove("an");
+          kernV.clear?.();                                   // versteckter Renderer gibt Speicher frei und zeichnet nicht mehr
+          if (dreiV.clips.length) for (const li of [...hinweise.children]) if (/Ruhepose/.test(li.textContent)) li.remove();
+          zeigeRenderer(dreiV); dreiV.draw(); return;
+        } catch (e) { dreiFehler = "three.js konnte die Datei nicht zeigen: " + (e?.message || e); }
+      }
+      if (dreiFehler) hinweise.append(h("li", {}, dreiFehler + " – Anzeige mit dem Caelum-Renderer."));
+    }
+    dreiV?.spielen(-1);
+    zeigeRenderer(kernV); neuZeigen();
+  }
   function neuZeigen() {
     if (!modell) return;
-    viewer.reorient = true;
-    if (!viewer.load(netz(modell, drehungX(drehung)))) { hinweise.replaceChildren(h("li", {}, "Das Modell ist zu gross für die Anzeige im Browser – bitte die App verwenden.")); return; }
-    viewer.home(); viewer.draw();
+    if (viewer === dreiV) { dreiV.drehen(drehung); return; }
+    kernV.reorient = true;
+    if (!kernV.load(netz(modell, drehungX(drehung)))) { hinweise.replaceChildren(h("li", {}, "Das Modell ist zu gross für die Anzeige im Browser – bitte die App verwenden.")); return; }
+    kernV.home(); kernV.draw();
   }
   async function holen(url, name) {
     const r = await fetch(new URL(url, hier));
@@ -165,23 +220,24 @@ export async function mount(root, ctx) {
 
   // ── Ausgabe ──
   const name = () => (modell?.name || "Modell").replace(/[^\p{L}\p{N}_ -]/gu, "").trim() || "Modell";
-  async function bildFertig() { viewer.draw(); await warte(90); }
+  async function bildFertig() { if (viewer.jetzt) viewer.jetzt(); else viewer.draw(); await warte(90); }
   async function alsPng() {
     await bildFertig();
-    canvas.toBlob(b => b && ctx.speichern(b, name() + ".png"), "image/png");
+    aktiveFlaeche().toBlob(b => b && ctx.speichern(b, name() + ".png"), "image/png");
   }
   async function alsGif() {
     knGif.disabled = true; const alt = knGif.textContent;
     const yaw0 = state.yaw, zoom0 = viewer.zoom, fitted0 = viewer.fitted;
     try {
       viewer.home();                                      // Hüllkugel: nichts wird abgeschnitten
-      const k = Math.min(1, 480 / canvas.width), w = Math.max(2, Math.round(canvas.width * k)), hh = Math.max(2, Math.round(canvas.height * k));
+      const cv = aktiveFlaeche();
+      const k = Math.min(1, 480 / cv.width), w = Math.max(2, Math.round(cv.width * k)), hh = Math.max(2, Math.round(cv.height * k));
       const c2 = h("canvas", { width: w, height: hh }), g2 = c2.getContext("2d", { willReadFrequently: true });
       const bilder = [], n = 36;
       for (let i = 0; i < n; i++) {
         knGif.textContent = `GIF … ${Math.round(i / n * 100)} %`;
         state.yaw = yaw0 + i * 360 / n; await bildFertig();
-        g2.clearRect(0, 0, w, hh); g2.drawImage(canvas, 0, 0, w, hh);
+        g2.clearRect(0, 0, w, hh); g2.drawImage(cv, 0, 0, w, hh);
         bilder.push(ausRgba(g2.getImageData(0, 0, w, hh).data, w, hh));
       }
       knGif.textContent = "GIF wird geschrieben …"; await warte(20);

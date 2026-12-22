@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caelum Relais · Der Eingang zum Spielserver · Caelum GmbH</title>
+<meta name="description" content="Game Design › Multiplayer › Linux-Server › Relais: Wie der Raspberry Pi „relais“ jeden Spieler an den richtigen Spielserver weiterleitet – zum Ausprobieren.">
+<link rel="canonical" href="https://www.caelum.one/developer/multiplayer/relais/">
+<meta property="og:title" content="Caelum Relais · Caelum GmbH">
+<meta property="og:description" content="Der Eingang zum Spielserver – zum Ausprobieren.">
+<meta property="og:url" content="https://www.caelum.one/developer/multiplayer/relais/">
+<meta property="og:image" content="https://www.caelum.one/assets/logo-512.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/devlog.css?v=1">
+<link rel="stylesheet" href="/assets/relais.css?v=2">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Auftrag Kenny („in caelum.one visuell zeigen was genau passiert inkl. relais applikation“), Freigabe (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/developer/">Alle Demos</a>
+      <a class="dev-schalter an" href="/" aria-label="Developer verlassen, zurück zur Firmenseite" title="Zurück zur Firmenseite"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">Game Design › Multiplayer › Linux-Server › Relais</p>
+    <p class="datum">Im Aufbau · 21. Dezember 2026</p>
+    <h1>Caelum Relais: der Eingang zum Spielserver</h1>
+    <p>Wer online mitfährt, spricht nie direkt mit unserem Spielserver. Jedes Paket kommt zuerst bei einem kleinen Raspberry Pi namens „relais“ an. Das Relais entscheidet, welcher Server den Spieler bekommt, und springt ein, wenn einer ausfällt.</p>
+  </section>
+
+  <h2>Zum Ausprobieren</h2>
+  <p>Jeder Punkt ist ein Datenpaket. Schalten Sie den grossen Server aus, lassen Sie einen Spieler zu viel senden oder holen Sie weitere Spieler dazu.</p>
+  <p class="hinweis">Ein Klick auf einen freien Platz holt einen Spieler dazu, ein Klick auf einen Spieler lässt ihn aufhören. Ohne Eingriff spielt sich der Ablauf von selbst ab.</p>
+
+  <div class="relais-buehne" id="relais-buehne">
+    <svg class="relais-bild" id="relais-bild" viewBox="0 0 960 440" role="img" aria-label="Schaubild: Spieler senden Pakete an das Relais, das Relais leitet sie an den X99 oder an den Pi-Server weiter."></svg>
+    <div class="relais-knoepfe" role="group" aria-label="Probe">
+      <button type="button" id="relais-ablauf">Ablauf abspielen</button>
+      <button type="button" id="relais-x99">X99 ausschalten</button>
+      <button type="button" id="relais-flut">Ein Spieler sendet zu viel</button>
+      <button type="button" id="relais-dazu">Spieler dazuholen</button>
+      <button type="button" id="relais-modus">Modus: auto</button>
+    </div>
+    <p class="relais-lage" id="relais-lage" aria-live="polite">Alle Spieler fahren auf dem X99.</p>
+  </div>
+
+  <h2>Was dabei passiert</h2>
+  <ol class="weiter">
+    <li><b>Ankommen</b> Das Spiel schickt 30 Pakete pro Sekunde an das Relais. Das Relais liest die Pakete nicht, es merkt sich nur, von wem sie kommen.</li>
+    <li><b>Weiterleiten</b> Für jeden Spieler öffnet das Relais einen eigenen Ausgang. So sieht der Server jeden Spieler getrennt, obwohl alle über denselben Pi kommen.</li>
+    <li><b>Ausfall</b> Antwortet ein Server 3 Sekunden lang nicht, sperrt ihn das Relais und schickt die Spieler zum nächsten Server. Mitten im Rennen, ohne Neustart.</li>
+    <li><b>Zurückkehren</b> Nach 15 Sekunden darf der Server wieder Spieler bekommen. Fällt er erneut aus, wartet das Relais doppelt so lange, höchstens 5 Minuten.</li>
+    <li><b>Schützen</b> Wer mehr als 120 Pakete pro Sekunde schickt, verliert den Überschuss. Höchstens 64 Spieler, davon 8 aus demselben Anschluss. Wer 60 Sekunden still ist, fliegt raus.</li>
+  </ol>
+
+  <h2>Die Anwendung auf dem Pi</h2>
+  <p>Das Relais ist ein eigenes Programm, eine einzige Datei für den Raspberry Pi. Es läuft als Dienst und startet nach einem Stromausfall von selbst. Am Bildschirm des Pi zeigt der Monitor, was gerade passiert. Der Monitor unten folgt der Probe oben.</p>
+  <figure class="relais-monitor">
+    <pre class="code-fassung" id="relais-monitor" aria-label="Monitor des Relais"></pre>
+    <figcaption><b>caelum-relais monitor</b>Tasten: m = Modus wechseln, g = Desktop an oder aus, w = X99 wecken, q = Ende.</figcaption>
+  </figure>
+
+  <div class="offen">
+    <div><b>Auto</b><p>Neue Spieler kommen auf den ersten Server, der antwortet: zuerst der X99, dann der Pi-Server.</p></div>
+    <div><b>Fest</b><p>Alle neuen Spieler gehen auf einen bestimmten Server, zum Beispiel während Arbeiten am X99.</p></div>
+    <div><b>Nur im Studio bedienbar</b><p>Den Stand liest man über eine Adresse, die nur auf dem Pi selbst erreichbar ist. Von aussen kann niemand den Modus ändern.</p></div>
+  </div>
+
+  <h2>Geprüft</h2>
+  <div class="fakten">
+    <div><p class="gross">9</p><p>automatische Tests mit echten Netzverbindungen: Weiterleiten, Ausfall, Schutzgrenzen, Leerlauf, Stand und Monitor.</p></div>
+    <div><p class="gross">3 s</p><p>bis ein schweigender Server gesperrt ist und die Spieler wechseln.</p></div>
+    <div><p class="gross">1</p><p>Datei für den Pi, ohne weitere Programme.</p></div>
+  </div>
+
+  <p class="quelle"><a href="/developer/multiplayer/">Zurück zu Multiplayer · Linux-Server</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/relais-schaubild.js?v=2" defer></script>
+<script src="/assets/sprache.js?v=10" defer></script>
+</body>
+</html>

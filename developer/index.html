@@ -16,8 +16,9 @@
 <link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css">
-<link rel="stylesheet" href="/assets/developer.css?v=3">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
 <link rel="stylesheet" href="/assets/entwicklung.css?v=3">
+<link rel="stylesheet" href="/assets/devlog.css?v=1">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 20.11.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
@@ -50,6 +51,8 @@
     </div></article>
     <article class="demo"><div class="inhalt"><h2><a href="/produkte/goose/">Good Goose</a></h2></div></article>
     <article class="demo"><div class="inhalt"><h2><a href="/produkte/viewer/">Caelum 3D-Viewer</a></h2><p><a href="/#p-viewer">Im Browser ausprobieren</a></p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="#version-control">Unity Version Control</a></h2><p>Wie unsere Unity-Projekte ihren Stand halten</p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/developer/switch/">Konsole · Nintendo Switch</a></h2><p>Spiele zuerst für den Handheld</p></div></article>
     <article class="demo"><div class="inhalt"><h2><a href="/store/?von=developer">Hardware Store</a></h2><p>Verkauf noch nicht freigegeben</p></div></article>
   </section>
 
@@ -58,12 +61,61 @@
     <div class="demos" id="demos"><p class="leer">Demos werden geladen …</p></div>
   </section>
 
+  <section class="devlog-hinweis" aria-label="Devlog">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="Kurvige Strasse in Wabern, am Ende eine rot-weisse Sperrung quer über die Fahrbahn" loading="lazy" width="1600" height="900">
+    <div>
+      <p class="ueber">Devlog · 21. Dezember 2026</p>
+      <h2>Eine echte Berner Strasse wird zur Spielstrecke</h2>
+      <p>Geländer, Leitplanken und Sperrung am richtigen Ort, aus offenen Geodaten.</p>
+      <a class="btn" href="/developer/devlog/">Devlog lesen</a>
+    </div>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 21.12.2026 – Online-Spiel und Skalierung. Freigabe Kenny (GB-8) offen. -->
+  <section class="wie online" aria-labelledby="online-titel">
+    <h2 id="online-titel">Online-Spiel: vom Rennen zu viert bis zum MMO</h2>
+    <p>Unser erstes Online-Spiel ist das RC-Rennen aus dem Spielprojekt. Ein gemeinsamer Kern ohne Grafik regelt Verbindung, Rennen und Rangliste. Jede Grafik-Engine des Studios kann ihn nutzen.</p>
+    <ol>
+      <li><b>Stufe 1 – vier Spieler:</b> Vier Rechner im Studio fahren gegeneinander. Jeder fährt sein Auto selbst, der Server prüft, ob die Fahrt plausibel ist.</li>
+      <li><b>Stufe 2 – eigener Server:</b> Der Server läuft als kleines Programm in einem Container, mit fester Grenze für Prozessor und Speicher.</li>
+      <li><b>Stufe 3 – Browser:</b> Dasselbe Rennen im Browser auf dieser Seite.</li>
+      <li><b>Stufe 4 – 250 Spieler:</b> Viele Spieler gleichzeitig auf Strecken aus unserer Spielwelt.</li>
+    </ol>
+    <p><a href="/developer/online/">Startmenü öffnen</a></p>
+    <h3>Gemessen</h3>
+    <ul>
+      <li>200 Testfahrer über das Netz: kein verlorenes Paket, ein Server-Takt dauert im Mittel 11 ms von 33 ms.</li>
+      <li>250 Testfahrer auf einem Server: im Mittel 10 ms je Takt.</li>
+    </ul>
+    <h3>So wächst das Spiel auf möglichst viele Spieler</h3>
+    <ul>
+      <li><b>Nur sehen, was nah ist:</b> Jeder Spieler bekommt nur die Autos in seinem Abschnitt und den Nachbarabschnitten, höchstens 32. Sein Datenstrom bleibt so bei rund 14 kB/s, egal wie viele mitspielen.</li>
+      <li><b>Die Welt in Abschnitte teilen:</b> Die Strecken sind in Abschnitte von 400 m geteilt. Ein Server-Prozess betreut mehrere Abschnitte. Wird er voll, gibt er Abschnitte an einen weiteren Prozess ab.</li>
+      <li><b>Mehr Rechner statt grösserer Rechner:</b> Ein Verteiler sagt jedem Spieler, welcher Server seinen Abschnitt führt. Über die Grenze nimmt der Spieler seinen Platz mit und fährt ohne Neustart weiter.</li>
+      <li><b>Volle Orte doppeln:</b> Drängen sich zu viele Spieler in einem Abschnitt, öffnet sich eine zweite Ebene desselben Abschnitts.</li>
+      <li><b>Fair bleiben:</b> Mit vielen Spielern rechnet der Server die Fahrt selbst nach, statt sie nur zu prüfen.</li>
+      <li><b>Rechnung:</b> Ein Prozess schafft nach unseren Messungen einige hundert Spieler bei 30 Takten pro Sekunde. Mit Abschnitten wächst die Zahl mit jedem Rechner. Die Grenze setzen dann Netz und Kosten, nicht das Spiel.</li>
+    </ul>
+    <p><a class="btn" href="/developer/multiplayer/">Linux-Server: Mitspielen aus Europa und der Schweiz</a></p>
+  </section>
+
   <section class="wie">
     <h2>Wie eine Demo hierher kommt</h2>
     <ol>
       <li><b>Bauen:</b> Das Spiel entsteht in Unity mit unseren Modulen (Caelum Physics, Caelum Master).</li>
       <li><b>Web-Fassung:</b> Aus demselben Projekt entsteht ein WebGL-Build für den Browser.</li>
       <li><b>Zeigen:</b> Der Build kommt auf diese Seite. Am Handy testen wir unsere Spiele über Caelum RE-PLAY.</li>
+    </ol>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 20.12.2026 – Freigabe Kenny (GB-8) offen. Auftrag Kenny: Version Control „auf caelum.one unter unity beschreiben“. -->
+  <section class="wie" id="version-control" aria-labelledby="uvcs-titel">
+    <h2 id="uvcs-titel">Unity Version Control</h2>
+    <p>Unsere Unity-Projekte liegen in Unity Version Control. Jede Eincheckung hält fest, was sich geändert hat, wer es war und warum. So bleibt jeder Stand erhalten, und alle Rechner arbeiten mit demselben Projekt.</p>
+    <ol>
+      <li><b>Arbeiten:</b> Ein KI-Agent checkt ein, legt Zweige für Versuche an und sperrt Szenen, solange er daran arbeitet.</li>
+      <li><b>Aufpassen:</b> CAELUM Pandora schaut alle 15 Minuten nach und meldet, wenn Unity-Zwischenspeicher im Projekt landet, eine Sperre liegen bleibt oder ein Rechner hinterherhinkt. Pandora liest nur – sie checkt nie ein und löscht nichts.</li>
+      <li><b>Zurückgehen:</b> Geht etwas kaputt, holen wir den Stand von gestern zurück.</li>
     </ol>
   </section>
 </main>
@@ -75,6 +127,6 @@
   </div>
 </footer>
 <script src="/assets/developer.js?v=2" defer></script>
-<script src="/assets/sprache.js?v=9" defer></script>
+<script src="/assets/sprache.js?v=10" defer></script>
 </body>
 </html>

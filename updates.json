@@ -2,6 +2,18 @@
   "_hinweis": "Neueste zuerst. Neuer Eintrag = neues Objekt oben einfügen. status: release | vorschau | intern (intern wird nicht angezeigt).",
   "updates": [
     {
+      "date": "2026-12-16",
+      "product": "Caelum Spielkasten · Web",
+      "version": "0.1.0",
+      "status": "vorschau",
+      "title": "Fahrzeug zerlegen – direkt im Browser",
+      "points": [
+        "Fahrzeug zerlegen ohne Installation, nichts wird hochgeladen",
+        "Gleich wie Caelum Spielkasten 0.1.0 (geprüft)"
+      ],
+      "link": "#p-spielkasten"
+    },
+    {
       "date": "2026-11-28",
       "product": "Caelum Creator · Web",
       "version": "0.8.0",

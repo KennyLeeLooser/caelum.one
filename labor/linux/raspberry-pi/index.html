@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raspberry Pi als kleiner Server · Caelum GmbH</title>
+<meta name="description" content="Wie wir einen Raspberry Pi 5 neben einem Arbeits-PC per SSH in Betrieb nehmen: Karte schreiben, im Netz finden, anmelden, messen und einrichten – mit allem, was dabei schiefging.">
+<link rel="canonical" href="https://www.caelum.one/labor/linux/raspberry-pi/">
+<meta property="og:title" content="Raspberry Pi · Caelum GmbH">
+<meta property="og:description" content="Ein Raspberry Pi als kleiner Server: in Betrieb nehmen per SSH">
+<meta property="og:url" content="https://www.caelum.one/labor/linux/raspberry-pi/">
+<meta property="og:image" content="https://www.caelum.one/assets/logo-512.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=3">
+<link rel="stylesheet" href="/assets/developer.css?v=3">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Raspberry Pi in Betrieb nehmen (Auftrag Kenny 22.12.2026: „diese schritte zeigen und in caelum.one unter raspberry pi nehmen“); Freigabe durch Kenny Looser (GB-8). Alle Namen und Adressen in den Befehlen sind erfundene Beispiele. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/labor/linux/">Linux</a>
+      <a href="/labor/">Labor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/raspberry-pi</p>
+    <h1>Ein Raspberry Pi als kleiner Server neben dem PC</h1>
+    <p>Neben einem unserer Arbeits-PCs steht seit Dezember 2026 ein Raspberry Pi. Er soll Dienste im Team überwachen, Rechner per Relais einschalten und später Boards flashen. Hier steht, wie wir ihn vom Windows-PC aus per SSH in Betrieb nehmen.</p>
+  </section>
+
+  <section aria-labelledby="kapGemessen">
+    <h2 id="kapGemessen">Was am Gerät gemessen ist</h2>
+    <p>Diese Werte haben wir am 22.12.2026 am Pi selbst abgelesen, nicht aus dem Datenblatt übernommen.</p>
+    <div class="box">
+      <ul>
+        <li>Modell: Raspberry Pi 5 Model B, Revision 1.1</li>
+        <li>Arbeitsspeicher: 8 GB</li>
+        <li>Speicher: microSD-Karte mit 64 GB</li>
+        <li>System: Raspberry Pi OS auf Debian 13 „Trixie“, 64 Bit</li>
+      </ul>
+      <p>Abgelesen mit einem einzigen Befehl vom PC aus:</p>
+      <p><code>ssh pi-nutzer@192.0.2.10 "hostname; cat /proc/device-tree/model; echo; free -h; lsblk; uname -a"</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchritte">
+    <h2 id="kapSchritte">Die Schritte</h2>
+    <p>Die Befehle laufen in PowerShell am Windows-PC. Rechnername, Benutzer und Adresse sind hier erfundene Beispiele: Bei dir stehen deine echten Werte, ohne spitze Klammern.</p>
+
+    <div class="box">
+      <h3>1. Die Karte schreiben</h3>
+      <p>Mit dem Raspberry Pi Imager kommt Raspberry Pi OS Lite (64 Bit) auf die microSD-Karte. In den Einstellungen setzen wir Rechnername, Benutzer und SSH nur mit Schlüssel. Dazu gehört der öffentliche Schlüssel des PCs.</p>
+      <p>Den öffentlichen Schlüssel zeigt am PC dieser Befehl:</p>
+      <p><code>Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub</code></p>
+    </div>
+
+    <div class="box">
+      <h3>2. Den Pi im Netz finden</h3>
+      <p>Der Name im Netz löste an unserem PC nicht auf. Die Adresse findet man darum über die Herstellerkennung in der Netzwerkadresse des Pi:</p>
+      <p><code>arp -a | Select-String 88-a2-9e</code></p>
+      <p>Wurde die Karte neu geschrieben, hat der Pi einen neuen Hostschlüssel. Dann den alten am PC löschen:</p>
+      <p><code>ssh-keygen -R 192.0.2.10</code></p>
+    </div>
+
+    <div class="box">
+      <h3>3. Anmelden und messen</h3>
+      <p>Mit dem Benutzer aus dem Imager und dem Schlüssel des PCs. Ein Passwort braucht es nicht.</p>
+      <p><code>ssh pi-nutzer@192.0.2.10</code></p>
+    </div>
+
+    <div class="box">
+      <h3>4. Administratorrechte ohne Passwort</h3>
+      <p>Ein Server soll nicht bei jedem Befehl nach dem Passwort fragen. Eine Regel in der sudo-Einstellung erlaubt das für diesen einen Benutzer. Sie ist nur sicher, weil die Anmeldung per SSH ausschließlich mit Schlüssel geht.</p>
+      <p><code>ssh -t pi-nutzer@192.0.2.10 "echo 'pi-nutzer ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/010_pi-nutzer-nopasswd &gt;/dev/null &amp;&amp; sudo chmod 440 /etc/sudoers.d/010_pi-nutzer-nopasswd &amp;&amp; sudo visudo -c"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>5. Die Skripte auf den Pi bringen</h3>
+      <p>Nur die nötigen Ordner, gepackt direkt aus Git. So bleiben die Zeilenenden der Skripte für Linux richtig, egal was am PC gerade ausgecheckt ist.</p>
+      <p><code>git -C "C:\Projekte\beispiel" archive -o "$env:TEMP\pi.tar" HEAD skripte/pi</code></p>
+      <p><code>scp "$env:TEMP\pi.tar" pi-nutzer@192.0.2.10:</code></p>
+      <p><code>ssh pi-nutzer@192.0.2.10 "tar xf pi.tar"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>6. Einrichten</h3>
+      <p>Ein Einrichtungsskript, das wir vorher Zeile für Zeile gelesen haben, holt alles aus den offiziellen Quellen: Sicherheitsupdates, Firewall, Schutz gegen Anmeldeversuche, Docker und das private Netz Tailscale. Für Tailscale erscheint ein Anmeldelink, den ein Mensch bestätigt.</p>
+      <p>Danach läuft auf dem Pi ein kleiner Leitstand als Dienst. Seine Statusseite ist nur im privaten Netz erreichbar und nur mit einem Schlüsselwort bedienbar.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchief">
+    <h2 id="kapSchief">Was dabei schiefging</h2>
+    <ul>
+      <li>„Permission denied“, obwohl der Schlüssel stimmte: Der Benutzer auf der Karte hieß anders als in der Anleitung. Seither ändern wir bei einem neuen Namen sofort alle Stellen, in jeder Anleitung.</li>
+      <li>„hostname contains invalid characters“: Die Adresse stand noch in spitzen Klammern wie im Platzhalter. PowerShell nimmt sie nicht an.</li>
+      <li>„No such file or directory“: Die Befehle liefen im falschen Ordner. Seither nennen wir den vollen Pfad.</li>
+      <li>Der Pi bot zuerst neben dem Schlüssel noch die Anmeldung mit Passwort an. Die schaltet die Einrichtung ab.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">Wie es weitergeht</h2>
+    <ul>
+      <li>Relais an den Stiften des Pi schalten die Einschaltknöpfe der PCs. Die Stifte bleiben gesperrt, bis alles verdrahtet und nachgemessen ist.</li>
+      <li>Der Pi flasht Boards per USB, wie heute ein Linux am PC.</li>
+      <li>Masse und Bauteillagen der Platine messen wir noch nach. Bis dahin gelten sie als geschätzt.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=10" defer></script>
+</body>
+</html>

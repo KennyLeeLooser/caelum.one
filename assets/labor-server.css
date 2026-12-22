@@ -1,0 +1,45 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/server/ – „Unsere Leitung“: Weg ins Internet, Anbieter wählbar, Kacheln. KI-Beitrag (Claude, GB-7), 17.12.2026; Freigabe Kenny (GB-8) offen. */
+.sv > h2 { margin: 0 0 6px; font-size: 22px; }
+.sv h3 { margin: 0 0 6px; font-size: 15px; color: var(--text-soft); font-weight: 600; }
+.sv-hinweis { margin: 0 0 12px; color: var(--text-soft); max-width: 46em; }
+.sv-beispiel { margin: 0 0 12px; padding: 8px 12px; border: 1px dashed #C9A54B; border-radius: 12px; color: var(--text); font-size: 14px; max-width: 46em; }
+.sv-klein { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.sv-steuer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; }
+.sv-steuer .sv-klein { margin: 0; }
+.sv-wahl { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.sv-wahl:focus-visible { outline: none; border-color: var(--accent); }
+.sv-karte { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 18px; display: grid; gap: 18px; }
+.sv-karte > * { min-width: 0; }
+.sv-bild svg { width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; }
+.sv-linie { stroke: var(--line); stroke-width: 3; }
+.sv-linie.innen { stroke: var(--text-soft); stroke-width: 2; }
+.sv-linie.gut { stroke: #6BAF73; }
+.sv-linie.gestoert { stroke: #C9A54B; }
+.sv-linie.weg { stroke: #D2665A; stroke-dasharray: 6 6; }
+.sv-linie.unbekannt { stroke: var(--line); stroke-dasharray: 3 5; }
+.sv-punkt circle { fill: var(--surface); stroke: var(--text-soft); stroke-width: 2; }
+.sv-punkt.zentrale circle { stroke: var(--accent); }
+.sv-punkt.anbieter circle { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+.sv-punkt text { fill: var(--text); font-size: 14px; }
+.sv-punkt.anbieter text { font-weight: 700; }
+.sv-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.sv-kachel { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.sv-k-titel { font-size: 13px; color: var(--muted); }
+.sv-k-wert { font-size: 22px; font-variant-numeric: tabular-nums; }
+.sv-k-klein { font-size: 13px; color: var(--muted); }
+.sv-kachel.z-gut .sv-k-wert { color: #6BAF73; }
+.sv-kachel.z-gestoert .sv-k-wert { color: #C9A54B; }
+.sv-kachel.z-weg .sv-k-wert { color: #D2665A; }
+.sv-streifen svg { width: 100%; height: auto; display: block; }
+.sv-band { fill: color-mix(in srgb, #6BAF73 35%, var(--surface)); }
+.sv-ausfall { fill: #D2665A; }
+.sv-strich { stroke: var(--muted); stroke-width: 1; }
+.sv-achse { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+.labor-seite section[data-modul="server"] { margin-bottom: 28px; }
+@media (max-width: 720px) {
+  .sv-karte { padding: 12px; }
+  .sv-punkt text { font-size: 24px; }
+  .sv-k-wert { font-size: 19px; }
+  .sv-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
