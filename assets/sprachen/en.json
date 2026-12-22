@@ -4127,5 +4127,10 @@
   "19 / 20 · 1 falsch ausgeführt": "19 / 20 · 1 wrongly executed",
   "Nachfragen ist kein Fehler: Lieber eine Rückfrage als ein falscher Schritt. Bestätigt der Mensch eine Deutung, wird sie ein neues Beispiel – so lernt Goose dazu.": "Asking back is not a mistake: better a question than a wrong step. When the human confirms an interpretation, it becomes a new example – that is how Goose learns.",
   "Eigenes Terminal": "Its own terminal",
-  "Auf jedem unserer Rechner öffnet ein Befehl das Goose-Terminal: Jede Zeile ist ein Auftrag, Freigaben beantwortest du direkt mit ja oder nein. Die Desktop-Gans bekommt dafür einen eigenen Knopf in ihrem Terminal – gebaut, kommt mit dem nächsten Update.": "On each of our computers, one command opens the Goose terminal: every line is a task, and you answer approvals directly with yes or no. The desktop goose is getting its own button for it in its terminal – built, coming with the next update."
+  "Auf jedem unserer Rechner öffnet ein Befehl das Goose-Terminal: Jede Zeile ist ein Auftrag, Freigaben beantwortest du direkt mit ja oder nein. Die Desktop-Gans bekommt dafür einen eigenen Knopf in ihrem Terminal – gebaut, kommt mit dem nächsten Update.": "On each of our computers, one command opens the Goose terminal: every line is a task, and you answer approvals directly with yes or no. The desktop goose is getting its own button for it in its terminal – built, coming with the next update.",
+  "Erster Lernschritt: die 2 Rückfragen bestätigt (22.12.2026)": "First learning step: the 2 follow-up questions confirmed (22 Dec 2026)",
+  "30 / 30 · 0 falsch": "30 / 30 · 0 wrong",
+  "Auf jedem unserer Rechner öffnet ein Befehl das Goose-Terminal: Jede Zeile ist ein Auftrag, Freigaben beantwortest du direkt mit ja oder nein. Auch die Desktop-Gans hat dafür einen eigenen Knopf in ihrem Terminal: „GOOSE starten“ (ab Version 0.6.1).": "On each of our computers, one command opens the Goose terminal: every line is a task, and you answer approvals directly with yes or no. The desktop goose also has its own button for it in its terminal: “Start GOOSE” (from version 0.6.1).",
+  "Knopf „GOOSE starten“ im eigenen Terminal": "“Start GOOSE” button in its own terminal",
+  "Desktop-Gans → Goose: eigenes Terminal": "Desktop goose → Goose: its own terminal"
 }

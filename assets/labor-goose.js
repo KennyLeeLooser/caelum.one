@@ -16,7 +16,7 @@
     { name: 'Online-PC 5', rolle: T('Arbeitsrechner'), st: 'ok' },
     { name: 'Online-PC 6 · 7', rolle: T('gerade offline'), st: 'aus' },
     { name: T('Handy'), rolle: T('per SSH und direkt zum Modell'), st: 'ok' },
-    { name: T('Desktop-Gans'), rolle: T('geplant: meldet „Auftrag fertig“ und „wartet auf dein Ja“'), st: 'plan' }
+    { name: T('Desktop-Gans'), rolle: T('Knopf „GOOSE starten“ im eigenen Terminal'), st: 'ok' }
   ];
   var LESEN = [
     [T('Firmenwissen'), T('Alle Notizen, Regeln und Skripte der Firma – nur lesen.'), 'ok'],
@@ -33,7 +33,7 @@
     [T('Handy → Online-PC 1: SSH, Sprachmodell'), '✓ ✓', 'ok'],
     [T('Online-PC 1 → Online-PC 2 und 3'), '✓ ✓', 'ok'],
     ['Online-PC 6 · 7', T('offline'), 'aus'],
-    [T('Desktop-Gans ↔ Goose'), T('noch kein Weg'), 'plan']
+    [T('Desktop-Gans → Goose: eigenes Terminal'), '✓', 'ok']
   ];
 
   function mount(sektion) {

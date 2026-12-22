@@ -4126,5 +4126,10 @@
   "19 / 20 · 1 falsch ausgeführt": "19 / 20 · 誤って実行 1",
   "Nachfragen ist kein Fehler: Lieber eine Rückfrage als ein falscher Schritt. Bestätigt der Mensch eine Deutung, wird sie ein neues Beispiel – so lernt Goose dazu.": "聞き返しは失敗ではありません。間違ったステップより質問のほうがよいのです。人間が解釈を確認すると、それが新しい例になります。こうして Goose は学んでいきます。",
   "Eigenes Terminal": "専用ターミナル",
-  "Auf jedem unserer Rechner öffnet ein Befehl das Goose-Terminal: Jede Zeile ist ein Auftrag, Freigaben beantwortest du direkt mit ja oder nein. Die Desktop-Gans bekommt dafür einen eigenen Knopf in ihrem Terminal – gebaut, kommt mit dem nächsten Update.": "私たちのどのコンピューターでも、1 つのコマンドで Goose ターミナルが開きます。1 行が 1 つの依頼で、承認には「はい」か「いいえ」で直接答えます。デスクトップのガチョウにも、ターミナルに専用ボタンが付きます。完成済みで、次のアップデートで届きます。"
+  "Auf jedem unserer Rechner öffnet ein Befehl das Goose-Terminal: Jede Zeile ist ein Auftrag, Freigaben beantwortest du direkt mit ja oder nein. Die Desktop-Gans bekommt dafür einen eigenen Knopf in ihrem Terminal – gebaut, kommt mit dem nächsten Update.": "私たちのどのコンピューターでも、1 つのコマンドで Goose ターミナルが開きます。1 行が 1 つの依頼で、承認には「はい」か「いいえ」で直接答えます。デスクトップのガチョウにも、ターミナルに専用ボタンが付きます。完成済みで、次のアップデートで届きます。",
+  "Erster Lernschritt: die 2 Rückfragen bestätigt (22.12.2026)": "最初の学習ステップ：2 つの聞き返しを確認（2026 年 12 月 22 日）",
+  "30 / 30 · 0 falsch": "30 / 30 · 誤り 0",
+  "Auf jedem unserer Rechner öffnet ein Befehl das Goose-Terminal: Jede Zeile ist ein Auftrag, Freigaben beantwortest du direkt mit ja oder nein. Auch die Desktop-Gans hat dafür einen eigenen Knopf in ihrem Terminal: „GOOSE starten“ (ab Version 0.6.1).": "私たちのどのコンピューターでも、1 つのコマンドで Goose ターミナルが開きます。1 行が 1 つの依頼で、承認には「はい」か「いいえ」で直接答えます。デスクトップのガチョウにも、ターミナルに専用ボタン「GOOSE を起動」があります（バージョン 0.6.1 から）。",
+  "Knopf „GOOSE starten“ im eigenen Terminal": "専用ターミナルに「GOOSE を起動」ボタン",
+  "Desktop-Gans → Goose: eigenes Terminal": "デスクトップのガチョウ → Goose：専用ターミナル"
 }
