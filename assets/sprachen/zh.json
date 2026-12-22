@@ -4132,7 +4132,7 @@
   "Auf jedem unserer Rechner öffnet ein Befehl das Goose-Terminal: Jede Zeile ist ein Auftrag, Freigaben beantwortest du direkt mit ja oder nein. Auch die Desktop-Gans hat dafür einen eigenen Knopf in ihrem Terminal: „GOOSE starten“ (ab Version 0.6.1).": "在我们的每台电脑上，一条命令即可打开 Goose 终端：每一行都是一项任务，批准请求直接用“是”或“否”回答。桌面鹅的终端里也有专属按钮：“启动 GOOSE”（自 0.6.1 版起）。",
   "Knopf „GOOSE starten“ im eigenen Terminal": "专属终端中的“启动 GOOSE”按钮",
   "Desktop-Gans → Goose: eigenes Terminal": "桌面鹅 → Goose：专属终端",
-  "Raspberry Pi: an diesem Rechner angeschlossen": "Raspberry Pi：已连接到这台电脑",
+  "Raspberry Pi: an diesem Rechner oder in seinem lokalen Netz": "Raspberry Pi：在这台电脑上或其本地网络中",
   "Raspberry Pi: im eigenen Netz, nicht an diesem Rechner": "Raspberry Pi：在内部网络中，未连接到这台电脑",
   "Raspberry Pi: keiner gefunden": "Raspberry Pi：未找到",
   "Ein Raspberry Pi am Rechner zeigt sich unter der Station, sobald sie erreichbar ist.": "只要该站点可以访问，连接在电脑上的 Raspberry Pi 就会显示在它下方。"

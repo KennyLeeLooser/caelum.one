@@ -4131,7 +4131,7 @@
   "Auf jedem unserer Rechner öffnet ein Befehl das Goose-Terminal: Jede Zeile ist ein Auftrag, Freigaben beantwortest du direkt mit ja oder nein. Auch die Desktop-Gans hat dafür einen eigenen Knopf in ihrem Terminal: „GOOSE starten“ (ab Version 0.6.1).": "Em cada um dos nossos computadores, um comando abre o terminal do Goose: cada linha é uma tarefa e respondes às aprovações diretamente com sim ou não. O ganso do ambiente de trabalho também tem um botão próprio no seu terminal: «Iniciar GOOSE» (a partir da versão 0.6.1).",
   "Knopf „GOOSE starten“ im eigenen Terminal": "Botão «Iniciar GOOSE» no seu próprio terminal",
   "Desktop-Gans → Goose: eigenes Terminal": "Ganso do ambiente de trabalho → Goose: terminal próprio",
-  "Raspberry Pi: an diesem Rechner angeschlossen": "Raspberry Pi: ligado a este computador",
+  "Raspberry Pi: an diesem Rechner oder in seinem lokalen Netz": "Raspberry Pi: neste computador ou na sua rede local",
   "Raspberry Pi: im eigenen Netz, nicht an diesem Rechner": "Raspberry Pi: na rede própria, não neste computador",
   "Raspberry Pi: keiner gefunden": "Raspberry Pi: nenhum encontrado",
   "Ein Raspberry Pi am Rechner zeigt sich unter der Station, sobald sie erreichbar ist.": "Um Raspberry Pi ligado ao computador aparece por baixo da estação assim que esta estiver acessível."

@@ -4132,7 +4132,7 @@
   "Auf jedem unserer Rechner öffnet ein Befehl das Goose-Terminal: Jede Zeile ist ein Auftrag, Freigaben beantwortest du direkt mit ja oder nein. Auch die Desktop-Gans hat dafür einen eigenen Knopf in ihrem Terminal: „GOOSE starten“ (ab Version 0.6.1).": "私たちのどのコンピューターでも、1 つのコマンドで Goose ターミナルが開きます。1 行が 1 つの依頼で、承認には「はい」か「いいえ」で直接答えます。デスクトップのガチョウにも、ターミナルに専用ボタン「GOOSE を起動」があります（バージョン 0.6.1 から）。",
   "Knopf „GOOSE starten“ im eigenen Terminal": "専用ターミナルに「GOOSE を起動」ボタン",
   "Desktop-Gans → Goose: eigenes Terminal": "デスクトップのガチョウ → Goose：専用ターミナル",
-  "Raspberry Pi: an diesem Rechner angeschlossen": "Raspberry Pi：このコンピューターに接続中",
+  "Raspberry Pi: an diesem Rechner oder in seinem lokalen Netz": "Raspberry Pi：このコンピューター、またはそのローカルネットワーク内",
   "Raspberry Pi: im eigenen Netz, nicht an diesem Rechner": "Raspberry Pi：自社ネットワーク内（このコンピューターには未接続）",
   "Raspberry Pi: keiner gefunden": "Raspberry Pi：見つかりません",
   "Ein Raspberry Pi am Rechner zeigt sich unter der Station, sobald sie erreichbar ist.": "コンピューターにつないだ Raspberry Pi は、ステーションに接続できるとその下に表示されます。"
