@@ -11,3 +11,28 @@
 .rc-mit-touch .rc-leinwand { height: calc(100% - 116px); }
 .rc-touch-menue { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); width: 48px; min-height: 44px; font-size: 18px; }
 .rc-touch-menue[hidden] { display: none; }
+/* Zu zweit an einem Handy. Hochkant: Spieler 2 gegenüber, alles für ihn um 180° gedreht. */
+.rc-mit-touch .rc-touch-p1 .rc-touch-knopf { border-color: #45b8ad; }
+.rc-mit-touch .rc-touch-p2 .rc-touch-knopf { border-color: #e8833a; }
+.rc-touch-p2 .rc-touch-knopf:active { background: rgba(232, 131, 58, .75); }
+.rc-touch-zwei .rc-touch-menue { top: 50%; transform: translate(-50%, -50%); }
+@media (orientation: portrait) {
+  .rc-touch-zwei { min-height: 78vh; }
+  .rc-touch-zwei .rc-touch-p2 { top: 0; bottom: auto; transform: rotate(180deg); }
+  .rc-touch-zwei .rc-leinwand { top: 116px; height: calc(100% - 232px); }
+  .rc-touch-zwei .rc-hud-1 { top: auto; bottom: 122px; }
+  .rc-touch-zwei .rc-hud-2 { top: 122px; transform: rotate(180deg); }
+  .rc-touch-zwei .rc-stoesse { display: none; }
+}
+@media (orientation: landscape) {
+  .rc-touch-zwei .rc-touch-p1 { right: 52%; }
+  .rc-touch-zwei .rc-touch-p2 { left: 52%; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .rc-touch-knopf, .rc-touch-links, .rc-touch-rechts { min-height: 60px; }
+  .rc-mit-touch .rc-leinwand { height: calc(100% - 70px); }
+}
+.rc-touch-zwei .rc-name span { display: none; }
+@media (orientation: landscape) {
+  .rc-touch-zwei .rc-touch-menue { top: auto; bottom: 18px; width: 36px; padding: 0; transform: translateX(-50%); }
+}
