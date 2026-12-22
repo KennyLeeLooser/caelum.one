@@ -615,6 +615,37 @@
       ]
     },
     {
+      "id": "developer/switch",
+      "_hinweis": "Unterseite von Development (Auftrag Kenny 22.12.2026: Funktionen unter Thema „Konsole Nintendo Switch“). Nur öffentliche Inhalte (Entscheid Kenny 22.12.2026): keine Geräte, Adressen, Ports oder Pfade, keine Nintendo-Logos. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Nintendo Switch",
+      "info": "Konsole",
+      "farbe": "#E4646B",
+      "ueber": "/developer/switch",
+      "h1": "Konsole · Nintendo Switch",
+      "text": "Wir entwickeln unsere Spiele zuerst für die Nintendo Switch: mit Unity, festen Budgets für den Handheld und einer KI, die auf unseren eigenen Servern läuft. Den offiziellen Weg über das Entwicklerprogramm von Nintendo bereiten wir vor.",
+      "kartenTitel": "Was wir dafür bauen",
+      "kartenId": "kern",
+      "karten": [
+        { "pikto": "handy", "titel": "Switch zuerst", "untertitel": "Der Handheld als Massstab", "text": "Jedes Spiel richten wir zuerst auf den Handheld aus: 1280 × 720, 30 oder 60 Bilder pro Sekunde, wenig Speicher. Was dort flüssig läuft, läuft überall.", "status": "Vorschau", "tags": ["Unity", "Handheld"], "knopf": "Folgt bald" },
+        { "pikto": "messen", "titel": "Budgets mit Ampel", "untertitel": "Messen statt raten", "text": "Bildzeit, Speicher und Zuweisungen pro Bild prüfen wir in jedem Build mit einer Ampel aus Grün, Gelb und Rot. Erster Befund: Die Physik bremst öfter als die Grafik.", "status": "Vorschau", "tags": ["Messen", "Unity"], "knopf": "Folgt bald" },
+        { "pikto": "handy", "titel": "Zwei Formate", "untertitel": "Handheld und Fernseher", "text": "Menüs und Oberflächen passen sich an 720p im Handheld und 1080p am Fernseher an, mit gleicher Bedienung.", "status": "Vorschau", "tags": ["Oberfläche"], "knopf": "Folgt bald" },
+        { "pikto": "chip", "titel": "Joy-Con im Spiel", "untertitel": "Tasten nach Lage", "text": "Bestätigen und Zurück liegen dort, wo Switch-Spieler sie erwarten. Bewegung und Vibration sind eine Ergänzung, nie Pflicht.", "status": "Vorschau", "tags": ["Joy-Con", "Eingabe"], "knopf": "Folgt bald" },
+        { "pikto": "terminal", "titel": "KI auf unserem Server", "untertitel": "Die Konsole fragt, der Server rechnet", "text": "Die Konsole stellt die Frage, unser Server antwortet. Zugangsdaten bleiben auf dem Server, und jede Antwort wird vor dem Versand geprüft.", "status": "Vorschau", "tags": ["KI", "Server"], "knopf": "Folgt bald" },
+        { "pikto": "klammern", "titel": "KI, die mitlernt", "untertitel": "Ein Lernprofil je Spieler", "text": "Die KI merkt sich nur Zahlen: was gelang, was schwerfiel und wann eine Wiederholung fällig ist. Daraus passt sie Tempo und Schwierigkeit an.", "status": "Vorschau", "tags": ["KI", "Lernen"], "knopf": "Folgt bald" },
+        { "pikto": "messen", "titel": "RC-Racer mit KI-Coach", "untertitel": "In Planung", "text": "Joy-Con als Fernsteuerung, online mit vielen Spielern. Ein Coach wertet deine Runden aus, ein Kommentator begleitet das Rennen.", "status": "Folgt bald", "tags": ["Spiel", "Online"], "knopf": "Folgt bald" }
+      ],
+      "stile": ["/assets/labor-seiten.css?v=8"],
+      "wieTitel": "So arbeiten wir",
+      "wie": [
+        ["Am PC bauen", "Gebaut wird in Unity am PC, geprüft mit den Budgets des Handhelds."],
+        ["Messen", "Jeder Build schreibt Bildzeit, Speicher und Eingaben mit. Messreihen zeigen, wo die Grenze liegt."],
+        ["Offizieller Weg", "Eine Veröffentlichung planen wir über das Entwicklerprogramm von Nintendo, sofern Nintendo zustimmt: mit Zugang, Prüfung, Altersfreigabe und eShop."],
+        ["Sorgfalt bei KI", "KI-Antworten werden vor dem Versand geprüft. Gespeichert wird nur, was das Spiel wirklich braucht."],
+        ["Marken", "Nintendo Switch und Joy-Con sind Marken von Nintendo. Die Caelum GmbH ist mit Nintendo nicht verbunden."]
+      ]
+    },
+    {
       "id": "pandora/sticks",
       "_hinweis": "Unterseite für Kunden – Pandora (Auftrag Kenny 18.12.2026 „Webseite caelum.one“): drei Sticks, Rollen, Abläufe A/B/C. Öffentlich entschärft: keine Geräte- oder Stick-Namen, Kennungen, Adressen, Benutzer, Laufwerksbuchstaben, Pfade, Geheimnisdateien, Ausschlusslisten. Hülle von Hand.",
       "unterseite": true,
