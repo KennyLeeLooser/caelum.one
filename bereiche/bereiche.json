@@ -75,7 +75,7 @@
         { "titel": "Caelum Rorschach", "untertitel": "Codes mit Befehlen", "text": "Ein QR-Code, der mehr kann als eine Adresse: Er trägt Befehle für unsere Apps.", "status": "Vorschau", "tags": ["Browser", "Handy"], "link": "/r/", "knopf": "Ausprobieren" },
         { "titel": "Good Goose", "untertitel": "Gans mit Wissen", "text": "Unsere Gans antwortet in 9 Sprachen auf Fragen zu Caelum – sie läuft ganz im Browser, ohne Server.", "status": "Live", "tags": ["9 Sprachen", "lokal"], "link": "/#p-goose", "knopf": "Zur Gans" },
         { "pikto": "terminal", "titel": "Linux", "untertitel": "Caelum auf Linux", "text": "Alles, was wir mit Linux bauen, an einem Ort: im PC neben Windows, auf dem Handy und bald auf jedem Rechner im Team.", "status": "Vorschau", "tags": ["Linux"], "link": "/labor/linux/", "knopf": "Zur Linux-Seite" },
-        { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["ESP32", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" },
+        { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Raspberry Pi und eigene Platinen", "text": "Ein Raspberry Pi neben dem PC, eigene Platinen aus KiCad und Funk-Boards als Fallstudien.", "status": "Vorschau", "tags": ["Raspberry Pi", "KiCad"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" },
         { "pikto": "klammern", "titel": "Python", "untertitel": "Wie Caelum lesen lernt", "text": "Wie ein Modell Typenschilder und Schaltpläne lesen lernt – mit Python, PyTorch, PaddleOCR, CUDA und ONNX, je mit einem kurzen Beispiel.", "status": "Vorschau", "tags": ["Python", "OCR"], "link": "/labor/python/", "knopf": "Zur Python-Seite" },
         { "pikto": "handy", "titel": "Caelum Vision", "untertitel": "Handy und PC zusammen", "text": "Das Handy als Scanner, Codeleser und Spiegel für den PC – was Vision heute kann und wie man koppelt.", "status": "Vorschau", "tags": ["Android", "Windows"], "link": "/labor/vision/", "knopf": "Zur Vision-Seite" },
         { "pikto": "messen", "titel": "Vermessung", "untertitel": "OCR im Vektorbereich", "text": "Wie genau liest Vision Text aus Schaltplänen? Wir messen jede Kante gegen die Vektoren der PDF – bis auf den Pixel.", "status": "Vorschau", "tags": ["Vision", "OCR"], "link": "/labor/vermessung/", "knopf": "Zur Vermessung" },
@@ -201,7 +201,7 @@
         { "pikto": "fenster", "titel": "Linux-VM klonen", "untertitel": "Einmal bauen, auf jeden PC", "text": "Eine fertige Ubuntu-VM wird versiegelt, als Abbild exportiert und von einem PC aus auf die übrigen Rechner verteilt.", "status": "Vorschau", "tags": ["Linux", "VMware"], "link": "/labor/linux/vm/", "knopf": "Zum Ablauf" },
         { "pikto": "messen", "titel": "Messwerte im Verbund", "untertitel": "Strom und Temperatur im Überblick", "text": "Der Linux-Knoten soll Strom- und Temperaturwerte zur gemeinsamen Übersicht des Teams beitragen.", "status": "Vorschau", "tags": ["Linux"], "knopf": "Folgt bald" },
         { "pikto": "chip", "titel": "Raspberry Pi", "untertitel": "Linux auf kleinem Rechner", "text": "Ein Raspberry Pi 5 neben dem PC: per SSH in Betrieb genommen, am Gerät gemessen und eingerichtet, Schritt für Schritt.", "status": "Vorschau", "tags": ["Linux", "Raspberry Pi"], "link": "/labor/linux/raspberry-pi/", "knopf": "Anleitung ansehen" },
-        { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Boards aus Linux flashen", "text": "Funk-Boards aus Linux flashen, jedes Modell als Fallstudie – mit eigenen Sensoren und Gehäusen.", "status": "Vorschau", "tags": ["Linux", "USB"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
+        { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Raspberry Pi und eigene Platinen", "text": "Ein Raspberry Pi neben dem PC, eigene Platinen aus KiCad und Funk-Boards als Fallstudien.", "status": "Vorschau", "tags": ["Raspberry Pi", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
       ],
       "module": ["linux"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"]
     },
@@ -210,15 +210,25 @@
       "_hinweis": "Unterseite vom Labor (L4/E, Ja Kenny 04.12.2026): Boards als Fallstudien, Projekte aus CaelumFlash öffentlich formuliert (keine Bestellnummern, Pfade, Ports). Hülle von Hand.",
       "unterseite": true,
       "titel": "Mikrocomputer",
-      "info": "Boards aus Linux flashen",
+      "info": "Raspberry Pi und eigene Platinen",
       "farbe": "#7BC47F",
       "ueber": "/labor/mikrocomputer",
-      "h1": "Kleine Boards, ganz verstanden",
-      "text": "Wir flashen Funk-Boards aus Linux heraus, lernen jedes Modell als Fallstudie kennen und bauen eigene Sensoren und Gehäuse dazu.",
+      "h1": "Vom Raspberry Pi zur eigenen Platine",
+      "text": "Ein Raspberry Pi als kleiner Server neben dem PC, eigene Platinen aus KiCad und Funk-Boards als Fallstudien – Schritt für Schritt verstanden und am Gerät nachgemessen.",
+      "_fokus": "Auftrag Kenny 22.12.2026: Mikrocomputer auf Raspberry Pi und unsere Platinen-Projekte ausrichten. Pi- und Platinen-Segment stehen oben und sind offen; Funk-Boards und Projekte bleiben darunter. KI-Beitrag (Claude, GB-7).",
       "schaubild": "mikro-kette",
-      "kartenTitel": "Boards und Projekte",
+      "kartenTitel": "Raspberry Pi, Platinen und Boards",
       "kartenId": "boards",
       "karten": [
+        { "zwischen": "Raspberry Pi", "segment": true, "breit": true, "offen": true, "id": "pi-segment" },
+        { "pikto": "linux", "titel": "Raspberry Pi 5", "untertitel": "Kleiner Server neben dem PC", "text": "Per SSH in Betrieb genommen, am Gerät gemessen und eingerichtet – Schritt für Schritt.", "status": "Vorschau", "tags": ["Raspberry Pi", "Linux"], "link": "/labor/linux/raspberry-pi/", "knopf": "Anleitung ansehen" },
+        { "pikto": "chip", "titel": "Die 40 Stifte des Pi", "untertitel": "GPIO, I²C, SPI und UART", "text": "Was an welchem Stift anliegt, welche Spannung erlaubt ist und warum 5 V an einem Eingang den Pi zerstören kann.", "status": "Folgt bald", "tags": ["Raspberry Pi", "GPIO"], "knopf": "Folgt bald" },
+        { "pikto": "usb", "titel": "Der Pi flasht Boards", "untertitel": "Flash-Kette per USB", "text": "Der Pi übernimmt das Flashen der Funk-Boards, wie heute ein Linux am PC.", "status": "In Planung", "tags": ["Raspberry Pi", "USB"], "knopf": "Folgt bald" },
+        { "pikto": "netz", "titel": "Relais an den Stiften", "untertitel": "PCs per Knopfdruck einschalten", "text": "Relais am Pi schalten die Einschaltknöpfe der PCs. Die Stifte bleiben gesperrt, bis alles verdrahtet und nachgemessen ist.", "status": "In Planung", "tags": ["Raspberry Pi", "Relais"], "knopf": "Folgt bald" },
+        { "zwischen": "Eigene Platinen", "segment": true, "breit": true, "offen": true, "id": "platinen-segment" },
+        { "pikto": "chip", "titel": "Caelum Träger 1", "untertitel": "Unsere erste eigene Platine", "text": "Das BW15-Board wird aufgesteckt, dazu kommen ein CO₂-Sensor, eine RGB-LED und Anschlüsse fürs Gehäuse. Ein erster Entwurf in KiCad zeigt Umriss, Steckplätze und Befestigungslöcher; Schaltplan und Leiterbahnen folgen. Vor der Fertigung messen wir das Stiftraster am echten Board nach.", "status": "In Planung", "tags": ["KiCad", "BW15"], "knopf": "Folgt bald" },
+        { "pikto": "netz", "titel": "Relais-Platine für den Pi", "untertitel": "Aufsteckplatine auf den 40 Stiften", "text": "Eine Platine, die direkt auf den Pi passt und die Relais für die Einschaltknöpfe trägt, mit Schutz für die Stifte des Pi.", "status": "Folgt bald", "tags": ["KiCad", "Raspberry Pi"], "knopf": "Folgt bald" },
+        { "pikto": "pruefen", "titel": "Von der Idee zur Platine", "untertitel": "Schaltplan, Layout, Fertigung", "text": "Erst die Probe auf dem Steckbrett, dann Schaltplan und Layout mit Regelprüfung, zuletzt die Fertigungsdaten. Jeder Schritt wird gegengeprüft.", "status": "Folgt bald", "tags": ["KiCad", "Lernen"], "knopf": "Folgt bald" },
         { "zwischen": "Boards", "segment": true, "id": "boards-segment", "modul": "flash" },
         { "pikto": "chip", "board": "bw15-kit", "titel": "BW15-Kit", "untertitel": "Realtek RTL8720CF", "text": "WLAN und Bluetooth auf kleinem Raum. Der Download-Modus ist am Board erreicht, das erste eigene Programm folgt.", "status": "Vorschau", "tags": ["Realtek", "WLAN"], "link": "#bw15-kit", "knopf": "Board ansehen" },
         { "pikto": "funk", "board": "afm201t-eval", "titel": "AFM201T-EVAL", "untertitel": "Zweites Realtek-Board", "text": "Ein Evaluationsboard mit Jumper für Download und Betrieb und einer RGB-LED. Die Fallstudie vergleicht es mit dem BW15.", "status": "Folgt bald", "tags": ["Realtek", "Fallstudie"], "knopf": "Folgt bald" },
@@ -232,11 +242,11 @@
         { "pikto": "netz", "titel": "Flashen übers Netz", "status": "Folgt bald", "tags": ["Linux"], "knopf": "Folgt bald" }
       ],
       "module": ["flash", "mikro", "statuslicht", "pixelfenster"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-statuslicht.css?v=4", "/assets/pixelfenster-web.css?v=1"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-flash.js?v=6", "/assets/labor-mikro.js?v=4", "/assets/labor-befehle.js?v=2", "/assets/labor-statuslicht.js?v=4", "/assets/pixelfenster-web.js?v=1"],
-      "wieTitel": "Jedes Board als Fallstudie",
+      "wieTitel": "Vom Pi zur eigenen Platine",
       "wie": [
-        ["Verstehen", "Chip, Pins und Unterschiede zum letzten Board."],
-        ["Bauen", "Eigene Sensoren anschliessen und auslesen."],
-        ["Gehäuse", "Für jedes Modell ein eigenes Gehäuse entwerfen."]
+        ["Verstehen", "Pi, Chip und Stifte: was wo anliegt und was erlaubt ist."],
+        ["Entwerfen", "Schaltplan und Layout in KiCad, mit Regelprüfung."],
+        ["Bauen", "Fertigen lassen, nachmessen und ein eigenes Gehäuse dazu."]
       ]
     },
     {
