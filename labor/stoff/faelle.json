@@ -1,0 +1,131 @@
+{
+ "schema": "caelum.stofflabor/1",
+ "fps": 30,
+ "faelle": [
+  {
+   "id": "baumwolle_holz_0_5ms_kante_mitte",
+   "titel": "Baumwolle auf Holz · ruhig gezogen",
+   "datei": "glb/baumwolle_holz_0_5ms_kante_mitte.glb",
+   "messung": {
+    "werkstoff": "Baumwolle",
+    "flaeche": "Holz",
+    "gitter": "40×28",
+    "punkte": 1260,
+    "griff": "KANTE_MITTE",
+    "tempo_m_s": 0.5,
+    "strecke_m": 0.5,
+    "tuch_folgt_cm": 50.0,
+    "schlupf_prozent": 0.1,
+    "nachrutschen_cm": 4.18,
+    "bis_ruhe_s": 0.23,
+    "faltenhoehe_max_cm": 3.1,
+    "auflage_ende_prozent": 98,
+    "bilder": {
+     "start": 16,
+     "stopp": 46,
+     "ende": 91
+    }
+   }
+  },
+  {
+   "id": "papier_holz_0_5ms_kante_mitte",
+   "titel": "Papier auf Holz · ruhig gezogen",
+   "datei": "glb/papier_holz_0_5ms_kante_mitte.glb",
+   "messung": {
+    "werkstoff": "Papier",
+    "flaeche": "Holz",
+    "gitter": "40×28",
+    "punkte": 1260,
+    "griff": "KANTE_MITTE",
+    "tempo_m_s": 0.5,
+    "strecke_m": 0.5,
+    "tuch_folgt_cm": 50.0,
+    "schlupf_prozent": 0.0,
+    "nachrutschen_cm": 0.04,
+    "bis_ruhe_s": 0.1,
+    "faltenhoehe_max_cm": 1.5,
+    "auflage_ende_prozent": 100,
+    "bilder": {
+     "start": 16,
+     "stopp": 46,
+     "ende": 91
+    }
+   }
+  },
+  {
+   "id": "baumwolle_holz_3_0ms_kante_mitte",
+   "titel": "Baumwolle auf Holz · Ruck",
+   "datei": "glb/baumwolle_holz_3_0ms_kante_mitte.glb",
+   "messung": {
+    "werkstoff": "Baumwolle",
+    "flaeche": "Holz",
+    "gitter": "40×28",
+    "punkte": 1260,
+    "griff": "KANTE_MITTE",
+    "tempo_m_s": 3.0,
+    "strecke_m": 0.5,
+    "tuch_folgt_cm": 55.4,
+    "schlupf_prozent": -10.8,
+    "nachrutschen_cm": 34.68,
+    "bis_ruhe_s": null,
+    "faltenhoehe_max_cm": 13.0,
+    "auflage_ende_prozent": 100,
+    "bilder": {
+     "start": 16,
+     "stopp": 21,
+     "ende": 66
+    }
+   }
+  },
+  {
+   "id": "baumwolle_gummi_0_5ms_kante_mitte",
+   "titel": "Baumwolle auf Gummi · ruhig gezogen",
+   "datei": "glb/baumwolle_gummi_0_5ms_kante_mitte.glb",
+   "messung": {
+    "werkstoff": "Baumwolle",
+    "flaeche": "Gummi",
+    "gitter": "40×28",
+    "punkte": 1260,
+    "griff": "KANTE_MITTE",
+    "tempo_m_s": 0.5,
+    "strecke_m": 0.5,
+    "tuch_folgt_cm": 48.0,
+    "schlupf_prozent": 4.0,
+    "nachrutschen_cm": 1.66,
+    "bis_ruhe_s": 0.1,
+    "faltenhoehe_max_cm": 6.0,
+    "auflage_ende_prozent": 95,
+    "bilder": {
+     "start": 16,
+     "stopp": 46,
+     "ende": 91
+    }
+   }
+  },
+  {
+   "id": "samt_glas_0_5ms_ecke",
+   "titel": "Samt auf Glas · an der Ecke gezogen",
+   "datei": "glb/samt_glas_0_5ms_ecke.glb",
+   "messung": {
+    "werkstoff": "Samt",
+    "flaeche": "Glas",
+    "gitter": "40×28",
+    "punkte": 1260,
+    "griff": "ECKE",
+    "tempo_m_s": 0.5,
+    "strecke_m": 0.5,
+    "tuch_folgt_cm": 38.3,
+    "schlupf_prozent": 23.4,
+    "nachrutschen_cm": 16.0,
+    "bis_ruhe_s": null,
+    "faltenhoehe_max_cm": 6.2,
+    "auflage_ende_prozent": 96,
+    "bilder": {
+     "start": 16,
+     "stopp": 46,
+     "ende": 91
+    }
+   }
+  }
+ ]
+}

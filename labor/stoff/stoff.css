@@ -1,0 +1,42 @@
+/* KI-Beitrag (Claude, GB-7), 22.12.2026 – Stoff-Labor. Freigabe Kenny (GB-8) offen. */
+:root{
+  --bg:#f3f1ec; --panel:rgba(255,255,255,.88); --text:#1d1c1a; --muted:#6b6760; --line:rgba(0,0,0,.12);
+  --accent:#b8562f; --chip:rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#17171a; --panel:rgba(30,30,34,.88); --text:#eeece8; --muted:#a19d96; --line:rgba(255,255,255,.14);
+         --accent:#e07a4f; --chip:rgba(255,255,255,.08); }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#buehne{position:fixed;inset:0;touch-action:none;cursor:grab}
+#buehne.ziehen{cursor:grabbing}
+canvas{display:block;width:100%;height:100%}
+.tafel{position:fixed;left:16px;top:16px;width:320px;max-height:calc(100% - 110px);overflow:auto;padding:14px 16px;
+  border-radius:14px;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.15)}
+.tafel h1{margin:4px 0 6px;font-size:20px}
+.zurueck{color:var(--muted);text-decoration:none;font-size:13px}
+.leise{color:var(--muted);margin:0 0 10px}
+.klein{font-size:12.5px}
+.faelle{display:flex;flex-direction:column;gap:4px;margin:8px 0 12px}
+.faelle button{text-align:left;font:inherit;color:var(--text);background:var(--chip);border:1px solid transparent;
+  border-radius:9px;padding:7px 10px;cursor:pointer}
+.faelle button[aria-selected="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.werte{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 10px}
+.werte dt{color:var(--muted)}
+.werte dd{margin:0;font-variant-numeric:tabular-nums}
+.leiste{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;
+  align-items:center;padding:8px 12px;border-radius:14px;background:var(--panel);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.15);
+  width:min(640px, calc(100% - 32px))}
+.leiste button,.leiste select{font:inherit;color:var(--text);background:var(--chip);border:1px solid transparent;border-radius:9px;
+  padding:6px 10px;cursor:pointer}
+#zeit{flex:1;accent-color:var(--accent)}
+.phase{min-width:150px;font-size:12.5px;color:var(--muted)}
+.schalter{display:flex;gap:4px;align-items:center;font-size:13px;cursor:pointer}
+@media (max-width:700px){
+  .tafel{left:8px;right:8px;width:auto;top:8px;max-height:42%}
+  .phase{min-width:0;display:none}
+}
