@@ -1,4 +1,5 @@
 {
+  "0": "0",
   "_sprache": {
     "code": "pt-PT",
     "name": "Português (Portugal)",
@@ -6,6 +7,11 @@
     "stand": "2026-11-20",
     "von": "Claude (KI-Übersetzung, GB-7) – Gegenlesen durch Muttersprachler offen"
   },
+  "Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs:": "No destino, importa-se de novo com o ovftool, com o nome do novo PC:",
+  "Danach kommen zwei Zeilen in die Einstellungsdatei, noch vor dem ersten Start. Sie sagen der VM, welche Station sie wird und auf welchem PC sie läuft. Weil das Abbild versiegelt ist, darf die Netzwerkkarte dabei verbunden sein:": "Depois entram duas linhas no ficheiro de configuração, antes do primeiro arranque. Dizem à VM que estação vai ser e em que PC corre. Como a imagem está selada, a placa de rede pode ficar ligada:",
+  "ovftool nimmt diese beiden Zeilen beim Import nicht an. Wir schreiben sie danach selbst in die Einstellungsdatei.": "O ovftool não aceita estas duas linhas na importação. Escrevemo-las nós depois no ficheiro de configuração.",
+  "Eine VM, die über eine entfernte Verbindung gestartet wird, endet mit dieser Verbindung. Darum fährt das Prüfskript sie am Ende selbst sauber herunter.": "Uma VM iniciada por uma ligação remota termina com essa ligação. Por isso o script de verificação desliga-a ele próprio de forma limpa no fim.",
+  "Stand 22. Dezember 2026: Der Master ist versiegelt und exportiert. Das Abbild ging über die verschlüsselte Verbindung auf drei PCs, dort hat jede Kopie beim ersten Start ihren eigenen Namen bekommen. Offen sind die Anmeldungen, die nur der Mensch macht. Diese Seite wächst mit.": "Estado a 22 de dezembro de 2026: o master está selado e exportado. A imagem chegou a três PC pela ligação cifrada, e cada cópia recebeu o seu próprio nome no primeiro arranque. Faltam os inícios de sessão que só uma pessoa faz. Esta página cresce com o trabalho.",
   "Goose": "Goose",
   "Ollama": "Ollama",
   "Satz:": "Frase:",
@@ -124,7 +130,6 @@
   "Die Prüfsumme kommt in eine eigene Datei neben das Abbild.": "A soma de verificação vai para um ficheiro próprio ao lado da imagem.",
   "Verteilen und prüfen, vom selben PC aus": "Distribuir e verificar, a partir do mesmo PC",
   "Kopieren über die verschlüsselte Verbindung, danach am Ziel die Prüfsumme nachrechnen und vergleichen:": "Copiar através da ligação cifrada e depois recalcular a soma de verificação no destino e comparar:",
-  "Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs und mit getrennter Netzwerkkarte bis zum ersten Start:": "No destino, a importação volta a ser feita com o ovftool, com o nome do novo PC e com a placa de rede desligada até ao primeiro arranque:",
   "Vom Abbild zum nächsten PC": "Da imagem ao PC seguinte",
   "Probe, dann verteilen": "Primeiro um teste, depois distribuir",
   "Probe-Import: Bevor wir verteilen, importieren wir das Abbild einmal für einen Ziel-PC und prüfen den ersten Start.": "Importação de teste: antes de distribuir, importamos a imagem uma vez para um PC de destino e verificamos o primeiro arranque.",
@@ -140,7 +145,6 @@
   "Eine VM, die gerade arbeitet, halten wir für einen Export nicht an. Wir kopieren sie und arbeiten mit der Kopie.": "Não paramos uma VM que está a trabalhar só para a exportar. Copiamo-la e trabalhamos com a cópia.",
   "Eine Kopie braucht eine eigene Identität, bevor sie zum ersten Mal ins Netz geht.": "Uma cópia precisa de identidade própria antes de entrar na rede pela primeira vez.",
   "Jede Datei, die von einem Rechner zum anderen geht, hat eine Prüfsumme, die am Ziel nachgerechnet wird.": "Cada ficheiro que passa de um computador para outro tem uma soma de verificação que é recalculada no destino.",
-  "Stand 19. Dezember 2026: Die Master-Kopie ist angelegt und gestartet. Versiegeln, Export und Probe-Import folgen. Diese Seite wächst mit.": "Estado a 19 de dezembro de 2026: a cópia mestra está criada e arrancada. Seguem-se a selagem, a exportação e a importação de teste. Esta página cresce com o trabalho.",
   "Linux-VM klonen": "Clonar a VM Linux",
   "Einmal bauen, auf jeden PC": "Construir uma vez, em cada PC",
   "Eine fertige Ubuntu-VM wird versiegelt, als Abbild exportiert und von einem PC aus auf die übrigen Rechner verteilt.": "Uma VM Ubuntu pronta é selada, exportada como imagem e distribuída a partir de um PC para os restantes computadores.",
@@ -3944,7 +3948,6 @@
   "200 Testfahrer übers Netz": "200 pilotos de teste pela rede",
   "11 ms von 33 ms": "11 ms de 33 ms",
   "Verlorene Pakete": "Pacotes perdidos",
-  "0": "0",
   "Demos ansehen": "Ver demos",
   "Zwei Spieler an einem Rechner, jeder mit einem Joy-Con quer oder an der Tastatur. Im Spiel liegt das Menü des RC-Rennens unter Einstellungen: Land, Kamera, Fahrzeuge, Gyro, Flip-Mode.": "Dois jogadores num computador, cada um com um Joy-Con na horizontal ou ao teclado. No jogo, o menu da corrida RC está em Definições: país, câmara, veículos, giroscópio, modo flip.",
   "Format": "Formato",

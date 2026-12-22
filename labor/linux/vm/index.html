@@ -143,8 +143,12 @@
       <p>Kopieren über die verschlüsselte Verbindung, danach am Ziel die Prüfsumme nachrechnen und vergleichen:</p>
       <p><code>scp &lt;abbild&gt;.ova &lt;ziel-pc&gt;:&lt;ordner&gt;/</code></p>
       <p><code>ssh &lt;ziel-pc&gt; Get-FileHash &lt;ordner&gt;\&lt;abbild&gt;.ova</code></p>
-      <p>Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs und mit getrennter Netzwerkkarte bis zum ersten Start:</p>
+      <p>Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs:</p>
       <p><code>ovftool --name=&lt;neuer-name&gt; &lt;abbild&gt;.ova &lt;vm-ordner&gt;</code></p>
+      <p>Danach kommen zwei Zeilen in die Einstellungsdatei, noch vor dem ersten Start. Sie sagen der VM, welche Station sie wird und auf welchem PC sie läuft. Weil das Abbild versiegelt ist, darf die Netzwerkkarte dabei verbunden sein:</p>
+      <p><code>guestinfo.caelum.station = "&lt;nummer&gt;"</code></p>
+      <p><code>guestinfo.caelum.laeuftauf = "&lt;ziel-pc&gt;"</code></p>
+      <p><code>ethernet0.startConnected = "TRUE"</code></p>
     </div>
   </section>
 
@@ -180,8 +184,10 @@
       <li>Eine VM, die gerade arbeitet, halten wir für einen Export nicht an. Wir kopieren sie und arbeiten mit der Kopie.</li>
       <li>Eine Kopie braucht eine eigene Identität, bevor sie zum ersten Mal ins Netz geht.</li>
       <li>Jede Datei, die von einem Rechner zum anderen geht, hat eine Prüfsumme, die am Ziel nachgerechnet wird.</li>
+      <li>ovftool nimmt diese beiden Zeilen beim Import nicht an. Wir schreiben sie danach selbst in die Einstellungsdatei.</li>
+      <li>Eine VM, die über eine entfernte Verbindung gestartet wird, endet mit dieser Verbindung. Darum fährt das Prüfskript sie am Ende selbst sauber herunter.</li>
     </ul>
-    <p>Stand 19. Dezember 2026: Die Master-Kopie ist angelegt und gestartet. Versiegeln, Export und Probe-Import folgen. Diese Seite wächst mit.</p>
+    <p>Stand 22. Dezember 2026: Der Master ist versiegelt und exportiert. Das Abbild ging über die verschlüsselte Verbindung auf drei PCs, dort hat jede Kopie beim ersten Start ihren eigenen Namen bekommen. Offen sind die Anmeldungen, die nur der Mensch macht. Diese Seite wächst mit.</p>
     <p><a href="/labor/linux/">Zur Linux-Seite</a></p>
   </section>
 </main>

@@ -1,4 +1,5 @@
 {
+  "0": "0",
   "_sprache": {
     "code": "en",
     "name": "English",
@@ -6,6 +7,11 @@
     "stand": "2026-11-20",
     "von": "Claude (KI-Übersetzung, GB-7) – Gegenlesen offen"
   },
+  "Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs:": "On the target, ovftool imports it again, under the name of the new PC:",
+  "Danach kommen zwei Zeilen in die Einstellungsdatei, noch vor dem ersten Start. Sie sagen der VM, welche Station sie wird und auf welchem PC sie läuft. Weil das Abbild versiegelt ist, darf die Netzwerkkarte dabei verbunden sein:": "Then two lines go into the settings file, before the first start. They tell the VM which station it becomes and which PC it runs on. Because the image is sealed, the network card may stay connected:",
+  "ovftool nimmt diese beiden Zeilen beim Import nicht an. Wir schreiben sie danach selbst in die Einstellungsdatei.": "ovftool does not accept these two lines during import. We write them into the settings file ourselves afterwards.",
+  "Eine VM, die über eine entfernte Verbindung gestartet wird, endet mit dieser Verbindung. Darum fährt das Prüfskript sie am Ende selbst sauber herunter.": "A VM started over a remote connection ends with that connection. That is why the check script shuts it down cleanly itself at the end.",
+  "Stand 22. Dezember 2026: Der Master ist versiegelt und exportiert. Das Abbild ging über die verschlüsselte Verbindung auf drei PCs, dort hat jede Kopie beim ersten Start ihren eigenen Namen bekommen. Offen sind die Anmeldungen, die nur der Mensch macht. Diese Seite wächst mit.": "Status 22 December 2026: the master is sealed and exported. The image went to three PCs over the encrypted connection, and each copy got its own name at its first start. Still open are the sign-ins that only a person does. This page grows along with the work.",
   "Goose": "Goose",
   "Ollama": "Ollama",
   "Satz:": "Sentence:",
@@ -124,7 +130,6 @@
   "Die Prüfsumme kommt in eine eigene Datei neben das Abbild.": "The checksum goes into its own file next to the image.",
   "Verteilen und prüfen, vom selben PC aus": "Distribute and check, from the same PC",
   "Kopieren über die verschlüsselte Verbindung, danach am Ziel die Prüfsumme nachrechnen und vergleichen:": "Copy over the encrypted connection, then recompute the checksum at the destination and compare:",
-  "Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs und mit getrennter Netzwerkkarte bis zum ersten Start:": "At the destination the import again uses ovftool, under the new PC’s name and with the network card disconnected until first start:",
   "Vom Abbild zum nächsten PC": "From image to the next PC",
   "Probe, dann verteilen": "Test first, then distribute",
   "Probe-Import: Bevor wir verteilen, importieren wir das Abbild einmal für einen Ziel-PC und prüfen den ersten Start.": "Test import: before we distribute, we import the image once for a target PC and check the first start.",
@@ -140,7 +145,6 @@
   "Eine VM, die gerade arbeitet, halten wir für einen Export nicht an. Wir kopieren sie und arbeiten mit der Kopie.": "We do not stop a VM that is currently working just to export it. We copy it and work with the copy.",
   "Eine Kopie braucht eine eigene Identität, bevor sie zum ersten Mal ins Netz geht.": "A copy needs its own identity before it goes onto the network for the first time.",
   "Jede Datei, die von einem Rechner zum anderen geht, hat eine Prüfsumme, die am Ziel nachgerechnet wird.": "Every file that goes from one computer to another has a checksum that is recomputed at the destination.",
-  "Stand 19. Dezember 2026: Die Master-Kopie ist angelegt und gestartet. Versiegeln, Export und Probe-Import folgen. Diese Seite wächst mit.": "Status 19 December 2026: the master copy has been created and started. Sealing, export and test import will follow. This page grows along with the work.",
   "Linux-VM klonen": "Cloning the Linux VM",
   "Einmal bauen, auf jeden PC": "Build once, onto every PC",
   "Eine fertige Ubuntu-VM wird versiegelt, als Abbild exportiert und von einem PC aus auf die übrigen Rechner verteilt.": "A finished Ubuntu VM is sealed, exported as an image and distributed from one PC to the other computers.",
@@ -3946,7 +3950,6 @@
   "200 Testfahrer übers Netz": "200 test drivers over the network",
   "11 ms von 33 ms": "11 ms of 33 ms",
   "Verlorene Pakete": "Lost packets",
-  "0": "0",
   "Demos ansehen": "View demos",
   "Zwei Spieler an einem Rechner, jeder mit einem Joy-Con quer oder an der Tastatur. Im Spiel liegt das Menü des RC-Rennens unter Einstellungen: Land, Kamera, Fahrzeuge, Gyro, Flip-Mode.": "Two players on one computer, each with a Joy-Con held sideways or at the keyboard. In the game, the RC race menu sits under Settings: country, camera, vehicles, gyro, flip mode.",
   "Format": "Format",

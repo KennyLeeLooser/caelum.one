@@ -1,4 +1,5 @@
 {
+  "0": "0",
   "_sprache": {
     "code": "ru",
     "name": "Русский",
@@ -6,6 +7,11 @@
     "stand": "2026-11-20",
     "von": "Claude (KI-Übersetzung, GB-7) – Gegenlesen durch Muttersprachler offen"
   },
+  "Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs:": "На целевом ПК образ снова импортируется через ovftool под именем нового ПК:",
+  "Danach kommen zwei Zeilen in die Einstellungsdatei, noch vor dem ersten Start. Sie sagen der VM, welche Station sie wird und auf welchem PC sie läuft. Weil das Abbild versiegelt ist, darf die Netzwerkkarte dabei verbunden sein:": "Затем, ещё до первого запуска, в файл настроек добавляются две строки. Они сообщают ВМ, какой станцией она станет и на каком ПК работает. Поскольку образ запечатан, сетевая карта может оставаться подключённой:",
+  "ovftool nimmt diese beiden Zeilen beim Import nicht an. Wir schreiben sie danach selbst in die Einstellungsdatei.": "ovftool не принимает эти две строки при импорте. Мы сами дописываем их в файл настроек после него.",
+  "Eine VM, die über eine entfernte Verbindung gestartet wird, endet mit dieser Verbindung. Darum fährt das Prüfskript sie am Ende selbst sauber herunter.": "ВМ, запущенная через удалённое подключение, завершается вместе с ним. Поэтому скрипт проверки в конце сам корректно её выключает.",
+  "Stand 22. Dezember 2026: Der Master ist versiegelt und exportiert. Das Abbild ging über die verschlüsselte Verbindung auf drei PCs, dort hat jede Kopie beim ersten Start ihren eigenen Namen bekommen. Offen sind die Anmeldungen, die nur der Mensch macht. Diese Seite wächst mit.": "Состояние на 22 декабря 2026 года: мастер запечатан и экспортирован. Образ попал на три ПК по зашифрованному подключению, и каждая копия при первом запуске получила своё имя. Остаются входы в учётные записи, которые выполняет только человек. Эта страница растёт вместе с работой.",
   "Goose": "Goose",
   "Ollama": "Ollama",
   "Satz:": "Фраза:",
@@ -124,7 +130,6 @@
   "Die Prüfsumme kommt in eine eigene Datei neben das Abbild.": "Контрольная сумма записывается в отдельный файл рядом с образом.",
   "Verteilen und prüfen, vom selben PC aus": "Распространение и проверка с того же ПК",
   "Kopieren über die verschlüsselte Verbindung, danach am Ziel die Prüfsumme nachrechnen und vergleichen:": "Скопировать по зашифрованному соединению, затем на месте назначения пересчитать контрольную сумму и сравнить:",
-  "Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs und mit getrennter Netzwerkkarte bis zum ersten Start:": "На месте назначения импорт снова выполняется с ovftool, под именем нового ПК и с отключённой до первого запуска сетевой картой:",
   "Vom Abbild zum nächsten PC": "От образа к следующему ПК",
   "Probe, dann verteilen": "Сначала проба, потом распространение",
   "Probe-Import: Bevor wir verteilen, importieren wir das Abbild einmal für einen Ziel-PC und prüfen den ersten Start.": "Пробный импорт: перед распространением мы один раз импортируем образ для целевого ПК и проверяем первый запуск.",
@@ -140,7 +145,6 @@
   "Eine VM, die gerade arbeitet, halten wir für einen Export nicht an. Wir kopieren sie und arbeiten mit der Kopie.": "Работающую ВМ мы не останавливаем ради экспорта. Мы копируем её и работаем с копией.",
   "Eine Kopie braucht eine eigene Identität, bevor sie zum ersten Mal ins Netz geht.": "Копии нужна собственная идентичность, прежде чем она впервые выйдет в сеть.",
   "Jede Datei, die von einem Rechner zum anderen geht, hat eine Prüfsumme, die am Ziel nachgerechnet wird.": "У каждого файла, который идёт с одного компьютера на другой, есть контрольная сумма, и на месте назначения её пересчитывают.",
-  "Stand 19. Dezember 2026: Die Master-Kopie ist angelegt und gestartet. Versiegeln, Export und Probe-Import folgen. Diese Seite wächst mit.": "Состояние на 19 декабря 2026 года: мастер-копия создана и запущена. Запечатывание, экспорт и пробный импорт впереди. Страница пополняется по ходу работы.",
   "Linux-VM klonen": "Клонирование Linux-ВМ",
   "Einmal bauen, auf jeden PC": "Собрать один раз — на каждый ПК",
   "Eine fertige Ubuntu-VM wird versiegelt, als Abbild exportiert und von einem PC aus auf die übrigen Rechner verteilt.": "Готовая Ubuntu-ВМ запечатывается, экспортируется как образ и с одного ПК распространяется на остальные компьютеры.",
@@ -3945,7 +3949,6 @@
   "200 Testfahrer übers Netz": "200 тестовых гонщиков по сети",
   "11 ms von 33 ms": "11 мс из 33 мс",
   "Verlorene Pakete": "Потерянные пакеты",
-  "0": "0",
   "Demos ansehen": "Смотреть демо",
   "Zwei Spieler an einem Rechner, jeder mit einem Joy-Con quer oder an der Tastatur. Im Spiel liegt das Menü des RC-Rennens unter Einstellungen: Land, Kamera, Fahrzeuge, Gyro, Flip-Mode.": "Два игрока за одним компьютером, каждый с Joy-Con, повёрнутым горизонтально, или за клавиатурой. В игре меню RC-гонки находится в настройках: страна, камера, машины, гироскоп, режим флипов.",
   "Format": "Формат",

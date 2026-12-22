@@ -1,4 +1,5 @@
 {
+  "0": "0",
   "_sprache": {
     "code": "ja",
     "name": "日本語",
@@ -6,6 +7,11 @@
     "stand": "2026-11-20",
     "von": "Claude (KI-Übersetzung, GB-7) – Gegenlesen durch Muttersprachler offen"
   },
+  "Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs:": "対象の PC では、新しい PC の名前で ovftool により再びインポートします。",
+  "Danach kommen zwei Zeilen in die Einstellungsdatei, noch vor dem ersten Start. Sie sagen der VM, welche Station sie wird und auf welchem PC sie läuft. Weil das Abbild versiegelt ist, darf die Netzwerkkarte dabei verbunden sein:": "続いて、最初の起動の前に設定ファイルへ 2 行を書き込みます。VM がどのステーションになり、どの PC で動くかを伝える行です。イメージは封印済みなので、ネットワークカードは接続したままで構いません。",
+  "ovftool nimmt diese beiden Zeilen beim Import nicht an. Wir schreiben sie danach selbst in die Einstellungsdatei.": "ovftool はインポート時にこの 2 行を受け付けません。そのため後から自分たちで設定ファイルに書き込みます。",
+  "Eine VM, die über eine entfernte Verbindung gestartet wird, endet mit dieser Verbindung. Darum fährt das Prüfskript sie am Ende selbst sauber herunter.": "リモート接続で起動した VM は、その接続が切れると一緒に終了します。そのため確認スクリプトが最後に自分できちんとシャットダウンします。",
+  "Stand 22. Dezember 2026: Der Master ist versiegelt und exportiert. Das Abbild ging über die verschlüsselte Verbindung auf drei PCs, dort hat jede Kopie beim ersten Start ihren eigenen Namen bekommen. Offen sind die Anmeldungen, die nur der Mensch macht. Diese Seite wächst mit.": "2026年12月22日時点：マスターは封印してエクスポート済みです。イメージは暗号化された接続で 3 台の PC に届き、各コピーは最初の起動で自分の名前を得ました。残っているのは人にしかできないサインインです。このページは作業とともに育ちます。",
   "Goose": "Goose",
   "Ollama": "Ollama",
   "Satz:": "一文：",
@@ -124,7 +130,6 @@
   "Die Prüfsumme kommt in eine eigene Datei neben das Abbild.": "チェックサムはイメージの隣の別ファイルに保存します。",
   "Verteilen und prüfen, vom selben PC aus": "同じPCから配布して確認する",
   "Kopieren über die verschlüsselte Verbindung, danach am Ziel die Prüfsumme nachrechnen und vergleichen:": "暗号化された接続でコピーし、その後、宛先でチェックサムを計算し直して比較します：",
-  "Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs und mit getrennter Netzwerkkarte bis zum ersten Start:": "宛先では再びovftoolでインポートします。新しいPCの名前を付け、初回起動まではネットワークカードを切断しておきます：",
   "Vom Abbild zum nächsten PC": "イメージから次のPCへ",
   "Probe, dann verteilen": "まず試験、それから配布",
   "Probe-Import: Bevor wir verteilen, importieren wir das Abbild einmal für einen Ziel-PC und prüfen den ersten Start.": "試験インポート：配布の前に、対象PC用として一度イメージをインポートし、初回起動を確認します。",
@@ -140,7 +145,6 @@
   "Eine VM, die gerade arbeitet, halten wir für einen Export nicht an. Wir kopieren sie und arbeiten mit der Kopie.": "作業中のVMを、エクスポートのために止めることはしません。コピーして、そのコピーで作業します。",
   "Eine Kopie braucht eine eigene Identität, bevor sie zum ersten Mal ins Netz geht.": "コピーは、初めてネットワークにつながる前に独自のIDを持つ必要があります。",
   "Jede Datei, die von einem Rechner zum anderen geht, hat eine Prüfsumme, die am Ziel nachgerechnet wird.": "コンピューター間で送るファイルにはすべてチェックサムがあり、宛先で計算し直します。",
-  "Stand 19. Dezember 2026: Die Master-Kopie ist angelegt und gestartet. Versiegeln, Export und Probe-Import folgen. Diese Seite wächst mit.": "2026年12月19日時点：マスターコピーを作成し、起動しました。封印、エクスポート、試験インポートはこれからです。このページは作業とともに更新します。",
   "Linux-VM klonen": "Linux VMのクローン",
   "Einmal bauen, auf jeden PC": "一度作って、すべてのPCへ",
   "Eine fertige Ubuntu-VM wird versiegelt, als Abbild exportiert und von einem PC aus auf die übrigen Rechner verteilt.": "完成したUbuntu VMを封印し、イメージとしてエクスポートして、1台のPCから他のコンピューターへ配布します。",
@@ -3945,7 +3949,6 @@
   "200 Testfahrer übers Netz": "ネットワーク経由のテストドライバー200人",
   "11 ms von 33 ms": "33ミリ秒中11ミリ秒",
   "Verlorene Pakete": "失われたパケット",
-  "0": "0",
   "Demos ansehen": "デモを見る",
   "Zwei Spieler an einem Rechner, jeder mit einem Joy-Con quer oder an der Tastatur. Im Spiel liegt das Menü des RC-Rennens unter Einstellungen: Land, Kamera, Fahrzeuge, Gyro, Flip-Mode.": "1台のコンピューターで2人、それぞれ Joy-Con を横持ちするかキーボードで。ゲーム内では RC レースのメニューは設定の中にあります：国、カメラ、車両、ジャイロ、フリップモード。",
   "Format": "表示形式",

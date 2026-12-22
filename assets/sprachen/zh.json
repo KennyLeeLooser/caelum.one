@@ -1,4 +1,5 @@
 {
+  "0": "0",
   "_sprache": {
     "code": "zh",
     "name": "中文 (简体)",
@@ -6,6 +7,11 @@
     "stand": "2026-11-20",
     "von": "Claude (KI-Übersetzung, GB-7) – Gegenlesen durch Muttersprachler offen"
   },
+  "Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs:": "在目标电脑上，再用 ovftool 以新电脑的名称导入：",
+  "Danach kommen zwei Zeilen in die Einstellungsdatei, noch vor dem ersten Start. Sie sagen der VM, welche Station sie wird und auf welchem PC sie läuft. Weil das Abbild versiegelt ist, darf die Netzwerkkarte dabei verbunden sein:": "然后在首次启动之前，向设置文件写入两行。它们告诉虚拟机将成为哪个站点、运行在哪台电脑上。由于镜像已封印，网卡可以保持连接：",
+  "ovftool nimmt diese beiden Zeilen beim Import nicht an. Wir schreiben sie danach selbst in die Einstellungsdatei.": "ovftool 在导入时不接受这两行，所以我们之后自己把它们写入设置文件。",
+  "Eine VM, die über eine entfernte Verbindung gestartet wird, endet mit dieser Verbindung. Darum fährt das Prüfskript sie am Ende selbst sauber herunter.": "通过远程连接启动的虚拟机会随连接一起结束。因此检查脚本在最后自己把它正常关机。",
+  "Stand 22. Dezember 2026: Der Master ist versiegelt und exportiert. Das Abbild ging über die verschlüsselte Verbindung auf drei PCs, dort hat jede Kopie beim ersten Start ihren eigenen Namen bekommen. Offen sind die Anmeldungen, die nur der Mensch macht. Diese Seite wächst mit.": "2026年12月22日状态：母版已封印并导出。镜像通过加密连接到达三台电脑，每个副本在首次启动时获得了自己的名称。剩下的是只能由人完成的登录。本页面随工作一同成长。",
   "Goose": "Goose",
   "Ollama": "Ollama",
   "Satz:": "一句话：",
@@ -124,7 +130,6 @@
   "Die Prüfsumme kommt in eine eigene Datei neben das Abbild.": "校验和保存在镜像旁边的单独文件中。",
   "Verteilen und prüfen, vom selben PC aus": "从同一台电脑分发并检查",
   "Kopieren über die verschlüsselte Verbindung, danach am Ziel die Prüfsumme nachrechnen und vergleichen:": "通过加密连接复制，然后在目标端重新计算校验和并比对：",
-  "Importiert wird am Ziel wieder mit ovftool, unter dem Namen des neuen PCs und mit getrennter Netzwerkkarte bis zum ersten Start:": "在目标端同样用 ovftool 导入，使用新电脑的名称，并在首次启动前保持网卡断开：",
   "Vom Abbild zum nächsten PC": "从镜像到下一台电脑",
   "Probe, dann verteilen": "先试验，再分发",
   "Probe-Import: Bevor wir verteilen, importieren wir das Abbild einmal für einen Ziel-PC und prüfen den ersten Start.": "试验导入：分发之前，先为一台目标电脑导入一次镜像，检查首次启动。",
@@ -140,7 +145,6 @@
   "Eine VM, die gerade arbeitet, halten wir für einen Export nicht an. Wir kopieren sie und arbeiten mit der Kopie.": "正在工作的虚拟机，我们不会为了导出而停下它。我们复制它，用副本来操作。",
   "Eine Kopie braucht eine eigene Identität, bevor sie zum ersten Mal ins Netz geht.": "副本在首次联网之前，必须拥有自己的身份。",
   "Jede Datei, die von einem Rechner zum anderen geht, hat eine Prüfsumme, die am Ziel nachgerechnet wird.": "每个从一台计算机传到另一台的文件都有校验和，并在目标端重新计算。",
-  "Stand 19. Dezember 2026: Die Master-Kopie ist angelegt und gestartet. Versiegeln, Export und Probe-Import folgen. Diese Seite wächst mit.": "截至 2026 年 12 月 19 日：母版副本已创建并启动。封存、导出和试验导入将随后进行。本页会随工作进展更新。",
   "Linux-VM klonen": "克隆 Linux 虚拟机",
   "Einmal bauen, auf jeden PC": "构建一次，部署到每台电脑",
   "Eine fertige Ubuntu-VM wird versiegelt, als Abbild exportiert und von einem PC aus auf die übrigen Rechner verteilt.": "已完成的 Ubuntu 虚拟机经过封存，导出为镜像，再从一台电脑分发到其他计算机。",
@@ -3945,7 +3949,6 @@
   "200 Testfahrer übers Netz": "通过网络的 200 名测试车手",
   "11 ms von 33 ms": "11 毫秒（上限 33 毫秒）",
   "Verlorene Pakete": "丢失的数据包",
-  "0": "0",
   "Demos ansehen": "查看演示",
   "Zwei Spieler an einem Rechner, jeder mit einem Joy-Con quer oder an der Tastatur. Im Spiel liegt das Menü des RC-Rennens unter Einstellungen: Land, Kamera, Fahrzeuge, Gyro, Flip-Mode.": "两名玩家使用一台电脑，各自横握一个 Joy-Con 或使用键盘。在游戏中，RC 赛车菜单位于设置中：国家、镜头、车辆、陀螺仪、翻转模式。",
   "Format": "显示格式",
