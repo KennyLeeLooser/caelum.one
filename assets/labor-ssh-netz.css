@@ -1,0 +1,32 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/linux/ssh-netz/ – Orte der Befehle sichtbar machen. KI-Beitrag (Claude, GB-7), 22.12.2026 – Freigabe Kenny (GB-8) ausstehend. */
+.ssh-netz { --ort-ps: #8AB4E0; --ort-pi: #6BAF73; --ort-lx: #D97757; }
+.ssh-fluss { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 14px 0 6px; }
+.ssh-knoten { flex: 1 1 180px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+.ssh-knoten strong { display: block; font-size: 16px; margin-bottom: 4px; }
+.ssh-knoten span { color: var(--text-soft); font-size: 14px; }
+.ssh-knoten.ps { border-top: 4px solid var(--ort-ps); }
+.ssh-knoten.pi { border-top: 4px solid var(--ort-pi); }
+.ssh-knoten.lx { border-top: 4px solid var(--ort-lx); }
+.ssh-pfeil { align-self: center; font-size: 22px; color: var(--muted); }
+.ssh-ort { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .02em; border-radius: 999px; padding: 2px 10px; margin: 0 6px 6px 0; color: #1d1d1b; }
+.ssh-ort.ps { background: var(--ort-ps); }
+.ssh-ort.pi { background: var(--ort-pi); }
+.ssh-ort.lx { background: var(--ort-lx); }
+.ssh-schritt { position: relative; padding-left: 58px; }
+.ssh-nr { position: absolute; left: 16px; top: 18px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; border: 2px solid var(--accent); color: var(--accent); }
+.ssh-term { background: #1d1d1b; color: #ece9e1; border-radius: 10px; padding: 10px 12px; margin: 8px 0 10px; max-width: 52em;
+  font: 14px/1.5 ui-monospace, Consolas, monospace; overflow-x: auto; border-left: 4px solid var(--line); }
+.ssh-term.ps { border-left-color: var(--ort-ps); }
+.ssh-term.pi { border-left-color: var(--ort-pi); }
+.ssh-term.lx { border-left-color: var(--ort-lx); }
+.ssh-term p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ssh-term .pr { color: #a3a097; user-select: none; }
+.ssh-term code { background: none; color: inherit; padding: 0; font: inherit; }
+.ssh-term.ps .pr { color: var(--ort-ps); }
+.ssh-term.pi .pr { color: var(--ort-pi); }
+.ssh-term.lx .pr { color: var(--ort-lx); }
+.ssh-gut { color: var(--ort-pi); font-weight: 600; }
+@media (max-width: 520px) { .ssh-schritt { padding-left: 16px; } .ssh-nr { position: static; margin-bottom: 8px; } .ssh-pfeil { transform: rotate(90deg); width: 100%; text-align: center; } .ssh-term .pr { display: none; } }
+@media (forced-colors: active) { .ssh-ort, .ssh-nr { border: 1px solid CanvasText; } }

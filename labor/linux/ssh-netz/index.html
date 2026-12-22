@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jeder PC sicher per SSH auf den Linux-Server · Caelum GmbH</title>
+<meta name="description" content="Schritt für Schritt: alle Windows-PCs per SSH-Schlüssel auf einen Linux-Server, gesammelt über einen Raspberry Pi. Mit Ortsmarke für jeden Befehl.">
+<link rel="canonical" href="https://www.caelum.one/labor/linux/ssh-netz/">
+<meta property="og:title" content="Jeder PC sicher per SSH auf den Linux-Server · Caelum GmbH">
+<meta property="og:description" content="SSH-Schlüssel für jeden PC, gesammelt über den Pi">
+<meta property="og:url" content="https://www.caelum.one/labor/linux/ssh-netz/">
+<meta property="og:image" content="https://www.caelum.one/assets/logo-512.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=3">
+<link rel="stylesheet" href="/assets/developer.css?v=3">
+<link rel="stylesheet" href="/assets/labor-ssh-netz.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – SSH-Netz Schritt für Schritt (Auftrag Kenny 22.12.2026: „diese Befehle auch auf caelum.one als letzten Schritt zeigen, visuell“); Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/labor/linux/">Linux</a>
+      <a href="/labor/">Labor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap ssh-netz">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/ssh-netz</p>
+    <h1>Jeder PC sicher per SSH auf den Linux-Server</h1>
+    <p>Alle Windows-PCs im Team sollen den Linux-Server per SSH erreichen, und zwar nur mit Schlüssel, nie mit Passwort. Ein Raspberry Pi sammelt die Schlüssel ein und bringt sie zum Server. Bei jedem Befehl zeigt eine farbige Marke, wo er hingehört.</p>
+  </section>
+
+  <section aria-labelledby="kapBild">
+    <h2 id="kapBild">Das Schaubild</h2>
+    <p>Die Schlüssel wandern von links nach rechts. Verbunden sind alle Geräte über ein privates Netz, nicht über das offene Internet.</p>
+    <div class="ssh-fluss">
+      <div class="ssh-knoten ps"><strong>Windows-PCs</strong><span>Jeder PC hat ein eigenes Schlüsselpaar. Der öffentliche Teil darf weitergegeben werden.</span></div>
+      <div class="ssh-pfeil" aria-hidden="true">→</div>
+      <div class="ssh-knoten pi"><strong>Raspberry Pi</strong><span>Erreicht jeden PC per SSH und sammelt die öffentlichen Schlüssel ein.</span></div>
+      <div class="ssh-pfeil" aria-hidden="true">→</div>
+      <div class="ssh-knoten lx"><strong>Linux-Server</strong><span>Holt die Schlüssel vom Pi und lässt danach nur noch Schlüssel zu.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapOrt">
+    <h2 id="kapOrt">Wo gehört der Befehl hin?</h2>
+    <p>Die häufigste Panne: ein Linux-Befehl in der PowerShell von Windows. An der Eingabezeile erkennt man den Ort sofort.</p>
+    <div class="box">
+      <p><span class="ssh-ort ps">PowerShell am Windows-PC</span></p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>dir</code></p>
+      </div>
+      <p><span class="ssh-ort pi">Terminal auf dem Pi</span></p>
+      <div class="ssh-term pi">
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>ls</code></p>
+      </div>
+      <p><span class="ssh-ort lx">Terminal am Linux-Server</span></p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>ls</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchritte">
+    <h2 id="kapSchritte">Die Schritte</h2>
+    <p>Die Namen pi, linux-server, pc-1 und nutzer sind Beispiele. Jeder Schritt lässt sich wiederholen, ohne Schaden anzurichten.</p>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">0</span>
+      <p><span class="ssh-ort ps">PowerShell am Windows-PC</span><span class="ssh-ort lx">Terminal am Linux-Server</span></p>
+      <h3>Schritt 0: Ist der Server im privaten Netz?</h3>
+      <p>Am PC nachsehen. Steht in der Zeile „active“, ist der Server erreichbar.</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>tailscale status | Select-String linux-server</code></p>
+      </div>
+      <p>Steht dort „offline“, direkt am Server anmelden und das private Netz starten:</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>sudo tailscale up</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">1</span>
+      <p><span class="ssh-ort ps">PowerShell am Windows-PC</span></p>
+      <h3>Schritt 1: Zeigt der Name auf das richtige Gerät?</h3>
+      <p>Ein falscher Eintrag in der SSH-Konfiguration schickt einen Namen auf das falsche Gerät. So prüft man, wohin SSH wirklich geht:</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>ssh -G pi | Select-String "^hostname|^user "</code></p>
+      </div>
+      <p>Unter hostname muss pi stehen. Steht dort ein anderes Gerät, den Eintrag in der Datei .ssh\config korrigieren.</p>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">2</span>
+      <p><span class="ssh-ort ps">PowerShell am Windows-PC</span><span class="ssh-ort pi">Terminal auf dem Pi</span></p>
+      <h3>Schritt 2: Schlüssel erzeugen und einsammeln</h3>
+      <p>Einmal auf jedem PC: ein Schlüsselpaar erzeugen. Der private Teil bleibt auf dem PC.</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>ssh-keygen -t ed25519</code></p>
+      </div>
+      <p>Dann holt der Pi von jedem PC den öffentlichen Teil:</p>
+      <div class="ssh-term pi">
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>mkdir -p schluessel</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>for h in pc-1 pc-2 pc-3; do ssh nutzer@$h 'Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub' | tr -d '\r' &gt; schluessel/$h.pub; done</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>ls schluessel</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">3</span>
+      <p><span class="ssh-ort lx">Terminal am Linux-Server</span></p>
+      <h3>Schritt 3: Der Server holt die Schlüssel vom Pi</h3>
+      <p>Lässt der Server schon nur Schlüssel zu, kann ihm niemand per Passwort etwas schicken. Darum holt er die Schlüssel selbst. Das Passwort des Pi wird dabei nur am Server eingetippt.</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>scp -r nutzer@pi:schluessel ~/</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">4</span>
+      <p><span class="ssh-ort lx">Terminal am Linux-Server</span></p>
+      <h3>Schritt 4: Eintragen und absichern</h3>
+      <p>Die Schlüssel kommen in die Liste der erlaubten Schlüssel. Danach werden Passwörter und die Anmeldung als root für SSH abgeschaltet.</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>cat ~/schluessel/*.pub &gt;&gt; ~/.ssh/authorized_keys</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>chmod 600 ~/.ssh/authorized_keys</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>printf "PasswordAuthentication no\nPermitRootLogin no\n" | sudo tee /etc/ssh/sshd_config.d/10-schluessel.conf</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>sudo sshd -t &amp;&amp; sudo systemctl reload ssh</code></p>
+      </div>
+      <p>sshd -t prüft die Einstellungen vorher. Laufende Sitzungen bleiben offen. Am Gerät selbst geht die Anmeldung mit Passwort weiter.</p>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">5</span>
+      <p><span class="ssh-ort ps">PowerShell am Windows-PC</span></p>
+      <h3>Schritt 5: Von jedem PC testen</h3>
+      <p>Kommt der Name des Servers zurück, hat dieser PC Zugang.</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>ssh nutzer@linux-server hostname</code></p>
+      </div>
+      <p><span class="ssh-gut">Antwort linux-server: fertig.</span> Kommt „Permission denied (publickey)“, fehlt der Schlüssel dieses PCs noch auf dem Server.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapStolper">
+    <h2 id="kapStolper">Stolpersteine, die wir erlebt haben</h2>
+    <p>Jeder davon hat uns Zeit gekostet.</p>
+    <div class="box">
+      <ul>
+        <li>head und grep gibt es in der PowerShell nicht. Dort heißt das Gegenstück Select-String.</li>
+        <li>Ein eigenes Skript hat den Namen des Pi mit dem des Servers verwechselt, weil der eine im anderen steckt. Seither vergleichen wir Namen exakt und prüfen mit ssh -G.</li>
+        <li>Die Frage „Are you sure you want to continue connecting“ erscheint beim ersten Kontakt mit einem Gerät. Mit yes wird es sich gemerkt.</li>
+        <li>Die Eingabezeile wie PS C:\…> nicht mit hineinkopieren, nur den Befehl selbst.</li>
+        <li>Passwörter werden nur am Gerät eingetippt, nie in einen Chat.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=10" defer></script>
+</body>
+</html>
