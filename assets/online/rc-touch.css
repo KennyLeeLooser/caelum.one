@@ -1,0 +1,13 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. KI-Beitrag (Claude, GB-7), 22.12.2026. Touch-Steuerung zu rc-touch.js. */
+.rc-touch[hidden], .rc-touch-ziel[hidden] { display: none; }
+.rc-touch { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 64px 1fr; gap: 10px; align-items: end;
+  padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); }
+.rc-touch-knopf { min-height: 64px; border: 1px solid rgba(233, 230, 220, .45); border-radius: 14px; background: rgba(18, 23, 28, .62); color: #e9e6dc;
+  font-size: 28px; line-height: 1; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.rc-touch-links, .rc-touch-rechts { min-height: 96px; }
+.rc-touch-knopf:active { background: rgba(69, 184, 173, .75); }
+.rc-touch-ziel { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 14px; }
+.rc-touch-ziel .rc-touch-knopf { width: 96px; }
+.rc-mit-touch .rc-leinwand { height: calc(100% - 116px); }
+.rc-touch-menue { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); width: 48px; min-height: 44px; font-size: 18px; }
+.rc-touch-menue[hidden] { display: none; }
