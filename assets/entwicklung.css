@@ -64,3 +64,56 @@
   outline: 2px solid var(--sky);
   outline-offset: 2px;
 }
+
+/* Produktdatenblatt (Claude, GB-7), 10.12.2026 */
+.datenblatt { margin-top: 2rem; max-width: 880px; }
+.blatt-hersteller { color: var(--text-soft); font-size: 14px; }
+.blatt-teil { margin-top: 2rem; }
+.blatt-teil h2 { font-size: 20px; margin: 0 0 .75rem; }
+.blatt-hinweis { color: var(--text-soft); font-size: 14px; }
+.blatt-tabelle { width: 100%; border-collapse: collapse; font-size: 14px; margin-block: .5rem 1rem; }
+.blatt-tabelle caption { text-align: start; color: var(--muted); font-size: 13px; padding-bottom: .35rem; }
+.blatt-tabelle th, .blatt-tabelle td { text-align: start; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--line); }
+.blatt-tabelle thead th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.blatt-tabelle tbody th { font-weight: 500; color: var(--text-soft); white-space: nowrap; }
+.blatt-tabelle td.stand { color: var(--muted); font-size: 12px; }
+.blatt-tabelle td.stand-gemessen { color: color-mix(in srgb, #6fcf97 80%, var(--text)); }
+.blatt-pins td:nth-child(3) { color: var(--text-soft); }
+.blatt-quellen { color: var(--text-soft); font-size: 14px; padding-inline-start: 1.25em; }
+
+/* Pinfarben: Versorgung, Masse, Daten, Steuerung, frei */
+.pin-strom { --pin: #e5735a; }
+.pin-masse { --pin: #9c9a94; }
+.pin-io { --pin: var(--sky); }
+.pin-steuer { --pin: #e0b84f; }
+.pin-frei { --pin: #5c5a55; }
+.blatt-tabelle td.pin-name { font-family: ui-monospace, Consolas, monospace; color: var(--pin); font-weight: 600; }
+.pin-legende { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; padding: 0; margin: .5rem 0 1rem; font-size: 13px; color: var(--text-soft); }
+.pin-legende li::before { content: ""; display: inline-block; width: .7em; height: .7em; border-radius: 2px; background: var(--pin); margin-inline-end: .4em; vertical-align: -.05em; }
+
+/* Pinbild: linke Leiste | Board | rechte Leiste */
+.pinbild { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); column-gap: 0; row-gap: 3px; margin-block: 1rem; font-size: 12px; }
+.pinbild-board { grid-column: 2; background: #141414; border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 4px 0; color: var(--muted); font-size: 10px; letter-spacing: .05em; }
+.pinbild-usb { background: #7d7b76; color: #1f1e1d; border-radius: 2px; padding: 1px 6px; margin-top: -10px; }
+.pinbild-pin { display: flex; align-items: center; gap: .5rem; min-height: 22px; min-width: 0; }
+.pinbild-links { grid-column: 1; justify-content: flex-end; text-align: end; }
+.pinbild-rechts { grid-column: 3; }
+.pinbild-nr { color: var(--muted); font-variant-numeric: tabular-nums; width: 1.6em; text-align: center; flex: none; }
+.pinbild-name { font-family: ui-monospace, Consolas, monospace; font-weight: 600; color: #1f1e1d; background: var(--pin); border-radius: 4px; padding: 1px 5px; min-width: 3.6em; text-align: center; flex: none; }
+.pin-frei .pinbild-name { color: var(--text-soft); }
+.pinbild-funktion { color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pinbild-links .pinbild-nr { order: 3; }
+.pinbild-links::after, .pinbild-rechts::before { content: ""; width: 10px; height: 2px; background: #b8a46a; flex: none; }
+.pinbild-links::after { order: 4; }
+@media (max-width: 640px) {
+  .pinbild { grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); }
+  .pinbild-funktion { display: none; }
+  .blatt-tabelle th, .blatt-tabelle td { padding: .4rem .35rem; }
+  .blatt-tabelle tbody th { white-space: normal; }
+  /* Angaben: Herkunft unter den Wert statt in eine dritte Spalte */
+  .blatt-angaben thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .blatt-angaben tr { display: grid; grid-template-columns: minmax(6.5em, 38%) 1fr; border-bottom: 1px solid var(--line); }
+  .blatt-angaben th, .blatt-angaben td { border-bottom: 0; }
+  .blatt-angaben td.stand { grid-column: 2; padding-top: 0; }
+  .blatt-pins td:nth-child(3) { overflow-wrap: anywhere; }
+}

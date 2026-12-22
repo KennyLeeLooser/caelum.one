@@ -1,5 +1,79 @@
 [
   {
+    "id": "bw15-kit",
+    "name": "BW15-Kit",
+    "kurz": "Entwicklungsboard mit RTL8720CF: WLAN 2,4 GHz und Bluetooth LE 4.2.",
+    "text": "Öffentliches Datenblatt aus dem Caelum Labor. Bestand und Stückzahl stehen nur in Caelum Pandora.",
+    "bilder": [],
+    "modell": "/assets/bw15/bw15-kit.glb",
+    "status": "datenblatt",
+    "datenblatt": {
+      "hersteller": "Ai-Thinker / B&T",
+      "kenndaten": [
+        { "was": "Chip", "wert": "Realtek RTL8720CF", "stand": "gemessen" },
+        { "was": "Prozessorkern", "wert": "Real-M300 (ARMv8-M), 100 MHz", "stand": "hersteller" },
+        { "was": "Flash", "wert": "2 MB", "stand": "gemessen" },
+        { "was": "RAM", "wert": "256 KB", "stand": "hersteller" },
+        { "was": "WLAN", "wert": "802.11 b/g/n, 2,4 GHz", "stand": "gemessen" },
+        { "was": "Bluetooth", "wert": "BLE 4.2", "stand": "hersteller" },
+        { "was": "USB", "wert": "Micro-USB, CH340C", "stand": "hersteller" },
+        { "was": "Spannungsregler", "wert": "AMS1117-3.3", "stand": "hersteller" },
+        { "was": "Platine", "wert": "25,4 × 48,0 × 1,0 mm", "stand": "ausgemessen" },
+        { "was": "Stiftleisten", "wert": "2 × 15, 2,54 mm / 22,86 mm", "stand": "ausgemessen" },
+        { "was": "RGB-LED", "wert": "IO18 R · IO19 G · IO17 B", "stand": "gemessen" },
+        { "was": "Tasten", "wert": "RST · PROG", "stand": "gemessen" },
+        { "was": "LCSC", "wert": "C2764082", "stand": "hersteller" }
+      ],
+      "spannungen": [
+        { "was": "Versorgung", "wert": "5 V (Micro-USB / Pin 30)", "stand": "hersteller" },
+        { "was": "Logikpegel", "wert": "3,3 V", "stand": "hersteller" },
+        { "was": "3V3-Ausgang", "wert": "max. 500 mA", "stand": "hersteller" },
+        { "was": "GPIO an 5 V", "wert": "nicht zulässig", "stand": "hersteller" }
+      ],
+      "pinout": {
+        "links": [
+          [15, "3V3", "3,3 V (max. 500 mA)"],
+          [14, "GND", "Masse"],
+          [13, "TXD0", "AT-UART TX (PA14)"],
+          [12, "RXD0", "AT-UART RX (PA13)"],
+          [11, "NC", ""],
+          [10, "NC", ""],
+          [9, "L_RX", "PA15 · UART2 RX (Log/Flash)"],
+          [8, "NC", ""],
+          [7, "GND", "Masse"],
+          [6, "3V3", "3,3 V"],
+          [5, "L_TX", "PA16 · UART2 TX (Log/Flash)"],
+          [4, "IO20", "PA20 · SPI MISO · I2C SDA · PWM0"],
+          [3, "IO0", "PA00 · Download-Modus (Strapping) · PWM0"],
+          [2, "IO3", "PA03 · UART1 TX · I2C SDA · PWM3"],
+          [1, "IO1", "PA01 · UART1 TX · PWM1"]
+        ],
+        "rechts": [
+          [30, "5V", "5 V Eingang (USB)"],
+          [29, "GND", "Masse"],
+          [28, "NC", ""],
+          [27, "EN", "Chip-Enable (Reset)"],
+          [26, "3V3", "3,3 V"],
+          [25, "GND", "Masse"],
+          [24, "NC", ""],
+          [23, "NC", ""],
+          [22, "NC", ""],
+          [21, "IO19", "PA19 · RGB grün · SPI MOSI · I2C SCL · PWM7"],
+          [20, "IO4", "PA04 · SPI MOSI · PWM4"],
+          [19, "IO2", "PA02 · UART1 RX · I2C SCL · PWM2"],
+          [18, "IO18", "PA18 · RGB rot · PWM6"],
+          [17, "IO17", "PA17 · RGB blau · PWM5"],
+          [16, "NC", ""]
+        ]
+      },
+      "quellen": [
+        "Ai-Thinker / B&T: Datenblatt BW15-Kit V1.0",
+        "LibreTiny 1.14.0: boards/variants/bw15.h",
+        "Caelum Labor: Messungen am Board, 03.–05.12.2026"
+      ]
+    }
+  },
+  {
     "id": "platzhalter",
     "name": "Hardware-Platzhalter",
     "kurz": "Platzhalter für künftige CAELUM-Hardware.",
