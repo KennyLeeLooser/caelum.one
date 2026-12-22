@@ -3,7 +3,10 @@
 // „caelum-pandora-zugang“). Pandora Web übergibt sie einmal über den #-Teil (#a=<name>.ts.net); der #-Teil geht nie zum Server und
 // wird sofort aus der Adresszeile entfernt. Erlaubt sind nur Namen im eigenen Netz (*.ts.net, https), und nur nach Rückfrage.
 // Erreichbar? Die Seite lädt das freie Symbol der Station (/icon.svg, ohne Daten, ohne Schlüssel). Kein Schlüssel auf dieser Seite.
-// KI-Beitrag (Claude, GB-7), 30.11.2026 – Freigabe durch Kenny Looser offen (GB-8).
+// Raspberry Pi (Kenny 22.12.2026: „der Raspberry Pi auch durch caelum.one ersichtlich machen wenn er am eigenen pc hängt“): Ist die
+// Station erreichbar, lädt die Seite ihr freies /pi.svg. Pandora Web legt den Zustand nur in die Bildbreite (72 = Pi an diesem
+// Rechner, 48 = Pi nur im eigenen Netz, 24 = keiner). Keine Namen, keine Adressen; ältere Pandora ohne /pi.svg zeigt nichts an.
+// KI-Beitrag (Claude, GB-7), 30.11.2026 + 22.12.2026 – Freigabe durch Kenny Looser offen (GB-8).
 (function () {
   'use strict';
   var SCHLUESSEL = 'caelum-pandora-zugang', NAME = /^[a-z0-9-]{1,63}\.[a-z0-9-]{1,63}\.ts\.net$/;
@@ -20,9 +23,17 @@
     var img = new Image(), fertig = false;
     function ende(ok) { if (fertig) return; fertig = true; clearTimeout(uhr); zustand[host] = ok ? 'an' : 'aus'; zeichne(); }
     var uhr = setTimeout(function () { ende(false); }, 6000);
-    img.onload = function () { ende(true); }; img.onerror = function () { ende(false); };
+    img.onload = function () { ende(true); pruefePi(host); }; img.onerror = function () { ende(false); };
     img.referrerPolicy = 'no-referrer';
     img.src = 'https://' + host + '/icon.svg?z=' + Date.now();
+  }
+  var pi = {};   // host → 'am-pc' | 'im-netz' | 'keiner' (fehlt = unbekannt, z. B. ältere Pandora)
+  function pruefePi(host) {
+    var img = new Image();
+    img.onload = function () { var b = img.naturalWidth; pi[host] = b >= 60 ? 'am-pc' : b >= 36 ? 'im-netz' : 'keiner'; zeichne(); };
+    img.onerror = function () { delete pi[host]; zeichne(); };
+    img.referrerPolicy = 'no-referrer';
+    img.src = 'https://' + host + '/pi.svg?z=' + Date.now();
   }
   function alle() { lies().forEach(pruefe); }
 
@@ -41,9 +52,18 @@
       var txt = document.createElement('span');
       txt.textContent = z === 'an' ? t('Erreichbar') : z === 'aus' ? t('Nicht erreichbar. Tailscale am Handy einschalten und den Rechner anlassen.') : t('Prüfe …');
       info.appendChild(amp); info.appendChild(txt);
+      var p = z === 'an' ? pi[host] : null, piZeile = null;
+      if (p) {
+        piZeile = document.createElement('span'); piZeile.className = 'zg-zustand zg-pi ' + p;
+        var piAmp = document.createElement('i'); piAmp.className = 'zg-ampel'; piAmp.setAttribute('aria-hidden', 'true');
+        var piTxt = document.createElement('span');
+        piTxt.textContent = p === 'am-pc' ? t('Raspberry Pi: an diesem Rechner angeschlossen')
+          : p === 'im-netz' ? t('Raspberry Pi: im eigenen Netz, nicht an diesem Rechner') : t('Raspberry Pi: keiner gefunden');
+        piZeile.appendChild(piAmp); piZeile.appendChild(piTxt);
+      }
       var weg = document.createElement('button'); weg.type = 'button'; weg.className = 'zg-leise zg-klein zg-weg'; weg.textContent = t('Vergessen');
-      weg.onclick = function () { schreib(lies().filter(function (h) { return h !== host; })); delete zustand[host]; meldung('Vergessen'); zeichne(); };
-      li.appendChild(name); li.appendChild(a); li.appendChild(info); li.appendChild(weg);
+      weg.onclick = function () { schreib(lies().filter(function (h) { return h !== host; })); delete zustand[host]; delete pi[host]; meldung('Vergessen'); zeichne(); };
+      li.appendChild(name); li.appendChild(a); li.appendChild(info); if (piZeile) li.appendChild(piZeile); li.appendChild(weg);
       liste.appendChild(li);
     });
   }

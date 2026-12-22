@@ -29,5 +29,9 @@ body.pandora main.wrap { max-width: 720px; }
 .zg-hilfe h2 { font-size: 18px; margin: 0 0 10px; }
 .zg-hilfe ul { margin: 0; padding-left: 20px; color: var(--text-soft); }
 .zg-hilfe li { margin: 0 0 6px; }
+/* Raspberry Pi (22.12.2026): eigene Zeile unter der Station, grün = an diesem Rechner, gelb = nur im eigenen Netz */
+.zg-station .zg-pi.am-pc .zg-ampel { background: #4cc38a; }
+.zg-station .zg-pi.im-netz .zg-ampel { background: #e7b75a; }
+.zg-station .zg-pi.keiner .zg-ampel { background: var(--faint); }
 @media (prefers-reduced-motion: reduce) { .zg-station.pruefe .zg-ampel { animation: none; } }
 #zugang [hidden] { display: none !important; }

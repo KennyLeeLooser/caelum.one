@@ -4130,5 +4130,9 @@
   "30 / 30 · 0 falsch": "30 / 30 · 0 fausse",
   "Auf jedem unserer Rechner öffnet ein Befehl das Goose-Terminal: Jede Zeile ist ein Auftrag, Freigaben beantwortest du direkt mit ja oder nein. Auch die Desktop-Gans hat dafür einen eigenen Knopf in ihrem Terminal: „GOOSE starten“ (ab Version 0.6.1).": "Sur chacun de nos ordinateurs, une commande ouvre le terminal Goose : chaque ligne est une tâche, et tu réponds aux validations directement par oui ou non. L’oie de bureau a aussi son propre bouton dans son terminal : « Lancer GOOSE » (à partir de la version 0.6.1).",
   "Knopf „GOOSE starten“ im eigenen Terminal": "Bouton « Lancer GOOSE » dans son propre terminal",
-  "Desktop-Gans → Goose: eigenes Terminal": "Oie de bureau → Goose : son propre terminal"
+  "Desktop-Gans → Goose: eigenes Terminal": "Oie de bureau → Goose : son propre terminal",
+  "Raspberry Pi: an diesem Rechner angeschlossen": "Raspberry Pi : branché sur cet ordinateur",
+  "Raspberry Pi: im eigenen Netz, nicht an diesem Rechner": "Raspberry Pi : dans le réseau interne, pas sur cet ordinateur",
+  "Raspberry Pi: keiner gefunden": "Raspberry Pi : aucun trouvé",
+  "Ein Raspberry Pi am Rechner zeigt sich unter der Station, sobald sie erreichbar ist.": "Un Raspberry Pi branché sur l’ordinateur apparaît sous la station dès qu’elle est joignable."
 }
