@@ -9,7 +9,10 @@
             3) Paketordner waehlen oder hineinziehen.
      URL-Parameter: auto=0|1  tempo=<s pro Umdrehung>  richtung=1|-1  bg=durchsichtig|hell|dunkel|schachbrett|#rrggbb
                     zoom=<1..>  bild=<index>  reihe=<index>  ui=0 (nur Bild, zum Einbetten)
-                    darstellung=auto|kugel|glb (nur Objekt-Paket)  -->
+                    darstellung=auto|kugel|glb (nur Objekt-Paket)
+                    zerlegen=0..100 (Explosion in %)  teile=1 (Zerlegen-Fenster offen)
+     1.4 (17.12.2026): Zerlegen – Explosionsansicht, Ab-/Aufbauen, Tippen waehlt Baugruppe und Einzelteil,
+     Herausnehmen, Ausblenden, Nur diese, Teileliste (aus der GLB-Hierarchie Assy_*/Fastener_*).  -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -31,6 +34,7 @@
   --accent:#e07a4f; --accent-text:#17171a; --chip:rgba(255,255,255,.08);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}   /* sonst gewinnt button{display:inline-flex} gegen hidden */
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
   font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 body.bg-durchsichtig{background:transparent}
@@ -122,6 +126,33 @@ body.ohne-ui .leiste,body.ohne-ui #hud,body.ohne-ui #info{display:none!important
   #karte,#sn,#h-bild,#h-stufe,#quelle{display:none}
   #info{top:4px;right:4px;max-height:calc(100% - 50px)}
 }
+/* Zerlegen: Explosionsansicht und Teileauswahl (17.12.2026) */
+#teile{position:fixed;right:16px;top:16px;width:min(310px,calc(100% - 32px));max-height:calc(100% - 120px);
+  display:none;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:var(--panel);
+  border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#teile.offen{display:flex}
+#teile .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#teile .reihe{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#teile .reihe input[type=range]{flex:1;min-width:80px;width:auto}
+#teile button{height:30px;padding:0 9px;font-size:13px}
+#t-wahl{white-space:normal;line-height:1.35}
+#t-wahl b{color:var(--text)}
+#t-auf-liste summary{cursor:pointer;padding:2px 0}
+#t-auf-liste:not([open]) ~ #t-liste{display:none}
+#t-liste{list-style:none;margin:0;padding:0;overflow:auto;min-height:0;flex:1;border-top:1px solid var(--line)}
+#t-liste li{display:flex;align-items:center;gap:4px;padding:2px 0;border-bottom:1px solid var(--line)}
+#t-liste li button{height:26px;min-width:26px;padding:0 6px;background:transparent}
+#t-liste li .name{flex:1;justify-content:flex-start;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#t-liste li.an .name{background:var(--accent);color:var(--accent-text)}
+#t-liste li.weg .name{opacity:.45;text-decoration:line-through}
+#t-liste li .auge svg{width:15px;height:15px}
+#buehne.waehlen{cursor:pointer}
+@media (max-height:600px){ #teile{top:8px;right:8px;max-height:calc(100% - 64px);gap:5px;padding:7px 9px} }
+@media (max-height:420px){
+  #teile{top:4px;right:4px;max-height:calc(100% - 44px);width:min(270px,calc(100% - 8px));gap:3px;padding:5px 7px;font-size:12px}
+  #teile button{height:24px;padding:0 6px;font-size:12px}
+  #t-hilfe{display:none}
+}
 /* Finger: etwas groessere Flaechen, wenn Platz ist */
 @media (pointer:coarse) and (min-height:601px){
   button,select{height:40px;min-width:40px}
@@ -140,6 +171,28 @@ body.ohne-ui .leiste,body.ohne-ui #hud,body.ohne-ui #info{display:none!important
 </div>
 
 <div id="info"></div>
+
+<div id="teile" role="dialog" aria-label="Zerlegen">
+  <div class="kopf"><b>Zerlegen</b><button id="t-zu" title="Schliessen (Z)" aria-label="Schliessen">×</button></div>
+  <div class="reihe">
+    <button id="t-auf" title="Zusammenbauen">Aufbauen</button>
+    <input id="t-explo" type="range" min="0" max="100" step="1" value="0" title="Explosion" aria-label="Explosion">
+    <button id="t-ab" title="Zerlegen, Schritt für Schritt">Abbauen</button>
+  </div>
+  <div id="t-wahl" class="klein"><span id="t-hilfe">Tippe auf ein Teil: erst die Baugruppe, nochmal tippen: das Einzelteil.</span></div>
+  <div class="reihe" id="t-aktionen" hidden>
+    <button id="t-raus" title="Herausnehmen / zurücksetzen (H)">Herausnehmen</button>
+    <button id="t-weg" title="Ausblenden">Ausblenden</button>
+    <button id="t-nur" title="Nur diese Baugruppe zeigen">Nur diese</button>
+  </div>
+  <div class="reihe">
+    <button id="t-alle" title="Alles wieder einblenden">Alle zeigen</button>
+    <button id="t-reset" title="Alles einbauen und einblenden">Alles zurück</button>
+    <span class="klein" id="t-zahl"></span>
+  </div>
+  <details id="t-auf-liste"><summary class="klein">Baugruppen-Liste</summary></details>
+  <ul id="t-liste"></ul>
+</div>
 
 <div id="start">
   <div class="karte">
@@ -163,6 +216,7 @@ body.ohne-ui .leiste,body.ohne-ui #hud,body.ohne-ui #info{display:none!important
     <button id="d-kugel" title="Nur Kugel-Bilder (M)">Kugel</button>
     <button id="d-glb" title="Nur GLB, echtes 3D (M)">GLB</button>
     <button id="b-anim" hidden title="GLB-Animation abspielen (A)" aria-label="Animation"><svg viewBox="0 0 24 24"><path d="M4 16c3-6 13-6 16 0"/><path d="M4 16h16"/><path d="M12 8V4"/></svg></button>
+    <button id="b-teile" hidden title="Zerlegen: Explosionsansicht und Teile (Z)" aria-label="Zerlegen"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3"/><path d="M4 4h3M4 4v3M20 4h-3M20 4v3M4 20h3M4 20v-3M20 20h-3M20 20v-3"/></svg></button>
   </div>
   <div class="gruppe">
     <button id="b-richtung" title="Drehrichtung umkehren (R)" aria-label="Richtung"><svg viewBox="0 0 24 24" id="i-richtung"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
@@ -447,7 +501,7 @@ const G = (() => {
   }
   function soll() {
     if (!bereit) return false;
-    if (st.darst === "glb") return true;
+    if (st.darst === "glb" || zAktiv()) return true;   // zerlegt gibt es nur in echtem 3D
     if (st.darst === "kugel") return false;
     return bewegt();
   }
@@ -506,12 +560,15 @@ const G = (() => {
       szene.add(new T.HemisphereLight(0xffffff, 0x444444, 0.12));
       const gltf = await new Promise((ok, nein) => new gl.GLTFLoader().parse(buf, "", ok, nein));
       szene.add(gltf.scene);
+      try { teileAufbauen(gltf.scene); } catch (e) { console.warn("Zerlegen nicht möglich", e); }
       clips = gltf.animations || [];
       if (clips.length) { mixer = new T.AnimationMixer(gltf.scene); $("b-anim").hidden = false; }
       cam = new T.PerspectiveCamera(2 * Math.atan(18 / k.brennweite_mm) * 180 / Math.PI, 1, k.abstand * 0.01, k.abstand * 10);
       uhr = new T.Clock();
       bereit = true; st.dirty = true;
       hinweis("GLB bereit · " + (M.modell.bytes / 1e6).toFixed(1) + " MB" + (clips.length ? " · " + clips.length + " Animation(en)" : ""));
+      if (Z.gruppen.length && Q.get("teile") === "1") oeffnen(true);
+      if (Z.gruppen.length && Q.get("zerlegen")) explosion(+Q.get("zerlegen") / 100);
     } catch (err) {
       console.warn(err);
       hinweis("GLB nicht geladen – die Kugel bleibt. " + (err && err.message ? err.message : ""), 6000);
@@ -525,19 +582,226 @@ const G = (() => {
     const [x, y, s] = bildRect;
     cam.setViewOffset(s, s, -x, -y, W, H);
     const a = azimut(st.pos) * Math.PI / 180, e = Math.max(-89, Math.min(89.5, st.hoehe)) * Math.PI / 180;
-    const d = M.kamera.abstand, c = M.modell.mitte_gltf;
+    // zerlegt: weiter weg, alles bleibt im Bild; „Nur diese“: Blick auf die eine Baugruppe
+    const d = M.kamera.abstand * (1 + weit() * glatt(Z.e)) * Z.bd, c = Z.bc || M.modell.mitte_gltf;
     cam.position.set(c[0] + d * Math.cos(e) * Math.sin(a), c[1] + d * Math.sin(e), c[2] + d * Math.cos(e) * Math.cos(a));
     cam.up.set(0, 1, 0); cam.lookAt(c[0], c[1], c[2]);
     if (mixer) mixer.update(uhr.getDelta()); else uhr.getDelta();
     renderer.render(szene, cam);
   }
+  // ------------------------------------------------ Zerlegen: Explosionsansicht und Teileauswahl (17.12.2026)
+  // Baugruppen = Kinder der Modellwurzel mit Netz (Assy_*, Body, Wheel_*, Pivot_* …; ohne Collider_/Socket_).
+  // Einzelteile = Kinder einer Baugruppe. Regler 0–100 %: erst fliegen die Baugruppen nach aussen (gestaffelt,
+  // die Karosserie zuerst nach oben), ab 55 % spreizen sich die Einzelteile, Schrauben (Fastener_*) am weitesten.
+  const Z = { gruppen: [], vonNode: new Map(), e: 0, ziel: 0, C: null, S: 1, wahl: null, offen: false,
+              hell: new Map(), hellCache: new Map(), extra: 0, alt: performance.now(), rc: null,
+              fokus: null, bc: null, bd: 1 };
+  const WORT = { Engine: "Motor", Gearbox: "Getriebe", Suspension: "Fahrwerk", Exhaust: "Auspuff", Muffler: "Schalldämpfer",
+    Battery: "Batterie", Radiator: "Kühler", Condenser: "Kondensator", Brake: "Bremse", Booster: "Kraftverstärker",
+    Bumper: "Stossstange", Blade: "Leiste", Spare: "Ersatz", Spare_Wheel: "Ersatzrad", Bracket: "Halter", Flange: "Flansch", Overrider: "Hornstoss", Plate: "Kennzeichen", Strip: "Leiste", Shell: "Schale", Light: "Licht", Head: "Scheinwerfer", Glass: "Glas", Lens: "Linse", Tank: "Behälter", Cap: "Deckel", Line: "Leitung", Cyl: "Zylinder", Master: "Haupt", Fluid: "Flüssigkeit", Case: "Gehäuse", Lid: "Deckel", Cable: "Kabel", Clamp: "Klemme", Terminal: "Pol", Front: "vorne", Rear: "hinten", Frame: "Rahmen", Fuel: "Tank", Seat: "Sitz", Seats: "Sitze",
+    SeatBelts: "Gurte", SeatRails: "Sitzschienen", SteeringRack: "Lenkgetriebe", Hood: "Motorhaube", Trunk: "Kofferraum",
+    Interior: "Innenraum", Body: "Karosserie", Wheel: "Rad", Door: "Tür", Hinge: "Scharnier", Latch: "Schloss",
+    Propshaft: "Kardanwelle", RearDiff: "Differenzial", SwayBar: "Stabilisator", Underbody: "Unterboden", Washer: "Scheibenwaschanlage",
+    Horn: "Hupe", Ignition: "Zündung", FuseBox: "Sicherungskasten", Harness: "Kabelbaum", HarnessFront: "Kabelbaum vorne",
+    HarnessMain: "Hauptkabelbaum", HandbrakeCable: "Handbremsseil", CrashBeam: "Crashträger", Airbags: "Airbags",
+    ACCompressor: "Klimakompressor", Cat: "Katalysator", Down: "Hosenrohr", Mid: "Mittelrohr", Tail: "Endrohr",
+    SoftTop: "Verdeck", FuelCap: "Tankdeckel", QuarterWindow: "Seitenfenster", Windscreen: "Frontscheibe",
+    Wiper: "Wischer", WiperMotor: "Wischermotor", WiperLinkCover: "Wischerabdeckung", CamCover: "Ventildeckel", Cam: "Nocken", Cover: "Deckel", Underglow: "Unterbodenlicht",
+    Neon: "Neon", PillarFill: "Säulenblende", Trim: "Zierteil", Mount: "Halter", Fastener: "Schraube",
+    L: "links", R: "rechts", FL: "vorne links", FR: "vorne rechts", RL: "hinten links", RR: "hinten rechts" };
+  function nett(n) {
+    const w = String(n || "").replace(/^(Assy|Pivot|Slide|Mount|Trim)_/, "").split("_");
+    const wort = x => WORT[x] ?? (/^[A-Z][a-z]+[A-Z]/.test(x)        // BrakeBooster -> Bremse Kraftverstaerker
+      ? x.replace(/([a-z])([A-Z])/g, "$1 $2").split(" ").map(y => WORT[y] ?? y).join(" ") : x);
+    return w.map(wort).filter(Boolean).join(" ") || n;
+  }
+  function weit() { return buehne.clientHeight > buehne.clientWidth * 1.2 ? 1.25 : 0.85; }   // hochkant: mehr Abstand
+  function glatt(x) { return x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x); }
+  function hatNetz(o) { let m = false; o.traverse(x => { if (x.isMesh) m = true; }); return m; }
+  function lokal(o, vWelt) {        // Weltvektor -> Verschiebung im Raum des Elternknotens
+    const m = new T.Matrix4().copy(o.parent.matrixWorld).invert();
+    return vWelt.clone().applyMatrix3(new T.Matrix3().setFromMatrix4(m));
+  }
+  function teileAufbauen(sc) {
+    sc.updateMatrixWorld(true);
+    let root = sc; while (root.children.length === 1 && !root.isMesh) root = root.children[0];
+    const box = new T.Box3().setFromObject(root), V = T.Vector3;
+    Z.C = box.getCenter(new V()); Z.S = box.getSize(new V()).length() / 2;
+    const oben = new V(0, 1, 0);
+    const kinder = root.children.filter(o => !/^(Collider|Socket)_/.test(o.name) && hatNetz(o));
+    for (const o of kinder) {
+      const b = new T.Box3().setFromObject(o), c = b.getCenter(new V()), d = c.clone().sub(Z.C);
+      const mitte = d.length() < Z.S * 0.2;
+      const off = mitte ? oben.clone().multiplyScalar(Z.S * (/^Body/.test(o.name) ? 0.75 : 0.45))
+                        : d.clone().multiplyScalar(1.15).add(oben.clone().multiplyScalar(Z.S * 0.06 * Math.sign(d.y || 1)));
+      const raus = (mitte ? oben.clone() : d.clone().normalize().add(oben.clone().multiplyScalar(0.35)).normalize()).multiplyScalar(Z.S * 0.55);
+      const g = { o, name: o.name, titel: nett(o.name), c, r: b.getSize(new V()).length() / 2, basis: o.position.clone(),
+                  off: lokal(o, off), rausOff: lokal(o, raus), raus: 0, rausZiel: 0, mitte, teile: [], delay: 0 };
+      for (const p of o.children.filter(hatNetz)) {
+        const pc = new T.Box3().setFromObject(p).getCenter(new V()), pd = pc.clone().sub(c);
+        const schraube = /^Fastener/.test(p.name);
+        const v = pd.clone().multiplyScalar(schraube ? 1.2 : 0.7);
+        if (schraube || pd.length() < 1e-6) v.add((pd.length() < 1e-6 ? oben.clone() : pd.clone().normalize()).multiplyScalar(g.r * (schraube ? 0.6 : 0.3)));
+        const pr = (pd.length() < 1e-6 ? oben.clone() : pd.clone().normalize()).multiplyScalar(Math.max(g.r * 0.9, Z.S * 0.2));
+        const t = { o: p, name: p.name, titel: nett(p.name), g, basis: p.position.clone(), off: lokal(p, v), rausOff: lokal(p, pr), raus: 0, rausZiel: 0 };
+        g.teile.push(t); Z.vonNode.set(p, t);
+      }
+      Z.gruppen.push(g); Z.vonNode.set(o, g);
+    }
+    // Reihenfolge beim Abbauen: Mitte (Karosserie, Innenraum) zuerst, dann von aussen nach innen
+    const aussen = Z.gruppen.filter(g => !g.mitte).sort((a, b) => b.c.distanceTo(Z.C) - a.c.distanceTo(Z.C));
+    aussen.forEach((g, i) => g.delay = 0.08 + 0.27 * i / Math.max(1, aussen.length - 1));
+    const zahl = {}; for (const g of Z.gruppen) zahl[g.titel] = (zahl[g.titel] || 0) + 1;
+    for (const g of Z.gruppen) if (zahl[g.titel] > 1 && /^Pivot_/.test(g.name)) g.titel += " (Klappe)";
+    Z.gruppen.sort((a, b) => a.titel.localeCompare(b.titel, "de"));
+    Z.rc = new T.Raycaster();
+    teileListe(); anwenden();
+    $("b-teile").hidden = Z.gruppen.length < 2;
+  }
+  function anwenden() {
+    const e = Z.e, kB = glatt((e - 0.55) / 0.45);
+    for (const g of Z.gruppen) {
+      const kA = glatt((e / 0.7 - g.delay) / 0.65);
+      g.o.position.copy(g.basis).addScaledVector(g.off, kA).addScaledVector(g.rausOff, glatt(g.raus));
+      for (const t of g.teile) t.o.position.copy(t.basis).addScaledVector(t.off, kB).addScaledVector(t.rausOff, glatt(t.raus));
+    }
+  }
+  function zAktiv() { return Z.offen || Z.e > 0.001 || Z.ziel > 0 || Z.extra > 0; }
+  function zaehlen() {
+    let n = 0;
+    for (const g of Z.gruppen) { if (!g.o.visible || g.rausZiel || g.raus) n++; for (const t of g.teile) if (!t.o.visible || t.rausZiel || t.raus) n++; }
+    Z.extra = n;
+  }
+  function zTakt() {
+    const t = performance.now(), dt = Math.min(64, t - Z.alt); Z.alt = t;
+    let neu = false;
+    if (Z.e !== Z.ziel) {
+      const s = dt / 3200 * Math.sign(Z.ziel - Z.e);
+      Z.e = Math.abs(Z.ziel - Z.e) <= Math.abs(s) ? Z.ziel : Z.e + s; neu = true;
+      $("t-explo").value = Math.round(Z.e * 100);
+    }
+    const nah = (x) => { if (x.raus !== x.rausZiel) { const s = dt / 650 * Math.sign(x.rausZiel - x.raus); x.raus = Math.abs(x.rausZiel - x.raus) <= Math.abs(s) ? x.rausZiel : x.raus + s; neu = true; } };
+    for (const g of Z.gruppen) { nah(g); for (const p of g.teile) nah(p); }
+    if (neu) { anwenden(); letzte = t; st.dirty = true; if (Z.e === Z.ziel) zaehlen(); }
+    const m = M.modell.mitte_gltf, zc = new T.Vector3(m[0], m[1], m[2]);
+    let zd = 1;
+    if (Z.fokus) { new T.Box3().setFromObject(Z.fokus.o).getCenter(zc); zd = Math.max(0.22, Math.min(1, Z.fokus.r / Z.S * 1.5)) / (1 + weit() * glatt(Z.e)); }
+    if (!Z.bc) Z.bc = [m[0], m[1], m[2]];
+    const k = Math.min(1, dt / 220), b = Z.bc;
+    if (Math.abs(b[0] - zc.x) + Math.abs(b[1] - zc.y) + Math.abs(b[2] - zc.z) + Math.abs(Z.bd - zd) > 1e-5) {
+      b[0] += (zc.x - b[0]) * k; b[1] += (zc.y - b[1]) * k; b[2] += (zc.z - b[2]) * k; Z.bd += (zd - Z.bd) * k;
+      letzte = t; st.dirty = true;
+    }
+  }
+  function markieren(obj, an) {
+    obj.traverse(x => {
+      if (!x.isMesh) return;
+      if (an && !Z.hell.has(x)) { Z.hell.set(x, x.material); x.material = hellMat(x.material); }
+      else if (!an && Z.hell.has(x)) { x.material = Z.hell.get(x); Z.hell.delete(x); }
+    });
+  }
+  function hellMat(m) {
+    if (Array.isArray(m)) return m.map(hellMat);
+    let h = Z.hellCache.get(m);
+    if (!h) {
+      h = m.clone();
+      if (h.emissive) { h.emissive = new T.Color(0xe07a4f); h.emissiveMap = null; h.emissiveIntensity = 0.55; }
+      else if (h.color) h.color = h.color.clone().lerp(new T.Color(0xe07a4f), 0.5);
+      Z.hellCache.set(m, h);
+    }
+    return h;
+  }
+  function auswahl(g, t) {
+    if (Z.wahl) markieren((Z.wahl.t || Z.wahl.g).o, false);
+    Z.wahl = g ? { g, t: t || null } : null;
+    if (Z.wahl) markieren((t || g).o, true);
+    const w = $("t-wahl");
+    if (!Z.wahl) w.innerHTML = '<span id="t-hilfe">Tippe auf ein Teil: erst die Baugruppe, nochmal tippen: das Einzelteil.</span>';
+    else if (t) w.innerHTML = "<b>" + esc(t.titel) + "</b> · Teil von " + esc(g.titel) + "<br><code>" + esc(t.name) + "</code>";
+    else w.innerHTML = "<b>" + esc(g.titel) + "</b> · " + g.teile.length + " Teile<br><code>" + esc(g.name) + "</code>";
+    $("t-aktionen").hidden = !Z.wahl;
+    if (Z.wahl) { const x = t || g; $("t-raus").textContent = x.rausZiel ? "Zurücksetzen" : "Herausnehmen"; $("t-raus").classList.toggle("an", !!x.rausZiel); }
+    $("t-nur").hidden = !!t;
+    for (const li of $("t-liste").children) li.classList.toggle("an", !!Z.wahl && li._g === g);
+    if (Z.wahl) { const li = [...$("t-liste").children].find(l => l._g === g); if (li) li.scrollIntoView({ block: "nearest" }); }
+    letzte = performance.now(); st.dirty = true;
+  }
+  function teileListe() {
+    const ul = $("t-liste"); ul.innerHTML = "";
+    const auge = '<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    for (const g of Z.gruppen) {
+      const li = document.createElement("li"); li._g = g;
+      li.innerHTML = '<button class="auge" title="Ein-/ausblenden" aria-label="Ein-/ausblenden">' + auge + '</button>' +
+        '<button class="name" title="' + esc(g.name) + '">' + esc(g.titel) + ' <span class="klein">' + g.teile.length + '</span></button>';
+      li.children[0].onclick = () => sichtbar(g, !g.o.visible);
+      li.children[1].onclick = () => auswahl(g);
+      ul.appendChild(li);
+    }
+    $("t-zahl").textContent = Z.gruppen.length + " Baugruppen · " + Z.gruppen.reduce((s, g) => s + g.teile.length, 0) + " Teile";
+  }
+  function sichtbar(x, an) {
+    x.o.visible = an;
+    const g = x.g || x;
+    for (const li of $("t-liste").children) if (li._g === g) li.classList.toggle("weg", !g.o.visible);
+    if (!an && Z.wahl && (Z.wahl.t === x || Z.wahl.g === x)) auswahl(null);
+    const sicht = Z.gruppen.filter(g => g.o.visible);
+    Z.fokus = sicht.length === 1 ? sicht[0] : null;
+    zaehlen(); letzte = performance.now(); st.dirty = true;
+  }
+  function waehlenBei(cx, cy) {
+    if (!bereit || !Z.rc) return;
+    const r = gk.getBoundingClientRect();
+    rendern(); cam.updateMatrixWorld();
+    Z.rc.setFromCamera(new T.Vector2((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1), cam);
+    const treffer = Z.rc.intersectObjects(Z.gruppen.filter(g => g.o.visible).map(g => g.o), true);
+    const h = treffer.find(h => { for (let o = h.object; o; o = o.parent) if (!o.visible) return false; return true; });
+    if (!h) { auswahl(null); return; }
+    let o = h.object, teil = null;
+    while (o && !(Z.vonNode.get(o) && Z.vonNode.get(o).teile)) { if (Z.vonNode.get(o)) teil = Z.vonNode.get(o); o = o.parent; }
+    if (!o) return;
+    const g = Z.vonNode.get(o);
+    if (Z.wahl && Z.wahl.g === g && teil) auswahl(g, teil);   // zweites Tippen: Einzelteil
+    else auswahl(g);
+  }
+  function oeffnen(an) {
+    Z.offen = an; $("teile").classList.toggle("offen", an); $("b-teile").classList.toggle("an", an);
+    buehne.classList.toggle("waehlen", an);
+    if (an) { $("info").classList.remove("offen"); spielen(false); st.vel = 0;
+      $("t-auf-liste").open = buehne.clientWidth > 640 && buehne.clientHeight > 600; }   // Handy: Liste zu, das Auto bleibt frei
+    letzte = performance.now(); st.dirty = true;
+  }
+  function explosion(x) { Z.ziel = Math.max(0, Math.min(1, x)); letzte = performance.now(); st.dirty = true; }
+  $("b-teile").onclick = () => oeffnen(!Z.offen);
+  $("t-zu").onclick = () => oeffnen(false);
+  $("t-ab").onclick = () => explosion(1);
+  $("t-auf").onclick = () => explosion(0);
+  $("t-explo").oninput = e => { Z.ziel = Z.e = +e.target.value / 100; anwenden(); zaehlen(); letzte = performance.now(); st.dirty = true; };
+  $("t-raus").onclick = () => {
+    if (!Z.wahl) return; const x = Z.wahl.t || Z.wahl.g;
+    x.rausZiel = x.rausZiel ? 0 : 1; zaehlen(); auswahl(Z.wahl.g, Z.wahl.t);
+  };
+  $("t-weg").onclick = () => { if (Z.wahl) sichtbar(Z.wahl.t || Z.wahl.g, false); };
+  $("t-nur").onclick = () => { if (!Z.wahl) return; const w = Z.wahl.g; for (const g of Z.gruppen) sichtbar(g, g === w); auswahl(w); };
+  $("t-alle").onclick = () => { for (const g of Z.gruppen) { sichtbar(g, true); for (const t of g.teile) sichtbar(t, true); } };
+  $("t-reset").onclick = () => {
+    for (const g of Z.gruppen) { g.rausZiel = 0; sichtbar(g, true); for (const t of g.teile) { t.rausZiel = 0; sichtbar(t, true); } }
+    auswahl(null); explosion(0);
+  };
+
   return {
     laden, rendern,
     get bereit() { return bereit; },
+    get teileOffen() { return Z.offen && Z.gruppen.length > 0; },
+    teile: oeffnen, explosion, waehlenBei,
+    get zerlegt() { return Z.e; },
+    zustand() { return { e: Z.e, ziel: Z.ziel, gruppen: Z.gruppen.length, teile: Z.gruppen.reduce((s, g) => s + g.teile.length, 0),
+      wahl: Z.wahl ? (Z.wahl.t || Z.wahl.g).name : null, extra: Z.extra, offen: Z.offen }; },
+    _waehleName(n) { for (const g of Z.gruppen) { if (g.name === n) return auswahl(g); for (const t of g.teile) if (t.name === n) return auswahl(g, t); } },
     anstossen() { letzte = performance.now(); },
     sichtbar() { return ziel; },
     bildVerdeckt() { return ziel && performance.now() - seit > 230; },
     takt() {
+      if (Z.gruppen.length) zTakt();
       const z = soll();
       if (z !== ziel) { ziel = z; seit = performance.now(); gk.classList.toggle("an", z); st.dirty = true; }
       const v = this.bildVerdeckt();
@@ -619,6 +883,7 @@ buehne.addEventListener("pointerdown", e => {
   zeiger.set(e.pointerId, { x: e.clientX, y: e.clientY });
   st.vel = 0;
   if (zeiger.size === 1) {
+    zug.t0 = performance.now(); zug.x0 = e.clientX; zug.y0 = e.clientY;
     zug.aktiv = true; zug.x = e.clientX; zug.y = e.clientY; zug.dy = 0;
     zug.spur = [{ t: performance.now(), x: e.clientX }];
     zug.modus = (st.schieben || e.shiftKey || e.button === 2 || e.button === 1) ? "schieben" : "drehen";
@@ -679,6 +944,8 @@ function loslassen(e) {
     }
     zug.aktiv = false;
     buehne.classList.remove("ziehen", "schieben");
+    if (G.teileOffen && zug.modus === "drehen" && performance.now() - zug.t0 < 450
+        && Math.hypot(e.clientX - zug.x0, e.clientY - zug.y0) < 8) { st.vel = 0; G.waehlenBei(e.clientX, e.clientY); }   // Tippen = Teil waehlen
   }
 }
 buehne.addEventListener("pointerup", loslassen);
@@ -700,6 +967,7 @@ buehne.addEventListener("wheel", e => {
   zoomAuf(st.zoom * Math.exp(-d * 0.0015), e.clientX, e.clientY);
 }, { passive: false });
 buehne.addEventListener("dblclick", e => {
+  if (G.teileOffen) return;                       // beim Zerlegen waehlt zweites Tippen das Einzelteil
   if (st.zoom > 1.05) zoomAuf(1, e.clientX, e.clientY); else zoomAuf(2.5, e.clientX, e.clientY);
 });
 
@@ -743,7 +1011,7 @@ $("b-ueberblenden").onclick = () => { st.ueberblenden = !st.ueberblenden; $("b-u
 $("hintergrund").onchange = e => hintergrund(e.target.value);
 $("farbe").oninput = e => { st.farbe = e.target.value; st.dirty = true; };
 $("b-vollbild").onclick = vollbild;
-$("b-info").onclick = () => $("info").classList.toggle("offen");
+$("b-info").onclick = () => { $("info").classList.toggle("offen"); if ($("info").classList.contains("offen")) G.teile(false); };
 $("b-export").onclick = exportieren;
 $("d-auto").onclick = () => darstellung("auto");
 $("d-kugel").onclick = () => darstellung("kugel");
@@ -764,6 +1032,9 @@ document.addEventListener("keydown", e => {
   else if (k === "ArrowDown" && R > 1) { e.preventDefault(); st.reihe = Math.max(0, st.reihe - 1); st.dirty = true; }
   else if ((k === "m" || k === "M") && M && M.modell) { const o = ["auto", "kugel", "glb"]; darstellung(o[(o.indexOf(st.darst) + 1) % 3]); }
   else if (k === "a" || k === "A") G.animation();
+  else if ((k === "z" || k === "Z") && !$("b-teile").hidden) G.teile(!G.teileOffen);
+  else if (k === "Escape" && G.teileOffen) G.teile(false);
+  else if ((k === "h" || k === "H") && G.teileOffen) $("t-raus").click();
   else if (k === "+" || k === "=") zoomAuf(st.zoom * 1.25, ...mitte());
   else if (k === "-" || k === "_") zoomAuf(st.zoom / 1.25, ...mitte());
   else if (k === "0") zuruecksetzen();
@@ -834,7 +1105,7 @@ function infoBauen() {
     h += "<h2 style='margin-top:12px'>Materialien</h2><table>" +
       mats.map(m => "<tr><td>" + esc(m.name) + "</td><td>" + (m.caelum_id ? "<code>" + esc(m.caelum_id) + "</code>" : "<span class='klein'>ohne caelum_id</span>") + "</td></tr>").join("") + "</table>";
   }
-  h += "<p class='klein' style='margin:10px 0 0'>Ziehen: drehen · senkrecht: Höhe · Rad/Kneifen: Zoom · Shift/rechts/2 Finger: verschieben · Doppelklick: Zoom · Leertaste, ←/→, ↑/↓, +/−, 0, F, B, R, S, I" + (M.modell ? ", M (Darstellung), A (Animation)" : "") + "</p>";
+  h += "<p class='klein' style='margin:10px 0 0'>Ziehen: drehen · senkrecht: Höhe · Rad/Kneifen: Zoom · Shift/rechts/2 Finger: verschieben · Doppelklick: Zoom · Leertaste, ←/→, ↑/↓, +/−, 0, F, B, R, S, I" + (M.modell ? ", M (Darstellung), A (Animation), Z (Zerlegen: tippen wählt Baugruppe, nochmal tippen das Einzelteil)" : "") + "</p>";
   $("info").innerHTML = h;
 }
 

@@ -1,0 +1,79 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/dateien/ – Datei-Analyse mit dem Platz-Wächter. KI-Beitrag (Claude, GB-7), 18.12.2026 (dazu „Was heisst das?“); Freigabe Kenny (GB-8) offen. */
+.da { --da-gut: #6BAF73; --da-warn: #C9A54B; --da-ernst: #D06A5E; }
+.da > h2 { margin: 28px 0 6px; font-size: 22px; }
+.da > h2:first-child { margin-top: 0; }
+.da h3 { margin: 0 0 8px; font-size: 17px; }
+.da-hinweis { margin: 0 0 14px; color: var(--text-soft); max-width: 46em; }
+.da-klein { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.da-karte { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 18px; margin: 0 0 14px; }
+
+.da-platte { position: relative; height: 34px; border-radius: 10px; background: color-mix(in srgb, var(--line) 55%, transparent); margin: 26px 0 26px; overflow: visible; }
+.da-enden { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); margin: -2px 0 0; }
+.da-mitte { text-align: center; }
+.da-fuell { position: absolute; inset: 0 auto 0 0; display: block; border-radius: 10px 0 0 10px; background: var(--da-gut); transition: width .25s ease; }
+.da-platte.warn .da-fuell { background: var(--da-warn); }
+.da-platte.ernst .da-fuell { background: var(--da-ernst); }
+.da-marke { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed var(--text-soft); }
+.da-marke b { position: absolute; top: -22px; transform: translateX(-50%); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.da-marke:nth-of-type(2) b { top: auto; bottom: -22px; }
+
+.da-regler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 22px 0 12px; }
+.da-regler label { display: grid; grid-template-columns: auto minmax(0, 1fr) 5.5em; gap: 10px; align-items: center; font-size: 14px; color: var(--text-soft); }
+.da-regler input[type=range] { width: 100%; accent-color: var(--sky); }
+.da-regler output { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text); white-space: nowrap; }
+.da-regler .da-haken { grid-template-columns: auto minmax(0, 1fr); grid-column: 1 / -1; }
+.da-haken input { width: 18px; height: 18px; accent-color: var(--sky); }
+
+.da-stufe { padding: 10px 14px; border-radius: 10px; border-left: 4px solid var(--da-gut); background: color-mix(in srgb, var(--da-gut) 12%, transparent); }
+.da-stufe.warn { border-left-color: var(--da-warn); background: color-mix(in srgb, var(--da-warn) 14%, transparent); }
+.da-stufe.ernst { border-left-color: var(--da-ernst); background: color-mix(in srgb, var(--da-ernst) 14%, transparent); }
+.da-urteil { margin: 12px 0 0; font-weight: 600; }
+.da-urteil::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: var(--da-gut); }
+.da-urteil.nein::before { background: var(--da-ernst); }
+.da-regeln { margin: 0 0 8px; padding-left: 1.2em; color: var(--text-soft); max-width: 46em; }
+.da-regeln li { margin: 4px 0; }
+
+.da-leiste { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.da-knopf { position: relative; font: inherit; font-size: 14px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text-soft); cursor: pointer; }
+.da-knopf:hover, .da-knopf:focus-within, .da-knopf:focus-visible { border-color: var(--accent); color: var(--text); }
+.da-datei { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+
+.da-summe p { margin: 0; }
+.da-anteil { height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--line) 55%, transparent); margin: 12px 0 0; overflow: hidden; }
+.da-anteil i { display: block; height: 100%; background: var(--da-warn); border-radius: 999px; }
+.da-zeile { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr) 6em; gap: 12px; align-items: center; padding: 5px 0; font-size: 14px; }
+.da-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.da-spur { height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--line) 50%, transparent); overflow: hidden; }
+.da-spur i { display: block; height: 100%; background: var(--sky, #7FA3D6); border-radius: 999px; }
+.da-wert { text-align: right; font-variant-numeric: tabular-nums; }
+.da-fund { border-left: 3px solid var(--da-warn); padding: 6px 0 6px 12px; margin: 8px 0; }
+.da-fund.vault { border-left-color: var(--da-ernst); }
+.da-fund b { margin-right: 8px; }
+.da-fund ul, .da-alt { margin: 6px 0 0; padding-left: 1.1em; font-size: 14px; overflow-wrap: anywhere; }
+.da-alt li { margin: 6px 0; display: flex; flex-direction: column; }
+
+/* Was heisst das? – aufklappbare Fragen, ruhig wie die Begriffe im Impressum */
+.da-fragen { max-width: 46em; margin: 0 0 8px; }
+.da-frage { border-bottom: 1px solid var(--line); }
+.da-frage:first-child { border-top: 1px solid var(--line); }
+.da-frage summary { cursor: pointer; list-style: none; padding: 11px 0; font-weight: 600; color: var(--text); }
+.da-frage summary::-webkit-details-marker { display: none; }
+.da-frage summary::before { content: "▸ "; color: var(--muted); }
+.da-frage[open] summary::before { content: "▾ "; }
+.da-frage summary:hover { color: var(--accent); }
+.da-frage p { margin: 0 0 12px; padding-left: 1.1em; color: var(--text-soft); line-height: 1.55; }
+
+@media (max-width: 720px) {
+  .da-karte { padding: 12px; }
+  .da-regler { grid-template-columns: minmax(0, 1fr); }
+  .da-regler label { grid-template-columns: minmax(0, 1fr) 6.5em; }
+  .da-regler label > span { grid-column: 1 / -1; }
+  .da-regler .da-haken { grid-template-columns: auto minmax(0, 1fr); }
+  .da-regler .da-haken > span { grid-column: auto; }
+  .da-zeile { grid-template-columns: minmax(0, 1fr) 5em; gap: 4px 10px; }
+  .da-name { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .da-fuell { transition: none; } }
+/* Balken sind Messwerte: im Kontrastmodus (forced-colors) ihre Farbe behalten, sonst verschwinden sie */
+.da-platte, .da-fuell, .da-anteil, .da-anteil i, .da-spur, .da-spur i, .da-stufe, .da-urteil::before, .da-fund { forced-color-adjust: none; }

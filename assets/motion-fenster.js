@@ -219,7 +219,37 @@
             raster.appendChild(reihe);
           });
         }
+        rovingSetzen();
       }
+      // Tastatur: das Schritt-Raster ist ein einziger Tab-Halt, Pfeiltasten wandern durch die Zellen,
+      // Pos1/Ende springen an den Rand der Zeile, Enter/Leertaste schaltet wie ein Klick (KI-Beitrag Claude, 16.12.2026).
+      var fokusI = 0, fokusS = 0;
+      function zellenZeilen() { return m.zellen.map(function (r, i) { return { i: i, r: r }; }).filter(function (z) { return z.r.length; }); }
+      function rovingSetzen() {
+        var zeilen = zellenZeilen(); if (!zeilen.length) return;
+        if (!zeilen.some(function (z) { return z.i === fokusI; })) fokusI = zeilen[0].i;
+        zeilen.forEach(function (z) { z.r.forEach(function (b, s) { b.tabIndex = (z.i === fokusI && s === fokusS) ? 0 : -1; }); });
+      }
+      raster.addEventListener('focusin', function (e) {
+        var zeilen = zellenZeilen();
+        zeilen.forEach(function (z) { var s = z.r.indexOf(e.target); if (s >= 0) { fokusI = z.i; fokusS = s; } });
+        rovingSetzen();
+      });
+      raster.addEventListener('keydown', function (e) {
+        if (!e.target.classList || !e.target.classList.contains('mf-schritt') || e.altKey || e.ctrlKey || e.metaKey) return;
+        var zeilen = zellenZeilen(), zi = 0;
+        zeilen.forEach(function (z, k) { if (z.i === fokusI) zi = k; });
+        var s = fokusS;
+        if (e.key === 'ArrowRight') s = Math.min(15, s + 1);
+        else if (e.key === 'ArrowLeft') s = Math.max(0, s - 1);
+        else if (e.key === 'ArrowDown') zi = Math.min(zeilen.length - 1, zi + 1);
+        else if (e.key === 'ArrowUp') zi = Math.max(0, zi - 1);
+        else if (e.key === 'Home') s = 0;
+        else if (e.key === 'End') s = 15;
+        else return;
+        e.preventDefault(); fokusI = zeilen[zi].i; fokusS = s; rovingSetzen();
+        zeilen[zi].r[s].focus();
+      });
       m.bauen = bauen; bauen();
       mods.push(m); return m;
     }

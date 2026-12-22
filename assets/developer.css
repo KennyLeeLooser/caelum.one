@@ -58,3 +58,7 @@ body.spiel nav button { background: var(--surface); color: var(--text-soft); bor
 }
 @media (prefers-reduced-motion: reduce) { .dev-schalter .spur, .dev-schalter .spur i { transition: none; } }
 .demos > .leer { min-height: 560px; }   /* 28.11.2026: Platz der Karte freihalten (CLS 0,24–0,31 → 0) */
+
+/* Online-Spiel (Claude, 21.12.2026) */
+.wie h3 { margin-top: 28px; }
+.wie > p, .wie ul { max-width: 46em; }

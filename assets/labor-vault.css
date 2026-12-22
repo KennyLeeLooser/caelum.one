@@ -1,0 +1,104 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/vault/ und /labor/abgleich/ – Vault-Stufen, Volumen-Rahmen, Abgleich zweier Sticks.
+   KI-Beitrag (Claude, GB-7), 18./19.12.2026 (19.12.: übereinander, nur gerade Linien); Freigabe Kenny (GB-8) offen. */
+.vt { margin: 0 0 28px; }
+.vt > h2 { margin: 0 0 6px; font-size: 22px; }
+.vt-hinweis { margin: 0 0 16px; color: var(--text-soft); max-width: 46em; }
+.vt-klein { font-size: 14px; color: var(--muted); margin: 10px 0 0; max-width: 46em; }
+.vt-karte { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.vt-karte > * { min-width: 0; }
+.vt-bild svg { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+.vt-info { border-top: 1px solid var(--line); padding-top: 12px; max-width: 46em; }
+.vt-weg { stroke-width: 2.5; fill: none; stroke-linejoin: round; }
+.vt-weg.hoch { stroke: var(--accent); }
+.vt-weg.quer { stroke: #6BAF73; stroke-dasharray: 6 4; }
+.vt-weg.ab { stroke: var(--text-soft); stroke-dasharray: 2 4; }
+.vt-weg.lager { stroke: #C9A54B; stroke-dasharray: 8 4; }
+.vt-weg.leise { opacity: .35; }
+.vt-knoten { cursor: pointer; outline: none; }
+.vt-knoten rect { fill: var(--surface); stroke: var(--text-soft); stroke-width: 1.5; }
+.vt-knoten.master rect { stroke: var(--accent); stroke-width: 2.5; }
+.vt-knoten.vault rect { stroke: #6BAF73; stroke-width: 2; }
+.vt-knoten.lager rect { stroke: #C9A54B; stroke-dasharray: 5 3; }
+.vt-knoten.an rect, .vt-knoten:focus-visible rect { fill: color-mix(in srgb, var(--accent) 22%, var(--surface)); stroke: var(--accent); }
+.vt-t { fill: var(--text); font-size: 14px; font-weight: 600; pointer-events: none; }
+.vt-u { fill: var(--muted); font-size: 11px; pointer-events: none; }
+.vt-info h3 { margin: 0 0 2px; font-size: 18px; }
+.vt-u2 { margin: 0 0 8px; color: var(--accent); font-size: 14px; }
+.vt-info p:last-child { margin: 0; }
+.vt-legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.vt-leg i { display: inline-block; width: 22px; height: 0; border-top: 2.5px solid; vertical-align: middle; margin-right: 6px; }
+.vt-leg.hoch i { border-color: var(--accent); }
+.vt-leg.quer i { border-color: #6BAF73; border-top-style: dashed; }
+.vt-leg.ab i { border-color: var(--text-soft); border-top-style: dotted; }
+.vt-leg.lager i { border-color: #C9A54B; border-top-style: dashed; }
+
+.vt-stufen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 16px; }
+.vt-stufe { font: inherit; text-align: left; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text-soft); padding: 10px 14px; cursor: pointer; display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 14px; row-gap: 4px; align-items: center; }
+.vt-stufe:hover, .vt-stufe:focus-visible { border-color: var(--accent); color: var(--text); }
+.vt-stufe.an { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.vt-saeule { grid-column: 2; grid-row: 1; height: 14px; position: relative; border-radius: 6px; background: color-mix(in srgb, var(--line) 50%, transparent); }
+.vt-saeule::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--h); border-radius: 6px; background: var(--accent); opacity: .55; }
+.vt-stufe.an .vt-saeule::after { opacity: 1; }
+.vt-stufe b { grid-column: 1; grid-row: 1 / 4; font-size: 22px; color: var(--text); }
+.vt-stufe-t { grid-column: 2; font-size: 13px; }
+.vt-stufe-u { grid-column: 2; font-size: 13px; color: var(--muted); }
+.vt-leiste { position: relative; display: flex; height: 30px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.vt-teil { height: 100%; transition: width .3s; }
+.vt-teil.reserve, .vt-teil-leg i.reserve { background: repeating-linear-gradient(45deg, var(--line) 0 6px, transparent 6px 12px); }
+.vt-teil.frei, .vt-teil-leg i.frei { background: transparent; }
+.vt-teil-leg i.frei { border: 1px dashed var(--line); }
+.vt-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+.vt-teil-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--text-soft); margin: 10px 0 0; }
+.vt-teil-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+
+/* Abgleich zweier Sticks */
+.ab-schalter { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 0 0 14px; background: var(--surface); }
+.ab-schalter button { font: inherit; font-size: 14px; border: 0; border-radius: 999px; padding: 6px 16px; background: transparent; color: var(--text-soft); cursor: pointer; }
+.ab-schalter button.an { background: var(--accent); color: #111; }
+.ab-schalter button.an { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ab-sticks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.ab-stick { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 14px; }
+.ab-stick h3 { margin: 0 0 2px; font-size: 17px; }
+.ab-stick > p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.ab-ordner { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ab-ordner li { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: 14px; cursor: pointer; }
+.ab-ordner li:hover, .ab-ordner li:focus-visible { border-color: var(--accent); outline: none; }
+.ab-ordner li.an { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.ab-ordner li i { flex: 0 0 10px; height: 10px; border-radius: 50%; }
+.ab-ordner li small { margin-left: auto; color: var(--muted); font-size: 12px; }
+.ab-ordner li.innen { margin-left: 18px; }
+.ab-ordner li.weg { opacity: .45; text-decoration: line-through; }
+.ab-art-projekt i { background: #6BAF73; }
+.ab-art-vault i { background: #7FA3D6; }
+.ab-art-sicherung i { background: #A58BF5; }
+.ab-art-privat i { background: #D97757; }
+.ab-art-doppelt i { background: #C9A54B; }
+.ab-art-neu i { background: var(--text-soft); }
+.ab-art-geheim i { background: #E05656; }
+.ab-lehre { margin: 14px 0 0; border-left: 3px solid var(--accent); padding: 8px 14px; background: var(--surface); border-radius: 0 12px 12px 0; }
+.ab-lehre b { display: block; margin: 0 0 4px; }
+.ab-lehre p { margin: 0; }
+.ab-tabelle-box { overflow-x: auto; margin: 6px 0 0; }
+.ab-tabelle { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ab-tabelle th, .ab-tabelle td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+.ab-tabelle th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.ab-tabelle td:first-child { font-weight: 600; white-space: nowrap; }
+.ab-tabelle tr.an td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.ab-tabelle tbody tr { cursor: pointer; }
+.ab-strich { color: var(--muted); }
+.ab-fehler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ab-fehler > div { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 14px; }
+.ab-fehler h3 { margin: 0 0 6px; font-size: 16px; }
+.ab-fehler p { margin: 0 0 8px; font-size: 14px; color: var(--text-soft); }
+.ab-fehler p.ab-l { margin: 0; color: var(--text); }
+.ab-fehler p.ab-l::before { content: "→ "; color: var(--accent); }
+
+@media (max-width: 720px) {
+  .vt-karte { padding: 12px; }
+  .vt-stufe { grid-template-columns: 62px minmax(0, 1fr); }
+  .ab-fehler { grid-template-columns: minmax(0, 1fr); }
+  .ab-tabelle td:first-child { white-space: normal; }
+}
+/* Farbflächen tragen Bedeutung: auch im Kontrastmodus (erzwungene Farben) zeigen */
+.vt-teil, .vt-saeule, .vt-saeule::after, .vt-teil-leg i, .ab-ordner li i, .vt-mark, .vt-leg i, .vt-bild svg { forced-color-adjust: none; }

@@ -226,3 +226,30 @@ body.pandora main.wrap { max-width: 1040px; }
 .pd-vb-schritte li b { display: block; font-size: 13px; letter-spacing: .04em; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-weight: 400; color: var(--accent); }
 .pd-vb-schritte li b i { font-style: normal; }
 .pd-vb-satz { display: block; }
+
+/* --- Unity und Zusammenarbeit an Projekten (19.12.2026, KI-Beitrag Claude, GB-7; Mockup von Kenny abgenommen) -------- */
+/* Stränge nur mit .pd-adern / .pd-vb-fluss (keine eigenen Strichstile), rechtwinklig. */
+.pd-projekt { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 32px; }
+.pd-projekt .pd-ms rect { fill: var(--bg); stroke: #f0b429; stroke-width: 4; }
+.pd-projekt .pd-ms text { font-weight: 600; }
+.pd-projekt .pd-ko rect { stroke: var(--sky, #5b8def); }
+.pd-projekt .pd-vl rect { stroke: #3fb37f; }
+.pd-projekt text.klein { font-size: 11px; fill: var(--muted); }
+.pd-projekt .pd-rollen { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+.pd-projekt .pd-rollen li { border-left: 3px solid var(--line); padding: 4px 0 4px 14px; color: var(--text-soft); }
+.pd-projekt .pd-rollen li.m { border-color: #f0b429; } .pd-projekt .pd-rollen li.k { border-color: var(--sky, #5b8def); } .pd-projekt .pd-rollen li.v { border-color: #3fb37f; }
+.pd-projekt .pd-rollen b { display: block; color: var(--text); }
+.pd-projekt table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pd-projekt th { text-align: left; color: var(--muted); font-weight: 400; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.pd-projekt td { padding: 7px 8px; border-bottom: 1px solid var(--line); color: var(--text-soft); vertical-align: top; }
+.pd-projekt td:first-child { color: var(--text); white-space: nowrap; }
+.pd-projekt .pd-var { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+.pd-projekt .pd-var figure { margin: 0; }
+.pd-projekt .pd-var figcaption { color: var(--text-soft); font-size: 14px; margin-top: 10px; }
+.pd-projekt .pd-var figcaption b { color: var(--text); display: block; }
+@media (max-width: 760px) { .pd-projekt .pd-var { grid-template-columns: 1fr; } }
+.pd-vb-neu-titel { margin-top: 36px; }
+.pd-vb-andock line { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 8; animation: pd-vb-fluss 1.6s linear infinite; }
+.pd-vb-neu rect { stroke: var(--accent); stroke-dasharray: 6 5; animation: pd-vb-dock 2.4s ease-in-out infinite; }
+@keyframes pd-vb-dock { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pd-vb-andock line, .pd-vb-neu rect { animation: none; } }
