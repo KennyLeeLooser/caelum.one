@@ -36,6 +36,8 @@
           dataUrl: basis + '.data' + endung,
           frameworkUrl: basis + '.framework.js' + endung,
           codeUrl: basis + '.wasm' + endung,
+          // Auch Programmcode im Browser behalten (Standard des Laders: nur die Daten); fragt vor jedem Start nach neuer Fassung
+          cacheControl: function () { return 'must-revalidate'; },
           companyName: 'Caelum GmbH', productName: d.titel, productVersion: w.version || '1',
           devicePixelRatio: Math.min(2, window.devicePixelRatio || 1)
         }, function (p) { balken.style.width = Math.round(p * 100) + '%'; })
