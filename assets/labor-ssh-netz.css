@@ -30,3 +30,9 @@
 .ssh-gut { color: var(--ort-pi); font-weight: 600; }
 @media (max-width: 520px) { .ssh-schritt { padding-left: 16px; } .ssh-nr { position: static; margin-bottom: 8px; } .ssh-pfeil { transform: rotate(90deg); width: 100%; text-align: center; } .ssh-term .pr { display: none; } }
 @media (forced-colors: active) { .ssh-ort, .ssh-nr { border: 1px solid CanvasText; } }
+.ssh-ausgabe .ok { color: var(--ort-pi); font-weight: 700; }
+.ssh-raster { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.ssh-zelle { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface); text-align: center; }
+.ssh-zelle strong { display: block; font-family: ui-monospace, Consolas, monospace; font-size: 15px; margin: 4px 0 2px; }
+.ssh-zelle span:last-child { color: var(--text-soft); font-size: 13px; }
+.ssh-haken { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ort-pi); color: #1d1d1b; font-weight: 700; font-size: 18px; }

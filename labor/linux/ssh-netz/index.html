@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css?v=3">
 <link rel="stylesheet" href="/assets/developer.css?v=3">
-<link rel="stylesheet" href="/assets/labor-ssh-netz.css?v=1">
+<link rel="stylesheet" href="/assets/labor-ssh-netz.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – SSH-Netz Schritt für Schritt (Auftrag Kenny 22.12.2026: „diese Befehle auch auf caelum.one als letzten Schritt zeigen, visuell“); Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -115,9 +115,13 @@
 
     <div class="box ssh-schritt">
       <span class="ssh-nr" aria-hidden="true">3</span>
-      <p><span class="ssh-ort lx">Terminal am Linux-Server</span></p>
-      <h3>Schritt 3: Der Server holt die Schlüssel vom Pi</h3>
-      <p>Lässt der Server schon nur Schlüssel zu, kann ihm niemand per Passwort etwas schicken. Darum holt er die Schlüssel selbst. Das Passwort des Pi wird dabei nur am Server eingetippt.</p>
+      <p><span class="ssh-ort ps">PowerShell am Windows-PC</span><span class="ssh-ort lx">Terminal am Linux-Server</span></p>
+      <h3>Schritt 3: Die Schlüssel zum Server bringen</h3>
+      <p>Lässt der Server schon nur Schlüssel zu, bringt ein PC, der bereits Zugang hat, den Ordner hinüber:</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>scp -r schluessel nutzer@linux-server:</code></p>
+      </div>
+      <p>Hat noch kein PC Zugang, holt der Server den Ordner selbst vom Pi. Das Passwort des Pi wird dabei nur am Server eingetippt.</p>
       <div class="ssh-term lx">
         <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>scp -r nutzer@pi:schluessel ~/</code></p>
       </div>
@@ -141,11 +145,43 @@
       <span class="ssh-nr" aria-hidden="true">5</span>
       <p><span class="ssh-ort ps">PowerShell am Windows-PC</span></p>
       <h3>Schritt 5: Von jedem PC testen</h3>
-      <p>Kommt der Name des Servers zurück, hat dieser PC Zugang.</p>
+      <p>Ein PC fragt alle anderen der Reihe nach: Kommst du auf den Server? Kommt der Name des Servers zurück, hat dieser PC Zugang.</p>
       <div class="ssh-term ps">
-        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>ssh nutzer@linux-server hostname</code></p>
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>foreach ($h in 'pc-1','pc-2','pc-3','pc-4','pc-5') { "== $h"; ssh nutzer@$h 'ssh -o BatchMode=yes nutzer@linux-server hostname' }</code></p>
       </div>
-      <p><span class="ssh-gut">Antwort linux-server: fertig.</span> Kommt „Permission denied (publickey)“, fehlt der Schlüssel dieses PCs noch auf dem Server.</p>
+      <p>Kommt „Permission denied (publickey)“, fehlt der Schlüssel dieses PCs noch auf dem Server.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapErgebnis">
+    <h2 id="kapErgebnis">Das Ergebnis</h2>
+    <p>So sah unser Test am Ende aus: Jeder PC kommt mit seinem Schlüssel auf den Linux-Server, ein Passwort braucht keiner mehr.</p>
+    <div class="ssh-term ps ssh-ausgabe">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>foreach ($h in 'pc-1','pc-2','pc-3','pc-4','pc-5') { … }</code></p>
+        <p>== pc-1</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-2</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-3</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-4</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-5</p>
+        <p class="ok">linux-server</p>
+    </div>
+    <ul class="ssh-raster" aria-label="Zugang je Gerät">
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-1</strong><span>Schlüssel</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-2</strong><span>Schlüssel</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-3</strong><span>Schlüssel</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-4</strong><span>Schlüssel</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-5</strong><span>Schlüssel</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-6</strong><span>Schlüssel</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pi</strong><span>Schlüssel</span></li>
+    </ul>
+    <div class="ssh-fluss">
+      <div class="ssh-knoten pi"><strong>7 Geräte</strong><span>6 Windows-PCs und der Pi kommen per Schlüssel auf den Server.</span></div>
+      <div class="ssh-knoten lx"><strong>Nur Schlüssel</strong><span>Passwort und Anmeldung als root sind für SSH aus.</span></div>
+      <div class="ssh-knoten ps"><strong>Privates Netz</strong><span>SSH läuft über das private Netz, nicht über das offene Internet.</span></div>
     </div>
   </section>
 
@@ -158,6 +194,9 @@
         <li>Ein eigenes Skript hat den Namen des Pi mit dem des Servers verwechselt, weil der eine im anderen steckt. Seither vergleichen wir Namen exakt und prüfen mit ssh -G.</li>
         <li>Die Frage „Are you sure you want to continue connecting“ erscheint beim ersten Kontakt mit einem Gerät. Mit yes wird es sich gemerkt.</li>
         <li>Die Eingabezeile wie PS C:\…> nicht mit hineinkopieren, nur den Befehl selbst.</li>
+        <li>Das Kopieren per scp auf einen Windows-PC brach mit „Connection closed“ ab. Den öffentlichen Schlüssel holt man deshalb ohne Kopieren: ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub'.</li>
+        <li>Ein Fenster lief auf einem anderen PC als gedacht. Der Befehl hostname zeigt sofort, wo man ist.</li>
+        <li>Das erste sudo-Passwort am Server war vertippt. Beim zweiten Versuch ging es, sudo fragt dreimal.</li>
         <li>Passwörter werden nur am Gerät eingetippt, nie in einen Chat.</li>
       </ul>
     </div>

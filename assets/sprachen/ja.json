@@ -4466,5 +4466,21 @@
   "Die Frage „Are you sure you want to continue connecting“ erscheint beim ersten Kontakt mit einem Gerät. Mit yes wird es sich gemerkt.": "機器に初めて接続するとき「Are you sure you want to continue connecting」と聞かれます。yes と答えると記憶されます。",
   "Die Eingabezeile wie PS C:\\…> nicht mit hineinkopieren, nur den Befehl selbst.": "PS C:\\…> のようなプロンプトはコピーせず、コマンドだけをコピーします。",
   "SSH für jeden PC": "すべての PC に SSH",
-  "Alle Windows-PCs erreichen den Linux-Server per SSH-Schlüssel. Ein Raspberry Pi sammelt die Schlüssel, eine farbige Marke zeigt bei jedem Befehl den Ort.": "すべての Windows PC が SSH 鍵で Linux サーバーに接続します。Raspberry Pi が鍵を集め、色付きのマークが各コマンドの入力場所を示します。"
+  "Alle Windows-PCs erreichen den Linux-Server per SSH-Schlüssel. Ein Raspberry Pi sammelt die Schlüssel, eine farbige Marke zeigt bei jedem Befehl den Ort.": "すべての Windows PC が SSH 鍵で Linux サーバーに接続します。Raspberry Pi が鍵を集め、色付きのマークが各コマンドの入力場所を示します。",
+  "Schritt 3: Die Schlüssel zum Server bringen": "ステップ 3：鍵をサーバーへ届ける",
+  "Lässt der Server schon nur Schlüssel zu, bringt ein PC, der bereits Zugang hat, den Ordner hinüber:": "サーバーがすでに鍵しか受け付けない場合は、すでにアクセスできる PC がフォルダーを運びます：",
+  "Hat noch kein PC Zugang, holt der Server den Ordner selbst vom Pi. Das Passwort des Pi wird dabei nur am Server eingetippt.": "まだどの PC もアクセスできない場合は、サーバー自身が Pi からフォルダーを取得します。Pi のパスワードはサーバー上でだけ入力します。",
+  "Ein PC fragt alle anderen der Reihe nach: Kommst du auf den Server? Kommt der Name des Servers zurück, hat dieser PC Zugang.": "1 台の PC がほかのすべての PC に順に尋ねます：サーバーに入れる？サーバーの名前が返ってくれば、その PC はアクセスできます。",
+  "Das Ergebnis": "結果",
+  "So sah unser Test am Ende aus: Jeder PC kommt mit seinem Schlüssel auf den Linux-Server, ein Passwort braucht keiner mehr.": "最後のテストはこうなりました：どの PC も自分の鍵で Linux サーバーに入れ、もう誰もパスワードを必要としません。",
+  "Zugang je Gerät": "機器ごとのアクセス",
+  "7 Geräte": "7 台の機器",
+  "6 Windows-PCs und der Pi kommen per Schlüssel auf den Server.": "6 台の Windows PC と Pi が鍵でサーバーに入れます。",
+  "Nur Schlüssel": "鍵のみ",
+  "Passwort und Anmeldung als root sind für SSH aus.": "SSH ではパスワードと root ログインを無効にしています。",
+  "Privates Netz": "プライベートネットワーク",
+  "SSH läuft über das private Netz, nicht über das offene Internet.": "SSH はオープンなインターネットではなく、プライベートネットワーク経由で動きます。",
+  "Das Kopieren per scp auf einen Windows-PC brach mit „Connection closed“ ab. Den öffentlichen Schlüssel holt man deshalb ohne Kopieren: ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub'.": "Windows PC への scp によるコピーは「Connection closed」で中断しました。そのため公開鍵はコピーせずに取得します：ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub'。",
+  "Ein Fenster lief auf einem anderen PC als gedacht. Der Befehl hostname zeigt sofort, wo man ist.": "あるウィンドウが、思っていたのとは別の PC で動いていました。hostname コマンドで、今どこにいるかがすぐ分かります。",
+  "Das erste sudo-Passwort am Server war vertippt. Beim zweiten Versuch ging es, sudo fragt dreimal.": "サーバーでの最初の sudo パスワードを打ち間違えました。2 回目で成功しました。sudo は 3 回まで尋ねます。"
 }

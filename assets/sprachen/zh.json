@@ -4466,5 +4466,21 @@
   "Die Frage „Are you sure you want to continue connecting“ erscheint beim ersten Kontakt mit einem Gerät. Mit yes wird es sich gemerkt.": "首次连接某台设备时会出现“Are you sure you want to continue connecting”的提问。回答 yes 后就会记住它。",
   "Die Eingabezeile wie PS C:\\…> nicht mit hineinkopieren, nur den Befehl selbst.": "不要把 PS C:\\…> 这样的提示符一起复制，只复制命令本身。",
   "SSH für jeden PC": "每台电脑的 SSH",
-  "Alle Windows-PCs erreichen den Linux-Server per SSH-Schlüssel. Ein Raspberry Pi sammelt die Schlüssel, eine farbige Marke zeigt bei jedem Befehl den Ort.": "所有 Windows 电脑都通过 SSH 密钥连接 Linux 服务器。Raspberry Pi 收集密钥，彩色标记显示每条命令的输入位置。"
+  "Alle Windows-PCs erreichen den Linux-Server per SSH-Schlüssel. Ein Raspberry Pi sammelt die Schlüssel, eine farbige Marke zeigt bei jedem Befehl den Ort.": "所有 Windows 电脑都通过 SSH 密钥连接 Linux 服务器。Raspberry Pi 收集密钥，彩色标记显示每条命令的输入位置。",
+  "Schritt 3: Die Schlüssel zum Server bringen": "第 3 步：把密钥送到服务器",
+  "Lässt der Server schon nur Schlüssel zu, bringt ein PC, der bereits Zugang hat, den Ordner hinüber:": "如果服务器已经只接受密钥，就由一台已有访问权限的电脑把文件夹送过去：",
+  "Hat noch kein PC Zugang, holt der Server den Ordner selbst vom Pi. Das Passwort des Pi wird dabei nur am Server eingetippt.": "如果还没有任何电脑有访问权限，服务器就自己从 Pi 取回文件夹。Pi 的密码只在服务器上输入。",
+  "Ein PC fragt alle anderen der Reihe nach: Kommst du auf den Server? Kommt der Name des Servers zurück, hat dieser PC Zugang.": "一台电脑依次询问其他所有电脑：你能连上服务器吗？如果返回了服务器的名称，那台电脑就有访问权限。",
+  "Das Ergebnis": "结果",
+  "So sah unser Test am Ende aus: Jeder PC kommt mit seinem Schlüssel auf den Linux-Server, ein Passwort braucht keiner mehr.": "这是我们最后的测试结果：每台电脑都用自己的密钥连上 Linux 服务器，再也不需要密码。",
+  "Zugang je Gerät": "各设备的访问情况",
+  "7 Geräte": "7 台设备",
+  "6 Windows-PCs und der Pi kommen per Schlüssel auf den Server.": "6 台 Windows 电脑和 Pi 都通过密钥连接服务器。",
+  "Nur Schlüssel": "只用密钥",
+  "Passwort und Anmeldung als root sind für SSH aus.": "SSH 的密码登录和 root 登录都已关闭。",
+  "Privates Netz": "私有网络",
+  "SSH läuft über das private Netz, nicht über das offene Internet.": "SSH 通过私有网络运行，而不是开放的互联网。",
+  "Das Kopieren per scp auf einen Windows-PC brach mit „Connection closed“ ab. Den öffentlichen Schlüssel holt man deshalb ohne Kopieren: ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub'.": "用 scp 向 Windows 电脑复制文件时出现“Connection closed”而中断。因此不复制，直接取回公钥：ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub'。",
+  "Ein Fenster lief auf einem anderen PC als gedacht. Der Befehl hostname zeigt sofort, wo man ist.": "有一个窗口运行在另一台电脑上，而不是我们以为的那台。命令 hostname 能立刻显示当前所在位置。",
+  "Das erste sudo-Passwort am Server war vertippt. Beim zweiten Versuch ging es, sudo fragt dreimal.": "第一次在服务器上输入 sudo 密码时打错了。第二次就成功了；sudo 最多询问三次。"
 }

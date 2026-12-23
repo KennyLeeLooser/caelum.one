@@ -4467,5 +4467,21 @@
   "Die Frage „Are you sure you want to continue connecting“ erscheint beim ersten Kontakt mit einem Gerät. Mit yes wird es sich gemerkt.": "The question “Are you sure you want to continue connecting” appears on first contact with a device. Answering yes remembers it.",
   "Die Eingabezeile wie PS C:\\…> nicht mit hineinkopieren, nur den Befehl selbst.": "Do not copy the prompt such as PS C:\\…>, only the command itself.",
   "SSH für jeden PC": "SSH for every PC",
-  "Alle Windows-PCs erreichen den Linux-Server per SSH-Schlüssel. Ein Raspberry Pi sammelt die Schlüssel, eine farbige Marke zeigt bei jedem Befehl den Ort.": "All Windows PCs reach the Linux server with SSH keys. A Raspberry Pi collects the keys, and a coloured marker shows the location of every command."
+  "Alle Windows-PCs erreichen den Linux-Server per SSH-Schlüssel. Ein Raspberry Pi sammelt die Schlüssel, eine farbige Marke zeigt bei jedem Befehl den Ort.": "All Windows PCs reach the Linux server with SSH keys. A Raspberry Pi collects the keys, and a coloured marker shows the location of every command.",
+  "Schritt 3: Die Schlüssel zum Server bringen": "Step 3: Bring the keys to the server",
+  "Lässt der Server schon nur Schlüssel zu, bringt ein PC, der bereits Zugang hat, den Ordner hinüber:": "If the server already accepts only keys, a PC that already has access carries the folder over:",
+  "Hat noch kein PC Zugang, holt der Server den Ordner selbst vom Pi. Das Passwort des Pi wird dabei nur am Server eingetippt.": "If no PC has access yet, the server fetches the folder from the Pi itself. The Pi's password is typed only at the server.",
+  "Ein PC fragt alle anderen der Reihe nach: Kommst du auf den Server? Kommt der Name des Servers zurück, hat dieser PC Zugang.": "One PC asks all the others in turn: can you reach the server? If the server's name comes back, that PC has access.",
+  "Das Ergebnis": "The result",
+  "So sah unser Test am Ende aus: Jeder PC kommt mit seinem Schlüssel auf den Linux-Server, ein Passwort braucht keiner mehr.": "This is what our test looked like at the end: every PC reaches the Linux server with its key, and nobody needs a password any more.",
+  "Zugang je Gerät": "Access per device",
+  "7 Geräte": "7 devices",
+  "6 Windows-PCs und der Pi kommen per Schlüssel auf den Server.": "6 Windows PCs and the Pi reach the server with keys.",
+  "Nur Schlüssel": "Keys only",
+  "Passwort und Anmeldung als root sind für SSH aus.": "Password and root login are switched off for SSH.",
+  "Privates Netz": "Private network",
+  "SSH läuft über das private Netz, nicht über das offene Internet.": "SSH runs over the private network, not the open internet.",
+  "Das Kopieren per scp auf einen Windows-PC brach mit „Connection closed“ ab. Den öffentlichen Schlüssel holt man deshalb ohne Kopieren: ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub'.": "Copying to a Windows PC with scp failed with “Connection closed”. So the public key is fetched without copying: ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub'.",
+  "Ein Fenster lief auf einem anderen PC als gedacht. Der Befehl hostname zeigt sofort, wo man ist.": "A window was running on a different PC than expected. The command hostname shows at once where you are.",
+  "Das erste sudo-Passwort am Server war vertippt. Beim zweiten Versuch ging es, sudo fragt dreimal.": "The first sudo password at the server was mistyped. The second attempt worked; sudo asks three times."
 }

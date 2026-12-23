@@ -4466,5 +4466,21 @@
   "Die Frage „Are you sure you want to continue connecting“ erscheint beim ersten Kontakt mit einem Gerät. Mit yes wird es sich gemerkt.": "Вопрос «Are you sure you want to continue connecting» появляется при первом контакте с устройством. После ответа yes оно запоминается.",
   "Die Eingabezeile wie PS C:\\…> nicht mit hineinkopieren, nur den Befehl selbst.": "Не копировать строку приглашения вроде PS C:\\…>, только саму команду.",
   "SSH für jeden PC": "SSH для каждого ПК",
-  "Alle Windows-PCs erreichen den Linux-Server per SSH-Schlüssel. Ein Raspberry Pi sammelt die Schlüssel, eine farbige Marke zeigt bei jedem Befehl den Ort.": "Все ПК с Windows попадают на Linux-сервер по SSH-ключам. Raspberry Pi собирает ключи, а цветная метка показывает место каждой команды."
+  "Alle Windows-PCs erreichen den Linux-Server per SSH-Schlüssel. Ein Raspberry Pi sammelt die Schlüssel, eine farbige Marke zeigt bei jedem Befehl den Ort.": "Все ПК с Windows попадают на Linux-сервер по SSH-ключам. Raspberry Pi собирает ключи, а цветная метка показывает место каждой команды.",
+  "Schritt 3: Die Schlüssel zum Server bringen": "Шаг 3: доставить ключи на сервер",
+  "Lässt der Server schon nur Schlüssel zu, bringt ein PC, der bereits Zugang hat, den Ordner hinüber:": "Если сервер уже принимает только ключи, ПК, у которого уже есть доступ, переносит папку:",
+  "Hat noch kein PC Zugang, holt der Server den Ordner selbst vom Pi. Das Passwort des Pi wird dabei nur am Server eingetippt.": "Если доступа ещё нет ни у одного ПК, сервер сам забирает папку с Pi. Пароль Pi вводится только на сервере.",
+  "Ein PC fragt alle anderen der Reihe nach: Kommst du auf den Server? Kommt der Name des Servers zurück, hat dieser PC Zugang.": "Один ПК по очереди спрашивает всех остальных: можешь попасть на сервер? Если вернулось имя сервера, у этого ПК есть доступ.",
+  "Das Ergebnis": "Результат",
+  "So sah unser Test am Ende aus: Jeder PC kommt mit seinem Schlüssel auf den Linux-Server, ein Passwort braucht keiner mehr.": "Так выглядел наш тест в конце: каждый ПК попадает на Linux-сервер по своему ключу, пароль больше никому не нужен.",
+  "Zugang je Gerät": "Доступ по устройствам",
+  "7 Geräte": "7 устройств",
+  "6 Windows-PCs und der Pi kommen per Schlüssel auf den Server.": "6 ПК с Windows и Pi попадают на сервер по ключам.",
+  "Nur Schlüssel": "Только ключи",
+  "Passwort und Anmeldung als root sind für SSH aus.": "Пароль и вход под root для SSH отключены.",
+  "Privates Netz": "Частная сеть",
+  "SSH läuft über das private Netz, nicht über das offene Internet.": "SSH работает через частную сеть, а не через открытый интернет.",
+  "Das Kopieren per scp auf einen Windows-PC brach mit „Connection closed“ ab. Den öffentlichen Schlüssel holt man deshalb ohne Kopieren: ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub'.": "Копирование через scp на ПК с Windows обрывалось с «Connection closed». Поэтому открытый ключ забирают без копирования: ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub'.",
+  "Ein Fenster lief auf einem anderen PC als gedacht. Der Befehl hostname zeigt sofort, wo man ist.": "Одно окно работало не на том ПК, на котором мы думали. Команда hostname сразу показывает, где ты находишься.",
+  "Das erste sudo-Passwort am Server war vertippt. Beim zweiten Versuch ging es, sudo fragt dreimal.": "Первый пароль sudo на сервере был введён с ошибкой. Со второй попытки получилось; sudo спрашивает три раза."
 }
