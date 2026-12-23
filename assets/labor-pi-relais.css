@@ -19,7 +19,7 @@
 .pr-pi .pr-chip { fill: #262624; stroke: #9C9A94; stroke-width: 1; }
 .pr-pi .pr-stift { fill: #C9A54B; }
 .pr-pi text { fill: #E8E6E1; font-size: 13px; font-weight: 600; }
-.pr-linie { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 5; transition: stroke .25s, opacity .25s; }
+.pr-linie { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linejoin: miter; stroke-linecap: square; stroke-dasharray: 4 5; transition: stroke .25s, opacity .25s; }
 .pr-linie.an { stroke-width: 2.5; stroke-dasharray: 10 8; animation: pr-fluss 1.1s linear infinite; }
 .pr-linie.an.zu { animation: none; stroke-dasharray: 3 6; opacity: .8; }
 .pr-schleife { opacity: .35; }

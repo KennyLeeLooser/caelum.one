@@ -591,7 +591,7 @@
         { "pikto": "terminal", "titel": "Linux-Server", "untertitel": "Aus Windows wird ein Server", "text": "Ein ausgedienter Arbeitsplatz arbeitet jetzt unter Linux als Server für die übrigen Rechner.", "status": "Vorschau", "tags": ["Linux"], "link": "/labor/linux/server/", "knopf": "Zum Serverprojekt" },
         { "pikto": "chip", "titel": "Raspberry Pi als Leitstand", "untertitel": "Relais für alle Rechner", "text": "Ein Raspberry Pi startet, stoppt und überwacht Dienste auf unseren Rechnern und weckt den Server. Was er schaltet, zeigt das Schaubild unten.", "status": "Vorschau", "tags": ["Raspberry Pi", "Relais"], "link": "/labor/linux/raspberry-pi/#pi-relais", "knopf": "Zum Raspberry Pi" }
       ],
-      "module": ["server", "netz", "pirelais"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-netz.css?v=1", "/assets/labor-server.css?v=1", "/assets/labor-pi-relais.css?v=1"], "skripte": ["/assets/labor-netz.js?v=1", "/assets/labor-server.js?v=1", "/assets/labor-pi-relais.js?v=1"],
+      "module": ["server", "netz", "pirelais"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-netz.css?v=1", "/assets/labor-server.css?v=1", "/assets/labor-pi-relais.css?v=2"], "skripte": ["/assets/labor-netz.js?v=1", "/assets/labor-server.js?v=1", "/assets/labor-pi-relais.js?v=2"],
       "wieTitel": "So kommen die Werte auf diese Seite",
       "wie": [
         ["Messen", "Pandora prüft jede Minute, ob Router, Anbieter und Internet antworten."],

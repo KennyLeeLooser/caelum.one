@@ -94,12 +94,18 @@
     for (var s = 0; s < 10; s++) sv('circle', { cx: PI.x - 45 + s * 10, cy: PI.y - 36, r: 2.2, 'class': 'pr-stift' }, gp);
     sv('rect', { x: PI.x - 16, y: PI.y - 12, width: 32, height: 32, rx: 3, 'class': 'pr-chip' }, gp);
     var tp = sv('text', { x: PI.x, y: PI.y + 36, 'text-anchor': 'middle' }, gp); tp.textContent = T('Raspberry Pi');
-    var schleife = sv('path', { d: 'M ' + (PI.x - 30) + ' ' + (PI.y + 46) + ' q 30 46 60 0', 'class': 'pr-linie pr-schleife' }, linien);
+    // „Auf dem Pi“: eckige Schlaufe unter der Platine (Kenny 23.12.2026: eckige Verbindungen wie überall auf caelum.one)
+    var schleife = sv('path', { d: 'M ' + (PI.x - 30) + ' ' + (PI.y + 46) + ' V ' + (PI.y + 80) + ' H ' + (PI.x + 30) + ' V ' + (PI.y + 46), 'class': 'pr-linie pr-schleife' }, linien);
 
     var lin = {};
     RECHNER.forEach(function (r, i) {
-      var p = pos[r.id], y0 = PI.y - 30 + i * 10;   // jede Linie tritt an eigener Stelle aus dem Pi (kein Fächer)
-      lin[r.id] = sv('path', { d: 'M ' + (PI.x + 62) + ' ' + y0 + ' C 250 ' + y0 + ', 290 ' + p.y + ', ' + (p.x - 70) + ' ' + p.y, 'class': 'pr-linie' }, linien);
+      // Eckig: waagrecht aus dem Pi, senkrecht im eigenen Kanal, waagrecht in den Rechner. Die Kanäle sind so gestaffelt,
+      // dass sich keine Linien kreuzen (oben biegt die oberste zuerst ab, unten die unterste).
+      var p = pos[r.id], y0 = PI.y - 30 + i * 10, mitte = (RECHNER.length - 1) / 2;
+      var kanal = 250 - Math.abs(i - mitte) * 26;
+      var d = Math.abs(p.y - y0) < 1 ? 'M ' + (PI.x + 62) + ' ' + y0 + ' H ' + (p.x - 70)
+        : 'M ' + (PI.x + 62) + ' ' + y0 + ' H ' + kanal + ' V ' + p.y + ' H ' + (p.x - 70);
+      lin[r.id] = sv('path', { d: d, 'class': 'pr-linie' }, linien);
       var g = sv('g', { 'class': 'pr-pc' }, knoten);
       sv('rect', { x: p.x - 70, y: p.y - 18, width: 140, height: 36, rx: 9 }, g);
       var t1 = sv('text', { x: p.x - 58, y: p.y - 2 }, g); t1.textContent = r.name;
