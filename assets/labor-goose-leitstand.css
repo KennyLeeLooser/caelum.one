@@ -1,0 +1,36 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/goose/ – Goose-Leitstand im Relais-Stil, ergänzt /assets/relais.css. Lila = Goose, Teal = Rechner, Gelb = dein Ja.
+   KI-Beitrag (Claude Opus 5.6, GB-7), 23.12.2026 – Freigabe Kenny (GB-8) 23.12.2026 („Ja, veröffentlichen“). */
+.gl-kopf { display: flex; align-items: center; gap: 20px; margin-bottom: 8px; }
+.gl-gans { width: 160px; height: 160px; flex: none; image-rendering: pixelated; cursor: pointer; }
+.gl-titel { min-width: 0; }
+.gl-logo { margin: 0; color: #b98ae0; font: 14px/1.05 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre; overflow: hidden; }
+.gl-unter { margin: 10px 0 0; color: #8fa198; font-size: 14px; }
+.relais-bild .kasten.goose { stroke: #b98ae0; stroke-width: 2; }
+.relais-bild .kasten.pc { stroke: #2f7f78; }
+.relais-bild .gl-t-goose, .relais-bild .gl-lila { fill: #b98ae0; font-weight: 700; }
+.relais-bild .gl-t-pc { fill: #4fd1c5; }
+.relais-bild .gl-tor { fill: #1a1d17; stroke: #8fa198; stroke-width: 2; }
+.relais-bild .gl-tor.wartet { fill: #3a2d12; stroke: #ffb547; }
+.relais-bild .gl-tor.offen { fill: #7cffb2; stroke: #7cffb2; }
+.relais-bild .gl-tor.zu { fill: #ff6b5a; stroke: #ff6b5a; }
+.relais-bild .gl-punkt { fill: #b98ae0; }
+.relais-bild.gl-schmal { max-width: 460px; margin: 0 auto; }
+.relais-bild.gl-schmal text { font-size: 17px; }
+.relais-bild.gl-schmal .klein { font-size: 15px; }
+.relais-bild.gl-schmal .zustand { font-size: 17px; }
+.gl-frage { align-items: center; color: #ffb547; }
+.gl-frage[hidden] { display: none; }
+.gl-frage button { border-color: #ffb547; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.gl-monitor pre { height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gl-monitor .gl-l { color: #b98ae0; font-weight: 700; }
+.gl-monitor .gl-t { color: #4fd1c5; font-weight: 700; }
+/* Goose-Terminal der Seite in denselben Farben */
+.goose-term { background: #0d0f0b; border-color: #2c3a31; }
+.goose-term-aus .gt-ein, .goose-term-ein .gt-prompt { color: #b98ae0; }
+.goose-term-aus .gt-zeile b { color: #4fd1c5; }
+@media (max-width: 640px) {
+  .gl-kopf { gap: 10px; } .gl-gans { width: 84px; height: 84px; } .gl-logo { font-size: 7.5px; } .gl-unter { font-size: 13px; }
+  .gl-monitor pre { font-size: 12px; height: 240px; }
+  .goose-tabelle td:last-child { white-space: normal; }   /* lange Übersetzungen liefen am Handy über den Rand */
+}
