@@ -1,0 +1,11 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   KI-Beitrag (Claude, GB-7), 23.12.2026 – Studio · Blender 3D: Bildraster; Freigabe durch Kenny Looser ausstehend (GB-8). */
+.blender-bilder { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; margin: 18px 0 32px; }
+.blender-bild { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.blender-bild img { display: block; width: 100%; height: auto; }
+.blender-bild figcaption { padding: 10px 14px; font-size: 14px; color: var(--text-soft); }
+/* Studio: Zwischentitel „3D“ und „Blender“ über die ganze Breite (wie auf den Labor-Unterseiten) */
+[data-bereich="studio"] h3.zwischen { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 18px 0 2px; font-size: 12px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--sky); }
+[data-bereich="studio"] h3.zwischen::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--sky) 35%, var(--line)); }
+[data-bereich="studio"] h3.zwischen:first-child { margin-top: 0; }

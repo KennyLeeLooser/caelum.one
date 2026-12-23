@@ -4,6 +4,8 @@
 // Sprachmodell) mit denselben Befehlen, Stichwörtern und bestätigten Beispielen – öffentlich gesäubert (keine Gerätenamen, Adressen,
 // Pfade). Es wird nichts ausgeführt und nichts gesendet. Dazu das echte Ergebnis der Abnahme vom 19.12.2026.
 // KI-Beitrag (Claude, GB-7), 21.12.2026 – Freigabe durch Kenny Looser (GB-8) ausstehend.
+// 23.12.2026 (Claude Opus 5.6, GB-7, Auftrag Kenny „angleichen“): Regel wie die Leitstelle seit 22.12. – freigegeben wird nur mit dem
+// wörtlichen „ja“, allgemeine Wörter allein und Stichwörter zweier Befehle ⇒ nachfragen, genau bestätigte Sätze gelten zuerst.
 (function () {
   'use strict';
   var T = function (s) { return s; };            // Texte übersetzt sprache.js im Browser (Schlüssel = deutscher Text)
@@ -58,32 +60,51 @@
     var p = ta / wa.length, r = tb / wb.length, f1 = p + r === 0 ? 0 : 2 * p * r / (p + r);
     return 0.5 * dice + 0.5 * f1;
   }
+  // Welche Wortstellen des Satzes ein Stichwort abdeckt (leer = kein Treffer)
   function stichTreffer(satz, stich) {
-    var teile = woerter(normal(stich)); if (!teile.length) return 0;
+    var teile = woerter(normal(stich)); if (!teile.length) return [];
     for (var i = 0; i + teile.length <= satz.length; i++) {
       var ok = true;
       for (var j = 0; j < teile.length && ok; j++) ok = gleich(satz[i + j], teile[j]);
-      if (ok) return teile.length;
+      if (ok) return teile.map(function (_, k) { return i + k; });
     }
-    return 0;
+    return [];
   }
+  // Allgemeine Wörter zeigen auf einen Befehl, entscheiden aber allein nur in Sätzen bis 2 Wörter („server?“).
+  var ALLGEMEIN = ['server', 'servidor', 'serveur', 'rechner', 'wie gehts', 'wie geht', 'how is', 'ki', 'ai', 'ia'], ALLGEMEIN_WERT = 0.5;
   function deuten(eingabe, s) {
     var n = normal(eingabe), w = woerter(n);
     if (!w.length) return { befehl: 'unklar', wert: 0, art: 'leer' };
+    if (n === 'ja') return { befehl: 'ja', wert: 1, art: 'erkannt' };
+    var genau = [];
+    s.lexikon.forEach(function (z) { if (normal(z[0]) === n && genau.indexOf(z[1]) < 0) genau.push(z[1]); });
+    if (genau.length === 1 && genau[0] !== 'ja') return { befehl: genau[0], wert: 1, art: 'erkannt', wie: { genau: true } };
     if (s.nurLesen && AENDER.some(function (v) { return (' ' + n + ' ').indexOf(' ' + v) >= 0; }))
       return { befehl: 'unklar', wert: 1, art: 'aendern' };
-    var werte = {};
+    var werte = {}, gestochen = {};   // gestochen: Befehl → getroffene Wortstellen
     function setzen(b, v, wie) { if (!werte[b] || v > werte[b].v) werte[b] = { v: v, wie: wie }; }
     s.lexikon.forEach(function (z) { var a = aehnlich(n, normal(z[0])); if (a > 0) setzen(z[1], a, { beispiel: z[0] }); });
     Object.keys(s.befehle).forEach(function (b) {
-      var treffer = 0, welche = [];
-      s.befehle[b].forEach(function (st) { var t = stichTreffer(w, st); if (t > 0) { treffer += t; welche.push(st); } });
-      if (treffer > 0) setzen(b, Math.min(1, 0.6 + 0.2 * (treffer - 1)), { stich: welche });
+      var stellen = [], welche = [], stark = w.length <= 2;
+      s.befehle[b].forEach(function (st) {
+        var t = stichTreffer(w, st); if (!t.length) return;
+        welche.push(st); if (ALLGEMEIN.indexOf(normal(st)) < 0) stark = true;
+        t.forEach(function (k) { if (stellen.indexOf(k) < 0) stellen.push(k); });   // jedes Satzwort zählt einmal
+      });
+      if (!stellen.length) return;
+      if (b !== 'ja') gestochen[b] = stellen;
+      setzen(b, stark ? Math.min(1, 0.6 + 0.2 * (stellen.length - 1)) : ALLGEMEIN_WERT, { stich: welche });
     });
     var rang = Object.keys(werte).map(function (b) { return [b, werte[b]]; }).sort(function (x, y) { return y[1].v - x[1].v; });
     if (!rang.length) return { befehl: 'unklar', wert: 0, art: 'unbekannt' };
     var best = rang[0], zw = rang.length > 1 ? rang[1][1].v : 0;
+    // Stichwörter zweier Befehle an verschiedenen Stellen ⇒ nachfragen; erklären dieselben Wörter beide, gewinnt, wer mehr abdeckt.
+    var bs = best[0] !== 'ja' && gestochen[best[0]];
+    var andere = best[1].v >= SCHWELLE && bs ? Object.keys(gestochen).filter(function (b) {
+      return b !== best[0] && gestochen[b].some(function (k) { return bs.indexOf(k) < 0; }); })[0] : null;
+    if (andere) return { befehl: 'unklar', wert: best[1].v, art: 'knapp', zwei: [best[0], andere] };
     if (best[1].v < SCHWELLE) return { befehl: 'unklar', wert: best[1].v, art: 'unsicher' };
+    if (best[0] === 'ja') return { befehl: 'unklar', wert: best[1].v, art: 'klingtja', wie: best[1].wie };
     if (best[0] !== 'unklar' && best[1].v - zw < ABSTAND) return { befehl: 'unklar', wert: best[1].v, art: 'knapp', zwei: [best[0], rang[1][0]] };
     return { befehl: best[0], wert: best[1].v, art: 'erkannt', wie: best[1].wie };
   }
@@ -103,6 +124,7 @@
   var SCHREIBT = { 'spiegel-an': 1, 'spiegel-aus': 1 };
   function folge(d) {
     if (d.art === 'aendern') return [T('Das will etwas ändern – in Unity liest Goose nur und fragt nach.'), 'frage'];
+    if (d.art === 'klingtja') return [T('Klingt nach Zustimmung – freigegeben wird nur mit dem wörtlichen „ja“. Goose fragt nach.'), 'frage'];
     if (d.befehl === 'unklar') return [T('Nicht sicher – Goose fragt nach, statt zu raten.'), 'frage'];
     if (d.befehl === 'ja') return [T('Freigabe: Goose führt den wartenden Schritt aus.'), 'ok'];
     if (d.befehl === 'nein') return [T('Abgelehnt: Goose führt nichts aus.'), 'ok'];
@@ -111,9 +133,12 @@
     return [T('Nur lesen – Goose holt die Antwort sofort.'), 'ok'];
   }
   var BEISPIELE = {
-    rechner: ['weitr', 'neee lass mal', 'spiegl aus bitte', 'estado del servidor', 'welche ki läuft', 'Banane'],
+    rechner: ['ja', 'los', 'weitr', 'neee lass mal', 'spiegl aus bitte', 'estado del servidor', 'welche ki ist wach', 'Banane'],
     unity: ['was meckert unity grad', 'tests alle durch?', 'lösch die alte szene', 'show me the open scene', 'cherche la texture du ciel']
   };
+
+  // Jeder Teil wird ein eigener Textknoten – sprache.js übersetzt nur ganze Knoten.
+  function texte(knoten) { for (var i = 1; i < arguments.length; i++) knoten.appendChild(document.createTextNode(arguments[i])); return knoten; }
 
   function mount(sektion) {
     var box = el('div', 'goose-term-box');
@@ -166,17 +191,21 @@
       if (d.befehl !== 'unklar') {
         z1.appendChild(document.createTextNode(T('verstanden:') + ' '));
         z1.appendChild(el('b', null, d.befehl));
-        z1.appendChild(document.createTextNode(' – ' + (BEDEUTUNG[d.befehl] || '') + ' · ' + T('Sicherheit') + ' ' + d.wert.toFixed(2)));
+        texte(z1, ' – ', BEDEUTUNG[d.befehl] || '', ' · ', T('Sicherheit:'), ' ' + d.wert.toFixed(2));
       } else {
         z1.appendChild(document.createTextNode(T('verstanden:') + ' '));
         z1.appendChild(el('b', null, T('unklar')));
-        if (d.art === 'knapp') z1.appendChild(document.createTextNode(' – ' + T('zu knapp zwischen') + ' ' + d.zwei.join(' / ')));
-        else if (d.art !== 'aendern') z1.appendChild(document.createTextNode(' · ' + T('Sicherheit') + ' ' + d.wert.toFixed(2) + ' < ' + SCHWELLE.toFixed(2)));
+        if (d.art === 'knapp') texte(z1, ' – ', T('zu knapp zwischen'), ' ' + d.zwei.join(' / '));
+        else if (d.art === 'klingtja') texte(z1, ' – ', T('klingt nach ja'));
+        else if (d.art !== 'aendern') texte(z1, ' · ', T('Sicherheit:'), ' ' + d.wert.toFixed(2) + ' < ' + SCHWELLE.toFixed(2));
       }
       ausgabe.appendChild(z1);
       if (d.wie) {
-        ausgabe.appendChild(el('div', 'gt-sys', d.wie.stich ? T('Stichwort') + ': ' + d.wie.stich.join(', ')
-                                                            : T('ähnlich wie') + ' „' + d.wie.beispiel + '“'));
+        var z2 = el('div', 'gt-sys');
+        if (d.wie.genau) texte(z2, T('genau so bestätigt'));
+        else if (d.wie.stich) texte(z2, T('Stichwort'), ': ' + d.wie.stich.join(', '));
+        else texte(z2, T('ähnlich wie'), ' „' + d.wie.beispiel + '“');
+        ausgabe.appendChild(z2);
       }
       var f = folge(d);
       ausgabe.appendChild(el('div', 'gt-folge ' + f[1], f[0]));
@@ -201,6 +230,8 @@
     ].forEach(function (z) { var tr = el('tr', z[2]); tr.appendChild(el('td', null, z[0])); tr.appendChild(el('td', null, z[1])); tab.appendChild(tr); });
     box.appendChild(tab);
     box.appendChild(el('p', 'goose-hinweis', T('Nachfragen ist kein Fehler: Lieber eine Rückfrage als ein falscher Schritt. Bestätigt der Mensch eine Deutung, wird sie ein neues Beispiel – so lernt Goose dazu.')));
+
+    box.appendChild(el('p', 'goose-hinweis', T('Seit dem 22.12.2026 ist Goose strenger: Freigegeben wird nur noch mit dem wörtlichen „ja“. Bei „los“ oder „passt so“ fragt Goose nach. Die Tabelle zeigt die Messung davor.')));
 
     box.appendChild(el('h2', null, T('Eigenes Terminal')));
     box.appendChild(el('p', 'goose-hinweis', T('Auf jedem unserer Rechner öffnet ein Befehl das Goose-Terminal: Jede Zeile ist ein Auftrag, Freigaben beantwortest du direkt mit ja oder nein. Auch die Desktop-Gans hat dafür einen eigenen Knopf in ihrem Terminal: „GOOSE starten“ (ab Version 0.6.1).')));
