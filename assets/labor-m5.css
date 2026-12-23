@@ -1,0 +1,10 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 23.12.2026 – M5Stack-Seite; Freigabe durch Kenny Looser (GB-8). */
+.m5-seite code { overflow-wrap: anywhere; }
+.m5-seite .m5-hinweis { color: var(--text-soft); }
+.befehl-zeile { display: flex; gap: 10px; align-items: flex-start; }
+.befehl-zeile code { flex: 1; min-width: 0; }
+.befehl-kopieren { flex: none; font: inherit; font-size: .82em; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line, #444); background: transparent; color: inherit; cursor: pointer; }
+.befehl-kopieren:hover, .befehl-kopieren:focus-visible { border-color: #7BC47F; }
+.befehl-kopieren.ok { border-color: #7BC47F; color: #7BC47F; }
+.m5-ergebnis-titel { margin: 10px 0 4px; font-size: .85em; color: var(--text-soft); }
+.m5-ergebnis { margin: 0 0 8px; padding: 10px 12px; border-left: 2px solid #7BC47F; background: rgba(123,196,127,.06); overflow-x: auto; font-size: .82em; line-height: 1.45; white-space: pre; }
