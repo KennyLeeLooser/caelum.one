@@ -1,0 +1,57 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   Pi-Relais-Leitstand – Schaubild „Was der Pi schaltet“. KI-Beitrag (Claude, GB-7), 23.12.2026; Freigabe Kenny (GB-8) offen. */
+.pr { margin: 8px 0 28px; }
+.pr > h2 { margin: 0 0 6px; font-size: 22px; }
+.pr-hinweis { margin: 0 0 16px; color: var(--text-soft); max-width: 46em; }
+.pr-liste { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.pr-relais { font: inherit; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text-soft); cursor: pointer; }
+.pr-relais i, .pr-leg i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.pr-relais:hover, .pr-relais:focus-visible { border-color: var(--accent); color: var(--text); }
+.pr-relais.an { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.pr-relais.gesperrt { border-style: dashed; }
+.pr-schloss { font-size: 12px; color: var(--muted); border-left: 1px solid var(--line); padding-left: 8px; }
+.pr-karte { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 18px;
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: center; }
+.pr-karte > * { min-width: 0; }
+.pr-bild svg { width: 100%; height: auto; display: block; }
+.pr-pi rect { fill: #1d6b3a; stroke: #6BAF73; stroke-width: 1.5; }
+.pr-pi .pr-chip { fill: #262624; stroke: #9C9A94; stroke-width: 1; }
+.pr-pi .pr-stift { fill: #C9A54B; }
+.pr-pi text { fill: #E8E6E1; font-size: 13px; font-weight: 600; }
+.pr-linie { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 5; transition: stroke .25s, opacity .25s; }
+.pr-linie.an { stroke-width: 2.5; stroke-dasharray: 10 8; animation: pr-fluss 1.1s linear infinite; }
+.pr-linie.an.zu { animation: none; stroke-dasharray: 3 6; opacity: .8; }
+.pr-schleife { opacity: .35; }
+.pr-schleife.an { opacity: 1; }
+@keyframes pr-fluss { to { stroke-dashoffset: -36; } }
+.pr-pc rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; transition: stroke .25s; }
+.pr-pc.an rect { stroke: var(--text-soft); }
+.pr-pc text { fill: var(--text-soft); font-size: 13px; font-weight: 600; }
+.pr-pc .pr-klein { fill: var(--muted); font-size: 11px; font-weight: 400; }
+.pr-pc.an text { fill: var(--text); }
+.pr-led { fill: var(--line); transition: fill .25s; }
+.pr-info-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pr-info h3 { margin: 0; font-size: 19px; }
+.pr-chip-kanal { font-size: 12px; border: 1px solid; border-radius: 999px; padding: 2px 9px; }
+.pr-info p { margin: 10px 0 0; }
+.pr-wo { color: var(--text-soft); font-size: 14px; }
+.pr-akt { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 0; }
+.pr-akt-knopf { font-size: 13px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text-soft); }
+.pr-akt-knopf.zu { opacity: .5; text-decoration: line-through; }
+.pr-klein-text { font-size: 13px; color: var(--muted); }
+.pr-warn { font-size: 13px; color: #D97757; }
+.pr-legende { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 2px 0; font-size: 13px; color: var(--muted); }
+.pr-leg { display: inline-flex; align-items: center; gap: 6px; }
+.pr-unter { margin: 26px 0 10px; font-size: 18px; }
+.pr-sicher { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pr-sicher-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 14px; }
+.pr-sicher-box b { display: block; margin: 0 0 4px; }
+.pr-sicher-box p { margin: 0; font-size: 14px; color: var(--text-soft); }
+.pr-fuss { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+@media (max-width: 860px) { .pr-sicher { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .pr-karte { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .pr-sicher { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .pr-linie.an { animation: none; } }
