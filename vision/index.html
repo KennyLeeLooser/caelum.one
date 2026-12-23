@@ -15,7 +15,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css">
-<link rel="stylesheet" href="/assets/vision-koppeln.css?v=3">
+<link rel="stylesheet" href="/assets/vision-koppeln.css?v=4">
 </head>
 <body>
 
@@ -70,6 +70,7 @@
       <div class="reihe">
         <button type="button" class="knopf" id="codeBtn">Code erklären</button>
         <button type="button" class="knopf leer" id="codeBsp">Beispiel einsetzen</button>
+        <button type="button" class="knopf leer" id="codeSpiel">Spiel-Beispiel einsetzen</button>
         <button type="button" class="knopf leer" id="codeLeer">Leeren</button>
       </div>
       <div class="erklaert" id="codeAus" role="status" aria-live="polite" hidden></div>
@@ -88,6 +89,7 @@
           <li><span class="stand probe">in Erprobung</span><span>Karten auf einem Foto finden und lesen</span></li>
           <li><span class="stand">geplant</span><span>Die App zeigt, ob ein Code signiert ist</span></li>
           <li><span class="stand probe">in Erprobung</span><span>Diese Seite erklärt einen gescannten Code in Worten</span></li>
+          <li><span class="stand probe">in Erprobung</span><span>Ein Code trägt ein Spielfeld, diese Seite spielt es</span></li>
         </ul>
         <p class="klein">Jede Aktion aus einem Code braucht weiterhin deine Bestätigung am PC.</p>
       </details>
@@ -103,7 +105,9 @@
 </footer>
 
 <script src="/assets/vision-koppeln.js?v=1" defer></script>
-<script src="/assets/vision-code.js?v=1" defer></script>
+<!-- Spiel-Kunde (Stufe K-R): KI-Beitrag (Claude, GB-7), 23.12.2026 – Freigabe Kenny offen (GB-8); live erst nach Kennys Ja. -->
+<script src="/assets/vision-spiel.js?v=1" defer></script>
+<script src="/assets/vision-code.js?v=2" defer></script>
 <script src="/assets/sprache.js?v=9" defer></script>
 </body>
 </html>

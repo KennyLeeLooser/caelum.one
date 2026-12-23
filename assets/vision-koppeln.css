@@ -46,3 +46,16 @@
   color: var(--muted); line-height: 1.3; }
 .karte.plan .stand.fertig { color: var(--accent); border-color: var(--accent); }
 .karte.plan .stand.probe { color: var(--sky); border-color: var(--sky); }
+
+/* Spiel-Kunde, Stufe K-R (23.12.2026, KI-Beitrag Claude, GB-7) */
+.karte.lesen .spiel { margin-top: 12px; }
+.karte.lesen .spiel-feld { display: block; max-width: 100%; height: auto; margin: 12px auto 0; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; }
+.karte.lesen .spiel-feld:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.karte.lesen .spiel-stand { text-align: center; }
+.karte.lesen .spiel p[hidden] { display: none; }
+.karte.lesen .spiel-kreuz { display: grid; grid-template-columns: repeat(3, 56px); grid-template-areas: ". oben ." "links unten rechts"; gap: 8px; justify-content: center; margin: 12px 0; }
+.karte.lesen .spiel-kreuz button.knopf { min-height: 48px; padding: 8px; font-size: 20px; }
+.karte.lesen .spiel-kreuz .oben { grid-area: oben; } .karte.lesen .spiel-kreuz .links { grid-area: links; }
+.karte.lesen .spiel-kreuz .unten { grid-area: unten; } .karte.lesen .spiel-kreuz .rechts { grid-area: rechts; }
+.karte.lesen .spiel > button.knopf { display: block; width: 100%; }
+.karte.lesen .erklaert p.titel:not(:first-child) { margin-top: 16px; }
