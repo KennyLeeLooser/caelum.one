@@ -16,10 +16,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css?v=3">
 <link rel="stylesheet" href="/assets/developer.css?v=3">
-<link rel="stylesheet" href="/assets/labor-pi-relais.css?v=2">
+<link rel="stylesheet" href="/assets/labor-pi-relais.css?v=3">
 </head>
 <body class="dev">
-<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Raspberry Pi in Betrieb nehmen (Auftrag Kenny 22.12.2026: „diese schritte zeigen und in caelum.one unter raspberry pi nehmen“; 23.12.2026 Relais-Schaubild „diese funktionen … unter server und raspberry Pi schön einbinden“); Freigabe durch Kenny Looser (GB-8). Alle Namen und Adressen in den Befehlen sind erfundene Beispiele. -->
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Raspberry Pi in Betrieb nehmen; Abschnitt „Nützliche Befehle“ 23.12.2026 (Kenny: „Bitte alle diese nützlichen Befehle auf caelum.one ergänzen“, allgemein mit erfundenen Namen) (Auftrag Kenny 22.12.2026: „diese schritte zeigen und in caelum.one unter raspberry pi nehmen“; 23.12.2026 Relais-Schaubild „diese funktionen … unter server und raspberry Pi schön einbinden“); Freigabe durch Kenny Looser (GB-8). Alle Namen und Adressen in den Befehlen sind erfundene Beispiele. -->
 <header>
   <div class="wrap">
     <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
@@ -98,6 +98,51 @@
     </div>
   </section>
 
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">Nützliche Befehle</h2>
+    <p>Alles läuft in PowerShell am Windows-PC und geht per SSH zum Pi oder zu den anderen Rechnern. Man muss sich also nirgends extra anmelden. Namen und Adressen sind erfundene Beispiele.</p>
+
+    <div class="box">
+      <h3>Zustand prüfen</h3>
+      <p>Ist der Pi im privaten Netz, und läuft sein Dienst?</p>
+      <p><code>ssh pi-nutzer@mein-pi "hostname; tailscale ip -4; systemctl is-active leitstand"</code></p>
+      <p>Warum ein Dienst nicht läuft: die letzten Meldungen.</p>
+      <p><code>ssh -t pi-nutzer@mein-pi "sudo journalctl -u leitstand -n 20 --no-pager"</code></p>
+      <p>Wohin ein Name am PC wirklich zeigt. Ein alter Eintrag in der SSH-Einstellung kann ihn umbiegen.</p>
+      <p><code>ssh -G mein-pi | Select-String "^hostname"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Namen und Adressen</h3>
+      <p>Welche Geräte im privaten Netz gerade online sind.</p>
+      <p><code>tailscale status</code></p>
+      <p>Kennt der Pi einen Namen selbst, und was sagt Tailscale dazu? Bleibt die erste Zeile leer, kennt nur Tailscale den Namen. Dann über die Tailscale-Adresse verbinden.</p>
+      <p><code>ssh pi-nutzer@mein-pi "getent hosts pc-windows; tailscale ip -4 pc-windows"</code></p>
+      <p>Netzwerkkarten und MAC-Adresse eines Linux-PCs, zum Wecken über das Netz.</p>
+      <p><code>ssh nutzer@pc-linux 'ip route show default; ip -br link'</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Schlüssel verteilen</h3>
+      <p>Einen eigenen Schlüssel auf dem Pi anlegen, nur falls noch keiner da ist, und den öffentlichen Teil zeigen.</p>
+      <p><code>ssh pi-nutzer@mein-pi "test -f ~/.ssh/id_ed25519 || ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519; cat ~/.ssh/id_ed25519.pub"</code></p>
+      <p>Den Schlüssel des Pi auf einem Linux-PC eintragen, nur wenn er dort noch fehlt.</p>
+      <p><code>$k = ssh pi-nutzer@mein-pi "cat ~/.ssh/id_ed25519.pub"</code></p>
+      <p><code>ssh nutzer@pc-linux "grep -qxF '$k' ~/.ssh/authorized_keys 2&gt;/dev/null || echo '$k' &gt;&gt; ~/.ssh/authorized_keys"</code></p>
+      <p>Auf einem Windows-PC, in PowerShell als Administrator. Danach die Rechte so setzen, wie OpenSSH sie verlangt.</p>
+      <p><code>Add-Content -Path C:\ProgramData\ssh\administrators_authorized_keys -Value $k</code></p>
+      <p><code>icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "*S-1-5-32-544:F" /grant "*S-1-5-18:F"</code></p>
+      <p>Vom Pi aus prüfen, ob er einen PC erreicht: nie mit Passwort, und beim ersten Kontakt merkt er sich den Hostschlüssel.</p>
+      <p><code>ssh pi-nutzer@mein-pi "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new nutzer@pc-linux hostname"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Mehrere Zeilen auf einmal</h3>
+      <p>Ein ganzes Bash-Stück vom PC aus auf dem Pi laufen lassen, ohne sich dort anzumelden. tr entfernt die Windows-Zeilenenden.</p>
+      <p><code>"hostname; uptime; df -h /" | ssh pi-nutzer@mein-pi "tr -d '\r' | bash"</code></p>
+    </div>
+  </section>
+
   <section class="pr-platz" data-pirelais aria-label="Was der Pi schaltet"></section>
 
   <section aria-labelledby="kapSchief">
@@ -109,6 +154,8 @@
       <li>Der Pi bot zuerst neben dem Schlüssel noch die Anmeldung mit Passwort an. Die schaltet die Einrichtung ab.</li>
       <li>Wieder „Permission denied“, einen Tag später: Ein eigenes Skript hatte in der SSH-Einstellung des PCs den Eintrag des Pi auf den Server umgebogen, weil sein Suchmuster beide Namen traf. Seither vergleichen wir Rechnernamen genau, nicht nur ihren Anfang.</li>
       <li>Die Statusseite blieb leer, obwohl der Dienst lief: Windows-Rechner antworten über SSH in einer alten Zeichentabelle. Ein einziges „ü“ brachte das Auffrischen zum Absturz. Jetzt liest der Pi beide Zeichentabellen.</li>
+      <li>Der Pi erreichte einen PC nicht, obwohl der PC online war und vom Arbeits-PC aus ging: Der Pi kannte den kurzen Namen selbst nicht, nur Tailscale kannte ihn. Jetzt schlägt der Pi jedes Ziel bei Tailscale nach.</li>
+      <li>Am Arbeits-PC zeigte der Name des Pi ins lokale Netz, seine Statusseite hört aber nur im privaten Netz. Darum öffnen wir die Seite über die Tailscale-Adresse.</li>
     </ul>
   </section>
 

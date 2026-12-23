@@ -55,3 +55,6 @@
   .pr-sicher { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .pr-linie.an { animation: none; } }
+
+/* Abschnitt „Nützliche Befehle“ (23.12.2026): lange Befehle und Windows-Pfade am Handy umbrechen statt die Seite zu verbreitern */
+section[aria-labelledby="kapBefehle"] code { overflow-wrap: anywhere; }
