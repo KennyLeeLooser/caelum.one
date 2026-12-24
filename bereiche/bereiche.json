@@ -300,9 +300,10 @@
         { "pikto": "bildschirm", "titel": "Bildschirm spiegeln", "untertitel": "Das Handy im Fenster am PC", "text": "Der Handybildschirm erscheint am PC, per USB oder im eigenen Netz – auf Wunsch bleibt das Display dabei dunkel.", "status": "Vorschau", "tags": ["USB", "WLAN"], "knopf": "Folgt bald" },
         { "pikto": "eingabe", "titel": "Typenschilder lesen", "untertitel": "Text als Vorschlag", "text": "Das Programm schlägt den Text eines fotografierten Typenschilds vor. Ein Mensch bestätigt ihn.", "status": "Vorschau", "tags": ["OCR"], "link": "/labor/python/#ocr-weg", "knopf": "Zum OCR-Weg" },
         { "pikto": "messen", "titel": "Messbericht", "untertitel": "Bilder vermessen", "text": "Ein Bericht mit Schätzungen aus dem Bild lässt sich im Browser öffnen – lokal, ohne Upload.", "status": "Vorschau", "tags": ["JSON"], "link": "/labor/mikrocomputer/#bw15-kit", "knopf": "Beispiel ansehen" },
+        { "pikto": "fenster", "titel": "3D-Scan", "untertitel": "Vom Scanner zum Modell", "text": "Eine Scan-Datei wird am PC zu einem Modell in echten Massen und mit Farbe – zum Ansehen in allen Ansichten oder zum Öffnen in Blender.", "status": "Vorschau", "tags": ["3D", "GLB", "Blender"], "link": "#vision-3d", "knopf": "So funktioniert es" },
         { "pikto": "usb", "titel": "Download", "untertitel": "Windows und Android", "text": "Vision für Windows und die App für Android folgen, sobald die Erprobung im Team abgeschlossen ist.", "status": "Folgt bald", "tags": ["Windows", "Android"], "knopf": "Folgt bald" }
       ],
-      "module": ["vision"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-python.css?v=3"], "skripte": ["/assets/labor-vision.js?v=1"],
+      "module": ["vision"], "stile": ["/assets/labor-seiten.css?v=8", "/assets/labor-python.css?v=3"], "skripte": ["/assets/labor-vision.js?v=2"],
       "wieTitel": "Wofür wir Vision brauchen",
       "wie": [
         ["Gravur", "Typenschilder fotografieren statt abtippen."],
