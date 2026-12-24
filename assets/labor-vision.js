@@ -1,6 +1,7 @@
 // Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
 // KI-Beitrag (Claude, GB-7), 05.12.2026 – Labor › Vision (V2 + V3, Kenny 05.12.2026: „Caelum Vision anfangen zu integrieren,
 // die Möglichkeiten zeigen und nutzbar machen“): Schaubild Handy → Kopplung → PC → Programme und Anleitung „In 3 Schritten koppeln“.
+// 24.12.2026 (Kenny: „auf caelum.one im Vision-Kern zeigen, was Vision kann“): Schaubild „Vom Scanner zum 3D-Modell“ (Scan-Datei → Modell → Blender).
 // Quelle (nur gelesen): CaelumVision/ROADMAP.md, CaelumVisionApp/ROADMAP.md. Öffentlich: keine Ports, Adressen, Gerätenamen.
 // Gestaltung teilt sich die Klassen py-reihe/py-schritt mit labor-python.css (gleiches Schaubild-Muster). Freigabe GB-8 offen.
 (function () {
@@ -19,6 +20,12 @@
     [T('Vision am PC starten'), T('Das Fenster zeigt einen QR-Code zum Koppeln.')],
     [T('App am Handy öffnen und scannen'), T('Handy und PC im selben Netz, oder das Handy per USB-Kabel am PC.')],
     [T('Loslegen'), T('Fotos, Codes und das Spiegelbild kommen direkt am PC an.')]
+  ];
+  var WEG3D = [
+    ['messen', T('Scanner'), T('Ein Handscanner mit Infrarot und Blaulicht fährt um den Gegenstand.')],
+    ['handy', T('Aufnahme'), T('Die Aufnahme kommt als Datei am PC an – vom Handy oder direkt.')],
+    ['fenster', T('Modell'), T('Vision rechnet ein Modell in echten Massen mit Farbe und zeigt es in allen Ansichten.')],
+    ['bildschirm', T('Blender'), T('Das Modell lässt sich in Blender öffnen und in die 3D-Welt übernehmen.')]
   ];
 
   function reihe(liste) {
@@ -58,7 +65,18 @@
     return sec;
   }
 
+  function scan3d() {
+    var sec = el('div', 'schaubild-block thema'); sec.id = 'vision-3d';
+    var kopf = el('div', 'thema-kopf'), k = el('div');
+    k.appendChild(el('h2', null, 'Vom Scanner zum 3D-Modell'));
+    k.appendChild(el('p', 'lead', 'Ein Handscanner mit Infrarot und Blaulicht nimmt einen Gegenstand auf – Vision macht am PC ein fertiges Modell daraus.'));
+    kopf.appendChild(k); sec.appendChild(kopf);
+    var bild = el('figure', 'py-bild'); bild.appendChild(reihe(WEG3D)); sec.appendChild(bild);
+    sec.appendChild(el('p', 'lead', 'Vision lernt gerade, mit Infrarot und Blaulicht selbst in die Tiefe zu messen.'));
+    return sec;
+  }
+
   window.CaelumModul = window.CaelumModul || {};
-  window.CaelumModul.vision = function (s) { s.appendChild(schaubild()); s.appendChild(anleitung()); };
+  window.CaelumModul.vision = function (s) { s.appendChild(schaubild()); s.appendChild(scan3d()); s.appendChild(anleitung()); };
   document.dispatchEvent(new CustomEvent('caelum-modul', { detail: 'vision' }));
 })();

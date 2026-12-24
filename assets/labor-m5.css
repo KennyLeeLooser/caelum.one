@@ -8,3 +8,9 @@
 .befehl-kopieren.ok { border-color: #7BC47F; color: #7BC47F; }
 .m5-ergebnis-titel { margin: 10px 0 4px; font-size: .85em; color: var(--text-soft); }
 .m5-ergebnis { margin: 0 0 8px; padding: 10px 12px; border-left: 2px solid #7BC47F; background: rgba(123,196,127,.06); overflow-x: auto; font-size: .82em; line-height: 1.45; white-space: pre; }
+/* M5-Bus-Tabelle der M5GO-Seite (24.12.2026) */
+.m5-tabelle { overflow-x: auto; }
+.m5-tabelle table { border-collapse: collapse; width: 100%; max-width: 30em; font-size: .92em; }
+.m5-tabelle th, .m5-tabelle td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--line, #444); white-space: nowrap; }
+.m5-tabelle th { color: var(--text-soft); font-weight: 600; }
+.m5-tabelle td:nth-child(odd) { color: var(--text-soft); width: 3.5em; }
