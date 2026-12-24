@@ -2,6 +2,27 @@
   "_hinweis": "Demos auf www.caelum.one/developer/. Neuer Eintrag = neue Karte. Feld webgl leer = Karte zeigt 'Web-Demo folgt'. Ist ein Unity-WebGL-Build da: Ordner developer/<id>/ (Build/ von Unity hinein, Dateien unkomprimiert oder mit 'Decompression Fallback', weil GitHub Pages keine Content-Encoding-Köpfe setzt; jede Datei < 100 MB) und webgl = { \"ordner\": \"<id>\", \"name\": \"<Dateiname ohne Endung in Build/>\" } setzen. Feld link = { \"url\": \"https://…\", \"text\": \"Ansehen\" } öffnet eine fertige Web-Fassung ausserhalb von caelum.one (Knopf statt 'Web-Demo folgt'); bild = Pfad zu einem Bild unter /assets/.",
   "demos": [
     {
+      "id": "mein-haus",
+      "titel": "Mein Haus",
+      "untertitel": "Bewohnen, umbauen, losfahren",
+      "text": "Dein eigenes Haus als Spiel: als Figur durch die Räume gehen, Türen öffnen, in der Garage ins Auto steigen und hinaus auf die Strasse fahren. Wände, Fenster und Türen gehen zu Bruch, wenn das Auto hineinfährt.",
+      "engine": "Unity 6",
+      "plattformen": [
+        "Web"
+      ],
+      "status": "In Entwicklung",
+      "farbe": "#E07A5F",
+      "bild": "/assets/developer/mein-haus.webp",
+      "bildText": "Rotes Cabriolet auf der Strasse, Blick von hinten",
+      "webgl": {
+        "ordner": "mein-haus",
+        "name": "web",
+        "endung": ".unityweb",
+        "version": "2026-12-24",
+        "mb": 20
+      }
+    },
+    {
       "id": "raum-creator",
       "titel": "Raum-Creator",
       "untertitel": "Räume und Kulissen planen",
