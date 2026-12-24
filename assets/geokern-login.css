@@ -1,0 +1,50 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   Login-Karte /geokern/ – baut auf recht.css und vision-koppeln.css auf. KI-Beitrag (Claude, GB-7), 24.12.2026 – Freigabe durch Kenny Looser offen (GB-8). */
+.geokern .karte .knopf { margin-top: 0; }
+.geokern .karte .weg { margin-top: 14px; }
+.geokern .karte .titel { font-size: inherit; font-weight: 600; margin: 0 0 6px; }
+.geokern .beispiel-code { margin: 16px 0 0; }
+.geokern .beispiel-code img { display: block; max-width: 100%; height: auto; background: #fff; border-radius: 8px; }
+.geokern .beispiel-code figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+/* Karte „Zwei echte Fahrten“ (24.12.2026). Linienfarben geprüft auf der Kartenfläche (Abstand auch bei Farbfehlsichtigkeit);
+   „ohne Strasse“ ist zusätzlich gestrichelt, „ohne Landkarte“ gepunktet. geokern-fahrt.js liest die Farben von hier.
+   Bei erzwungenen Farben (Kontrastmodus) bleiben Linien und Legende farbig, sonst wären sie nicht zu unterscheiden. */
+.geokern .fahrt { --neu: #D97757; --bekannt: #9A7CF2; --frei: #2FB08E; --offen: #7A7975; --ohne-karte: #C9C6BD; --auto: #E8E6E1; --grund: #262624; }
+.geokern .fahrt .buehne { display: grid; grid-template-columns: minmax(120px, 46%) minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 12px; }
+.geokern .fahrt canvas { display: block; width: 100%; height: 440px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  forced-color-adjust: none; }
+.geokern .fahrt .zahlen { margin: 0; font-variant-numeric: tabular-nums; }
+.geokern .fahrt .zahlen dt { color: var(--muted); font-size: 13px; margin-top: 9px; }
+.geokern .fahrt .zahlen dt:first-child { margin-top: 0; }
+.geokern .fahrt .zahlen dd { margin: 0; font-size: 20px; font-weight: 600; color: var(--text); }
+.geokern .fahrt input[type=range] { display: block; width: 100%; margin: 14px 0 0; accent-color: var(--accent); }
+.geokern .fahrt .knoepfe { display: flex; gap: 10px; margin-top: 12px; }
+.geokern .fahrt .knoepfe button { flex: 1; font: inherit; font-weight: 600; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
+.geokern .fahrt .knoepfe button:hover { border-color: var(--accent); }
+.geokern .fahrt .knoepfe button:focus-visible, .geokern .fahrt input[type=range]:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.geokern .fahrt .legende { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; padding: 0;
+  font-size: 14px; color: var(--text-soft); }
+.geokern .fahrt .legende li[hidden] { display: none; }
+.geokern .fahrt .strich { display: inline-block; width: 22px; border-top: 3px solid var(--offen); vertical-align: middle; margin-right: 7px;
+  forced-color-adjust: none; }
+.geokern .fahrt .strich.neu { border-top-color: var(--neu); }
+.geokern .fahrt .strich.bekannt { border-top-color: var(--bekannt); }
+.geokern .fahrt .strich.frei { border-top: 3px dashed var(--frei); }
+.geokern .fahrt .strich.ohne-karte { border-top: 3px dotted var(--ohne-karte); }
+.geokern .fahrt .strich.offen { border-top-width: 2px; }
+.geokern .fahrt .tabelle { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.geokern .fahrt .tabelle caption { text-align: left; color: var(--muted); font-size: 13px; padding-bottom: 4px; }
+.geokern .fahrt .tabelle th, .geokern .fahrt .tabelle td { text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); font-weight: 400; }
+.geokern .fahrt .tabelle th:first-child { text-align: left; }
+.geokern .fahrt .tabelle thead th { color: var(--muted); font-size: 13px; vertical-align: bottom; overflow-wrap: anywhere; }
+.geokern .fahrt .klein { margin-top: 12px; }
+/* Schmale Bildschirme: Bild über die ganze Breite, die Zahlen darunter als Liste mit zwei Spalten. */
+@media (max-width: 560px) {
+  .geokern .fahrt .buehne { grid-template-columns: minmax(0, 1fr); }
+  .geokern .fahrt canvas { height: 300px; }
+  .geokern .fahrt .zahlen { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: baseline; }
+  .geokern .fahrt .zahlen dt { margin-top: 0; }
+  .geokern .fahrt .zahlen dd { font-size: 17px; text-align: right; }
+}
