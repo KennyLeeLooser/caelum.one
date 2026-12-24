@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 24.12.2026 – Caelum Online im Browser (Handy und PC), gleiche Strecke und gleicher Server wie das Windows-Spiel. Freigabe Kenny (GB-8) offen. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' wss://spiel.caelum.one; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d1117">
+<title>Caelum Online · Rennen im Browser · Caelum GmbH</title>
+<meta name="description" content="Caelum Online im Browser: RC-Rennen gegen Spieler am PC und am Handy, auf demselben Server wie das Windows-Spiel.">
+<link rel="canonical" href="https://www.caelum.one/rennen/">
+<meta property="og:title" content="Caelum Online · Rennen im Browser">
+<meta property="og:description" content="RC-Rennen online – am Handy oder am PC, gegen Spieler im Windows-Spiel.">
+<meta property="og:url" content="https://www.caelum.one/rennen/">
+<meta property="og:image" content="https://www.caelum.one/assets/logo-512.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/rennen.css?v=2">
+</head>
+<body class="rn">
+<canvas id="bahn" class="rn-bahn" aria-label="Rennstrecke"></canvas>
+
+<header class="rn-kopf">
+  <span class="rn-punkt" id="punkt" aria-hidden="true"></span>
+  <b class="rn-titel">CAELUM ONLINE</b>
+  <span class="rn-zustand" id="zustand">nicht verbunden</span>
+  <span class="rn-wert" id="kanal-anz" hidden><span>Kanal</span> <b id="kanal-nr">1</b></span>
+  <span class="rn-wert" id="pad-anz" hidden>🎮</span>
+  <span class="rn-wert" id="ping-anz" hidden><b id="ping">–</b> <span>ms</span></span>
+</header>
+
+<div class="rn-mitte" id="mitte" hidden><b id="gross"></b><span id="klein"></span></div>
+
+<aside class="rn-liste" id="liste-box" hidden>
+  <div class="rn-runde" id="runde-box" hidden><span>Runde</span> <b id="runde">1</b> / <b id="runden">3</b></div>
+  <ol id="liste"></ol>
+</aside>
+
+<section class="rn-start" id="start">
+  <h1>Caelum Online</h1>
+  <p class="rn-unter">RC-Rennen im Browser – gegen Spieler am PC und am Handy.</p>
+  <label><span>Name</span> <input id="name" maxlength="24" autocomplete="nickname" spellcheck="false"></label>
+  <label><span>Kanal</span> <select id="kanal"></select></label>
+  <label><span>Grösse für einen neuen Kanal</span> <select id="groesse"><option value="4">4 Spieler</option><option value="8" selected>8 Spieler</option><option value="16">16 Spieler</option><option value="32">32 Spieler</option></select></label>
+  <button id="los" class="rn-knopf rn-haupt">Verbinden</button>
+  <p class="rn-hinweis">Steuerung: Pfeiltasten oder WASD, ein Controller oder am Handy die Felder unten. Kanal 1 ist der Hauptraum.</p>
+  <p class="rn-hinweis rn-fehler" id="fehler" hidden></p>
+  <p class="rn-hinweis"><a href="/developer/multiplayer/">Wie der Server funktioniert</a></p>
+</section>
+
+<nav class="rn-knoepfe" id="knoepfe" hidden>
+  <button id="bereit" class="rn-knopf rn-haupt" hidden>Bereit</button>
+  <button id="neu" class="rn-knopf" hidden>Neues Rennen</button>
+  <button id="strecke" class="rn-knopf" hidden>Kleine Strecke wählen</button>
+  <button id="einladen" class="rn-knopf">Einladen</button>
+  <button id="vollbild" class="rn-knopf">Vollbild</button>
+  <button id="weg" class="rn-knopf">Verlassen</button>
+</nav>
+
+<p class="rn-kurz" id="kurz" role="status" hidden></p>
+
+<div class="rn-steuer" id="steuer" hidden>
+  <div class="rn-seite">
+    <button class="rn-pad" data-taste="links" aria-label="Links">◀</button>
+    <button class="rn-pad" data-taste="rechts" aria-label="Rechts">▶</button>
+  </div>
+  <div class="rn-seite">
+    <button class="rn-pad rn-bremse" data-taste="bremse" aria-label="Bremse">▼</button>
+    <button class="rn-pad rn-gas" data-taste="gas" aria-label="Gas">▲</button>
+  </div>
+</div>
+
+<script src="/assets/rennen.js?v=2" defer></script>
+<script src="/assets/sprache.js?v=10" defer></script>
+</body>
+</html>

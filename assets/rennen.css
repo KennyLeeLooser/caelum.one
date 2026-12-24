@@ -1,0 +1,56 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   Caelum Online im Browser (/rennen/). KI-Beitrag (Claude, GB-7), 24.12.2026 – Freigabe Kenny (GB-8) offen. */
+:root { --grund: #0d1117; --flaeche: rgba(13, 17, 23, .82); --schrift: #e6edf3; --gedaempft: #8b949e; --akzent: #4fd1c5; --rot: #f0726a; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--grund); color: var(--schrift); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+.rn-bahn { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+.rn-kopf { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 14px; align-items: center; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); background: linear-gradient(var(--flaeche), transparent); pointer-events: none; }
+.rn-titel { letter-spacing: .08em; font-size: 14px; }
+.rn-zustand { color: var(--gedaempft); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rn-wert { color: var(--gedaempft); white-space: nowrap; }
+.rn-wert b { color: var(--schrift); }
+.rn-punkt { width: 10px; height: 10px; border-radius: 50%; background: #555; flex: none; }
+.rn-punkt.an { background: #3fb950; box-shadow: 0 0 8px #3fb950; }
+.rn-punkt.halb { background: #d29922; }
+
+.rn-mitte { position: fixed; left: 50%; top: 38%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; text-shadow: 0 2px 12px #000; }
+.rn-mitte b { display: block; font-size: 64px; line-height: 1; }
+.rn-mitte span { color: var(--schrift); font-size: 16px; }
+
+.rn-liste { position: fixed; right: 10px; top: 52px; min-width: 170px; max-width: 46vw; background: var(--flaeche); border-radius: 10px; padding: 8px 12px; font-size: 13px; pointer-events: none; }
+.rn-liste ol { margin: 4px 0 0; padding-left: 20px; }
+.rn-liste li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rn-liste li.ich { color: var(--akzent); font-weight: 600; }
+.rn-liste li.bereit::after { content: " ✓"; color: #3fb950; }
+.rn-liste .farbe { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.rn-runde { color: var(--gedaempft); }
+.rn-runde b { color: var(--schrift); }
+
+.rn-start { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, 92vw); background: var(--flaeche); border: 1px solid #30363d; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; backdrop-filter: blur(6px); }
+.rn-start h1 { margin: 0; font-size: 26px; letter-spacing: .04em; }
+.rn-start label { display: flex; flex-direction: column; gap: 4px; color: var(--gedaempft); font-size: 13px; }
+.rn-start input, .rn-start select { font: inherit; font-size: 16px; color: var(--schrift); background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 9px 10px; }
+.rn-unter { margin: 0; color: var(--gedaempft); }
+.rn-hinweis { margin: 0; color: var(--gedaempft); font-size: 13px; }
+.rn-hinweis a { color: var(--akzent); }
+.rn-fehler { color: var(--rot); }
+
+.rn-knopf { font: inherit; font-size: 15px; color: var(--schrift); background: #21262d; border: 1px solid #30363d; border-radius: 10px; padding: 10px 16px; cursor: pointer; }
+.rn-knopf:hover { border-color: var(--akzent); }
+.rn-haupt { background: #11524d; border-color: var(--akzent); font-weight: 600; }
+.rn-haupt.an { background: #238636; border-color: #3fb950; }
+.rn-knoepfe { position: fixed; left: 50%; transform: translateX(-50%); top: 52px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 60vw; }
+
+.rn-steuer { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); pointer-events: none; }
+.rn-seite { display: flex; gap: 12px; pointer-events: auto; }
+.rn-pad { width: 76px; height: 76px; border-radius: 18px; border: 1px solid #30363d; background: rgba(33, 38, 45, .7); color: var(--schrift); font-size: 28px; touch-action: none; }
+.rn-pad.an { background: rgba(79, 209, 197, .45); border-color: var(--akzent); }
+.rn-gas { height: 96px; }
+@media (hover: hover) and (pointer: fine) { .rn-steuer { display: none; } }
+@media (max-width: 600px) { .rn-titel { display: none; } .rn-knoepfe { top: auto; bottom: 120px; max-width: 94vw; } .rn-liste { top: 46px; } .rn-mitte b { font-size: 48px; } }
+
+/* Kurzmeldung (Link kopiert) */
+.rn-kurz { position: fixed; left: 50%; bottom: 7.5rem; transform: translateX(-50%); margin: 0; padding: .55rem 1rem;
+  background: rgba(13, 17, 23, .92); border: 1px solid #4fd1c5; border-radius: 8px; color: #e6edf3; font-size: .95rem; z-index: 20; }
