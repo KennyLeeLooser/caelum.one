@@ -12,7 +12,11 @@
   // fehler(text) oder fehler(function) – eine Funktion baut den Satz bei jedem Sprachwechsel neu (Wörterbuch lädt parallel)
   var satz = null;
   function fehler(text) { satz = typeof text === 'function' ? text : null; meldung.textContent = satz ? satz() : text; balken.parentNode.hidden = true; hinweis.hidden = true; }
-  // Hinweis erst nach 5 s zeigen: wer die Demo schon gespeichert hat, ist dann meist schon im Spiel
+  // Hinweis erst nach 5 s zeigen, und nur solange diese Fassung hier noch nie fertig geladen wurde (Merker im Browser, 24.12.2026)
+  function gemerkt(v) {
+    try { if (v === undefined) return localStorage.getItem('caelum-demo-' + id); localStorage.setItem('caelum-demo-' + id, v); } catch (e) { }
+    return null;
+  }
   var hinweis = document.getElementById('hinweis'), hinweisSatz = null;
   function zeigeHinweis(mb) {
     hinweisSatz = function () { return T('Der erste Start lädt rund {mb} MB und dauert am längsten. Danach bleibt die Demo in diesem Browser gespeichert.', { mb: mb }); };
@@ -44,7 +48,8 @@
       var basis = '/developer/' + w.ordner + '/Build/' + w.name, endung = w.endung || '';   // endung z. B. '.unityweb' oder ''
       var s = document.createElement('script');
       s.src = basis + '.loader.js';
-      if (w.mb > 0) zeigeHinweis(Math.round(w.mb));
+      var fassung = w.version || '1';
+      if (w.mb > 0 && gemerkt() !== fassung) zeigeHinweis(Math.round(w.mb));
       s.onerror = function () { fehler('Die Demo konnte nicht geladen werden.'); };
       s.onload = function () {
         if (typeof window.createUnityInstance !== 'function') return fehler('Die Demo konnte nicht gestartet werden.');
@@ -54,11 +59,11 @@
           codeUrl: basis + '.wasm' + endung,
           // Auch Programmcode im Browser behalten (Standard des Laders: nur die Daten); fragt vor jedem Start nach neuer Fassung
           cacheControl: function () { return 'must-revalidate'; },
-          companyName: 'Caelum GmbH', productName: d.titel, productVersion: w.version || '1',
+          companyName: 'Caelum GmbH', productName: d.titel, productVersion: fassung,
           devicePixelRatio: Math.min(2, window.devicePixelRatio || 1)
         }, fortschritt)
           .then(function (inst) {
-            laden.hidden = true; canvas.focus();
+            laden.hidden = true; canvas.focus(); gemerkt(fassung);
             vollbild.hidden = false;
             vollbild.addEventListener('click', function () { inst.SetFullscreen(1); });
           })
