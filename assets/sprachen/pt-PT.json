@@ -488,6 +488,8 @@
   "Alle Demos": "Todas as demonstrações",
   "Vollbild": "Ecrã inteiro",
   "Demo wird geladen …": "A carregar demonstração …",
+  "Demo wird geladen … {p} %": "A carregar demonstração … {p} %",
+  "Der erste Start lädt rund {mb} MB und dauert am längsten. Danach bleibt die Demo in diesem Browser gespeichert.": "O primeiro arranque transfere cerca de {mb} MB e é o mais demorado. Depois, a demonstração fica guardada neste navegador.",
   "Der Bereich {name} ist offen – Inhalte folgen bald.": "A área {name} está aberta – os conteúdos chegam em breve.",
   "Zum Kontakt": "Para o contacto",
   "Server": "Servidor",

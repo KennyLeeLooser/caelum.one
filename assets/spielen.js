@@ -11,8 +11,23 @@
   function T(de, w) { return window.CaelumSprache ? window.CaelumSprache.t(de, w) : de.replace(/\{(\w+)\}/g, function (m, k) { return w && k in w ? w[k] : m; }); }
   // fehler(text) oder fehler(function) – eine Funktion baut den Satz bei jedem Sprachwechsel neu (Wörterbuch lädt parallel)
   var satz = null;
-  function fehler(text) { satz = typeof text === 'function' ? text : null; meldung.textContent = satz ? satz() : text; balken.parentNode.hidden = true; }
-  document.addEventListener('caelum-sprache', function () { if (satz) meldung.textContent = satz(); });
+  function fehler(text) { satz = typeof text === 'function' ? text : null; meldung.textContent = satz ? satz() : text; balken.parentNode.hidden = true; hinweis.hidden = true; }
+  // Hinweis erst nach 5 s zeigen: wer die Demo schon gespeichert hat, ist dann meist schon im Spiel
+  var hinweis = document.getElementById('hinweis'), hinweisSatz = null;
+  function zeigeHinweis(mb) {
+    hinweisSatz = function () { return T('Der erste Start lädt rund {mb} MB und dauert am längsten. Danach bleibt die Demo in diesem Browser gespeichert.', { mb: mb }); };
+    setTimeout(function () { if (!laden.hidden && !balken.parentNode.hidden) { hinweis.textContent = hinweisSatz(); hinweis.hidden = false; } }, 5000);
+  }
+  function fortschritt(p) {
+    var n = Math.round(p * 100);
+    balken.style.width = n + '%';
+    satz = function () { return T('Demo wird geladen … {p} %', { p: n }); };
+    meldung.textContent = satz();
+  }
+  document.addEventListener('caelum-sprache', function () {
+    if (satz) meldung.textContent = satz();
+    if (hinweisSatz && !hinweis.hidden) hinweis.textContent = hinweisSatz();
+  });
   if (!/^[a-z0-9-]{1,40}$/.test(id)) { fehler('Diese Demo gibt es nicht.'); return; }
 
   fetch('/developer/demos.json', { cache: 'no-cache' })
@@ -29,6 +44,7 @@
       var basis = '/developer/' + w.ordner + '/Build/' + w.name, endung = w.endung || '';   // endung z. B. '.unityweb' oder ''
       var s = document.createElement('script');
       s.src = basis + '.loader.js';
+      if (w.mb > 0) zeigeHinweis(Math.round(w.mb));
       s.onerror = function () { fehler('Die Demo konnte nicht geladen werden.'); };
       s.onload = function () {
         if (typeof window.createUnityInstance !== 'function') return fehler('Die Demo konnte nicht gestartet werden.');
@@ -40,7 +56,7 @@
           cacheControl: function () { return 'must-revalidate'; },
           companyName: 'Caelum GmbH', productName: d.titel, productVersion: w.version || '1',
           devicePixelRatio: Math.min(2, window.devicePixelRatio || 1)
-        }, function (p) { balken.style.width = Math.round(p * 100) + '%'; })
+        }, fortschritt)
           .then(function (inst) {
             laden.hidden = true; canvas.focus();
             vollbild.hidden = false;

@@ -489,6 +489,8 @@
   "Alle Demos": "すべてのデモ",
   "Vollbild": "全画面",
   "Demo wird geladen …": "デモを読み込み中 …",
+  "Demo wird geladen … {p} %": "デモを読み込み中 … {p} %",
+  "Der erste Start lädt rund {mb} MB und dauert am längsten. Danach bleibt die Demo in diesem Browser gespeichert.": "初回起動時は約 {mb} MB をダウンロードするため、最も時間がかかります。その後、デモはこのブラウザーに保存されます。",
   "Der Bereich {name} ist offen – Inhalte folgen bald.": "「{name}」エリアがオープンしました。内容は近日公開です。",
   "Zum Kontakt": "お問い合わせへ",
   "Server": "サーバー",

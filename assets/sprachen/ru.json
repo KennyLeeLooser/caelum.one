@@ -489,6 +489,8 @@
   "Alle Demos": "Все демо",
   "Vollbild": "Во весь экран",
   "Demo wird geladen …": "Загрузка демо …",
+  "Demo wird geladen … {p} %": "Загрузка демо … {p} %",
+  "Der erste Start lädt rund {mb} MB und dauert am längsten. Danach bleibt die Demo in diesem Browser gespeichert.": "При первом запуске загружается около {mb} МБ, поэтому он самый долгий. Затем демо остаётся сохранённым в этом браузере.",
   "Der Bereich {name} ist offen – Inhalte folgen bald.": "Раздел «{name}» открыт – материалы скоро появятся.",
   "Zum Kontakt": "К контактам",
   "Server": "Сервер",

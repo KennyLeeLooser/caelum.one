@@ -488,6 +488,8 @@
   "Alle Demos": "Toutes les démos",
   "Vollbild": "Plein écran",
   "Demo wird geladen …": "Chargement de la démo …",
+  "Demo wird geladen … {p} %": "Chargement de la démo … {p} %",
+  "Der erste Start lädt rund {mb} MB und dauert am längsten. Danach bleibt die Demo in diesem Browser gespeichert.": "Le premier démarrage télécharge environ {mb} Mo et prend le plus de temps. Ensuite, la démo reste enregistrée dans ce navigateur.",
   "Der Bereich {name} ist offen – Inhalte folgen bald.": "L’espace {name} est ouvert – le contenu arrive bientôt.",
   "Zum Kontakt": "Vers le contact",
   "Server": "Serveur",

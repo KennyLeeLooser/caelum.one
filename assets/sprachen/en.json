@@ -492,6 +492,8 @@
   "Alle Demos": "All demos",
   "Vollbild": "Full screen",
   "Demo wird geladen …": "Loading demo …",
+  "Demo wird geladen … {p} %": "Loading demo … {p} %",
+  "Der erste Start lädt rund {mb} MB und dauert am längsten. Danach bleibt die Demo in diesem Browser gespeichert.": "The first start downloads about {mb} MB and takes the longest. After that, the demo stays saved in this browser.",
   "Server": "Server",
   "3D-Viewer": "3D Viewer",
   "Browser": "Browser",

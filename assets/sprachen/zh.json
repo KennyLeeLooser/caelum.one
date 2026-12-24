@@ -489,6 +489,8 @@
   "Alle Demos": "全部演示",
   "Vollbild": "全屏",
   "Demo wird geladen …": "正在加载演示 …",
+  "Demo wird geladen … {p} %": "正在加载演示 … {p} %",
+  "Der erste Start lädt rund {mb} MB und dauert am längsten. Danach bleibt die Demo in diesem Browser gespeichert.": "首次启动需下载约 {mb} MB，耗时最长。之后演示会保存在此浏览器中。",
   "Der Bereich {name} ist offen – Inhalte folgen bald.": "“{name}”区域已开放——内容即将推出。",
   "Zum Kontakt": "前往联系",
   "Server": "服务器",
