@@ -16,10 +16,10 @@
       "farbe": "#D97757",
       "webgl": {
         "ordner": "first",
-        "name": "web",
+        "name": "web-br",
         "endung": ".unityweb",
-        "version": "2026-11-20",
-        "mb": 65
+        "version": "2026-11-20-br",
+        "mb": 34
       }
     },
     {
