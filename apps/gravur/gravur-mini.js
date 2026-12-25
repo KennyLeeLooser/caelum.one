@@ -28,11 +28,21 @@ const css = `
 .gv-mat i { width:28px; height:16px; border-radius:4px; border:1px solid var(--line); display:inline-block; }
 `;
 
+// Strenge CSP auf caelum.one (style-src 'self', ohne 'unsafe-inline'): der Browser blockiert dort <style> und style="…" (seit 05.12.2026 fehlte
+// dem Modul deshalb jede Gestaltung). Stil darum als Constructable Stylesheet, Einzelwerte über CSSOM – beides erlaubt. Alte Browser: <style>.
+// KI-Beitrag (Claude, GB-7), 25.12.2026 – Freigabe durch Kenny Looser (GB-8) offen.
+let stilDa = false;
+function stilSetzen(css) {
+  if (stilDa) return null; stilDa = true;
+  try { const blatt = new CSSStyleSheet(); blatt.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, blatt]; return null; }
+  catch { return h("style", {}, css); }
+}
 function h(tag, attrs = {}, ...kinder) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v == null || v === false) continue;
     if (k === "class") e.className = v;
+    else if (k === "style") e.style.cssText = v;
     else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
     else if (k in e && typeof v !== "string") e[k] = v;
     else e.setAttribute(k, v === true ? "" : v);
@@ -69,7 +79,7 @@ export async function mount(root, ctx) {
   const farbe = () => typ().farben.find(f => f.code === s.code) || typ().farben[0];
   let hilfslinien = true;
 
-  root.append(h("style", {}, css));
+  const stil = stilSetzen(css); if (stil) root.append(stil);
   const buehne = h("div", { class: "cw-well gv-buehne", role: "img", "aria-label": "Vorschau des Schilds" });
   const felderBox = h("div", { class: "gv-felder" });
   const hinweise = h("ul", { class: "cw-note", "aria-live": "polite" });

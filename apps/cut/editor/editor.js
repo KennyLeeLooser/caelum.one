@@ -116,6 +116,15 @@ const css = `
   .ced-zl .spurkopf, .ced-zl .ecke { width:78px; }
 }`;
 
+// Strenge CSP auf caelum.one (style-src 'self', ohne 'unsafe-inline'): der Browser blockiert dort <style> und style="…" (seit 05.12.2026 fehlte
+// dem Modul deshalb jede Gestaltung). Stil darum als Constructable Stylesheet, Einzelwerte über CSSOM – beides erlaubt. Alte Browser: <style>.
+// KI-Beitrag (Claude, GB-7), 25.12.2026 – Freigabe durch Kenny Looser (GB-8) offen.
+let stilDa = false;
+function stilSetzen(css) {
+  if (stilDa) return null; stilDa = true;
+  try { const blatt = new CSSStyleSheet(); blatt.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, blatt]; return null; }
+  catch { return h("style", {}, css); }
+}
 function h(tag, attrs = {}, ...kinder) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -134,7 +143,7 @@ const videoEndung = /\.(mp4|mov|m4v)$/i, bildEndung = /\.(png|jpe?g|webp|bmp|gif
 export async function oeffnen(ctx, daten, dateien = []) {
   P.uebergaengeSetzen(daten.uebergaenge);
   document.querySelector(".ced")?.remove();
-  const stil = h("style", {}, css);
+  const stil = stilSetzen(css);
   let p = P.neuesProjekt(), sel = null, selSpur = null, kopf = 0, pps = 60, spielt = false, abbruch = null;
   const medien = new Map();                 // Datei → { datei, info, clip?, url, bitmap?, puffer?, poster? }
   const verlauf = [], wieder = [];

@@ -45,10 +45,20 @@ const css = `
 @media (max-width: 680px) { .cr-leib { grid-template-columns:minmax(0,1fr); } .cr-rechts { border-left:0; border-top:1px solid var(--cr-linie); } }
 `;
 
+// Strenge CSP auf caelum.one (style-src 'self', ohne 'unsafe-inline'): der Browser blockiert dort <style> und style="…" (seit 05.12.2026 fehlte
+// dem Modul deshalb jede Gestaltung). Stil darum als Constructable Stylesheet, Einzelwerte über CSSOM – beides erlaubt. Alte Browser: <style>.
+// KI-Beitrag (Claude, GB-7), 25.12.2026 – Freigabe durch Kenny Looser (GB-8) offen.
+let stilDa = false;
+function stilSetzen(css) {
+  if (stilDa) return null; stilDa = true;
+  try { const blatt = new CSSStyleSheet(); blatt.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, blatt]; return null; }
+  catch { return h("style", {}, css); }
+}
 function h(tag, attr = {}, ...kinder) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attr)) {
     if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "style" && v) e.style.cssText = v;
     else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
   }
   for (const k of kinder.flat()) if (k != null) e.append(k);
@@ -99,7 +109,7 @@ export async function mount(root, ctx) {
   const datei = h("input", { type: "file", accept: "image/*", "aria-label": "Bild öffnen", onchange: () => datei.files[0] && laden(datei.files[0]) });
 
   const mitte = h("div", { class: "cr-mitte" }, leinwand, status);
-  root.append(h("style", {}, css), h("div", { class: "cr cw" },
+  root.append(stilSetzen(css) || "", h("div", { class: "cr cw" },
     h("div", { class: "cr-kopf" }, h("b", {}, h("i"), "Caelum Creator · Pixel ↔ Scharf"),
       h("span", {}, "Ein Bild zwischen scharf und Pixel – mit Aufbau und Zerfall aus Caelum Bewegung. Nichts wird hochgeladen.")),
     h("div", { class: "cr-leib" }, mitte,

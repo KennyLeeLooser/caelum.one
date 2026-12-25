@@ -27,11 +27,20 @@ const css = `
 .ct-ergebnis video { width:100%; max-height:280px; background:#000; border-radius:8px; margin-top:8px; }
 `;
 
+// Strenge CSP auf caelum.one (style-src 'self', ohne 'unsafe-inline'): der Browser blockiert dort <style> und style="…" (seit 05.12.2026 fehlte
+// dem Modul deshalb jede Gestaltung). Stil darum als Constructable Stylesheet, Einzelwerte über CSSOM – beides erlaubt. Alte Browser: <style>.
+// KI-Beitrag (Claude, GB-7), 25.12.2026 – Freigabe durch Kenny Looser (GB-8) offen.
+let stilDa = false;
+function stilSetzen(css) {
+  if (stilDa) return null; stilDa = true;
+  try { const blatt = new CSSStyleSheet(); blatt.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, blatt]; return null; }
+  catch { return h("style", {}, css); }
+}
 function h(tag, attrs = {}, ...kinder) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v == null || v === false) continue;
-    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
     else if (k in e && typeof v !== "string") e[k] = v; else e.setAttribute(k, v === true ? "" : v);
   }
   for (const c of kinder) if (c != null) e.append(c);
@@ -48,7 +57,7 @@ const mb = b => (b / 1024 / 1024).toLocaleString("de-CH", { maximumFractionDigit
 
 export async function mount(root, ctx) {
   const daten = await fetch(new URL("daten/profile.json" + V, import.meta.url)).then(r => r.json());
-  root.append(h("style", {}, css));
+  const stil = stilSetzen(css); if (stil) root.append(stil);
   const SPEICHER = "caelum.cut.web.v1";
   let wahl = { auswahl: "stufe:Handy", form: "Original", quer: false, zielMB: 16, fuellen: false };
   try { wahl = { ...wahl, ...JSON.parse(localStorage.getItem(SPEICHER) || "{}") }; } catch { /* privat */ }
