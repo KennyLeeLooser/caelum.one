@@ -134,7 +134,8 @@
   .signet .cell { transform-box: fill-box; transform-origin: 50% 50%; stroke-width: 4; stroke-linejoin: round; transition: fill 1.6s ease, stroke 1.6s ease; }
   .signet svg.lines { position: absolute; display: block; color: var(--logo-linie, #262624); pointer-events: none; }   /* Standard schwarz, wählbar unter Caelum Optionen → Linienfarbe (Kenny 20.11.2026) */ /* Linien als Vektor (logo-felder.mjs) */
   .signet[data-caelum-logo="spektrum"] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .signet[data-caelum-logo="spektrum"]:focus-visible { outline: none; } .signet:focus-visible .logo { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+  .signet-knopf { position: absolute; inset: 0; pointer-events: none; border-radius: 4px; }   /* nur für Tastatur und Screenreader, Klicks gehen wie bisher ans Signet */
+  .signet-knopf:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
   .signet.spektrum .cell { transition: fill 2.6s ease-in-out, stroke 2.6s ease-in-out; }
   .signet .lines { inset: 0; width: 100%; height: 100%;
     -webkit-mask: conic-gradient(from 0deg at 50% 50%, #000 var(--sweep), transparent 0); mask: conic-gradient(from 0deg at 50% 50%, #000 var(--sweep), transparent 0); }

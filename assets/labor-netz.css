@@ -30,7 +30,7 @@
 .nz-tabelle caption { caption-side: bottom; font-size: 13px; color: var(--muted); padding-top: 8px; }
 .nz-tabelle th, .nz-tabelle td { width: 34px; height: 34px; text-align: center; border: 1px solid var(--line); font-size: 14px; }
 .nz-tabelle th { color: var(--muted); font-weight: 600; }
-.nz-tabelle tr.an th { color: var(--accent); }
+.nz-tabelle tr.an th { color: var(--link); }
 .nz-ok { color: #6BAF73; font-weight: 700; }
 .nz-offen { color: var(--muted); }
 .nz-selbst { color: var(--line); }

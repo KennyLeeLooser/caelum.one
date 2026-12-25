@@ -13,9 +13,9 @@ body.pandora main.wrap { max-width: 1040px; }
 .pd-schritte li b { display: block; font-size: 13px; letter-spacing: .04em; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-weight: 400; }
 .pd-schritte li.an { color: var(--text-soft); }
 .pd-schritte li.jetzt { color: var(--text); border-color: var(--accent); }
-.pd-schritte li.an b { color: var(--accent); }
+.pd-schritte li.an b { color: var(--link); }
 .pd-schritte li button { all: unset; cursor: pointer; display: block; width: 100%; border-radius: 6px; }
-.pd-schritte li button:hover b { color: var(--accent); }
+.pd-schritte li button:hover b { color: var(--link); }
 .pd-schritte li button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .pd-nochmal { all: unset; cursor: pointer; color: var(--text-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 16px; font-size: 15px; }
 .pd-nochmal:hover { color: var(--text); border-color: var(--accent); }
@@ -76,7 +76,7 @@ body.pandora main.wrap { max-width: 1040px; }
   .pd-schritte li b { font-size: 16px; }
   .pd-schritte li b span, .pd-satz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .pd-bild.bereit ~ .pd-text .pd-jetzt { display: block; min-height: 4.6em; margin: 0 0 16px; color: var(--text); }
-  .pd-jetzt b { display: block; color: var(--accent); font-size: 13px; letter-spacing: .04em; font-weight: 400;
+  .pd-jetzt b { display: block; color: var(--link); font-size: 13px; letter-spacing: .04em; font-weight: 400;
     font-family: ui-monospace, "Cascadia Code", Consolas, monospace; margin-bottom: 4px; }
 }
 /* Handy ohne Skript: Liste wie am Desktop, damit alle Texte lesbar bleiben */
@@ -130,7 +130,7 @@ body.pandora main.wrap { max-width: 1040px; }
 .pd-was.lebt .pd-koepfe li.weg b { text-decoration: line-through; color: var(--muted); }
 .pd-was-lage { min-height: 1.5em; margin: 0 0 12px; color: var(--text); }
 .pd-regel { margin: 20px 0 0; color: var(--text-soft); }
-.pd-regel b { color: var(--accent); font-weight: 600; }
+.pd-regel b { color: var(--link); font-weight: 600; }
 
 @media (max-width: 760px) {
   .pd-was-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -183,10 +183,10 @@ body.pandora main.wrap { max-width: 1040px; }
 .pd-not-schritte li button { all: unset; cursor: pointer; display: block; width: 100%; border-radius: 6px; }
 .pd-not-schritte li button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .pd-not-schritte b { display: block; color: var(--text); font-weight: 600; }
-.pd-not-schritte b i { font-style: normal; color: var(--accent); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-weight: 400; }
+.pd-not-schritte b i { font-style: normal; color: var(--link); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-weight: 400; }
 .nf-satz, .pd-not-schritte em { display: block; font-style: normal; margin-top: 2px; }
 .pd-not-schritte em { color: var(--muted); }
-.nf-wenn { font-style: normal; color: var(--accent); }
+.nf-wenn { font-style: normal; color: var(--link); }
 /* Mit Skript: Liste kurz (nur Titel), der Text des aktuellen Schritts steht darunter in .pd-not-jetzt */
 .pd-not.lebt .nf-satz, .pd-not.lebt .pd-not-schritte em { display: none; }
 .pd-not.lebt .pd-not-schritte li { color: var(--faint); }
@@ -195,7 +195,7 @@ body.pandora main.wrap { max-width: 1040px; }
 .pd-not.lebt .pd-not-schritte li.jetzt { color: var(--text); border-color: var(--accent); }
 .pd-not-jetzt { display: none; }
 .pd-not.lebt .pd-not-jetzt { display: block; min-height: 7.5em; margin: 0 0 16px; color: var(--text); }
-.pd-not-jetzt b { display: block; color: var(--accent); font-size: 13px; letter-spacing: .04em; font-weight: 400; margin-bottom: 4px;
+.pd-not-jetzt b { display: block; color: var(--link); font-size: 13px; letter-spacing: .04em; font-weight: 400; margin-bottom: 4px;
   font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
 .pd-not-jetzt span, .pd-not-jetzt em { display: block; }
 .pd-not-jetzt em { font-style: normal; color: var(--muted); margin-top: 6px; }
@@ -223,7 +223,7 @@ body.pandora main.wrap { max-width: 1040px; }
 @media (prefers-reduced-motion: reduce) { .pd-vb-fluss line { animation: none; } }
 .pd-vb-schritte { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .pd-vb-schritte li { color: var(--text-soft); border-left: 2px solid var(--line); padding: 4px 0 4px 14px; }
-.pd-vb-schritte li b { display: block; font-size: 13px; letter-spacing: .04em; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-weight: 400; color: var(--accent); }
+.pd-vb-schritte li b { display: block; font-size: 13px; letter-spacing: .04em; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-weight: 400; color: var(--link); }
 .pd-vb-schritte li b i { font-style: normal; }
 .pd-vb-satz { display: block; }
 

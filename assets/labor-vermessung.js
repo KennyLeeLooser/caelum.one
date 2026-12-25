@@ -100,7 +100,7 @@
 
     // Plan
     var buehne = el('div', 'vm-buehne');
-    var plan = sv('svg', { viewBox: '4 4 190 106', class: 'vm-plan', role: 'img' });
+    var plan = sv('svg', { viewBox: '4 4 190 106', class: 'vm-plan', role: 'group' });
     plan.setAttribute('aria-label', T('Beispiel-Schaltplan mit Soll- und Ist-Kästen'));
     var zeichnung = sv('g', { class: 'vm-zeichnung' }, plan);
     var schrift = sv('g', { class: 'vm-schrift' }, zeichnung);
@@ -253,7 +253,7 @@
         if (da) {
           var r = rechteck(b, 'vm-ist' + wenn(modell(w), ' vm-modell') + wenn(w === auswahl, ' vm-wahl'), kaesten);
           r.setAttribute('tabindex', '0'); r.setAttribute('data-id', w.id);
-          r.setAttribute('aria-label', w.text);
+          r.setAttribute('role', 'button'); r.setAttribute('aria-label', w.text);
           alle = alle.concat(abw(w, b));
         } else {
           var z = rechteck(w.soll, 'vm-treffer', kaesten); z.setAttribute('data-id', w.id);

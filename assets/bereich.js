@@ -235,7 +235,7 @@
         if (k.zwischen) {
           raster = null;
           if (k.segment) { var sg = segment(k); g.appendChild(sg.box); raster = sg.raster; breit = !!k.breit; }
-          else g.appendChild(el('h3', 'zwischen', k.zwischen));   // Zwischentitel im Raster (Unterseiten)
+          else { var zt = el('h3', 'zwischen', k.zwischen); if (!b.kartenTitel) zt.setAttribute('aria-level', '2'); g.appendChild(zt); }   // Zwischentitel im Raster (Unterseiten); ohne h2 darüber zählt er als Ebene 2
           return;
         }
         if (raster) { raster.appendChild(breit ? karte(k, f) : kachel(k)); return; }

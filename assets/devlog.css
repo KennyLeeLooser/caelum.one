@@ -12,7 +12,7 @@ body.devlog main.wrap { max-width: 1040px; }
 .hinweis { color: var(--muted); font-size: 14px; max-width: 46em; margin-top: 12px; }
 
 .fakten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; }
-.fakten .gross { font-size: clamp(44px, 7vw, 68px); line-height: 1; font-weight: 700; color: var(--accent); margin: 0 0 8px; }
+.fakten .gross { font-size: clamp(44px, 7vw, 68px); line-height: 1; font-weight: 700; color: var(--link); margin: 0 0 8px; }
 
 .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 20px; }
 .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden; }

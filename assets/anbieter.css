@@ -6,14 +6,14 @@
 .sc-code input:focus { outline: none; border-color: var(--sky); }
 .sc-code button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; background: var(--accent); color: #1F1E1D; padding: 10px 18px; border-radius: 10px; }
 .sc-code button:disabled { opacity: .5; cursor: default; }
-.sc-meldung { width: 100%; margin: 0; min-height: 1.4em; color: var(--accent); font-size: 15px; }
+.sc-meldung { width: 100%; margin: 0; min-height: 1.4em; color: var(--link); font-size: 15px; }
 .sc-meldung.ok { color: var(--sky); }
 .sc-klein { width: 100%; margin: 0; color: var(--muted); font-size: 13px; }
 
 .sc-ansicht { margin-top: 36px; display: flex; flex-direction: column; gap: 28px; }
 .sc-zeit { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; color: var(--text-soft); }
 .sc-zeit .marke { font-size: 13px; border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px; color: var(--sky); }
-.sc-zeit .marke.ab { color: var(--accent); }
+.sc-zeit .marke.ab { color: var(--link); }
 .sc-ansicht h2 { font-size: 20px; margin: 0 0 12px; }
 
 .sc-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }

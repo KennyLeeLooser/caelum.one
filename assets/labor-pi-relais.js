@@ -66,7 +66,7 @@
     box.appendChild(el('h2', null, T('Was der Pi schaltet')));
     box.appendChild(el('p', 'pr-hinweis', T('Der Pi ist der Leitstand für unsere Rechner. Jedes Relais ist eine Aufgabe, die er auf einem oder mehreren Rechnern starten, stoppen oder abfragen kann. Wähle ein Relais und sieh, wohin es wirkt.')));
 
-    var liste = el('div', 'pr-liste'); liste.setAttribute('role', 'list');
+    var liste = el('div', 'pr-liste'); liste.setAttribute('role', 'group');
     box.appendChild(liste);
 
     var karte = el('div', 'pr-karte');
@@ -117,7 +117,7 @@
     var knoepfe = [], an = 0;
     RELAIS.forEach(function (rel, i) {
       var b = el('button', 'pr-relais' + wenn(rel.gesperrt, ' gesperrt'));
-      b.type = 'button'; b.setAttribute('role', 'listitem');
+      b.type = 'button';
       var p = el('i'); p.style.background = KANAL[rel.kanal].farbe; b.appendChild(p);
       b.appendChild(document.createTextNode(rel.name));
       if (rel.gesperrt) b.appendChild(el('span', 'pr-schloss', T('gesperrt')));

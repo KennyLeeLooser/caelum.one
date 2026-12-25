@@ -160,7 +160,7 @@
     var kopf = el('div', 'su-feld'); kopf.setAttribute('role', 'search');
     kopf.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
     eingabe = el('input'); eingabe.type = 'search'; eingabe.autocomplete = 'off'; eingabe.spellcheck = false; eingabe.setAttribute('enterkeyhint', 'search'); eingabe.setAttribute('aria-controls', 'su-liste');
-    var zu = el('button', 'su-zu'); zu.type = 'button'; zu.appendChild(el('span', 'su-taste', 'Esc')); zu.appendChild(el('span', 'su-kreuz', '✕')); zu.addEventListener('click', function () { dialog.close(); });
+    var zu = el('button', 'su-zu'); zu.type = 'button'; zu.appendChild(el('span', 'su-taste', 'Esc')); zu.appendChild(el('span', 'su-kreuz', '✕')); zu.lastChild.setAttribute('aria-hidden', 'true'); zu.addEventListener('click', function () { dialog.close(); });
     kopf.appendChild(eingabe); kopf.appendChild(zu);
     liste = el('div', 'su-liste'); liste.id = 'su-liste'; liste.tabIndex = -1;
     var fuss = el('div', 'su-fuss'), hilfe = el('span', 'su-hilfe'), alle = verweis('/uebersicht/', 'su-alle');
@@ -168,7 +168,7 @@
     fuss.appendChild(meldung); fuss.appendChild(hilfe); fuss.appendChild(alle);
     dialog.appendChild(kopf); dialog.appendChild(liste); dialog.appendChild(fuss); document.body.appendChild(dialog);
     dialog.beschriften = function () {
-      eingabe.placeholder = T('Was suchst du?'); eingabe.setAttribute('aria-label', T('Was suchst du?')); zu.setAttribute('aria-label', T('Suche schliessen'));
+      eingabe.placeholder = T('Was suchst du?'); eingabe.setAttribute('aria-label', T('Was suchst du?')); zu.setAttribute('aria-label', T('Suche schliessen') + ' (Esc)');   // sichtbare Beschriftung „Esc“ muss im vorgelesenen Namen stehen (WCAG 2.5.3)
       hilfe.textContent = T('Pfeiltasten wählen, Enter öffnet, Esc schliesst'); alle.textContent = T('Alle Seiten im Überblick'); dialog.setAttribute('aria-label', T('Suche'));
     };
     eingabe.addEventListener('input', function () { clearTimeout(uhr); uhr = setTimeout(neu, 60); });

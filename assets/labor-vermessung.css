@@ -66,7 +66,7 @@
 .vm-pixel-linie { fill: none; stroke: var(--faint); stroke-width: .008; opacity: .45; }
 .vm-kanten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0; font-size: 12px; text-align: center; }
 .vm-kanten dt { color: var(--muted); }
-.vm-kanten dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--ist); }
+.vm-kanten dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--link); }
 .vm-kanten dd.vm-gut { color: var(--soll); }
 .vm-kanten .vm-fehlt-text { grid-column: 1 / -1; color: var(--muted); }
 

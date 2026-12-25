@@ -76,7 +76,7 @@
     function baueBild(l) {
       bild.textContent = '';
       var g = 320, m = g / 2, r = 120;
-      var svg = sv('svg', { viewBox: '0 0 ' + g + ' ' + g, role: 'img', 'aria-label': T('Schaubild: jeder Rechner mit jedem verbunden') }, bild);
+      var svg = sv('svg', { viewBox: '0 0 ' + g + ' ' + g, role: 'group', 'aria-label': T('Schaubild: jeder Rechner mit jedem verbunden') }, bild);
       var p = l.map(function (_, i) { var w = -Math.PI / 2 + i * 2 * Math.PI / l.length; return [m + r * Math.cos(w), m + r * Math.sin(w)]; });
       for (var a = 0; a < l.length; a++) for (var b = a + 1; b < l.length; b++) {
         var ok = geht(a, b) && geht(b, a), halb = geht(a, b) || geht(b, a);
@@ -103,7 +103,7 @@
       var cap = el('caption', null, T('Prüfmatrix: Zeile meldet sich an bei Spalte'));
       t.appendChild(cap);
       var kopf = el('tr');
-      kopf.appendChild(el('th', null, ''));
+      kopf.appendChild(el('td', null, ''));
       l.forEach(function (_, i) { kopf.appendChild(el('th', null, i === 0 ? 'Z' : BUCHSTABEN[i - 1])); });
       t.appendChild(kopf);
       l.forEach(function (_, a) {

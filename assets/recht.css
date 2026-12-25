@@ -2,7 +2,7 @@
 :root {
   --bg-deep: #1F1E1D; --bg: #262624; --surface: #30302E; --hover: #33332F; --line: #3D3D3A;
   --text: #E8E6E1; --text-soft: #C9C6BF; --muted: #9C9A94; --faint: #9A9892;   /* 23.11.2026: vorher #6E6C66, Kontrast 2,9 → 5,3 (WCAG AA), wie Startseite */
-  --accent: #D97757; --sky: #A58BF5;
+  --accent: #D97757; --link: #E08668; --sky: #A58BF5;   /* --link für Textlinks (25.12.2026): --accent erreicht auf Karten nur 4,2 : 1, --link 4,9 : 1 (WCAG AA) */
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -11,8 +11,11 @@ body {
   margin: 0; background: var(--bg); color: var(--text);
   font: 16px/1.65 "Caelum Zeichen", Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
 }
-a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
 a:hover { text-decoration: underline; }
+/* Links mitten im Text sind unterstrichen: Farbe allein genügt nicht (WCAG 1.4.1). Links mit Klasse (Knöpfe, Karten) bleiben, wie sie sind. */
+:where(main p, main dd, main td, .wege li, .recht li) > a:not([class]) { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
+:where(main p, main dd, main td, .wege li, .recht li) > a:not([class]):hover { text-decoration-color: currentColor; }
 .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
 
 header { background: var(--bg-deep); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
@@ -22,7 +25,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .brand img { width: 32px; height: 32px; }
 nav { display: flex; gap: 20px; font-size: 15px; }
 nav a { color: var(--text-soft); }
-nav a[aria-current="page"] { color: var(--accent); }
+nav a[aria-current="page"] { color: var(--link); }
 
 main { padding: 56px 0 72px; }
 h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.2; font-weight: 600; margin: 0 0 8px; }
@@ -60,14 +63,14 @@ dl.daten dd { margin: 0; color: var(--text); font-size: 15px; }
 .begriffe[open] summary { margin-bottom: 12px; }
 .begriffe h3 { font-size: 15px; margin-top: 20px; }
 .begriffe h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 22px 0 6px; }
-.begriffe #b-ki { color: var(--accent); }
+.begriffe #b-ki { color: var(--link); }
 .begriffe .suche { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); margin: 12px 0 4px; flex-wrap: wrap; }
 .begriffe .suche input { flex: 1; min-width: 180px; max-width: 320px; background: var(--surface); color: var(--text); border: 1px solid var(--line);
   border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 14px; }
 .begriffe .suche input:focus { outline: none; border-color: var(--accent); }
 .begriffe dl.abk dt a { color: var(--text-soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-.begriffe dl.abk dt a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-.begriffe a.bei { font-size: 12px; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin-left: 4px; white-space: nowrap; }
+.begriffe dl.abk dt a:hover { color: var(--link); text-decoration-color: var(--accent); }
+.begriffe a.bei { font-size: 12px; color: var(--link); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin-left: 4px; white-space: nowrap; }
 .begriffe a.bei:hover { text-decoration: none; border-color: var(--accent); }
 .begriffe [hidden] { display: none !important; }
 .begriffe dl.abk { display: grid; grid-template-columns: 170px 1fr; gap: 4px 16px; margin: 8px 0 16px; font-size: 14px; }
@@ -116,6 +119,14 @@ footer a { color: var(--muted); }
   dl.daten { grid-template-columns: 1fr; gap: 2px; }
   dl.daten dd { margin-bottom: 10px; }
 }
+/* Seiten mit drei, vier Links im Kopf (Rechtliches, Produkte, Fehlerseite): Lupe und Sprache oben rechts neben dem Namen, die Links in einer eigenen Zeile – zwei statt drei Zeilen */
+@media (max-width: 560px) {
+  nav:has(> a[href$="impressum.html"], > a[href="/#kontakt"]) { flex-basis: 100%; }
+  nav:has(> a[href$="impressum.html"], > a[href="/#kontakt"]) > :is(.such-knopf, .sprache-knopf) { position: absolute; top: 12px; right: 20px; height: 32px; box-sizing: border-box; }
+  nav:has(> a[href$="impressum.html"], > a[href="/#kontakt"]) > .such-knopf { right: 76px; }
+}
+@media (max-width: 400px) { nav:has(> a[href$="impressum.html"], > a[href="/#kontakt"]) { gap: 10px; font-size: 14px; } }
+@media (max-width: 345px) { header .wrap { padding-left: 16px; padding-right: 16px; gap: 10px; } nav { gap: 9px; font-size: 14px; } }
 @media print {
   header nav, footer { display: none; }
   body { background: #fff; color: #000; }

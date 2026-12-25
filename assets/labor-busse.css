@@ -115,7 +115,7 @@
 .bu-baustein { margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
 .bu-baustein .bu-klein { margin: 0 0 8px; }
 .bu-quelle { margin: 8px 0 0 !important; }
-.bu-quelle a { color: var(--accent); }
+.bu-quelle a { color: var(--link); }
 
 .bu-merk { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--bg); color: var(--text-soft); }
 .bu-merk b { color: var(--text); }

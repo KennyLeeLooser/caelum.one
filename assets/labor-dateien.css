@@ -61,7 +61,7 @@
 .da-frage summary::-webkit-details-marker { display: none; }
 .da-frage summary::before { content: "▸ "; color: var(--muted); }
 .da-frage[open] summary::before { content: "▾ "; }
-.da-frage summary:hover { color: var(--accent); }
+.da-frage summary:hover { color: var(--link); }
 .da-frage p { margin: 0 0 12px; padding-left: 1.1em; color: var(--text-soft); line-height: 1.55; }
 
 @media (max-width: 720px) {

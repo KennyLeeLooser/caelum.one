@@ -46,6 +46,7 @@
 .dz-klein.dunkel { background: #262624; }
 .dz-klein .lb { width: auto; }
 .dz-klein small { font-size: 11px; color: var(--muted); }
+.dz-klein.hell small { color: #6B6963; }   /* auf hellem Grund: 2,7 → 5,2 : 1 */
 
 /* Regeln */
 .dz-regeln .vi-schritte { margin: 14px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }

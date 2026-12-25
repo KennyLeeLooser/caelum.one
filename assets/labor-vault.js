@@ -69,15 +69,15 @@
     var wahl = 0;
     function baue() {
       bild.textContent = '';
-      var svg = sv('svg', { viewBox: '0 0 400 410', role: 'img', 'aria-label': T('Schaubild: Rechner, zwei Vaults und Master') }, bild);
+      var svg = sv('svg', { viewBox: '0 0 400 410', role: 'group', 'aria-label': T('Schaubild: Rechner, zwei Vaults und Master') }, bild);
       WEGE.forEach(function (w) {
         var hell = wahl === w[0] || wahl === w[1];
         sv('path', { d: w[3], 'class': 'vt-weg ' + w[2] + wenn(!hell, ' leise') }, svg);
       });
       KNOTEN.forEach(function (k, i) {
-        var g = sv('g', { 'class': 'vt-knoten ' + k.art + wenn(wahl === i, ' an'), tabindex: 0, role: 'button', 'aria-label': k.t }, svg);
+        var g = sv('g', { 'class': 'vt-knoten ' + k.art + wenn(wahl === i, ' an'), tabindex: 0, role: 'button' }, svg);
         sv('rect', { x: k.x - k.b / 2, y: k.y - 22, width: k.b, height: 44, rx: 12 }, g);
-        var t1 = sv('text', { x: k.x, y: k.y - 3, 'text-anchor': 'middle', 'class': 'vt-t' }, g); t1.textContent = k.t;
+        var t1 = sv('text', { x: k.x, y: k.y - 3, 'text-anchor': 'middle', 'class': 'vt-t' }, g); t1.textContent = k.t + ' ';
         var t2 = sv('text', { x: k.x, y: k.y + 13, 'text-anchor': 'middle', 'class': 'vt-u' }, g); t2.textContent = k.u;
         var waehle = function () { wahl = i; baue(); };
         g.addEventListener('click', waehle);

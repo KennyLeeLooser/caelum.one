@@ -135,15 +135,15 @@
 
     function zeichne() {
       bild.textContent = '';
-      var svg = sv('svg', { viewBox: '0 0 400 390', role: 'img', 'aria-label': T('Drei Sticks, zwei Standorte') });
+      var svg = sv('svg', { viewBox: '0 0 400 390', role: 'group', 'aria-label': T('Drei Sticks, zwei Standorte') });
       WEGE.forEach(function (w) {
         var aktiv = gewaehlt === w[0] || gewaehlt === w[1];
         svg.appendChild(sv('path', { d: w[3], 'class': 'vt-weg ' + w[2] + kl(!aktiv, 'leise') }));
       });
       KNOTEN.forEach(function (k, i) {
-        var g = sv('g', { 'class': 'vt-knoten ' + k[2] + (i === gewaehlt ? ' an' : ''), tabindex: '0', role: 'button', 'aria-label': k[0] });
+        var g = sv('g', { 'class': 'vt-knoten ' + k[2] + (i === gewaehlt ? ' an' : ''), tabindex: '0', role: 'button' });
         g.appendChild(sv('rect', { x: k[3] - k[5] / 2, y: k[4] - 26, width: k[5], height: 52, rx: 12 }));
-        var t = sv('text', { x: k[3], y: k[4] - 3, 'text-anchor': 'middle', 'class': 'vt-t' }); t.textContent = k[0]; g.appendChild(t);
+        var t = sv('text', { x: k[3], y: k[4] - 3, 'text-anchor': 'middle', 'class': 'vt-t' }); t.textContent = k[0] + ' '; g.appendChild(t);
         var u = sv('text', { x: k[3], y: k[4] + 15, 'text-anchor': 'middle', 'class': 'vt-u' }); u.textContent = k[1]; g.appendChild(u);
         var w = function () { gewaehlt = i; baue(); };
         g.addEventListener('click', w);

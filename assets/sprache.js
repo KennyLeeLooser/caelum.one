@@ -345,4 +345,16 @@
   }
   window.CaelumSprache = { waehle: waehle, aktuell: function () { return aktuell; }, t: t, liste: SPRACHEN, auf: auf, zu: zu, suchen: suchen, kugel: function () { return kugelJetzt; }, code: waehleCode,
     neutral: neutral, uebersetzt: function (n, attr) { return attr ? attr in (attrOriginal.get(n) || {}) : original.has(n); } };   // für den Browser-Prüfer: hat die Sprachwahl diesen Text angefasst?
+
+  // Zugang: Kästen, die seitlich scrollen (Tabellen, Code), sind auch mit der Tastatur erreichbar (WCAG 2.1.1; Safari macht das nicht von selbst)
+  function querKaesten() {
+    var l = document.querySelectorAll('main pre, main [class*="tab"], main [class*="rahmen"], main [class*="matrix"], main [class*="raster"], main [class*="ergebnis"], main [class*="bahn"]');
+    for (var i = 0; i < l.length; i++) {
+      var e = l[i], quer = e.scrollWidth > e.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(e).overflowX);
+      if (quer && !e.hasAttribute('tabindex') && !e.querySelector('a[href],button,input,select,textarea,summary,[tabindex]')) { e.tabIndex = 0; e.setAttribute('data-quer', ''); }
+      else if (!quer && e.hasAttribute('data-quer')) { e.removeAttribute('tabindex'); e.removeAttribute('data-quer'); }
+    }
+  }
+  var querUhr; function querBald() { clearTimeout(querUhr); querUhr = setTimeout(querKaesten, 400); }
+  addEventListener('load', querBald); addEventListener('resize', querBald); document.addEventListener('toggle', querBald, true); document.addEventListener('caelum-sprache', querBald); document.addEventListener('click', querBald);
 })();
