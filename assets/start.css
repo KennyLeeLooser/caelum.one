@@ -282,6 +282,8 @@
   @media (max-width: 600px) { footer .wrap.fuss { grid-template-columns: 1fr; justify-items: center; text-align: center; } footer .fuss > :last-child { justify-self: center; text-align: center; } footer .fuss .fuss-mitte { order: -1; } }
   footer a { color: var(--muted); }
 
+  /* 25.12.2026: Kopf mit Lupe passt auch bei 861–1040 px in allen Sprachen (gemessen, vorher bis 76 px zu breit) */
+  @media (min-width: 861px) and (max-width: 1040px) { nav { gap: 13px; font-size: 14px; } .dev-schalter b { display: none; } }
   @media (max-width: 860px) {
     .hero { padding: 56px 0 40px; }
     .hero .wrap, .cards, .steps, .contact, .heart { grid-template-columns: 1fr; }
@@ -374,3 +376,7 @@
 .fb-ok{background:var(--ok)}
 .fb-info{background:var(--info)}
 .abst-o24{margin-top:24px}
+/* Lupe im Kopf (sprache.js, 25.12.2026) */
+.such-knopf{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 -8px 0 -6px;border-radius:50%;color:var(--text-soft)}
+.such-knopf:hover{color:var(--text);background:var(--surface)}
+.such-knopf:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}

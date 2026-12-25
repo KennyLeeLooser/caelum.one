@@ -52,12 +52,58 @@
   function merk(v) { try { if (v === undefined) return localStorage.getItem('caelum-sprache'); localStorage.setItem('caelum-sprache', v); } catch (e) {} return null; }
   function eintrag(code) { return SPRACHEN.filter(function (s) { return s[0] === code; })[0]; }
 
+  // --- Zusammengesetzte Texte (25.12.2026, KI-Beitrag Claude, GB-7) ---
+  // Vieles steht nie genau so im Wörterbuch, besteht aber aus bekannten Teilen: „1 · Melden“, „S35 · gelb / schwarz“, „6 Rechner“.
+  //   1. der ganze Text   2. Zahlen als Platzhalter: Schlüssel „{1} Rechner“, „Version {1}, Stufe {2}“
+  //   3. Zeichen am Rand („✓ …“, „… →“, „… (geprüft)“) und Teile an Trennzeichen – nur wenn jeder Teil bekannt oder neutral ist.
+  // Nie halb übersetzt: Fehlt ein Teil, bleibt der ganze Text Deutsch und der Browser-Prüfer meldet ihn.
+  var ZAHL = /\d+(?:[.,’'\u00a0\u202f]\d+)*/g, TRENNER = [' · ', ' | ', ' – ', ': ', ' → ', ' / ', ' + ', ', '], gefunden = new Map();
+  // Namen, die in jeder Sprache gleich bleiben (auch als Teil: „Caelum Cut · Web“)
+  var NAMEN = /\b(?:Caelum(?: (?:Cut|QR|Gravur|Viewer|3D-Viewer|Creator|Spielkasten|Motion Studio|Motion|Station|GmbH|Analyse|Rorschach|RE-PLAY|Vision|Flash|Atlas|Online|Webdesigner))?|CAELUM(?: Pandora)?|Pandora|Good Goose|Unity|Blender|GitHub|Windows|Android|Linux|Claude(?: Code)?|ChatGPT|Codex|xTool)\b/g;
+  var DATUM = /(?:[A-Za-zÀ-ÿ]{3,10}\.? \d{1,2}|\d{1,2}\.?(?: de)? [A-Za-zÀ-ÿ]{3,10}\.?)(?:,| de)? \d{4}(?:,? \d{1,2}:\d\d(?::\d\d)?(?: ?[AP]M)?)?/g;   // „Dec 22, 2026, 10:07 AM“, „22 déc. 2026“
+  // neutral = nichts zu übersetzen: Namen, Dateien und Adressen, Zahlen, Masse, Kürzel in Grossbuchstaben (USB, S35), Farbwerte, Kennungen mit Ziffern
+  function neutral(p) {
+    p = p.replace(NAMEN, '').replace(DATUM, '').replace(/[^\s()„“"]+\.[A-Za-z0-9]{2,5}(?![\wÀ-ÿ])/g, '');
+    if (/[a-zà-öø-ÿ]{5}/.test(p) && !/\d/.test(p)) return false;   // schneller Weg: ein gewöhnliches Wort
+    return !/[A-Za-zÀ-ÖØ-öø-ÿ]{2}/.test(p.replace(/#[0-9a-f]{3,8}\b/gi, '').replace(/\b(?:mm|cm|km|kg|ms|min|px|dpi|fps|dB|k?Hz|MHz|GHz|kB|k?bit(?:\/s)?|Mbit(?:\/s)?)\b/g, '')
+      .replace(/[\w.-]*\d[\w.-]*/g, '').replace(/(^|[^A-Za-zÀ-ÿ])[A-Z][A-Z0-9.+-]*(?![A-Za-zÀ-ÿ])/g, '$1'));
+  }
+  function teil(p, tiefe) { p = p.trim(); return typeof woerter[p] === 'string' ? woerter[p] : !p || neutral(p) ? p : finde(p, tiefe); }
+  function suche(t, tiefe) {
+    var u = woerter[t], m, a, b, i;
+    if (typeof u === 'string') return u;
+    if (nurGanze || t.length > 260 || tiefe > 4) return null;
+    if (/\d/.test(t)) {
+      var zahlen = []; u = woerter[t.replace(ZAHL, function (z) { zahlen.push(z); return '{' + zahlen.length + '}'; })];
+      if (typeof u === 'string') return u.replace(/\{(\d+)\}/g, function (x, n) { return zahlen[n - 1] === undefined ? x : zahlen[n - 1]; });
+    }
+    if ((m = /^([·•✓✕×▶●■◆→←↔↕⟳＋+:–]+\s*|[A-Z0-9]{1,2}[.)]\s+|[a-z]\d{2}\s+)(.+)$/.exec(t)) && (a = teil(m[2], tiefe + 1)) !== null) return m[1] + a;
+    if ((m = /^(.+?)(\s*[·→←▶⟳:…]+)$/.exec(t)) && (a = teil(m[1], tiefe + 1)) !== null) return a + m[2];
+    if ((m = /^(.+?)\s*\(([^()]+)\)$/.exec(t)) && (a = teil(m[1], tiefe + 1)) !== null && (b = teil(m[2], tiefe + 1)) !== null) return a + ' (' + b + ')';
+    if ((m = /^(.*[A-Za-zÀ-ÿ–\d)]) (\d+(?:[.,]\d+)?[ \u00a0]?(?:[kMGT]?B|[kMG]?bit\/s|mm|cm|km|m|kW|W|V|A|°C|%|ms|s|min))$/.exec(t)) && (a = teil(m[1], tiefe + 1)) !== null) return a + ' ' + m[2];   // „Master 150 GB“
+    for (i = 0; i < TRENNER.length; i++) {
+      if (t.indexOf(TRENNER[i]) < 0) continue;
+      var stuecke = t.split(TRENNER[i]), aus = [], k;
+      for (k = 0; k < stuecke.length; k++) { a = teil(stuecke[k], tiefe + 1); if (a === null) break; aus.push(a); }
+      if (k === stuecke.length) return aus.join(TRENNER[i]);
+    }
+    return null;
+  }
+  var nurGanze = root.getAttribute('data-nur-deutsch') === '';   // Rechtsseiten: nie Teile eines Rechtstexts übersetzen
+  function finde(t, tiefe) {
+    if (!woerter) return null;
+    if (gefunden.has(t)) return gefunden.get(t);
+    var u = neutral(t) && typeof woerter[t] !== 'string' ? null : suche(t, tiefe || 0);
+    if (gefunden.size > 6000) gefunden.clear();   // lebende Anzeigen (Protokolle, Zähler) dürfen den Speicher nicht füllen
+    gefunden.set(t, u); return u;
+  }
+
   // --- Übersetzen: jeder Textknoten / jedes Attribut, dessen deutscher Text im Wörterbuch steht ---
   function uebersetzeKnoten(n) {
     var o = original.has(n) ? original.get(n) : n.nodeValue, t = o.replace(/\s+/g, ' ').trim();
     if (!t) return;
     if (aktuell === 'de' || !woerter) { if (original.has(n)) n.nodeValue = o; return; }
-    var u = woerter[t]; if (typeof u !== 'string') return;
+    var u = finde(t); if (u === null) return;
     if (!original.has(n)) original.set(n, o);
     var vorne = o.match(/^\s*/)[0], hinten = o.match(/\s*$/)[0];
     if (/^(zh|ja|ko)$/.test(aktuell)) {   // keine Leerzeichen zwischen chinesischen/japanischen Zeichen
@@ -72,30 +118,31 @@
       if (!el.hasAttribute(a)) return;
       var o = a in gemerkt ? gemerkt[a] : el.getAttribute(a), t = o.replace(/\s+/g, ' ').trim();
       if (aktuell === 'de' || !woerter) { if (a in gemerkt) el.setAttribute(a, o); return; }
-      var u = woerter[t]; if (typeof u !== 'string') return;
+      var u = finde(t); if (u === null) return;
       gemerkt[a] = o; attrOriginal.set(el, gemerkt); el.setAttribute(a, u);
     });
   }
+  var BLEIBT = 'script,style,.sprache-wahl,.code-fassung,.code-leiste,[translate="no"]';
   function durch(wurzel) {
-    if (wurzel.nodeType === 3) { uebersetzeKnoten(wurzel); return; }
-    if (wurzel.nodeType !== 1 || wurzel.closest('script,style,.sprache-wahl,.code-fassung,.code-leiste')) return;
+    if (wurzel.nodeType === 3) { if (!wurzel.parentElement || !wurzel.parentElement.closest('[translate="no"]')) uebersetzeKnoten(wurzel); return; }
+    if (wurzel.nodeType !== 1 || wurzel.closest(BLEIBT)) return;
     var w = document.createTreeWalker(wurzel, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null), n = wurzel;
     do {
-      if (n.nodeType === 1) { if (n.matches('script,style,.sprache-wahl,.code-fassung,.code-leiste')) continue; uebersetzeAttr(n); }
-      else uebersetzeKnoten(n);
+      if (n.nodeType === 1) { if (!n.closest(BLEIBT)) uebersetzeAttr(n); }
+      else if (!n.parentElement.closest(BLEIBT)) uebersetzeKnoten(n);
     } while ((n = w.nextNode()));
   }
-  var HINWEIS = 'Diese Seite gibt es nur auf Deutsch. Rechtlich gilt die deutsche Fassung.';
+  var HINWEIS = root.getAttribute('data-nur-deutsch') === 'vorerst' ? 'Diese Seite gibt es vorerst nur auf Deutsch.' : 'Diese Seite gibt es nur auf Deutsch. Rechtlich gilt die deutsche Fassung.';
   var titelDe = document.title, beschr = document.querySelector('meta[name="description"]'), beschrDe = beschr ? beschr.content : '';
   function anwenden() {
     root.lang = aktuell === 'de' ? 'de-CH' : aktuell;
     root.dir = /^(ar|he|fa)$/.test(aktuell) ? 'rtl' : 'ltr';
-    document.title = (aktuell !== 'de' && woerter && woerter[titelDe]) || titelDe;
-    if (beschr) beschr.content = (aktuell !== 'de' && woerter && woerter[beschrDe]) || beschrDe;
+    document.title = (aktuell !== 'de' && finde(titelDe)) || titelDe;
+    if (beschr) beschr.content = (aktuell !== 'de' && finde(beschrDe)) || beschrDe;
     // Rechtsseiten (<html data-nur-deutsch>): Text bleibt Deutsch, nur Kopf und Fuss werden übersetzt – oben ein Hinweis
     if (root.hasAttribute('data-nur-deutsch')) {
       var h = document.querySelector('.sprache-hinweis'), ziel = document.querySelector('main .wrap, main');
-      var m = document.querySelector('main'); if (m) m.lang = 'de';   // Vorlesen: der Text bleibt Deutsch
+      var m = document.querySelector('main'); if (m && nurGanze) m.lang = 'de';   // Vorlesen: der Text bleibt Deutsch
       if (aktuell === 'de') { if (h) h.remove(); }
       else if (!h && ziel) { h = document.createElement('p'); h.className = 'sprache-hinweis'; h.setAttribute('role', 'note'); h.textContent = HINWEIS; ziel.insertBefore(h, ziel.firstChild); }
     }
@@ -114,14 +161,14 @@
     aktuell = code; merk(code);
     if (code === 'de') { woerter = null; anwenden(); return; }
     fetch(BASIS_ASSETS + 'sprachen/' + code + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
-      .then(function (j) { woerter = j; anwenden(); })
+      .then(function (j) { woerter = j; gefunden.clear(); anwenden(); })
       .catch(function () { aktuell = 'de'; woerter = null; anwenden(); });
   }
 
   // --- Auswahl im Kopf ---
   // Stile in assets/sprache.css (eigene Datei wegen der strengen CSP der Unterseiten: style-src 'self', S46)
   if (!document.querySelector('link[data-caelum="assets/sprache.css"]')) {
-    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = BASIS_ASSETS + 'sprache.css?v=3'; css.setAttribute('data-caelum', 'assets/sprache.css');
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = BASIS_ASSETS + 'sprache.css?v=4'; css.setAttribute('data-caelum', 'assets/sprache.css');
     document.head.appendChild(css);
   }
 
@@ -131,7 +178,39 @@
   // 24.11.2026 Lighthouse: der sichtbare Code (DE) muss im Namen stehen → „DE · Sprache: Deutsch“
   function knopfText() { var code = aktuell === 'de' ? 'DE' : aktuell.toUpperCase().replace('PT-', 'PT·'); knopf.querySelector('span').textContent = code; knopf.setAttribute('aria-label', code + ' · ' + (aktuell === 'de' ? 'Sprache' : (woerter && woerter['Sprache']) || 'Language') + ': ' + eintrag(aktuell)[1]); }
   // 25.11.2026 CLS: Grundmasse des Knopfs stehen schon im statischen recht.css, das Symbol hat feste 15 px (sonst 300 × 150 bis sprache.css da ist)
-  var nav = document.querySelector('header nav'); if (nav) nav.appendChild(knopf);
+  var nav = document.querySelector('header nav');
+
+  // --- Suche über die ganze Seite (25.12.2026, KI-Beitrag Claude, GB-7): Lupe im Kopf, Strg+K, „/“ ---
+  // Nur Knopf und Tastatur stehen hier; assets/suche.js (Fenster, Verzeichnis) lädt erst beim ersten Öffnen.
+  var suchSkript = null;
+  function suchen(frage) {
+    if (!suchSkript) suchSkript = new Promise(function (ok, nein) {
+      var s = document.createElement('script'); s.src = BASIS_ASSETS + 'suche.js?v=1'; s.onload = ok;
+      s.onerror = function () { suchSkript = null; nein(); }; document.head.appendChild(s);
+    });
+    return suchSkript.then(function () { window.CaelumSuche.auf(typeof frage === 'string' ? frage : undefined); }, function () { location.href = '/uebersicht/'; });
+  }
+  var aufCaelum = /(^|\.)caelum\.one$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);   // auf Landeplätzen (oneunitedflower.ch) gibt es das Verzeichnis nicht
+  if (aufCaelum) {
+    if (nav) {
+      var lupe = document.createElement('button'); lupe.type = 'button'; lupe.className = 'such-knopf';
+      lupe.setAttribute('aria-label', 'Suche'); lupe.setAttribute('title', 'Suche'); lupe.setAttribute('aria-keyshortcuts', 'Control+K'); lupe.setAttribute('aria-haspopup', 'dialog');
+      lupe.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+      lupe.addEventListener('click', suchen); nav.appendChild(lupe);
+    }
+    document.addEventListener('click', function (e) { var k = e.target.closest && e.target.closest('[data-suche-auf]'); if (k) { e.preventDefault(); suchen(k.getAttribute('data-suche-auf') || undefined); } });
+    document.addEventListener('keydown', function (e) {
+      var a = document.activeElement, tippt = a && a !== document.body && (/^(INPUT|TEXTAREA|SELECT|CANVAS|IFRAME)$/.test(a.tagName) || a.isContentEditable);
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k' || e.key === '/' && !tippt && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); suchen(); }
+    });
+    // „/labor/linux/vm“ über der Überschrift: jeder Teil führt auf seine Seite
+    var pfad = document.querySelector('.kopf .ueber');
+    if (pfad && /^\/[a-z0-9-]+(\/[a-z0-9-]+)+$/.test(pfad.textContent.trim())) {
+      var teile = pfad.textContent.trim().split('/').slice(1), weg = ''; pfad.textContent = ''; pfad.setAttribute('translate', 'no');   // Adressen bleiben in jeder Sprache gleich
+      teile.forEach(function (x, i) { weg += '/' + x; pfad.append('/'); if (i === teile.length - 1) { pfad.append(x); return; } var l = document.createElement('a'); l.href = weg + '/'; l.textContent = x; pfad.appendChild(l); });
+    }
+  }
+  if (nav) nav.appendChild(knopf);
 
   // --- „Zum Inhalt springen“ (Tastatur, WCAG 2.4.1) – KI-Beitrag Claude, 16.12.2026 ---
   // Erster Tab-Halt jeder Seite, unsichtbar bis zum Fokus. Lage nur über el.style (CSSOM ist mit style-src 'self' erlaubt) und
@@ -258,8 +337,9 @@
   if (start && start !== 'de') waehle(start);
   // Sätze mit Platzhalter für Skripte: CaelumSprache.t('Der Bereich {name} ist offen …', { name: 'Studio' }) – Schlüssel = deutscher Satz im Wörterbuch
   function t(de, werte) {
-    var s = (aktuell !== 'de' && woerter && typeof woerter[de] === 'string') ? woerter[de] : de;
+    var s = aktuell !== 'de' && woerter ? finde(de) : de; if (s === null) s = de;
     return s.replace(/\{(\w+)\}/g, function (m, k) { return werte && k in werte ? werte[k] : m; });
   }
-  window.CaelumSprache = { waehle: waehle, aktuell: function () { return aktuell; }, t: t, liste: SPRACHEN, auf: auf, zu: zu, kugel: function () { return kugelJetzt; }, code: waehleCode };
+  window.CaelumSprache = { waehle: waehle, aktuell: function () { return aktuell; }, t: t, liste: SPRACHEN, auf: auf, zu: zu, suchen: suchen, kugel: function () { return kugelJetzt; }, code: waehleCode,
+    neutral: neutral, uebersetzt: function (n, attr) { return attr ? attr in (attrOriginal.get(n) || {}) : original.has(n); } };   // für den Browser-Prüfer: hat die Sprachwahl diesen Text angefasst?
 })();

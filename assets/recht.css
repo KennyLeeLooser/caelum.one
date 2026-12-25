@@ -125,4 +125,9 @@ footer a { color: var(--muted); }
 /* 25.11.2026 CLS: Sprachknopf (sprache.js) schon vor sprache.css richtig gross – sonst springt am Handy der Kopf und main */
 .sprache-knopf{all:unset;cursor:pointer;color:var(--text-soft);font-size:inherit;display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-radius:999px}
 .sprache-knopf svg{width:15px;height:15px}
+/* Lupe im Kopf (sprache.js): Masse stehen hier, damit nichts springt, bevor sprache.css da ist (S174) */
+.such-knopf{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 -8px 0 -6px;border-radius:50%;color:var(--text-soft)}
+.such-knopf:hover{color:var(--text);background:var(--surface)}
+.such-knopf:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
+.ueber a{color:inherit}.ueber a:hover{color:var(--text)}
 @media (max-width:640px){.sprache-knopf{padding:4px;border:0;font-size:12px;gap:3px}}

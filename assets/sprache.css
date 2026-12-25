@@ -44,3 +44,7 @@
 .sprache-wahl label>span{flex:1;min-width:0}
 .sprache-wahl input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;flex:none;margin:2px 0 0;padding:0}
 .sprache-hinweis{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:10px 14px;margin:0 0 24px;color:var(--text-soft);font-size:14px}
+/* Lupe im Kopf (sprache.js, 25.12.2026) */
+.such-knopf{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin:0 -8px 0 -6px;border-radius:50%;color:var(--text-soft)}
+.such-knopf:hover{color:var(--text);background:var(--surface)}
+.such-knopf:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
