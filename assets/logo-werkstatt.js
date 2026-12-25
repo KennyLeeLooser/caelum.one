@@ -207,7 +207,11 @@
   var ANIM_CSS_TEXT = ANIM_CSS;
   // CSP ohne 'unsafe-inline' (05.12.2026): Stil als Constructable Stylesheet (CSSOM, von style-src nicht betroffen); alte Browser: <style>
   try { var blatt = new CSSStyleSheet(); blatt.replaceSync(css.textContent); document.adoptedStyleSheets = document.adoptedStyleSheets.concat(blatt); }
-  catch (e) { document.head.appendChild(css); }
+  catch (e) {   // Safari vor 16.4: <style> würde die CSP blockieren, darum Regel für Regel in ein vorhandenes Stylesheet (25.12.2026, S379)
+    var da = Array.prototype.filter.call(document.styleSheets, function (s) { try { return !!s.cssRules; } catch (x) { return false; } })[0], alles = css.textContent.replace(/\/\*[\s\S]*?\*\//g, '');
+    if (!da) document.head.appendChild(css);
+    else for (var ri = 0, rv = 0, rt = 0; ri < alles.length; ri++) { if (alles[ri] === '{') rt++; else if (alles[ri] === '}' && --rt === 0) { try { da.insertRule(alles.slice(rv, ri + 1).trim(), da.cssRules.length); } catch (x) {} rv = ri + 1; } }
+  }
 
   var stand = merk() || { felder: null, linie: '#262624', grund: '#262624', anim: 'einzeichnen' };
   if (!stand.bau || !stand.bau.farben || stand.bau.farben.length !== 5) stand.bau = { ansicht: 'logo', farben: BAU.map(function (b) { return b.farbe; }), an: [1, 1, 1, 1, 1] };

@@ -29,6 +29,23 @@ const css = `
 .vw-stage canvas.vw-aus { display:none; }
 `;
 
+// Strenge CSP auf caelum.one (style-src 'self', ohne 'unsafe-inline'): der Browser blockiert dort <style> und style="…" (vom 05. bis 25.12.2026 fehlte
+// dem Modul deshalb jede Gestaltung). Darum nur über CSSOM, das ist erlaubt: Stil als Constructable Stylesheet, Einzelwerte über el.style.
+// Ältere Browser ohne Konstruktor (Safari vor 16.4): Regeln einzeln in ein vorhandenes Stylesheet der Seite. Letzter Rückfall ohne CSP: <style>.
+// KI-Beitrag (Claude, GB-7), 25.12.2026 – Freigabe durch Kenny Looser (GB-8) offen.
+let stilDa = false;
+function stilSetzen(css) {
+  if (stilDa) return null; stilDa = true;
+  try { const blatt = new CSSStyleSheet(); blatt.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, blatt]; return null; } catch { /* älterer Browser */ }
+  const da = [...document.styleSheets].find(s => { try { return !!s.cssRules; } catch { return false; } });
+  if (!da) return h("style", {}, css);
+  const t = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  for (let i = 0, von = 0, tiefe = 0; i < t.length; i++) {
+    if (t[i] === "{") tiefe++;
+    else if (t[i] === "}" && --tiefe === 0) { try { da.insertRule(t.slice(von, i + 1).trim(), da.cssRules.length); } catch { /* Regel, die dieser Browser nicht kennt */ } von = i + 1; }
+  }
+  return null;
+}
 function h(tag, attrs = {}, ...kinder) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -43,9 +60,7 @@ const warte = ms => new Promise(r => setTimeout(r, ms));
 
 export async function mount(root, ctx) {
   const hier = new URL("./", import.meta.url);
-  // Strenge CSP auf caelum.one (style-src 'self', ohne 'unsafe-inline'): Stil als Constructable Stylesheet, alte Browser <style>
-  try { const blatt = new CSSStyleSheet(); blatt.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, blatt]; }
-  catch { root.append(h("style", {}, css)); }
+  const stil = stilSetzen(css); if (stil) root.append(stil);
 
   const state = { yaw: 35, pitch: 28, bg: "dunkel", ortho: false, animation: "", animation_time: 0 };
   try { const b = localStorage.getItem("caelum.viewer.web.bg"); if (b && BG[b]) state.bg = b; } catch { /* privat */ }

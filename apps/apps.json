@@ -9,7 +9,7 @@
       "version": "0.8.0",
       "status": "vorschau",
       "einstieg": "creator-mini.js",
-      "hash": "4281dbfdd932",
+      "hash": "65eb658f8b8a",
       "vollversion": "#p-creator",
       "liefert": [],
       "nimmt": []
@@ -22,7 +22,7 @@
       "version": "0.3.1",
       "status": "vorschau",
       "einstieg": "cut-mini.js",
-      "hash": "ee58d2f64ec9",
+      "hash": "d84a018cf5ff",
       "vollversion": "#p-cut",
       "liefert": [],
       "nimmt": []
@@ -35,7 +35,7 @@
       "version": "0.9.0",
       "status": "vorschau",
       "einstieg": "gravur-mini.js",
-      "hash": "c1718b83f5b2",
+      "hash": "02ff798a7f2f",
       "vollversion": "#downloads",
       "liefert": [
         "schild-glb"
@@ -50,7 +50,7 @@
       "version": "0.1.0",
       "status": "vorschau",
       "einstieg": "qr-mini.js",
-      "hash": "ba780336a255",
+      "hash": "195e0dc3e368",
       "vollversion": "#p-qr",
       "liefert": [],
       "nimmt": []
@@ -76,7 +76,7 @@
       "version": "1.3.0",
       "status": "vorschau",
       "einstieg": "viewer-mini.js",
-      "hash": "6825e1b15a06",
+      "hash": "e3cde0556741",
       "vollversion": "#downloads",
       "liefert": [],
       "nimmt": [

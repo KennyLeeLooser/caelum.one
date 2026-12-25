@@ -92,6 +92,7 @@
   var nurGanze = root.getAttribute('data-nur-deutsch') === '';   // Rechtsseiten: nie Teile eines Rechtstexts übersetzen
   function finde(t, tiefe) {
     if (!woerter) return null;
+    if (t.length > 600) return typeof woerter[t] === 'string' ? woerter[t] : null;   // lange Texte (Protokolle, Schlüssel) nie zerlegen
     if (gefunden.has(t)) return gefunden.get(t);
     var u = neutral(t) && typeof woerter[t] !== 'string' ? null : suche(t, tiefe || 0);
     if (gefunden.size > 6000) gefunden.clear();   // lebende Anzeigen (Protokolle, Zähler) dürfen den Speicher nicht füllen
@@ -123,13 +124,15 @@
     });
   }
   var BLEIBT = 'script,style,.sprache-wahl,.code-fassung,.code-leiste,[translate="no"]';
+  // Rechtsseiten: im Hauptteil wird kein einziges Wort übersetzt (vorher stand für englische Besucher „or“ mitten im deutschen Text), nur der Hinweis oben
+  function bleibt(e) { return !e || e.closest(BLEIBT) || nurGanze && e.closest('main') && !e.closest('.sprache-hinweis'); }
   function durch(wurzel) {
-    if (wurzel.nodeType === 3) { if (!wurzel.parentElement || !wurzel.parentElement.closest('[translate="no"]')) uebersetzeKnoten(wurzel); return; }
-    if (wurzel.nodeType !== 1 || wurzel.closest(BLEIBT)) return;
+    if (wurzel.nodeType === 3) { if (!bleibt(wurzel.parentElement)) uebersetzeKnoten(wurzel); return; }
+    if (wurzel.nodeType !== 1 || bleibt(wurzel)) return;
     var w = document.createTreeWalker(wurzel, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null), n = wurzel;
     do {
-      if (n.nodeType === 1) { if (!n.closest(BLEIBT)) uebersetzeAttr(n); }
-      else if (!n.parentElement.closest(BLEIBT)) uebersetzeKnoten(n);
+      if (n.nodeType === 1) { if (!bleibt(n)) uebersetzeAttr(n); }
+      else if (!bleibt(n.parentElement)) uebersetzeKnoten(n);
     } while ((n = w.nextNode()));
   }
   var HINWEIS = root.getAttribute('data-nur-deutsch') === 'vorerst' ? 'Diese Seite gibt es vorerst nur auf Deutsch.' : 'Diese Seite gibt es nur auf Deutsch. Rechtlich gilt die deutsche Fassung.';

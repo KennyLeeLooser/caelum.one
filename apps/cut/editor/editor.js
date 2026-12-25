@@ -116,14 +116,22 @@ const css = `
   .ced-zl .spurkopf, .ced-zl .ecke { width:78px; }
 }`;
 
-// Strenge CSP auf caelum.one (style-src 'self', ohne 'unsafe-inline'): der Browser blockiert dort <style> und style="…" (seit 05.12.2026 fehlte
-// dem Modul deshalb jede Gestaltung). Stil darum als Constructable Stylesheet, Einzelwerte über CSSOM – beides erlaubt. Alte Browser: <style>.
+// Strenge CSP auf caelum.one (style-src 'self', ohne 'unsafe-inline'): der Browser blockiert dort <style> und style="…" (vom 05. bis 25.12.2026 fehlte
+// dem Modul deshalb jede Gestaltung). Darum nur über CSSOM, das ist erlaubt: Stil als Constructable Stylesheet, Einzelwerte über el.style.
+// Ältere Browser ohne Konstruktor (Safari vor 16.4): Regeln einzeln in ein vorhandenes Stylesheet der Seite. Letzter Rückfall ohne CSP: <style>.
 // KI-Beitrag (Claude, GB-7), 25.12.2026 – Freigabe durch Kenny Looser (GB-8) offen.
 let stilDa = false;
 function stilSetzen(css) {
   if (stilDa) return null; stilDa = true;
-  try { const blatt = new CSSStyleSheet(); blatt.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, blatt]; return null; }
-  catch { return h("style", {}, css); }
+  try { const blatt = new CSSStyleSheet(); blatt.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, blatt]; return null; } catch { /* älterer Browser */ }
+  const da = [...document.styleSheets].find(s => { try { return !!s.cssRules; } catch { return false; } });
+  if (!da) return h("style", {}, css);
+  const t = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  for (let i = 0, von = 0, tiefe = 0; i < t.length; i++) {
+    if (t[i] === "{") tiefe++;
+    else if (t[i] === "}" && --tiefe === 0) { try { da.insertRule(t.slice(von, i + 1).trim(), da.cssRules.length); } catch { /* Regel, die dieser Browser nicht kennt */ } von = i + 1; }
+  }
+  return null;
 }
 function h(tag, attrs = {}, ...kinder) {
   const e = document.createElement(tag);
