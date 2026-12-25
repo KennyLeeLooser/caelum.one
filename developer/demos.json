@@ -23,6 +23,27 @@
       }
     },
     {
+      "id": "second-skate",
+      "titel": "Second",
+      "untertitel": "Skate und Freerun (Versuch)",
+      "text": "Kleine Fassung unseres Hauptspiels zum Ausprobieren: als Skelett mit T-Shirt Skateboard fahren, Tricks zeigen, absteigen und über Mauern, Stangen und Dächer laufen. Holz, Glas und Backstein gehen zu Bruch. Spielbar mit Tastatur, Gamepad oder Touch.",
+      "engine": "Unity 6",
+      "plattformen": [
+        "Web"
+      ],
+      "status": "Versuch",
+      "farbe": "#1F6F78",
+      "bild": "/assets/developer/second-skate.webp",
+      "bildText": "Skelett mit T-Shirt auf dem Skateboard im Flug, dahinter der Skateplatz",
+      "webgl": {
+        "ordner": "second-skate",
+        "name": "web",
+        "endung": ".unityweb",
+        "version": "2026-12-25",
+        "mb": 13
+      }
+    },
+    {
       "id": "raum-creator",
       "titel": "Raum-Creator",
       "untertitel": "Räume und Kulissen planen",
