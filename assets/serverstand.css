@@ -1,0 +1,7 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. */
+/* Anzeige „Spielserver online“ / „offline“ aus serverstand.js. Der Punkt ist nur Beigabe, der Stand steht als Wort da.
+   KI-Beitrag (Claude, GB-7), 26.12.2026 – Freigabe durch Kenny Looser (GB-8) offen. */
+.serverstand { min-width: 1px; min-height: 1em; }
+.serverstand.an::before, .serverstand.aus::before { content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .45em; border-radius: 50%; }
+.serverstand.an::before { background: #3fb950; }
+.serverstand.aus::before { background: #f0726a; }

@@ -29,6 +29,7 @@ html, body { margin: 0; height: 100%; background: var(--grund); color: var(--sch
 .rn-runde b { color: var(--schrift); }
 
 .rn-start { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, 92vw); background: var(--flaeche); border: 1px solid #30363d; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; backdrop-filter: blur(6px); max-height: calc(100dvh - 12px); overflow-y: auto; touch-action: pan-y; }
+.rn-titelzeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 14px; font-size: 13px; }
 .rn-start h1 { margin: 0; font-size: 26px; letter-spacing: .04em; }
 .rn-start label { display: flex; flex-direction: column; gap: 4px; color: var(--gedaempft); font-size: 13px; }
 .rn-start input, .rn-start select { font: inherit; font-size: 16px; color: var(--schrift); background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 9px 10px; }
