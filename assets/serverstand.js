@@ -1,7 +1,8 @@
 // Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
 // Zeigt, ob der Spielserver läuft: füllt jedes <output class="serverstand"> mit „Spielserver online“ oder „Spielserver offline“.
 // Dafür öffnet die Seite kurz eine Verbindung zum Server und schliesst sie gleich wieder, ohne Namen und ohne Platz im Rennen.
-// Gefragt wird erst, wenn die Anzeige anderthalb Sekunden im Bild ist (wer vorbeirollt, fragt nicht), danach alle 30 Sekunden.
+// Gefragt wird, wenn die Anzeige eine Sekunde im Bild ist (wer vorbeirollt, fragt nicht), danach alle 30 Sekunden.
+// Rührt sich niemand (Suchmaschinen, Prüfprogramme), wartet die erste Frage 5 Sekunden.
 // In der Vorschau auf dem eigenen PC bleibt die Anzeige leer: Der Server lässt nur unsere Seite zu.
 // KI-Beitrag (Claude, GB-7), 26.12.2026 – Auftrag Kenny „bitte anzeigen online ob der server aktiv ist oder nicht“, Freigabe GB-8 offen.
 (function () {
@@ -9,7 +10,7 @@
   var ADRESSE = 'wss://spiel.caelum.one/online', PAUSE = 30000, FRIST = 8000;
   if (!/(^|\.)caelum\.one$/.test(location.hostname) || !window.WebSocket || !window.IntersectionObserver) return;
 
-  var felder = [], imBild = [], stand = null, zuletzt = 0, uhr = 0, fragt = false;
+  var felder = [], imBild = [], stand = null, zuletzt = 0, uhr = 0, fragt = false, jemandDa = false;
   var blick = new IntersectionObserver(function (liste) {
     liste.forEach(function (x) {
       var i = imBild.indexOf(x.target);
@@ -20,7 +21,7 @@
 
   function planen() {
     clearTimeout(uhr);
-    if (!fragt && imBild.length && !document.hidden) uhr = setTimeout(fragen, Math.max(1500, zuletzt + PAUSE - Date.now()));
+    if (!fragt && imBild.length && !document.hidden) uhr = setTimeout(fragen, Math.max(jemandDa ? 1000 : 5000, zuletzt + PAUSE - Date.now()));
   }
   function fragen() {
     var ws, frist, fertig = false;
@@ -53,6 +54,9 @@
     });
   }
   document.addEventListener('visibilitychange', planen);
+  ['pointermove', 'pointerdown', 'keydown'].forEach(function (e) {
+    addEventListener(e, function () { if (!jemandDa) { jemandDa = true; planen(); } }, { once: true, passive: true });
+  });
   window.CaelumServerstand = suchen;
   suchen();
 })();
