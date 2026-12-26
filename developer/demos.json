@@ -178,8 +178,8 @@
         "ordner": "stoff",
         "name": "web",
         "endung": ".unityweb",
-        "version": "2026-12-26",
-        "mb": 12
+        "version": "2026-12-26b",
+        "mb": 22
       }
     },
     {
@@ -216,8 +216,64 @@
         "ordner": "stoff",
         "name": "web",
         "endung": ".unityweb",
-        "version": "2026-12-26",
-        "mb": 12
+        "version": "2026-12-26b",
+        "mb": 22
+      }
+    },
+    {
+      "id": "tuch",
+      "spiel": "first",
+      "titel": "Tuch-Spiel",
+      "untertitel": "Picknick mit der Gans",
+      "text": "Als Gans packst du eine Picknickdecke mit dem Schnabel am Rand, hebst sie an und ziehst sie mit Äpfeln, Käse und Flasche zum Picknickplatz. Der lange Hals bestimmt die Höhe: Tief unten schleift die Decke, hoch oben rollt alles herunter. Spielbar mit Tastatur und Maus oder mit dem Controller.",
+      "engine": "Unity 6",
+      "plattformen": [
+        "Web"
+      ],
+      "status": "Spielprobe",
+      "farbe": "#24518F",
+      "bild": "/assets/developer/tuch.webp",
+      "bildText": "Gans zieht eine blaue Picknickdecke mit Äpfeln, Käse und Flasche am Rand hoch",
+      "controller": [
+        [
+          "rt",
+          "Halten: Rand im Schnabel"
+        ],
+        [
+          "stickr",
+          "Hals höher und tiefer, umschauen"
+        ],
+        [
+          "stickl",
+          "Laufen"
+        ],
+        [
+          "lt",
+          "Rennen"
+        ],
+        [
+          "oben",
+          "Hals mit Stick oder Gyro"
+        ],
+        [
+          "rechts",
+          "Loslassen"
+        ],
+        [
+          "start",
+          "Decke neu auslegen"
+        ],
+        [
+          "auswahl",
+          "Hilfe zeigen"
+        ]
+      ],
+      "webgl": {
+        "ordner": "stoff",
+        "name": "web",
+        "endung": ".unityweb",
+        "version": "2026-12-26b",
+        "mb": 22
       }
     },
     {
