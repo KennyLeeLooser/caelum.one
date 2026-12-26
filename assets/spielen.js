@@ -39,8 +39,12 @@
     .then(function (j) {
       var d = (j.demos || []).filter(function (x) { return x.id === id; })[0];
       if (!d) return fehler('Diese Demo gibt es nicht.');
-      document.title = d.titel + ' · Developer · Caelum GmbH';
+      // Name der Demo im Browser-Reiter, auch nach einem Sprachwechsel: sprache.js setzt sonst den festen Titel zurück (25.12.2026)
+      var reiter = function () { document.title = T(d.titel) + ' · Developer · Caelum GmbH'; };
+      reiter(); document.addEventListener('caelum-sprache', reiter);
       document.getElementById('titel').textContent = d.titel;
+      // Zurück in den Reiter dieses Spiels (25.12.2026)
+      if (/^[a-z0-9]{1,20}$/.test(d.spiel || '')) document.querySelectorAll('header a').forEach(function (a) { a.href = '/developer/#' + d.spiel; });
       var w = d.webgl;
       if (!w || !/^[a-z0-9-]{1,40}$/.test(w.ordner || '') || !/^[A-Za-z0-9_.-]{1,60}$/.test(w.name || ''))
         return fehler(function () { return T('Für {name} gibt es noch keine Web-Fassung.', { name: T(d.titel) }); });
@@ -60,6 +64,9 @@
           // Auch Programmcode im Browser behalten (Standard des Laders: nur die Daten); fragt vor jedem Start nach neuer Fassung
           cacheControl: function () { return 'must-revalidate'; },
           companyName: 'Caelum GmbH', productName: d.titel, productVersion: fassung,
+          // Lehnt der Browser das Einfangen der Maus ab (z. B. kurz nach Esc), läuft das Spiel einfach weiter.
+          // Ohne diese Zeile zeigt Unity dafür ein Meldungsfenster, das die Seite anhält.
+          errorHandler: function (text) { return /pointer ?lock|exited the lock/i.test(text); },
           devicePixelRatio: Math.min(2, window.devicePixelRatio || 1)
         }, fortschritt)
           .then(function (inst) {

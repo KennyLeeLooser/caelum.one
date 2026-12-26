@@ -1,11 +1,44 @@
 {
-  "_hinweis": "Demos auf www.caelum.one/developer/. Neuer Eintrag = neue Karte. Feld webgl leer = Karte zeigt 'Web-Demo folgt'. Ist ein Unity-WebGL-Build da: Ordner developer/<id>/ (Build/ von Unity hinein, Dateien unkomprimiert oder mit 'Decompression Fallback', weil GitHub Pages keine Content-Encoding-Köpfe setzt; jede Datei < 100 MB) und webgl = { \"ordner\": \"<id>\", \"name\": \"<Dateiname ohne Endung in Build/>\" } setzen. Feld link = { \"url\": \"https://…\", \"text\": \"Ansehen\" } öffnet eine fertige Web-Fassung ausserhalb von caelum.one (Knopf statt 'Web-Demo folgt'); bild = Pfad zu einem Bild unter /assets/.",
+  "_hinweis": "Demos auf www.caelum.one/developer/. Neuer Eintrag = neue Karte. Feld webgl leer = Karte zeigt 'Web-Demo folgt'. Ist ein Unity-WebGL-Build da: Ordner developer/<id>/ (Build/ von Unity hinein, Dateien unkomprimiert oder mit 'Decompression Fallback', weil GitHub Pages keine Content-Encoding-Köpfe setzt; jede Datei < 100 MB) und webgl = { \"ordner\": \"<id>\", \"name\": \"<Dateiname ohne Endung in Build/>\" } setzen. Feld link = { \"url\": \"https://… oder /seite/\", \"text\": \"Ansehen\" } öffnet eine fertige Web-Fassung ausserhalb oder eine eigene Seite von caelum.one (Knopf statt 'Web-Demo folgt'); bild = Pfad zu einem Bild unter /assets/. Ordnung (25.12.2026): spiele = Reiter in dieser Reihenfolge (der erste ist vorgewählt), rubriken = Unterkategorien; je Demo spiel, rubrik und einstieg (= grosse erste Karte). Kennungen nur a–z und 0–9, sie stehen auch in der Adresse: /developer/#second-fahren.",
+  "spiele": [
+    {
+      "id": "second",
+      "titel": "Second",
+      "text": "Unser Hauptspiel. Im Browser spielst du es in Teilen: Beginne in deinem Haus, fahr ein Rennen oder steig aufs Skateboard.",
+      "rubriken": [
+        {
+          "id": "zuhause",
+          "titel": "Zuhause"
+        },
+        {
+          "id": "fahren",
+          "titel": "Fahren"
+        },
+        {
+          "id": "skaten",
+          "titel": "Skaten"
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "titel": "First"
+    },
+    {
+      "id": "atlas",
+      "titel": "Atlas",
+      "text": "Die Welt als Karte, in zwei Fassungen."
+    }
+  ],
   "demos": [
     {
       "id": "mein-haus",
+      "spiel": "second",
+      "rubrik": "zuhause",
+      "einstieg": true,
       "titel": "Mein Haus",
       "untertitel": "Bewohnen, umbauen, losfahren",
-      "text": "Dein eigenes Haus als Spiel: als Figur durch die Räume gehen, Türen öffnen, in der Garage ins Auto steigen und hinaus auf die Strasse fahren. Wände, Fenster und Türen gehen zu Bruch, wenn das Auto hineinfährt.",
+      "text": "Dein eigenes Haus als Spiel: als Figur durch die Räume gehen, Türen öffnen, in der Garage ins Auto steigen und hinaus auf die Strasse fahren. Es steht an echten Strassen in Luzern, Bern, Zürich, Lausanne oder Chur, dazu kommt ein Rundkurs. Wände, Fenster und Türen gehen zu Bruch, wenn das Auto hineinfährt.",
       "engine": "Unity 6",
       "plattformen": [
         "Web"
@@ -23,9 +56,31 @@
       }
     },
     {
+      "id": "rennen",
+      "spiel": "second",
+      "rubrik": "fahren",
+      "titel": "Caelum Online",
+      "untertitel": "Rennen mit anderen",
+      "text": "RC-Rennen gegen Spieler am PC und am Handy: Kanal wählen, Freunde per Link einladen, drei Runden fahren. Browser und Windows-Spiel fahren auf derselben Strecke und demselben Server.",
+      "plattformen": [
+        "Web",
+        "Windows"
+      ],
+      "status": "Live",
+      "farbe": "#4FD1C5",
+      "bild": "/assets/developer/rennen.webp",
+      "bildText": "Rennstrecke von oben, mehrere RC-Autos in der Kurve",
+      "link": {
+        "url": "/rennen/",
+        "text": "Im Browser spielen"
+      }
+    },
+    {
       "id": "second-skate",
-      "titel": "Second",
-      "untertitel": "Skate und Freerun (Versuch)",
+      "spiel": "second",
+      "rubrik": "skaten",
+      "titel": "Skate und Freerun",
+      "untertitel": "Tricks zeigen, absteigen, klettern",
       "text": "Kleine Fassung unseres Hauptspiels zum Ausprobieren: als Skelett mit T-Shirt Skateboard fahren, Tricks zeigen, absteigen und über Mauern, Stangen und Dächer laufen. Holz, Glas und Backstein gehen zu Bruch. Spielbar mit Tastatur, Gamepad oder Touch.",
       "engine": "Unity 6",
       "plattformen": [
@@ -45,6 +100,8 @@
     },
     {
       "id": "raum-creator",
+      "spiel": "second",
+      "rubrik": "zuhause",
       "titel": "Raum-Creator",
       "untertitel": "Räume und Kulissen planen",
       "text": "Räume und Kulissen planen, direkt im Browser: Wände ziehen, Türen und Fenster setzen, einrichten, Licht wählen. Dann das Ganze als Modell auf dem Tisch ansehen oder in Augenhöhe hindurchgehen. Die Pläne bleiben auf deinem Gerät.",
@@ -66,6 +123,7 @@
     },
     {
       "id": "first",
+      "spiel": "first",
       "titel": "First",
       "untertitel": "Physik-Labor",
       "text": "Unser erstes Spiel, gebaut aus unseren eigenen Unity-Modulen CaelumPhysics und CaelumMaster: ein Labor, in dem Kisten, Fässer und Glas so reagieren, wie man es erwartet – sie rollen, stossen aneinander und zerbrechen. Daran testen wir, was später in Kundenprojekte geht.",
@@ -77,16 +135,19 @@
       ],
       "status": "In Entwicklung",
       "farbe": "#D97757",
+      "bild": "/assets/developer/first.webp",
+      "bildText": "Labor von oben: Kisten, Fass und Becher auf einem Holztisch",
       "webgl": {
         "ordner": "first",
-        "name": "web-br",
+        "name": "web-1225",
         "endung": ".unityweb",
-        "version": "2026-11-20-br",
-        "mb": 34
+        "version": "2026-12-25",
+        "mb": 39
       }
     },
     {
       "id": "atlas-original",
+      "spiel": "atlas",
       "titel": "Atlas",
       "untertitel": "Original",
       "text": "Die Welt, wie sie ist: CesiumJS mit Googles fotorealistischen 3D-Kacheln, so wie wir sie getestet und auf Handy und PC flüssig zum Laufen gebracht haben – ohne eigene Funktionen. Als Vergleich zu dem, was wir daraus schaffen.",
@@ -105,6 +166,7 @@
     },
     {
       "id": "atlas",
+      "spiel": "atlas",
       "titel": "One United Flower",
       "untertitel": "Unsere Interpretation",
       "text": "Dieselbe Welt mit unseren Ideen: Ländermenü, Zoomleiter von der Kugel bis in die Stadt und Blumen an echten Orten. Auf Stufe „1“ öffnet sich die Miniaturwelt Bern – im Spiel entstehen daraus kleine Welten zum Erleben.",

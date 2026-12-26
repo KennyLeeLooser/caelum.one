@@ -4,6 +4,7 @@
 // darum fahren Browser und Windows-Spiel auf derselben Bahn. Jeder rechnet sein eigenes Auto und meldet es 30× pro Sekunde.
 // Kein PC-Name im Netz: Rechner = „Browser“. Gemerkt werden nur Name und Wiederverbindungs-Schlüssel (localStorage).
 // Ausbau 24.12. abends: Controller (Gamepad), Einladungslink (?k=Kanal, Teilen/Zwischenablage), Bildschirm bleibt an, Vibration, Vollbild.
+// 26.12.2026: Ist der Server aus, bleibt die Seite nicht mehr auf „verbinde …“ stehen, sondern sagt es und zeigt den Weg zum Fahren ohne Server.
 // KI-Beitrag (Claude, GB-7), 24.12.2026 – Freigabe durch Kenny Looser offen (GB-8).
 (function () {
   'use strict';
@@ -88,7 +89,7 @@
   };
 
   // ------------------------------------------------------------------ Zustand
-  var ws = null, verbunden = false, platz = -1, schluessel = [0, 0], letztesPaket = 0, naechstesHallo = 0, wunschWeg = false;
+  var ws = null, verbunden = false, platz = -1, schluessel = [0, 0], letztesPaket = 0, naechstesHallo = 0, wunschWeg = false, ohneSeit = 0, warDrin = false;
   var phase = -1, serverTick = 0, serverTickZeit = 0, startTick = 0, rang = [], gesamt = 0, bereit = {}, ichBereit = false, streckeServer = 0, rundenServer = RUNDEN;
   var fremde = {}, pingMs = -1, eigenerTick = 0, kanal = 0, groesse = 8, name = '';
   var auto = { x: 0, z: 0, h: 0, v: 0, crash: 0 }, sHinweis = 0, warPhase = -1;
@@ -103,7 +104,8 @@
   }
 
   function verbinden() {
-    $('fehler').hidden = true;
+    $('fehler').hidden = $('ohne').hidden = true;
+    if (!ohneSeit) ohneSeit = performance.now();
     name = ($('name').value || '').trim().slice(0, 24) || name;
     speicher('caelum-online-name', name);
     kanal = +$('kanal').value || 0; groesse = +$('groesse').value || 8;
@@ -128,7 +130,7 @@
   }
 
   function verlassen() {
-    wunschWeg = true;
+    wunschWeg = true; ohneSeit = 0; warDrin = false;
     if (ws) { senden(new Uint8Array([A.Tschuess]).buffer); try { ws.close(); } catch (e) {} }
     ws = null; verbunden = false; platz = -1; phase = -1; fremde = {}; rang = [];
     $('start').hidden = false; $('knoepfe').hidden = true; $('steuer').hidden = true; $('liste-box').hidden = true; $('mitte').hidden = true;
@@ -137,7 +139,9 @@
     zustand('nicht verbunden', '');
   }
 
-  function fehler(t) { $('fehler').textContent = t; $('fehler').hidden = false; }
+  // Seit 9 Sekunden kein Server (mitten im Rennen: 30 Sekunden): zurück zum Start, mit einem Weg ohne Server
+  function serverAus() { verlassen(); fehler('Der Spielserver ist gerade nicht erreichbar. Versuch es später noch einmal.'); $('ohne').hidden = false; $('ohne').scrollIntoView({ block: 'nearest' }); }
+  function fehler(t) { $('fehler').textContent = t; $('fehler').hidden = false; $('fehler').scrollIntoView({ block: 'nearest' }); }
   function zustand(t, klasse) { $('zustand').textContent = t; $('punkt').className = 'rn-punkt' + (klasse ? ' ' + klasse : ''); }
 
   function empfangen(buf) {
@@ -148,6 +152,7 @@
         platz = r.u16(); schluessel = [r.u32(), r.u32()]; streckeServer = r.f32(); rundenServer = r.u8();
         speicher('caelum-online-schluessel', schluessel[0] + ',' + schluessel[1]);
         if (!verbunden) { verbunden = true; zustand('verbunden', 'an'); }
+        ohneSeit = 0; warDrin = true;
         break;
       case A.Voll: zustand('Kanal voll', ''); fehler('Dieser Kanal ist voll. Anderen Kanal wählen.'); verlassen(); break;
       case A.NichtOffen: zustand('nicht offen', ''); fehler('Für dein Land ist dieser Server nicht offen.'); verlassen(); break;
@@ -347,8 +352,9 @@
     var dt = Math.min(0.1, (jetzt - zuletzt) / 1000); zuletzt = jetzt; sammel += dt;
     if (ws && ws.readyState === 1) {
       if (!verbunden && jetzt >= naechstesHallo) { hallo(); naechstesHallo = jetzt + 500; }
-      if (verbunden && jetzt - letztesPaket > 3000) { verbunden = false; zustand('Server schweigt · verbinde neu …', 'halb'); }
+      if (verbunden && jetzt - letztesPaket > 3000) { verbunden = false; ohneSeit = jetzt; zustand('Server schweigt · verbinde neu …', 'halb'); }
     }
+    if (ohneSeit && jetzt - ohneSeit > (warDrin ? 30000 : 9000)) serverAus();
     while (sammel >= TICK) { fahren(TICK); melden(); sammel -= TICK; }
     zeichnen(); mitte();
     requestAnimationFrame(schritt);

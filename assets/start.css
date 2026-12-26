@@ -13,6 +13,7 @@
     --c-qr: #A585D6; /* Caelum QR, Programmfarbe Violett (Kenny 19.11.2026) */
     --c-schluessel: #C9A227; /* Caelum Schlüsselanhänger, Messing (Kenny 20.11.2026, GB-34) */
     --c-creator: #E8A33D; /* Caelum Creator, Bernstein = Farbe des Programmsymbols (Entscheid Kenny 28.11.2026), Gegenstück zum Viewer-Gold */
+    --c-second: #3FA3AE; /* Second, Petrol wie die Demokarte, heller für den dunklen Grund (Vorschlag Claude 25.12.2026) */
     --c-spielkasten: #D93A4A; /* Caelum Spielkasten, Rennrot (Entscheid Kenny 16.12.2026) */
     --c-motion: #BC5695; --c-library: #E6D8BC; --c-shot: #8DD471; --c-startup: #A9B4C2; --c-dlink: #5290EA; /* wie farben.json, matt (Kenny 30.11.2026) */
   }
@@ -370,6 +371,8 @@
 .fb-c-creator{background:var(--c-creator)}
 .ob-c-spielkasten{border-top:3px solid var(--c-spielkasten)}
 .fb-c-spielkasten{background:var(--c-spielkasten)}
+.ob-c-second{border-top:3px solid var(--c-second)}
+.fb-c-second{background:var(--c-second)}
 .ob-c-replay{border-top:3px solid var(--c-replay)}
 .fb-c-replay{background:var(--c-replay)}
 .ob-c-rorschach{border-top:3px solid var(--c-rorschach)}

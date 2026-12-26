@@ -104,5 +104,6 @@
   var gespeichert = null; try { gespeichert = localStorage.getItem('caelum-online-format'); } catch (e) { /* privat */ }
   format(gespeichert || (window.innerHeight >= 1000 ? 'tv' : 'handheld'));
 
-  zeigen();
+  // Einstieg von der Rennseite, wenn der Spielserver aus ist (26.12.2026): gleich zum Fahren ohne Server
+  if (location.hash === '#lokal') wechsel('lokal'); else zeigen();
 })();

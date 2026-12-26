@@ -178,7 +178,7 @@ body.om-spielt .om-strecke { opacity: .18; }
 @media (forced-colors: active) { .om-kachel:focus-visible, .om-zeile:focus-visible { outline: 4px solid Highlight; } }
 
 /* Einstiegsbild Browser (Kenny 22.12.: „angenehmes Einstiegsbild auch in den Server“): eigene Europa-Kugel im Browserfenster */
-.om-fenster { margin: 0 0 calc(var(--f) * .7); border: 1.5px solid rgba(122, 140, 155, .55); border-radius: calc(var(--f) * .5); overflow: hidden; background: #0b1d2a; max-width: calc(var(--f) * 14); }
+.om-fenster { margin: 0 0 calc(var(--f) * .7); border: 1.5px solid rgba(122, 140, 155, .55); border-radius: calc(var(--f) * .5); overflow: hidden; background: #0b1d2a; max-width: calc(var(--f) * 13); }
 .om-fensterleiste { display: flex; align-items: center; gap: calc(var(--f) * .3); padding: calc(var(--f) * .3) calc(var(--f) * .5); background: rgba(10, 14, 18, .75); border-bottom: 1px solid rgba(122, 140, 155, .35); }
 .om-fensterleiste i { width: calc(var(--f) * .45); height: calc(var(--f) * .45); border-radius: 50%; background: rgba(122, 140, 155, .55); }
 .om-fensterleiste b { flex: 1; margin-left: calc(var(--f) * .5); padding: calc(var(--f) * .1) calc(var(--f) * .6); border-radius: 99px; background: rgba(122, 140, 155, .18); color: var(--gedaempft); font-weight: 400; font-size: calc(var(--f) * .6); text-align: center; letter-spacing: .03em; }

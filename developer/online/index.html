@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
-<link rel="stylesheet" href="/assets/online-menue.css?v=5">
+<link rel="stylesheet" href="/assets/online-menue.css?v=6">
 </head>
 <body class="om">
 <div class="om-buehne">
@@ -45,23 +45,31 @@
       <ol class="om-stufen" aria-label="Stufen">
         <li class="fertig"><b>1</b><span>Studio-Netz</span></li>
         <li class="fertig"><b>2</b><span>Eigener Server</span></li>
-        <li class="jetzt"><b>3</b><span>Browser · Referenz</span></li>
-        <li><b>4</b><span>250 Spieler</span></li>
+        <li class="fertig"><b>3</b><span>Browser</span></li>
+        <li class="jetzt"><b>4</b><span>250 Spieler</span></li>
       </ol>
       <div class="om-liste">
-        <a class="om-zeile" data-tafel="browser" href="https://oneunitedflower.ch/?rennen=1" target="_blank" rel="noopener"><span>Im Browser fahren</span><span class="om-wert">Referenz ▶</span></a>
+        <a class="om-zeile" data-tafel="browser" href="/rennen/"><span>Im Browser fahren</span><span class="om-wert">Jetzt ▶</span></a>
+        <a class="om-zeile" data-tafel="karte" href="https://oneunitedflower.ch/?rennen=1" target="_blank" rel="noopener"><span>Auf der Weltkarte fahren</span><span class="om-wert">Referenz ▶</span></a>
         <button class="om-zeile" data-tafel="windows"><span>Windows-Spiel</span><span class="om-wert">Studio-Netz</span></button>
         <a class="om-zeile" data-tafel="server" href="/developer/multiplayer/"><span>So kommt man auf den Server</span><span class="om-wert">▶</span></a>
         <button class="om-zeile" data-ziel="start"><span>Zurück</span><span class="om-wert"></span></button>
       </div>
       <div class="om-tafel" data-tafel-fuer="browser">
         <div class="om-fenster" aria-hidden="true">
+          <div class="om-fensterleiste"><i></i><i></i><i></i><b translate="no">caelum.one/rennen</b></div>
+          <img class="om-einstieg" src="/assets/developer/rennen.webp" alt="" width="960" height="540">
+        </div>
+        <p class="om-zustand">Im Browser</p>
+        <p class="om-leise">Am Handy oder am PC gegen andere fahren, auch gegen Spieler im Windows-Spiel. Kanal wählen, verbinden, „Bereit“ drücken. Freunde kommen über den Einladungslink direkt in deinen Kanal.</p>
+      </div>
+      <div class="om-tafel" data-tafel-fuer="karte" hidden>
+        <div class="om-fenster" aria-hidden="true">
           <div class="om-fensterleiste"><i></i><i></i><i></i><b>oneunitedflower.ch</b></div>
           <img class="om-einstieg" src="/assets/online/kugel-europa.svg" alt="" width="320" height="200">
         </div>
         <p class="om-zustand">Im Browser · Referenz</p>
         <p class="om-leise">Das RC-Rennen läuft im Browser auf der Weltkarte oneunitedflower.ch, mit derselben Fahrphysik wie im Spiel. Auf der Kugel Bern oder Porto anfliegen: „1“ zeigt die Stadt von oben, „3D erstellen“ stellt sie auf, dann startet das Rennen.</p>
-        <p class="om-leise">Im Browser fährst du vorerst allein. Gemeinsam mit den Windows-Spielern folgt mit Stufe 3.</p>
       </div>
       <div class="om-tafel" data-tafel-fuer="windows" hidden>
         <svg class="om-schema" viewBox="0 0 320 132" aria-hidden="true">
@@ -82,7 +90,7 @@
       </div>
       <div class="om-tafel" data-tafel-fuer="server" hidden>
         <p class="om-zustand">Studio-Server · Dauerbetrieb</p>
-        <p class="om-leise">Im Studio-Netz fahren wir mit dem Windows-Spiel. Im Browser folgt das Rennen mit Stufe 3.</p>
+        <p class="om-leise">Im Studio-Netz fahren wir mit dem Windows-Spiel. Im Browser kannst du aus Europa und der Schweiz mitfahren.</p>
         <p class="om-leise om-klein">Gemessen</p>
         <ul class="om-werte">
           <li><span>Takt</span><span>30 pro Sekunde</span></li>
@@ -169,7 +177,7 @@
     </footer>
   </main>
 </div>
-<script src="/assets/online-menue.js?v=4" defer></script>
+<script src="/assets/online-menue.js?v=5" defer></script>
 <script src="/assets/online/rc-kern.js?v=1" defer></script>
 <script src="/assets/online/rc-lokal.js?v=3" defer></script>
 <script src="/assets/sprache.js?v=11" defer></script>
