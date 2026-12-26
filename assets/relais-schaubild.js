@@ -15,7 +15,7 @@
   var TEMPO = ruhig ? 0.25 : 0.5;                              // Bildpunkte je ms
   var RELAIS = { x: 430, y: 165, b: 160, h: 120 };
   var ZIELE = [
-    { name: 'x99', titel: 'X99', unter: 'Spielserver', ort: '100.118.246.24:7777', x: 780, y: 40, b: 160, h: 100, aus: 30, spur: 676 },
+    { name: 'x99', titel: 'X99', unter: 'Spielserver', ort: '100.64.0.30:7777', x: 780, y: 40, b: 160, h: 100, aus: 30, spur: 676 },
     { name: 'pi', titel: 'Pi-Server', unter: 'auf dem relais', ort: '127.0.0.1:7778', x: 780, y: 300, b: 160, h: 100, aus: 90, spur: 700 }
   ];
   var start = performance.now(), jetzt = start, modus = 'auto', flutS = null;
@@ -367,7 +367,7 @@
     zuruecksetzen(); notiere('ablauf von vorn'); ablaufKnopf(true); abspielen(0);
   });
 
-  notiere('relais bereit · lauscht auf 0.0.0.0:7777/udp · Ziele x99=100.118.246.24:7777, pi=127.0.0.1:7778 · Modus auto');
+  notiere('relais bereit · lauscht auf 0.0.0.0:7777/udp · Ziele x99=100.64.0.30:7777, pi=127.0.0.1:7778 · Modus auto');
   zuruecksetzen();
   setInterval(waechter, 200);
   setInterval(zeichne, 80);
