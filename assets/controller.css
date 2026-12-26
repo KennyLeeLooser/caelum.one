@@ -1,0 +1,74 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. */
+/* Controller-Einstellungen der Spielseite (assets/controller.js). Baut auf recht.css und developer.css auf.
+   KI-Beitrag (Claude, GB-7), 26.12.2026 – Freigabe durch Kenny Looser offen (GB-8). */
+body.spiel nav .ctl-knopf { display: inline-flex; align-items: center; gap: 6px; }
+.ctl-knopf svg { flex: none; }
+.ctl-knopf.an { color: var(--text); border-color: var(--sky); }
+.ctl-knopf:focus-visible, .ctl button:focus-visible, .ctl select:focus-visible, .ctl input:focus-visible, .ctl summary:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+@media (max-width: 640px) {
+  body.spiel nav { gap: 10px; }
+  body.spiel nav button { padding: 5px 8px; }
+  .ctl-knopf span { display: none; }
+}
+
+.ctl-zettel { position: fixed; left: 50%; top: 76px; transform: translateX(-50%); z-index: 20; width: max-content; max-width: min(560px, calc(100vw - 24px)); background: var(--bg-deep); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-size: 14px; }
+.ctl-zettel[hidden] { display: none; }
+
+.ctl { width: min(900px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); overflow: hidden; }
+.ctl[open] { display: flex; flex-direction: column; }
+.ctl::backdrop { background: rgba(0, 0, 0, .6); }
+.ctl-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.ctl-kopf h2 { margin: 0; font-size: 18px; }
+.ctl-zu { font: inherit; font-size: 16px; line-height: 1; background: none; color: var(--text-soft); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; cursor: pointer; }
+.ctl-zu:hover { color: var(--text); border-color: var(--muted); }
+.ctl-innen { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 8px 26px; padding: 14px 18px 16px; overflow-y: auto; overscroll-behavior: contain; }
+.ctl h3 { margin: 0 0 8px; font-size: 15px; color: var(--text); }
+
+.ctl-stand { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.ctl-stand::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 8px; }
+.ctl-stand.an { color: var(--text); }
+.ctl-stand.an::before { background: #6FCF97; }
+.ctl-bild svg { display: block; width: 100%; height: auto; }
+.ctl-koerper { fill: var(--bg-deep); stroke: var(--line); stroke-width: 1.5; }
+.ctl-t circle, .ctl-t rect { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.ctl-t text { fill: var(--text-soft); stroke: none; font-size: 9px; font-weight: 600; text-anchor: middle; }
+.ctl-t .ctl-ring { fill: var(--bg); stroke: var(--line); }
+.ctl-t .ctl-voll { fill: var(--accent); stroke: none; }
+.ctl-t.an circle:not(.ctl-ring), .ctl-t.an rect:first-child { fill: var(--accent); stroke: var(--accent); }
+.ctl-t.an text { fill: #1F1E1D; }
+
+.ctl-zeile { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; font-size: 14px; color: var(--text-soft); }
+.ctl-zeile > span { flex: 1; min-width: 0; }
+.ctl-zeile select { font: inherit; font-size: 14px; max-width: 58%; background: var(--bg-deep); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+.ctl-zeile input[type="range"] { flex: 0 1 120px; min-width: 60px; accent-color: var(--accent); }
+.ctl-zeile output { flex: none; width: 3.2em; text-align: right; color: var(--muted); }
+.ctl-haken { cursor: pointer; }
+.ctl-haken input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.ctl-reihe { display: flex; align-items: center; gap: 10px; }
+.ctl-reihe .ctl-haken { flex: 1; }
+.ctl-reihe .ctl-klein { margin-top: 10px; }
+.ctl-klein { font: inherit; font-size: 13px; background: var(--bg-deep); color: var(--text-soft); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.ctl-klein:hover:not(:disabled) { color: var(--text); border-color: var(--muted); }
+.ctl-klein:disabled { opacity: .45; cursor: default; }
+.ctl-hinweis { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.ctl-hinweis[hidden] { display: none; }
+
+.ctl-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 3px 10px; }
+.ctl-liste li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 34px; margin: 0; padding: 2px 6px; border-radius: 8px; font-size: 14px; color: var(--text-soft); }
+.ctl-liste li.an { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--text); }
+.ctl-liste kbd { justify-self: start; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--text); background: var(--bg-deep); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 8px; min-width: 30px; text-align: center; }
+.ctl-hilfe { margin-top: 14px; font-size: 14px; }
+.ctl-hilfe summary { cursor: pointer; color: var(--link); border-radius: 6px; }
+.ctl-hilfe ul { margin: 8px 0 0; }
+.ctl-hilfe li { font-size: 13px; }
+
+.ctl-fuss { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.ctl-fuss span { flex: 1; min-width: 0; }
+.ctl .btn { border: 0; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+
+@media (max-width: 700px) {
+  .ctl-innen { grid-template-columns: minmax(0, 1fr); }
+  .ctl-bild { max-width: 300px; margin: 0 auto; }
+  .ctl-zeile select { max-width: 62%; }
+}
+@media (max-height: 520px) { .ctl-kopf { padding: 8px 14px; } .ctl-fuss { padding: 8px 14px; } }

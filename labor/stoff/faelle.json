@@ -126,6 +126,141 @@
      "ende": 91
     }
    }
+  },
+  {
+   "id": "zelt_im_wind",
+   "titel": "Zelt im Wind · 7 m/s",
+   "datei": "glb/zelt_im_wind.glb",
+   "werte": [
+    [
+     "Stoff",
+     "Leinwand"
+    ],
+    [
+     "Wind",
+     "7 m/s, gleichmässig"
+    ],
+    [
+     "Gerüst",
+     "Stangen, Seile, Heringe im Sand"
+    ],
+    [
+     "Dauer",
+     "6 s, endlos"
+    ],
+    [
+     "Gerechnet in",
+     "Unity, Stoff-Löser von First"
+    ]
+   ],
+   "erklaerung": "Wände und Dach sind einzelne Stoffbahnen. Sie hängen an Stangen und werden von Seilen und Heringen gehalten. Bei 7 m/s bauschen sich die Bahnen, das Zelt bleibt stehen.",
+   "phasen": [
+    [
+     0,
+     "Wind 7 m/s"
+    ]
+   ],
+   "blick": {
+    "gier": -0.7,
+    "nick": 0.32,
+    "abstand": 8.5,
+    "ziel": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "spielen": "/developer/spielen.html?id=zelt"
+  },
+  {
+   "id": "zelt_im_sturm",
+   "titel": "Zelt im Sturm · Böe 14 m/s",
+   "datei": "glb/zelt_im_sturm.glb",
+   "werte": [
+    [
+     "Stoff",
+     "Leinwand"
+    ],
+    [
+     "Wind",
+     "Böe mit 14 m/s"
+    ],
+    [
+     "Gerüst",
+     "Stangen, Seile, Heringe im Sand"
+    ],
+    [
+     "Dauer",
+     "4 s"
+    ],
+    [
+     "Gerechnet in",
+     "Unity, Stoff-Löser von First"
+    ]
+   ],
+   "erklaerung": "Die Böe drückt in den Stoff, die Seile spannen sich, und die Heringe werden aus dem Sand gezogen. Danach hält nichts mehr das Zelt am Boden.",
+   "phasen": [
+    [
+     0,
+     "Böe 14 m/s"
+    ]
+   ],
+   "blick": {
+    "gier": -0.7,
+    "nick": 0.32,
+    "abstand": 9.5,
+    "ziel": [
+     0,
+     1.2,
+     0
+    ]
+   },
+   "spielen": "/developer/spielen.html?id=zelt"
+  },
+  {
+   "id": "tischtuchtrick",
+   "titel": "Tischtuchtrick · Ruck 7,5 m/s",
+   "datei": "glb/tischtuchtrick.glb",
+   "werte": [
+    [
+     "Tuch",
+     "Tischtuch auf dem gedeckten Tisch"
+    ],
+    [
+     "Ruck",
+     "7,5 m/s"
+    ],
+    [
+     "Gedeck",
+     "Teller, Gläser, Burger"
+    ],
+    [
+     "Dauer",
+     "3,6 s"
+    ],
+    [
+     "Gerechnet in",
+     "Unity, Stoff-Löser von First"
+    ]
+   ],
+   "erklaerung": "Mastergoose zieht das Tischtuch mit einem Ruck unter dem Gedeck weg. Ist der Ruck schnell genug, reicht die Reibung nicht, um Teller und Gläser mitzunehmen.",
+   "phasen": [
+    [
+     0,
+     "Tischtuchtrick"
+    ]
+   ],
+   "blick": {
+    "gier": 2.3,
+    "nick": 0.4,
+    "abstand": 5.2,
+    "ziel": [
+     0,
+     0.7,
+     0.3
+    ]
+   },
+   "spielen": "/developer/spielen.html?id=tischtuch"
   }
  ]
 }

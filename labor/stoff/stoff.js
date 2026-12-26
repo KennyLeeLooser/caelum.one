@@ -1,4 +1,5 @@
 /* KI-Beitrag (Claude, GB-7), 22.12.2026 – Stoff-Labor: spielt Blender-Simulationen (GLB mit Formschlüsseln) ab.
+   26.12.2026: dazu Fälle aus dem Stoff-Löser von First (Zelt im Wind, Zelt im Sturm, Tischtuchtrick) mit eigenen Werten, Phasen, Blick und Link zum Selbstspielen.
    Freigabe Kenny (GB-8) offen. Daten: faelle.json (Messung aus dem Blender-Add-on „Caelum Stoff-Labor“). */
 (function () {
   "use strict";
@@ -36,7 +37,7 @@
   const loslassen = () => { zug = null; buehne.classList.remove("ziehen"); };
   buehne.addEventListener("pointerup", loslassen);
   buehne.addEventListener("pointercancel", loslassen);
-  buehne.addEventListener("wheel", e => { e.preventDefault(); blick.abstand = Math.max(0.6, Math.min(6, blick.abstand * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
+  buehne.addEventListener("wheel", e => { e.preventDefault(); blick.abstand = Math.max(0.6, Math.min(14, blick.abstand * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
 
   function groesse() {
     const w = window.innerWidth, h = window.innerHeight;
@@ -48,13 +49,15 @@
   groesse();
 
   // Zustand
-  let daten = null, fall = null, modell = null, mischer = null, aktion = null, dauer = 1, spielt = true, netz = null;
+  let daten = null, fall = null, modell = null, mischer = null, aktion = null, dauer = 1, spielt = true, netze = [], lauf = 0;
+  const start = { gier: blick.gier, nick: blick.nick, abstand: blick.abstand, ziel: blick.ziel.clone() };
+  function raeumen(o) { o.traverse(k => { if (k.geometry) k.geometry.dispose(); const m = k.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(x => { if (x.map) x.map.dispose(); x.dispose(); }); }); }
   const lader = new THREE.GLTFLoader();
   const fmt = (z, e) => (z === null || z === undefined) ? "–" : String(z).replace(".", ",") + (e ? " " + e : "");
   const GRIFF = { KANTE_MITTE: "Kante Mitte", ECKE: "Ecke", KANTE: "ganze Kante" };
 
-  function werteZeigen(m) {
-    const zeilen = [
+  function werteZeigen(m, f) {
+    const zeilen = f.werte || [
       ["Werkstoff", m.werkstoff], ["Fläche", m.flaeche], ["Mesh-Grid", m.gitter + " (" + m.punkte + " Punkte)"],
       ["Griff", GRIFF[m.griff] || m.griff], ["Zug", fmt(m.tempo_m_s, "m/s") + " über " + fmt(m.strecke_m, "m")],
       ["Tuch folgt", fmt(m.tuch_folgt_cm, "cm")], ["Schlupf", fmt(m.schlupf_prozent, "%")],
@@ -68,7 +71,7 @@
       const dd = document.createElement("dd"); dd.textContent = v;
       dl.append(dt, dd);
     }
-    $("erklaerung").textContent = m.nachrutschen_cm < 0.5
+    $("erklaerung").textContent = f.erklaerung ? f.erklaerung : m.nachrutschen_cm < 0.5
       ? "Steifes Blatt: es geht als Ganzes mit und steht sofort, wenn der Griff anhält – nichts staut sich, nichts rutscht nach."
       : m.bis_ruhe_s === null
         ? "Ruck: das Tuch hat so viel Schwung, dass es nach dem Stopp weiterrutscht und sich in hohen Falten aufwirft."
@@ -77,6 +80,7 @@
 
   function phase(t) {
     if (!fall) return "–";
+    if (fall.phasen) { let text = "–"; for (const [ab, name] of fall.phasen) if (t >= ab) text = name; return text; }
     const b = fall.messung.bilder, f = t * daten.fps + 1;
     if (f < b.start) return "liegt";
     if (f < b.stopp) return "wird gezogen";
@@ -88,12 +92,16 @@
   function laden(f) {
     fall = f;
     for (const b of $("faelle").children) b.setAttribute("aria-selected", b.dataset.id === f.id ? "true" : "false");
-    werteZeigen(f.messung);
+    werteZeigen(f.messung || {}, f);
+    const b = f.blick || start, nr = ++lauf, selbst = $("selbst");
+    blick.gier = b.gier; blick.nick = b.nick; blick.abstand = b.abstand; blick.ziel.copy(b.ziel.isVector3 ? b.ziel : new THREE.Vector3(b.ziel[0], b.ziel[1], b.ziel[2]));
+    selbst.hidden = !f.spielen; if (f.spielen) selbst.href = f.spielen;
     lader.load(f.datei, gltf => {
-      if (modell) szene.remove(modell);
+      if (nr !== lauf) { raeumen(gltf.scene); return; }   // inzwischen wurde ein anderer Fall gewählt
+      if (modell) { szene.remove(modell); raeumen(modell); }
       modell = gltf.scene;
       szene.add(modell);
-      netz = null;
+      netze = [];
       const stoffe = [];
       modell.traverse(o => { if (o.isMesh && o.morphTargetInfluences && o.morphTargetInfluences.length) stoffe.push(o); });
       stoffe.forEach(o => {   // erst sammeln, dann anhängen – sonst besucht traverse das neue Netz und hängt endlos an
@@ -104,7 +112,7 @@
           draht.morphTargetDictionary = o.morphTargetDictionary;
           draht.visible = $("netz").checked;
           o.add(draht);
-          netz = draht;
+          netze.push(draht);
         }
       });
       mischer = new THREE.AnimationMixer(modell);
@@ -113,7 +121,7 @@
       aktion = clip ? mischer.clipAction(clip) : null;
       if (aktion) { aktion.setLoop(THREE.LoopRepeat); aktion.play(); }
       spielt = true; $("spielen").textContent = "❚❚";
-    }, undefined, () => { $("erklaerung").textContent = "Das Modell konnte nicht geladen werden."; });
+    }, undefined, () => { if (nr === lauf) $("erklaerung").textContent = "Das Modell konnte nicht geladen werden."; });
   }
 
   fetch("faelle.json").then(r => r.json()).then(d => {
@@ -124,12 +132,12 @@
       b.addEventListener("click", () => laden(f));
       $("faelle").append(b);
     }
-    laden(d.faelle[0]);
+    laden(d.faelle.find(f => "#" + f.id === location.hash) || d.faelle[0]);
   });
 
   $("spielen").addEventListener("click", () => { spielt = !spielt; $("spielen").textContent = spielt ? "❚❚" : "▶"; });
   $("zeit").addEventListener("input", e => { if (aktion) { aktion.time = e.target.value / 1000 * dauer; spielt = false; $("spielen").textContent = "▶"; } });
-  $("netz").addEventListener("change", e => { if (netz) netz.visible = e.target.checked; });
+  $("netz").addEventListener("change", e => { netze.forEach(n => { n.visible = e.target.checked; }); });
 
   const uhr = new THREE.Clock();
   function bild() {

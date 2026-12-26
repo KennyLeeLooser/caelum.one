@@ -52,6 +52,15 @@
       var basis = '/developer/' + w.ordner + '/Build/' + w.name, endung = w.endung || '';   // endung z. B. '.unityweb' oder ''
       var s = document.createElement('script');
       s.src = basis + '.loader.js';
+      // Controller (26.12.2026): Nennt die Demo ihre Belegung, kommt zuerst das Modul mit den Einstellungen; es muss vor dem Spiel da sein
+      var starten = function () { document.body.appendChild(s); };
+      if (Array.isArray(d.controller) && d.controller.length && navigator.getGamepads) {
+        var c = document.createElement('script'), los = starten;
+        starten = function () { document.body.appendChild(c); };
+        c.src = '/assets/controller.js?v=1';
+        c.onload = function () { if (window.CaelumController) window.CaelumController.starten(d.controller, canvas); los(); };
+        c.onerror = los;
+      }
       var fassung = w.version || '1';
       if (w.mb > 0 && gemerkt() !== fassung) zeigeHinweis(Math.round(w.mb));
       s.onerror = function () { fehler('Die Demo konnte nicht geladen werden.'); };
@@ -71,12 +80,13 @@
         }, fortschritt)
           .then(function (inst) {
             laden.hidden = true; canvas.focus(); gemerkt(fassung);
+            if (window.CaelumController) window.CaelumController.bereit();
             vollbild.hidden = false;
             vollbild.addEventListener('click', function () { inst.SetFullscreen(1); });
           })
           .catch(function () { fehler('Die Demo konnte nicht gestartet werden.'); });
       };
-      document.body.appendChild(s);
+      starten();
     })
     .catch(function () { fehler('Die Demo-Liste konnte nicht geladen werden.'); });
 })();

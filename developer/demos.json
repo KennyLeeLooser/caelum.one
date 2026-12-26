@@ -146,6 +146,81 @@
       }
     },
     {
+      "id": "zelt",
+      "spiel": "first",
+      "titel": "Zelt im Wind",
+      "untertitel": "Stoff, Seile, Heringe",
+      "text": "Ein Strandzelt aus echter Stoff-Physik. Greif Leinwand, Seile oder Stangen mit der Maus, dem Finger oder dem Controller, dreh den Wind auf bis zum Orkan, kapp Seile, schneid den Stoff auf oder fahr mit dem Auto hinein. Was reisst, bricht oder aus dem Sand gezogen wird, rechnet das Spiel.",
+      "engine": "Unity 6",
+      "plattformen": [
+        "Web"
+      ],
+      "status": "Spielprobe",
+      "farbe": "#2B5C9E",
+      "bild": "/assets/developer/zelt.webp",
+      "bildText": "Blau-weiss gestreiftes Strandzelt mit Seilen und Heringen im Sand",
+      "controller": [
+        ["rt", "Halten und bewegen: greifen"],
+        ["unten", "Seil kappen, Stange wegtreten, hingehen"],
+        ["stickl", "Gehen"],
+        ["stickr", "Umschauen"],
+        ["lt", "Schneller gehen"],
+        ["kreuz", "Wind und Windrichtung"],
+        ["rechts", "Messer oder Hand"],
+        ["links", "Auto losschicken"],
+        ["oben", "Nächster Stoff"],
+        ["lb", "Sand oder Wiese"],
+        ["rb", "Mürber Stoff"],
+        ["start", "Neu aufbauen"],
+        ["auswahl", "Hilfe zeigen"]
+      ],
+      "webgl": {
+        "ordner": "stoff",
+        "name": "web",
+        "endung": ".unityweb",
+        "version": "2026-12-26",
+        "mb": 12
+      }
+    },
+    {
+      "id": "tischtuch",
+      "spiel": "first",
+      "titel": "Tischtuch-Spiel",
+      "untertitel": "Der Trick mit dem Tuch",
+      "text": "Mastergoose fasst das Tischtuch mit dem Schnabel und reisst es weg: Bleibt das Gedeck stehen? Wähl Samt, Seide, Papier oder Karton, leg es auf Holz, Glas oder Marmor und stell Reibung und Ruck ein. Teller, Gläser und Burger folgen der Physik. Spielbar mit Tastatur, Finger oder Controller.",
+      "engine": "Unity 6",
+      "plattformen": [
+        "Web"
+      ],
+      "status": "Spielprobe",
+      "farbe": "#8E1B2C",
+      "bild": "/assets/developer/tischtuch.webp",
+      "bildText": "Gans mit Krone und Cape neben einem Tisch mit rotem Tischtuch",
+      "controller": [
+        ["rt", "Halten: Zipfel im Schnabel"],
+        ["unten", "Ruck, sonst hüpfen"],
+        ["stickl", "Laufen"],
+        ["stickr", "Umschauen"],
+        ["lt", "Rennen"],
+        ["start", "Tisch neu decken"],
+        ["rb", "Tisch abräumen"],
+        ["oben", "Nächster Werkstoff"],
+        ["links", "Nächste Fläche"],
+        ["rechts", "Cape an oder ab"],
+        ["kreuz", "Ruckstärke und Reibung"],
+        ["lb", "Halten: mit der Hand zielen"],
+        ["r3", "Tisch von oben"],
+        ["auswahl", "Hilfe zeigen"]
+      ],
+      "webgl": {
+        "ordner": "stoff",
+        "name": "web",
+        "endung": ".unityweb",
+        "version": "2026-12-26",
+        "mb": 12
+      }
+    },
+    {
       "id": "atlas-original",
       "spiel": "atlas",
       "titel": "Atlas",

@@ -40,3 +40,6 @@ canvas{display:block;width:100%;height:100%}
   .tafel{left:8px;right:8px;width:auto;top:8px;max-height:42%}
   .phase{min-width:0;display:none}
 }
+.selbst{display:inline-block;margin:2px 0 4px;color:var(--accent);font-weight:600;text-decoration:none}
+.selbst:hover,.selbst:focus-visible{text-decoration:underline}
+.selbst[hidden]{display:none}
