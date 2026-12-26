@@ -5530,5 +5530,14 @@
   "Stick": "Stick",
   "SL + Stick": "SL + stick",
   "SL + Tasten": "SL + botones",
-  "Menü": "Menú"
+  "Menü": "Menú",
+  "Tuch-Spiel": "Juego de la manta",
+  "Picknick mit der Gans": "Pícnic con la oca",
+  "Als Gans packst du eine Picknickdecke mit dem Schnabel am Rand, hebst sie an und ziehst sie mit Äpfeln, Käse und Flasche zum Picknickplatz. Der lange Hals bestimmt die Höhe: Tief unten schleift die Decke, hoch oben rollt alles herunter. Spielbar mit Tastatur und Maus oder mit dem Controller.": "Como oca agarras una manta de pícnic por el borde con el pico, la levantas y la arrastras hasta el sitio del pícnic con manzanas, queso y una botella encima. El cuello largo marca la altura: abajo la manta se arrastra, arriba todo rueda y se cae. Se juega con teclado y ratón o con mando.",
+  "Gans zieht eine blaue Picknickdecke mit Äpfeln, Käse und Flasche am Rand hoch": "Oca que levanta por el borde una manta de pícnic azul con manzanas, queso y una botella",
+  "Halten: Rand im Schnabel": "Mantener: borde en el pico",
+  "Hals höher und tiefer, umschauen": "Cuello más alto y más bajo, mirar alrededor",
+  "Hals mit Gyro, wenn vorhanden": "Cuello con giroscopio, si lo hay",
+  "Loslassen": "Soltar",
+  "Decke neu auslegen": "Extender la manta de nuevo"
 }

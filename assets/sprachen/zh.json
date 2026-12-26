@@ -5531,5 +5531,14 @@
   "Stick": "摇杆",
   "SL + Stick": "SL + 摇杆",
   "SL + Tasten": "SL + 按键",
-  "Menü": "菜单"
+  "Menü": "菜单",
+  "Tuch-Spiel": "野餐垫游戏",
+  "Picknick mit der Gans": "和鹅一起野餐",
+  "Als Gans packst du eine Picknickdecke mit dem Schnabel am Rand, hebst sie an und ziehst sie mit Äpfeln, Käse und Flasche zum Picknickplatz. Der lange Hals bestimmt die Höhe: Tief unten schleift die Decke, hoch oben rollt alles herunter. Spielbar mit Tastatur und Maus oder mit dem Controller.": "你是一只鹅，用喙叼住野餐垫的边，把它提起来，连同上面的苹果、奶酪和瓶子一起拖到野餐地点。长脖子决定高度：放低时垫子贴地拖行，抬高时东西全都滚落。可以用键盘和鼠标玩，也可以用手柄。",
+  "Gans zieht eine blaue Picknickdecke mit Äpfeln, Käse und Flasche am Rand hoch": "一只鹅提起蓝色野餐垫的边，垫子上有苹果、奶酪和瓶子",
+  "Halten: Rand im Schnabel": "按住：用喙叼住边",
+  "Hals höher und tiefer, umschauen": "脖子抬高和放低，环顾四周",
+  "Hals mit Gyro, wenn vorhanden": "用陀螺仪控制脖子（如有）",
+  "Loslassen": "松开",
+  "Decke neu auslegen": "重新铺好垫子"
 }

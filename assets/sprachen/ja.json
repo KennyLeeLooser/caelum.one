@@ -5531,5 +5531,14 @@
   "Stick": "スティック",
   "SL + Stick": "SL + スティック",
   "SL + Tasten": "SL + ボタン",
-  "Menü": "メニュー"
+  "Menü": "メニュー",
+  "Tuch-Spiel": "ピクニックシートのゲーム",
+  "Picknick mit der Gans": "ガチョウとピクニック",
+  "Als Gans packst du eine Picknickdecke mit dem Schnabel am Rand, hebst sie an und ziehst sie mit Äpfeln, Käse und Flasche zum Picknickplatz. Der lange Hals bestimmt die Höhe: Tief unten schleift die Decke, hoch oben rollt alles herunter. Spielbar mit Tastatur und Maus oder mit dem Controller.": "ガチョウになって、ピクニックシートの端をくちばしでくわえ、持ち上げて、リンゴとチーズとボトルをのせたままピクニックの場所まで引っぱります。長い首で高さが決まります。低くするとシートは地面を引きずり、高く上げると全部転がり落ちます。キーボードとマウス、またはコントローラーで遊べます。",
+  "Gans zieht eine blaue Picknickdecke mit Äpfeln, Käse und Flasche am Rand hoch": "リンゴとチーズとボトルがのった青いピクニックシートの端を持ち上げるガチョウ",
+  "Halten: Rand im Schnabel": "長押し：端をくちばしでくわえる",
+  "Hals höher und tiefer, umschauen": "首を上げ下げ、見回す",
+  "Hals mit Gyro, wenn vorhanden": "ジャイロで首を操作（ある場合）",
+  "Loslassen": "はなす",
+  "Decke neu auslegen": "シートを敷き直す"
 }

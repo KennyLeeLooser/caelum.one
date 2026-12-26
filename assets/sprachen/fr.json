@@ -5530,5 +5530,14 @@
   "Stick": "Stick",
   "SL + Stick": "SL + stick",
   "SL + Tasten": "SL + boutons",
-  "Menü": "Menu"
+  "Menü": "Menu",
+  "Tuch-Spiel": "Jeu de la couverture",
+  "Picknick mit der Gans": "Pique-nique avec l’oie",
+  "Als Gans packst du eine Picknickdecke mit dem Schnabel am Rand, hebst sie an und ziehst sie mit Äpfeln, Käse und Flasche zum Picknickplatz. Der lange Hals bestimmt die Höhe: Tief unten schleift die Decke, hoch oben rollt alles herunter. Spielbar mit Tastatur und Maus oder mit dem Controller.": "En oie, tu saisis une couverture de pique-nique par le bord avec le bec, tu la soulèves et tu la tires jusqu’au coin pique-nique avec des pommes, du fromage et une bouteille dessus. Le long cou règle la hauteur : en bas la couverture traîne, en haut tout roule et tombe. Jouable au clavier et à la souris ou à la manette.",
+  "Gans zieht eine blaue Picknickdecke mit Äpfeln, Käse und Flasche am Rand hoch": "Oie soulevant par le bord une couverture de pique-nique bleue avec des pommes, du fromage et une bouteille",
+  "Halten: Rand im Schnabel": "Maintenir : bord dans le bec",
+  "Hals höher und tiefer, umschauen": "Cou plus haut et plus bas, regarder autour",
+  "Hals mit Gyro, wenn vorhanden": "Cou au gyroscope, s’il y en a un",
+  "Loslassen": "Lâcher",
+  "Decke neu auslegen": "Étaler de nouveau la couverture"
 }
