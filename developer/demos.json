@@ -178,8 +178,8 @@
         "ordner": "stoff",
         "name": "web",
         "endung": ".unityweb",
-        "version": "2026-12-26b",
-        "mb": 22
+        "version": "2026-12-26c",
+        "mb": 16
       }
     },
     {
@@ -216,8 +216,8 @@
         "ordner": "stoff",
         "name": "web",
         "endung": ".unityweb",
-        "version": "2026-12-26b",
-        "mb": 22
+        "version": "2026-12-26c",
+        "mb": 16
       }
     },
     {
@@ -253,7 +253,7 @@
         ],
         [
           "oben",
-          "Hals mit Stick oder Gyro"
+          "Hals mit Gyro, wenn vorhanden"
         ],
         [
           "rechts",
@@ -272,8 +272,8 @@
         "ordner": "stoff",
         "name": "web",
         "endung": ".unityweb",
-        "version": "2026-12-26b",
-        "mb": 22
+        "version": "2026-12-26c",
+        "mb": 16
       }
     },
     {

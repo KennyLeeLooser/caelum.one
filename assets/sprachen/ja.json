@@ -5538,7 +5538,7 @@
   "Gans zieht eine blaue Picknickdecke mit Äpfeln, Käse und Flasche am Rand hoch": "リンゴとチーズとボトルがのった青いピクニックシートの端を持ち上げるガチョウ",
   "Halten: Rand im Schnabel": "長押し：端をくちばしでくわえる",
   "Hals höher und tiefer, umschauen": "首を上げ下げ、見回す",
-  "Hals mit Stick oder Gyro": "首をスティックかジャイロで操作",
+  "Hals mit Gyro, wenn vorhanden": "ジャイロで首を操作（ある場合）",
   "Loslassen": "はなす",
   "Decke neu auslegen": "シートを敷き直す"
 }
