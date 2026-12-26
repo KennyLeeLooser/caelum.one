@@ -20,7 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
-<link rel="stylesheet" href="/assets/rennen.css?v=3">
+<link rel="stylesheet" href="/assets/rennen.css?v=4">
+<link rel="stylesheet" href="/assets/serverstand.css?v=1">
 </head>
 <body class="rn">
 <canvas id="bahn" class="rn-bahn" aria-label="Rennstrecke"></canvas>
@@ -42,7 +43,7 @@
 </aside>
 
 <section class="rn-start" id="start">
-  <h1>Caelum Online</h1>
+  <div class="rn-titelzeile"><h1>Caelum Online</h1><output class="serverstand"></output></div>
   <p class="rn-unter">RC-Rennen im Browser – gegen Spieler am PC und am Handy.</p>
   <label><span>Name</span> <input id="name" maxlength="24" autocomplete="nickname" spellcheck="false"></label>
   <label><span>Kanal</span> <select id="kanal"></select></label>
@@ -76,7 +77,8 @@
   </div>
 </div>
 
-<script src="/assets/rennen.js?v=3" defer></script>
+<script src="/assets/rennen.js?v=4" defer></script>
+<script src="/assets/serverstand.js?v=1" defer></script>
 <script src="/assets/sprache.js?v=11" defer></script>
 </body>
 </html>

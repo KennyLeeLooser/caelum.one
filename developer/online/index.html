@@ -3,7 +3,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' wss://spiel.caelum.one; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Caelum Online · Startmenü · Caelum GmbH</title>
@@ -20,6 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/online-menue.css?v=6">
+<link rel="stylesheet" href="/assets/serverstand.css?v=1">
 </head>
 <body class="om">
 <div class="om-buehne">
@@ -29,7 +30,7 @@
     <header class="om-kopf">
       <h1 class="om-titel" id="om-titel">CAELUM ONLINE</h1>
       <p class="om-unter" data-fuer="start">RC-Rennen · bis 250 Spieler</p>
-      <p class="om-unter" data-fuer="online" hidden>Studio-Server</p>
+      <p class="om-unter" data-fuer="online" hidden><output class="serverstand">Studio-Server</output></p>
     </header>
 
     <!-- Start: Kacheln -->
@@ -89,7 +90,7 @@
         <p class="om-leise">Start über die Verknüpfung „Caelum Online“ auf dem Desktop.</p>
       </div>
       <div class="om-tafel" data-tafel-fuer="server" hidden>
-        <p class="om-zustand">Studio-Server · Dauerbetrieb</p>
+        <p class="om-zustand">Studio-Server</p>
         <p class="om-leise">Im Studio-Netz fahren wir mit dem Windows-Spiel. Im Browser kannst du aus Europa und der Schweiz mitfahren.</p>
         <p class="om-leise om-klein">Gemessen</p>
         <ul class="om-werte">
@@ -178,6 +179,7 @@
   </main>
 </div>
 <script src="/assets/online-menue.js?v=5" defer></script>
+<script src="/assets/serverstand.js?v=1" defer></script>
 <script src="/assets/online/rc-kern.js?v=1" defer></script>
 <script src="/assets/online/rc-lokal.js?v=3" defer></script>
 <script src="/assets/sprache.js?v=11" defer></script>

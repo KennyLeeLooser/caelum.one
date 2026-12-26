@@ -5,6 +5,7 @@
 // Kein PC-Name im Netz: Rechner = „Browser“. Gemerkt werden nur Name und Wiederverbindungs-Schlüssel (localStorage).
 // Ausbau 24.12. abends: Controller (Gamepad), Einladungslink (?k=Kanal, Teilen/Zwischenablage), Bildschirm bleibt an, Vibration, Vollbild.
 // 26.12.2026: Ist der Server aus, bleibt die Seite nicht mehr auf „verbinde …“ stehen, sondern sagt es und zeigt den Weg zum Fahren ohne Server.
+// Im Startfenster steht schon vor dem Verbinden, ob er läuft (serverstand.js).
 // KI-Beitrag (Claude, GB-7), 24.12.2026 – Freigabe durch Kenny Looser offen (GB-8).
 (function () {
   'use strict';
@@ -140,7 +141,13 @@
   }
 
   // Seit 9 Sekunden kein Server (mitten im Rennen: 30 Sekunden): zurück zum Start, mit einem Weg ohne Server
-  function serverAus() { verlassen(); fehler('Der Spielserver ist gerade nicht erreichbar. Versuch es später noch einmal.'); $('ohne').hidden = false; $('ohne').scrollIntoView({ block: 'nearest' }); }
+  function serverAus() { verlassen(); ausGemeldet = true; fehler('Der Spielserver ist gerade nicht erreichbar. Versuch es später noch einmal.'); $('ohne').hidden = false; $('ohne').scrollIntoView({ block: 'nearest' }); }
+  var ausGemeldet = false;
+  document.addEventListener('caelum-serverstand', function (e) {
+    if ($('start').hidden) return;
+    if (e.detail.an && ausGemeldet) { ausGemeldet = false; $('fehler').hidden = true; }   // Der Server ist wieder da: Meldung weg
+    $('ohne').hidden = e.detail.an;
+  });
   function fehler(t) { $('fehler').textContent = t; $('fehler').hidden = false; $('fehler').scrollIntoView({ block: 'nearest' }); }
   function zustand(t, klasse) { $('zustand').textContent = t; $('punkt').className = 'rn-punkt' + (klasse ? ' ' + klasse : ''); }
 

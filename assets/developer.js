@@ -40,6 +40,7 @@
     if (rubrik) {
       var r = el('p', 'rubrik'); r.appendChild(el('span', null, rubrik));
       if (d.einstieg) r.appendChild(el('b', null, 'Hier beginnen'));
+      if (d.server) r.appendChild(el('output', 'serverstand'));   // „Spielserver online/offline“, füllt serverstand.js
       inhalt.appendChild(r);
     }
     var h = el(spiele.length ? 'h3' : 'h2', null, d.titel);
@@ -75,6 +76,7 @@
     }).sort(function (a, b) { return spiele.indexOf(a.s) - spiele.indexOf(b.s) || a.rang - b.rang || a.i - b.i; });
     ziel.textContent = ''; karten.forEach(function (k) { ziel.appendChild(k.e); });
     leer = el('p', 'leer', 'Noch keine Demos veröffentlicht.'); ziel.appendChild(leer);
+    if (window.CaelumServerstand) window.CaelumServerstand();
   }
   function zeige() {
     var da = karten.filter(function (k) { return !spiel || k.s === spiel && (!rubrik || k.d.rubrik === rubrik); });
