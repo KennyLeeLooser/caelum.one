@@ -42,7 +42,7 @@
   <div class="wrap">
     <h1>Datenschutzerklärung</h1>
     <p class="stand">Stand: 26. Dezember 2026</p>
-    <p class="lead">Kurz gesagt: Diese Website setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Schriften oder Skripte von fremden Servern, ausser du klickst selbst auf „Mit Google anmelden“, „Mit GitHub anmelden“ oder startest den <a href="#speedtest">Speedtest</a>. Daten fallen nur an, wenn du uns schreibst, dich beim Kundenzugang oder im Community-Chat anmeldest oder etwas herunterlädst. Für die 3D-Weltkarte auf oneunitedflower.ch gelten die Ausnahmen in <a href="#weltkarte">Abschnitt 11</a> (Kartenkacheln von Google, Zähler und anonyme Messwerte über Cloudflare).</p>
+    <p class="lead">Kurz gesagt: Diese Website setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Schriften oder Skripte von fremden Servern, ausser du klickst selbst auf „Mit Google anmelden“, „Mit GitHub anmelden“ oder startest den <a href="#speedtest">Speedtest</a>. Daten fallen nur an, wenn du uns schreibst, dich beim Kundenzugang oder im Community-Chat anmeldest, etwas herunterlädst oder das <a href="#rennen">Online-Rennen</a> nutzt (auch seine Anzeige, ob der Spielserver läuft). Für die 3D-Weltkarte auf oneunitedflower.ch gelten die Ausnahmen in <a href="#weltkarte">Abschnitt 11</a> (Kartenkacheln von Google, Zähler und anonyme Messwerte über Cloudflare).</p>
 
     <nav class="toc" aria-label="Inhalt">
       <ol>
@@ -132,6 +132,14 @@
     <h3 id="spielserver">Anzeige „Spielserver online“ (/developer/ und /rennen/)</h3>
     <p>Bei unserem Online-Rennen siehst du, ob der Spielserver <code>spiel.caelum.one</code> gerade läuft. Sobald diese Anzeige im Bild ist, baut dein Browser dafür kurz eine Verbindung zu unserem Server auf und schliesst sie gleich wieder. Solange du die Anzeige siehst, wiederholt er das alle 30 Sekunden. Die Verbindung läuft verschlüsselt über Cloudflare (Cloudflare Inc., USA). Cloudflare und unser Server verarbeiten dabei deine IP-Adresse und dein Land, um die Anfrage zu beantworten (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Wir speichern davon nichts. Was Cloudflare damit tut, regelt die <a href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
 
+    <!-- KI-Beitrag (Claude, GB-7), 26.12.2026 – freigegeben durch Kenny Looser (GB-8) am 26.12.2026 -->
+    <h3 id="rennen">Online-Rennen (/rennen/)</h3>
+    <p>Erst wenn du auf „Verbinden“ klickst oder einen Einladungslink mit Kanal öffnest, nimmst du am Rennen teil. Dein Browser verbindet sich dann mit unserem Spielserver <code>spiel.caelum.one</code>. Die Verbindung läuft verschlüsselt über Cloudflare (Cloudflare Inc., USA). Cloudflare und unser Server verarbeiten dabei deine IP-Adresse und dein Land, um dich zu verbinden und zu prüfen, ob das Spiel in deinem Land freigegeben ist.</p>
+    <p>An den Server gehen ausserdem der <strong>Name</strong>, den du eingibst, der gewählte Kanal, deine Lenk- und Fahrdaten und die Antwortzeit deiner Verbindung. <strong>Name, Platz, Rundenzeit und Fahrt sehen alle, die im selben Kanal sind.</strong> Wähle deshalb einen Fantasienamen. Ein Konto brauchst du nicht; wenn du nichts eingibst, heisst du zum Beispiel „Fahrer-1234“.</p>
+    <p>Zweck ist allein das gemeinsame Rennen (Art. 6 Abs. 1 lit. b und f DSGVO). Verlierst du die Verbindung, hält der Server deinen Platz 60 Sekunden frei, danach löscht er Name und Schlüssel. Von Zusammenstössen speichern wir Zeitpunkt, Kanal, Ort und Stärke, um die Fahrphysik zu verbessern, <strong>ohne Namen und ohne IP-Adresse</strong>.</p>
+    <p>Dein Browser merkt sich im lokalen Speicher den Namen und einen Schlüssel, mit dem du nach einem Abbruch auf deinen Platz zurückkommst. Du löschst beides, indem du die Website-Daten von www.caelum.one in deinem Browser entfernst. Fährst du ohne Server, werden keine Spieldaten übertragen.</p>
+    <p>Für Online-Fahrten auf oneunitedflower.ch nutzen wir denselben Spielserver; dafür gilt dieser Abschnitt ebenso.</p>
+
     <h2 id="downloads">9. Downloads und GitHub</h2>
     <p>Unsere Programme stellen wir über <strong>GitHub</strong> (Releases) zum Download bereit. Wenn du eine Datei herunterlädst oder einen Link zu GitHub öffnest, verarbeitet GitHub deine IP-Adresse und die technischen Angaben aus Abschnitt 3. Die Liste der Downloads auf dieser Seite lädt der Browser aus unserem eigenen Webspace.</p>
     <p>Für die Programme selbst gelten die Hinweise in den Programmen und unsere <a href="agb.html">AGB</a>.</p>
@@ -155,6 +163,7 @@
       <li>Einträge in der Zugangsliste des Kundenzugangs löschen wir, sobald die Zusammenarbeit endet oder du es verlangst.</li>
       <li>Dateien des 3D-Viewer-Connectors löschen wir nach einer Stunde.</li>
       <li>Zähler und anonyme Messwerte der Weltkarte löschen wir spätestens nach 24 Monaten.</li>
+      <li>Name und Schlüssel im Online-Rennen löscht der Server spätestens 60 Sekunden nach dem Ende der Verbindung.</li>
       <li>Nachrichten im Community-Chat bleiben sichtbar, bis wir sie ausblenden oder du ihre Löschung verlangst. Auf Wunsch löschen wir alle Nachrichten und die Kontokennung deines Kontos.</li>
     </ul>
 
