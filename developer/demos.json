@@ -178,7 +178,7 @@
         "ordner": "stoff",
         "name": "web",
         "endung": ".unityweb",
-        "version": "2026-12-26c",
+        "version": "2026-12-26d",
         "mb": 16
       }
     },
@@ -216,7 +216,7 @@
         "ordner": "stoff",
         "name": "web",
         "endung": ".unityweb",
-        "version": "2026-12-26c",
+        "version": "2026-12-26d",
         "mb": 16
       }
     },
@@ -252,6 +252,10 @@
           "Rennen"
         ],
         [
+          "lb",
+          "Flügelgriff: Rand breit halten"
+        ],
+        [
           "oben",
           "Hals mit Gyro, wenn vorhanden"
         ],
@@ -272,7 +276,7 @@
         "ordner": "stoff",
         "name": "web",
         "endung": ".unityweb",
-        "version": "2026-12-26c",
+        "version": "2026-12-26d",
         "mb": 16
       }
     },
