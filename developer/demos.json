@@ -122,6 +122,29 @@
       }
     },
     {
+      "id": "hausplaner",
+      "spiel": "second",
+      "rubrik": "zuhause",
+      "titel": "Hausplaner",
+      "untertitel": "Grundriss, Fenster, Möbel, Ich-Sicht",
+      "text": "Ein ganzes Haus planen, direkt im Browser: Zimmer teilen, Möbel stellen, Böden und Farben wählen, Fenster frei in die Wand setzen. Ein Klick stellt dich in Augenhöhe ins Zimmer. Die Pläne bleiben auf deinem Gerät.",
+      "engine": "Unity 6",
+      "plattformen": [
+        "Web"
+      ],
+      "status": "In Entwicklung",
+      "farbe": "#3F6E9A",
+      "bild": "/assets/developer/hausplaner.webp",
+      "bildText": "Haus mit blauen Fliesen, grünen Läden und eigenen Fenstern, von der Strasse her",
+      "webgl": {
+        "ordner": "hausplaner",
+        "name": "web",
+        "endung": ".unityweb",
+        "version": "2026-12-27",
+        "mb": 16
+      }
+    },
+    {
       "id": "first",
       "spiel": "first",
       "titel": "First",

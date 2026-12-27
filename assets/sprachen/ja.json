@@ -5540,5 +5540,9 @@
   "Hals höher und tiefer, umschauen": "首を上げ下げ、見回す",
   "Hals mit Gyro, wenn vorhanden": "ジャイロで首を操作（ある場合）",
   "Loslassen": "はなす",
-  "Decke neu auslegen": "シートを敷き直す"
+  "Decke neu auslegen": "シートを敷き直す",
+  "Hausplaner": "ハウスプランナー",
+  "Grundriss, Fenster, Möbel, Ich-Sicht": "間取り、窓、家具、一人称視点",
+  "Ein ganzes Haus planen, direkt im Browser: Zimmer teilen, Möbel stellen, Böden und Farben wählen, Fenster frei in die Wand setzen. Ein Klick stellt dich in Augenhöhe ins Zimmer. Die Pläne bleiben auf deinem Gerät.": "家をまるごとブラウザで設計できます。部屋を仕切り、家具を置き、床と色を選び、窓を壁の好きな位置に配置。ワンクリックで目の高さから部屋の中を見られます。設計図はお使いの端末に保存されます。",
+  "Haus mit blauen Fliesen, grünen Läden und eigenen Fenstern, von der Strasse her": "青いタイルと緑のよろい戸、自分で配置した窓のある家を通りから見たところ"
 }
