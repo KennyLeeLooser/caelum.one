@@ -1,0 +1,13 @@
+/* Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/linux/server/: Balken zum Praxistest. KI-Beitrag (Claude, GB-7), 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. */
+.treffer { margin: 16px 0 24px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.treffer figcaption { margin: 0 0 14px; color: var(--text-soft); }
+.treffer ul { list-style: none; margin: 0; padding: 0; }
+.treffer li { display: grid; grid-template-columns: 17em minmax(0, 1fr) 2em; gap: 14px; align-items: center; margin: 0 0 10px; color: var(--text); }
+.treffer b { text-align: right; font-variant-numeric: tabular-nums; }
+.treffer meter { width: 100%; height: 14px; appearance: none; border: 0; border-radius: 7px; background: var(--bg-deep); overflow: hidden; }
+.treffer meter::-webkit-meter-inner-element { display: block; height: 14px; }
+.treffer meter::-webkit-meter-bar { display: block; height: 14px; border: 0; border-radius: 7px; background: var(--bg-deep); }
+.treffer meter::-webkit-meter-optimum-value { height: 14px; border-radius: 7px; background: var(--accent); }
+.treffer meter::-moz-meter-bar { border-radius: 7px; background: var(--accent); }
+@media (max-width: 720px) { .treffer li { grid-template-columns: minmax(0, 1fr) 2em; gap: 4px 12px; } .treffer li span { grid-column: 1 / -1; } }

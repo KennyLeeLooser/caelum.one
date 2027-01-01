@@ -21,6 +21,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css?v=5">
 <link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-linux-server.css?v=1">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Server und Smartphone: Termux in beide Richtungen“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Praxistest: Lernt die KI unsere Befehle?“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Praxistest zweite Runde (Plan Server A/B/C, Auftrag Kenny 18.12.2026); 21.12.2026 – Praxistest dritte Runde: Befehle für Unity (Auftrag Kenny 21.12.2026); Freigabe durch Kenny Looser (GB-8). -->
@@ -40,6 +42,24 @@
     <h1>Windows パソコンが Linux サーバーになる</h1>
     <p>Caelum 初の管理型サーバープロジェクトです。X99 のワークステーションを Windows から Linux に切り替え、以後は Caelum のほかのパソコン向けのサーバーとして稼働します。</p>
   </section>
+
+  <!-- schaubild -->
+  <figure class="wege">
+    <figcaption>サーバーの役割</figcaption>
+    <div class="weg">
+      <h2>ジョブ</h2>
+      <ol><li>PC やスマートフォンからの作業</li><li>サーバーが実行して確認</li><li>報告をスマートフォンへ</li></ol>
+    </div>
+    <div class="weg">
+      <h2>計算</h2>
+      <ol><li>画像のレンダリングとゲームのビルド</li><li>中央の PC が結果を確認</li><li>その後に取得</li></ol>
+    </div>
+    <div class="weg">
+      <h2>保護</h2>
+      <ol><li>プライベートネットワークのみ</li><li>鍵によるログインのみ</li><li>人が承認</li></ol>
+    </div>
+  </figure>
+  <!-- /schaubild -->
 
   <section aria-labelledby="kapAusgang">
     <h2 id="kapAusgang">出発点</h2>
@@ -276,6 +296,18 @@
   <section aria-labelledby="kapPraxis">
     <h2 id="kapPraxis">実地テスト：AIは私たちのコマンドを覚えるか？</h2>
     <p>アシスタントGOOSEには短いメッセージを理解してほしいと考えています。打ち間違いがあっても、複数の言語でも、私たち独自の言い回しでもです。そのためにモデルを再学習させることはしません。AIは、人が確認した例のリストから学びます。2026年12月18日、サーバーとグラフィックカード搭載のWindows PCで測定しました。テスト文20、コマンド9、確認済みの例13です。</p>
+    <!-- balken -->
+    <figure class="treffer">
+      <figcaption>例文リストを使って AI が 20 の試験文のうち理解した数。2026 年 12 月 18 日測定。</figcaption>
+      <ul>
+        <li><span>15 億パラメーター</span><meter min="0" max="20" value="11" aria-label="15 億パラメーター"></meter><b>11</b></li>
+        <li><span>30 億パラメーター</span><meter min="0" max="20" value="15" aria-label="30 億パラメーター"></meter><b>15</b></li>
+        <li><span>70 億パラメーター</span><meter min="0" max="20" value="19" aria-label="70 億パラメーター"></meter><b>19</b></li>
+        <li><span>40 億、新しい世代</span><meter min="0" max="20" value="19" aria-label="40 億、新しい世代"></meter><b>19</b></li>
+        <li><span>80 億、新しい世代</span><meter min="0" max="20" value="20" aria-label="80 億、新しい世代"></meter><b>20</b></li>
+      </ul>
+    </figure>
+    <!-- /balken -->
 
     <div class="box">
       <h3>負荷とハードウェア</h3>

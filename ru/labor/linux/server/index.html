@@ -21,6 +21,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css?v=5">
 <link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-linux-server.css?v=1">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Server und Smartphone: Termux in beide Richtungen“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Praxistest: Lernt die KI unsere Befehle?“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Praxistest zweite Runde (Plan Server A/B/C, Auftrag Kenny 18.12.2026); 21.12.2026 – Praxistest dritte Runde: Befehle für Unity (Auftrag Kenny 21.12.2026); Freigabe durch Kenny Looser (GB-8). -->
@@ -40,6 +42,24 @@
     <h1>Компьютер с Windows становится сервером Linux</h1>
     <p>Наш первый управляемый серверный проект: рабочая станция X99 переходит с Windows на Linux и с этого момента работает сервером для остальных компьютеров Caelum.</p>
   </section>
+
+  <!-- schaubild -->
+  <figure class="wege">
+    <figcaption>Что сервер делает для нас</figcaption>
+    <div class="weg">
+      <h2>Задания</h2>
+      <ol><li>Задание с ПК или смартфона</li><li>Сервер работает и проверяет</li><li>Отчёт на смартфон</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Вычисления</h2>
+      <ol><li>Рендер изображений, сборка игр</li><li>Центральный ПК проверяет результат</li><li>Только потом его забирают</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Защита</h2>
+      <ol><li>Только в частной сети</li><li>Вход только по ключу</li><li>Одобряет человек</li></ol>
+    </div>
+  </figure>
+  <!-- /schaubild -->
 
   <section aria-labelledby="kapAusgang">
     <h2 id="kapAusgang">Исходная ситуация</h2>
@@ -276,6 +296,18 @@
   <section aria-labelledby="kapPraxis">
     <h2 id="kapPraxis">Практический тест: учит ли ИИ наши команды?</h2>
     <p>Наш ассистент GOOSE должен понимать короткие сообщения: с опечатками, на разных языках и нашими собственными словами. Для этого мы не переобучаем модель. ИИ учится на списке примеров, которые подтвердил человек. 18 декабря 2026 года мы измерили это на сервере и на ПК с Windows и видеокартой: 20 тестовых фраз, 9 команд, 13 подтверждённых примеров.</p>
+    <!-- balken -->
+    <figure class="treffer">
+      <figcaption>Сколько из 20 тестовых фраз ИИ понял с нашим списком примеров. Измерено 18 декабря 2026 года.</figcaption>
+      <ul>
+        <li><span>1,5 миллиарда параметров</span><meter min="0" max="20" value="11" aria-label="1,5 миллиарда параметров"></meter><b>11</b></li>
+        <li><span>3 миллиарда параметров</span><meter min="0" max="20" value="15" aria-label="3 миллиарда параметров"></meter><b>15</b></li>
+        <li><span>7 миллиардов параметров</span><meter min="0" max="20" value="19" aria-label="7 миллиардов параметров"></meter><b>19</b></li>
+        <li><span>4 миллиарда, новое поколение</span><meter min="0" max="20" value="19" aria-label="4 миллиарда, новое поколение"></meter><b>19</b></li>
+        <li><span>8 миллиардов, новое поколение</span><meter min="0" max="20" value="20" aria-label="8 миллиардов, новое поколение"></meter><b>20</b></li>
+      </ul>
+    </figure>
+    <!-- /balken -->
 
     <div class="box">
       <h3>Нагрузка и оборудование</h3>

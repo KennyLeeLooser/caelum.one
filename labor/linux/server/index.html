@@ -20,6 +20,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css?v=5">
 <link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-linux-server.css?v=1">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Server und Smartphone: Termux in beide Richtungen“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Praxistest: Lernt die KI unsere Befehle?“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Praxistest zweite Runde (Plan Server A/B/C, Auftrag Kenny 18.12.2026); 21.12.2026 – Praxistest dritte Runde: Befehle für Unity (Auftrag Kenny 21.12.2026); Freigabe durch Kenny Looser (GB-8). -->
@@ -39,6 +41,24 @@
     <h1>Aus einem Windows-Rechner wird ein Linux-Server</h1>
     <p>Unser erstes gesteuertes Serverprojekt: Ein X99-Arbeitsplatz wechselt von Windows zu Linux und arbeitet von da an als Server für die übrigen Caelum-Rechner.</p>
   </section>
+
+  <!-- schaubild -->
+  <figure class="wege">
+    <figcaption>Was der Server für uns tut</figcaption>
+    <div class="weg">
+      <h2>Aufträge</h2>
+      <ol><li>Auftrag vom PC oder Smartphone</li><li>Server arbeitet und prüft</li><li>Bericht aufs Smartphone</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Rechnen</h2>
+      <ol><li>Bilder rendern, Spiele bauen</li><li>Zentrale prüft das Ergebnis</li><li>Erst dann wird es geholt</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Schutz</h2>
+      <ol><li>Nur im privaten Netz</li><li>Anmelden nur mit Schlüssel</li><li>Der Mensch gibt frei</li></ol>
+    </div>
+  </figure>
+  <!-- /schaubild -->
 
   <section aria-labelledby="kapAusgang">
     <h2 id="kapAusgang">Ausgangslage</h2>
@@ -275,6 +295,18 @@
   <section aria-labelledby="kapPraxis">
     <h2 id="kapPraxis">Praxistest: Lernt die KI unsere Befehle?</h2>
     <p>Unser Assistent GOOSE soll kurze Nachrichten verstehen: mit Tippfehlern, in mehreren Sprachen und in unseren eigenen Worten. Dafür trainieren wir kein Modell neu. Die KI lernt aus einer Liste von Beispielen, die ein Mensch bestätigt hat. Am 18. Dezember 2026 haben wir das auf dem Server und auf einem Windows-PC mit Grafikkarte gemessen: 20 Testsätze, 9 Befehle, 13 bestätigte Beispiele.</p>
+    <!-- balken -->
+    <figure class="treffer">
+      <figcaption>So viele von 20 Testsätzen verstand die KI mit unserer Beispielliste. Gemessen am 18. Dezember 2026.</figcaption>
+      <ul>
+        <li><span>1,5 Milliarden Parameter</span><meter min="0" max="20" value="11" aria-label="1,5 Milliarden Parameter"></meter><b>11</b></li>
+        <li><span>3 Milliarden Parameter</span><meter min="0" max="20" value="15" aria-label="3 Milliarden Parameter"></meter><b>15</b></li>
+        <li><span>7 Milliarden Parameter</span><meter min="0" max="20" value="19" aria-label="7 Milliarden Parameter"></meter><b>19</b></li>
+        <li><span>4 Milliarden, neuere Generation</span><meter min="0" max="20" value="19" aria-label="4 Milliarden, neuere Generation"></meter><b>19</b></li>
+        <li><span>8 Milliarden, neuere Generation</span><meter min="0" max="20" value="20" aria-label="8 Milliarden, neuere Generation"></meter><b>20</b></li>
+      </ul>
+    </figure>
+    <!-- /balken -->
 
     <div class="box">
       <h3>Auslastung und Hardware</h3>

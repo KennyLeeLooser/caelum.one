@@ -21,6 +21,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css?v=5">
 <link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-linux-server.css?v=1">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Server und Smartphone: Termux in beide Richtungen“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Praxistest: Lernt die KI unsere Befehle?“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Praxistest zweite Runde (Plan Server A/B/C, Auftrag Kenny 18.12.2026); 21.12.2026 – Praxistest dritte Runde: Befehle für Unity (Auftrag Kenny 21.12.2026); Freigabe durch Kenny Looser (GB-8). -->
@@ -40,6 +42,24 @@
     <h1>Un PC con Windows se convierte en un servidor Linux</h1>
     <p>Nuestro primer proyecto de servidor gestionado: un puesto de trabajo X99 pasa de Windows a Linux y, a partir de entonces, trabaja como servidor para el resto de los equipos de Caelum.</p>
   </section>
+
+  <!-- schaubild -->
+  <figure class="wege">
+    <figcaption>Qué hace el servidor por nosotros</figcaption>
+    <div class="weg">
+      <h2>Encargos</h2>
+      <ol><li>Encargo desde el PC o el móvil</li><li>El servidor trabaja y comprueba</li><li>Informe en el móvil</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Cálculo</h2>
+      <ol><li>Renderizar imágenes, compilar juegos</li><li>La central comprueba el resultado</li><li>Solo entonces se recoge</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Protección</h2>
+      <ol><li>Solo en la red privada</li><li>Acceso solo con clave</li><li>Una persona da el visto bueno</li></ol>
+    </div>
+  </figure>
+  <!-- /schaubild -->
 
   <section aria-labelledby="kapAusgang">
     <h2 id="kapAusgang">Punto de partida</h2>
@@ -276,6 +296,18 @@
   <section aria-labelledby="kapPraxis">
     <h2 id="kapPraxis">Prueba práctica: ¿aprende la IA nuestras órdenes?</h2>
     <p>Nuestro asistente GOOSE debe entender mensajes cortos: con erratas, en varios idiomas y con nuestras propias palabras. Para ello no volvemos a entrenar ningún modelo. La IA aprende de una lista de ejemplos que una persona ha confirmado. El 18 de diciembre de 2026 lo medimos en el servidor y en un PC con Windows y tarjeta gráfica: 20 frases de prueba, 9 órdenes, 13 ejemplos confirmados.</p>
+    <!-- balken -->
+    <figure class="treffer">
+      <figcaption>Cuántas de 20 frases de prueba entendió la IA con nuestra lista de ejemplos. Medido el 18 de diciembre de 2026.</figcaption>
+      <ul>
+        <li><span>1500 millones de parámetros</span><meter min="0" max="20" value="11" aria-label="1500 millones de parámetros"></meter><b>11</b></li>
+        <li><span>3000 millones de parámetros</span><meter min="0" max="20" value="15" aria-label="3000 millones de parámetros"></meter><b>15</b></li>
+        <li><span>7000 millones de parámetros</span><meter min="0" max="20" value="19" aria-label="7000 millones de parámetros"></meter><b>19</b></li>
+        <li><span>4000 millones, generación más nueva</span><meter min="0" max="20" value="19" aria-label="4000 millones, generación más nueva"></meter><b>19</b></li>
+        <li><span>8000 millones, generación más nueva</span><meter min="0" max="20" value="20" aria-label="8000 millones, generación más nueva"></meter><b>20</b></li>
+      </ul>
+    </figure>
+    <!-- /balken -->
 
     <div class="box">
       <h3>Carga y hardware</h3>
