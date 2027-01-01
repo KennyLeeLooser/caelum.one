@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>实时神经网络 · 在学习时看到内部 · Caelum GmbH</title>
+<meta name="description" content="这里有两个小型网络在您眼前训练。您能看到每个单元的工作，并可亲自检验结果。Caelum Vision 和 Good Goose 采用相同的结构。">
+<link rel="canonical" href="https://www.caelum.one/zh/labor/netze/">
+<meta property="og:title" content="实时神经网络 · Caelum GmbH">
+<meta property="og:description" content="在学习时看到内部">
+<meta property="og:url" content="https://www.caelum.one/zh/labor/netze/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg?v=563917b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="实时神经网络 · 在学习时看到内部">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
+<link rel="stylesheet" href="/assets/labor-netze.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/labor/">实验室</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/netze</p>
+    <h1>实时神经网络：一种结构，三项任务</h1>
+    <p>这里有两个小型网络在您眼前训练。您能看到每个单元的工作，并可亲自检验结果。Caelum Vision 和 Good Goose 采用相同的结构。</p>
+  </section>
+
+  <section class="flug" data-zeichen aria-labelledby="zeichen">
+    <h2 id="zeichen">1 · 识别字符，如 Caelum Vision</h2>
+    <p>程序特别容易混淆这十个字符：0 和 O、1 和 I、2 和 Z、5 和 S、8 和 B。开始训练，看各单元如何逐步变得有序。</p>
+    <canvas class="netzbild" width="1280" height="800" role="img" aria-label="网络内部：左侧为图像，中间为 32 个单元及其图案，右侧为十个答案"></canvas>
+    <p class="flug-fehler" hidden>演示无法加载，请刷新页面。</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>开始训练</button>
+      <button type="button" data-tun="halt" hidden disabled>暂停</button>
+      <button type="button" data-tun="weiter" disabled>下一个示例</button>
+      <button type="button" data-tun="neu" disabled>全部忘记</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-plus"></i><span>支持，单元激活</span></li>
+      <li><i class="z-minus"></i><span>反对</span></li>
+    </ul>
+    <ul class="flug-summe vier">
+      <li><b data-wert="schritte">0</b> <span>训练步数</span></li>
+      <li><b data-wert="treffer">–</b> <span>在从未见过的字体上正确</span></li>
+      <li><b data-wert="gelesen">–</b> <span>网络读出</span>, <b data-wert="sicher">–</b> <span>把握</span></li>
+      <li><b data-wert="soll">–</b> <span>正确答案</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="学习曲线：陌生字体的命中率随学习步数变化"></canvas>
+    <div class="malbereich">
+      <canvas class="malen" width="280" height="280" role="img" aria-label="绘制字符的区域"></canvas>
+      <div>
+        <h3>自己画</h3>
+        <p>在框内画出十个字符之一。网络只学过印刷体，因此手写是严峻的考验。</p>
+        <div class="lern-knoepfe"><button type="button" data-tun="weg" disabled>清空画框</button></div>
+      </div>
+    </div>
+    <p>在 Caelum Vision 中，一个稍大的同类网络会复核电路图中的标识。在使用计算图像的测试中，它找出了 92% 故意加入的读取错误，658 个字符中没有误报。它从不自行更改，只提示疑点。它不检查 0 和 O，因为仅凭图像往往不够。</p>
+  </section>
+
+  <section class="flug" data-gewohnheit aria-labelledby="gewohnheit">
+    <h2 id="gewohnheit">2 · 学习习惯，如 Good Goose</h2>
+    <p>Good Goose 是我们的桌面鹅。它的网络学习何时需要哪个菜单项。这里用虚构的 600 次点击的日常来练习。格子越亮，网络越可能在该时刻推荐该项。</p>
+    <div class="tageskarte">
+      <ul><li>笔记</li><li>任务</li><li>计时器</li><li>路线图</li><li>休息一下</li><li>设置</li></ul>
+      <canvas class="tage" width="1152" height="288" role="img" aria-label="24 小时与六个菜单项的图，亮色表示网络的建议"></canvas>
+      <div class="stunden" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+    </div>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>开始训练</button>
+      <button type="button" data-tun="halt" hidden disabled>暂停</button>
+      <button type="button" data-tun="neu" disabled>全部忘记</button>
+    </div>
+    <ul class="flug-summe drei">
+      <li><b data-wert="schritte">0</b> <span>训练步数</span></li>
+      <li><b data-wert="netz">–</b> <span>的下一次点击被网络猜中</span></li>
+      <li><b data-wert="zaehlen">–</b> <span>仅靠计数猜中</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="学习曲线：网络命中率与单纯计数的比较"></canvas>
+    <p>在真正的鹅里，一切都留在电脑上。网络在 100 次点击之后、且比单纯计数更准时才有发言权。它只排列菜单，从不自行触发任何操作。</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>三者共用一种结构</figcaption>
+    <div class="weg">
+      <h2>网站</h2>
+      <ol><li>256 点的图像</li><li>32 个单元</li><li>十个字符</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Caelum Vision</h2>
+      <ol><li>256 点的图像</li><li>64 个单元</li><li>提示疑点</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Good Goose</h2>
+      <ol><li>时间和最近的点击</li><li>24 和 16 个单元</li><li>排列菜单</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">目前进展</h2>
+    <ul>
+      <li>Vision 的网络已内置并测试，但尚未进入发布版本。我们还没有在真实的扫描图纸上测量。</li>
+      <li>鹅的网络已编写并测试，将随后续版本推出。</li>
+      <li>“通过奖励学习”页面展示网络如何学会穿行城市。</li>
+    </ul>
+    <p><a href="/zh/labor/lernen/">前往“通过奖励学习”页面</a></p>
+    <p>所有计算都在您的浏览器中进行，不存储也不发送任何内容。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-netz-kern.js?v=1" defer></script>
+<script src="/assets/labor-netze.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neural networks live · Looking inside while they learn · Caelum GmbH</title>
+<meta name="description" content="Here two small networks train before your eyes. You see every cell at work and can test the result yourself. We use the same design in Caelum Vision and in Good Goose.">
+<link rel="canonical" href="https://www.caelum.one/en/labor/netze/">
+<meta property="og:title" content="Neural networks live · Caelum GmbH">
+<meta property="og:description" content="Looking inside while they learn">
+<meta property="og:url" content="https://www.caelum.one/en/labor/netze/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg?v=563917b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neural networks live · Looking inside while they learn">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
+<link rel="stylesheet" href="/assets/labor-netze.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/en/labor/">Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/netze</p>
+    <h1>Neural networks live: one design, three tasks</h1>
+    <p>Here two small networks train before your eyes. You see every cell at work and can test the result yourself. We use the same design in Caelum Vision and in Good Goose.</p>
+  </section>
+
+  <section class="flug" data-zeichen aria-labelledby="zeichen">
+    <h2 id="zeichen">1 · Reading characters, as in Caelum Vision</h2>
+    <p>Programs confuse these ten characters especially easily: 0 and O, 1 and I, 2 and Z, 5 and S, 8 and B. Start the training and watch the cells fall into order step by step.</p>
+    <canvas class="netzbild" width="1280" height="800" role="img" aria-label="Inside the network: the image on the left, 32 cells with their patterns in the middle, ten answers on the right"></canvas>
+    <p class="flug-fehler" hidden>The demonstration could not be loaded. Please reload the page.</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Start training</button>
+      <button type="button" data-tun="halt" hidden disabled>Pause</button>
+      <button type="button" data-tun="weiter" disabled>Next example</button>
+      <button type="button" data-tun="neu" disabled>Forget everything</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-plus"></i><span>Speaks for it, cell active</span></li>
+      <li><i class="z-minus"></i><span>Speaks against it</span></li>
+    </ul>
+    <ul class="flug-summe vier">
+      <li><b data-wert="schritte">0</b> <span>Training steps</span></li>
+      <li><b data-wert="treffer">–</b> <span>correct on typefaces it has never seen</span></li>
+      <li><b data-wert="gelesen">–</b> <span>the network reads</span>, <b data-wert="sicher">–</b> <span>certain</span></li>
+      <li><b data-wert="soll">–</b> <span>is correct</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Learning curve: hits on unfamiliar typefaces over the learning steps"></canvas>
+    <div class="malbereich">
+      <canvas class="malen" width="280" height="280" role="img" aria-label="Drawing box for your own character"></canvas>
+      <div>
+        <h3>Draw it yourself</h3>
+        <p>Draw one of the ten characters in the box. The network has learned only printed type, so handwriting is a tough test.</p>
+        <div class="lern-knoepfe"><button type="button" data-tun="weg" disabled>Clear the box</button></div>
+      </div>
+    </div>
+    <p>In Caelum Vision a slightly larger network of this kind double-checks the labels in circuit diagrams. In a test with computed images it found 92 percent of the deliberately inserted reading errors, with no false alarm in 658 characters. It never changes anything itself, it only reports doubts. It skips 0 and O because the image alone is often not enough.</p>
+  </section>
+
+  <section class="flug" data-gewohnheit aria-labelledby="gewohnheit">
+    <h2 id="gewohnheit">2 · Learning habits, as in Good Goose</h2>
+    <p>Good Goose is our goose for the desktop. Its network learns which menu item is needed when. Here it practises with an invented daily routine of 600 clicks. The brighter a field, the more likely the network suggests the item at that time.</p>
+    <div class="tageskarte">
+      <ul><li>Notes</li><li>Tasks</li><li>Timer</li><li>Roadmap</li><li>Take a break</li><li>Settings</li></ul>
+      <canvas class="tage" width="1152" height="288" role="img" aria-label="Map of 24 hours and six menu items, bright means a suggestion by the network"></canvas>
+      <div class="stunden" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+    </div>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Start training</button>
+      <button type="button" data-tun="halt" hidden disabled>Pause</button>
+      <button type="button" data-tun="neu" disabled>Forget everything</button>
+    </div>
+    <ul class="flug-summe drei">
+      <li><b data-wert="schritte">0</b> <span>Training steps</span></li>
+      <li><b data-wert="netz">–</b> <span>of next clicks guessed by the network</span></li>
+      <li><b data-wert="zaehlen">–</b> <span>guessed by mere counting</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Learning curve: hits of the network versus plain counting"></canvas>
+    <p>In the real goose everything stays on the PC. The network may only have a say after 100 clicks, and only if it does better than mere counting. It sorts the menu and never triggers anything itself.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>One design for all three</figcaption>
+    <div class="weg">
+      <h2>Website</h2>
+      <ol><li>Image with 256 dots</li><li>32 cells</li><li>Ten characters</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Caelum Vision</h2>
+      <ol><li>Image with 256 dots</li><li>64 cells</li><li>Report doubts</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Good Goose</h2>
+      <ol><li>Time and last clicks</li><li>24 and 16 cells</li><li>Sort the menu</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">Where we are</h2>
+    <ul>
+      <li>The network for Vision is built in and tested, but not yet in the released version. We have not yet measured it on real scanned plans.</li>
+      <li>The network for the goose is programmed and tested and will come with one of the next versions.</li>
+      <li>The page “Learning by reward” shows how a network learns its way through a town.</li>
+    </ul>
+    <p><a href="/en/labor/lernen/">To the page “Learning by reward”</a></p>
+    <p>Everything is calculated in your browser. Nothing is stored or sent.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Switzerland</span>
+    <span><a href="/en/uebersicht/">Overview</a> · <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Terms</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-netz-kern.js?v=1" defer></script>
+<script src="/assets/labor-netze.js?v=1" defer></script>
+</body>
+</html>

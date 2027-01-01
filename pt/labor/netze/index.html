@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Redes neuronais ao vivo · Olhar para dentro enquanto aprendem · Caelum GmbH</title>
+<meta name="description" content="Aqui duas pequenas redes treinam diante dos seus olhos. Vê cada célula a trabalhar e pode testar o resultado. Usamos o mesmo projeto no Caelum Vision e no Good Goose.">
+<link rel="canonical" href="https://www.caelum.one/pt/labor/netze/">
+<meta property="og:title" content="Redes neuronais ao vivo · Caelum GmbH">
+<meta property="og:description" content="Olhar para dentro enquanto aprendem">
+<meta property="og:url" content="https://www.caelum.one/pt/labor/netze/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg?v=563917b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Redes neuronais ao vivo · Olhar para dentro enquanto aprendem">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
+<link rel="stylesheet" href="/assets/labor-netze.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/pt/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/pt/labor/">Laboratório</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/netze</p>
+    <h1>Redes neuronais ao vivo: um projeto, três tarefas</h1>
+    <p>Aqui duas pequenas redes treinam diante dos seus olhos. Vê cada célula a trabalhar e pode testar o resultado. Usamos o mesmo projeto no Caelum Vision e no Good Goose.</p>
+  </section>
+
+  <section class="flug" data-zeichen aria-labelledby="zeichen">
+    <h2 id="zeichen">1 · Ler caracteres, como no Caelum Vision</h2>
+    <p>Os programas confundem facilmente estes dez caracteres: 0 e O, 1 e I, 2 e Z, 5 e S, 8 e B. Inicie o treino e veja as células organizarem-se pouco a pouco.</p>
+    <canvas class="netzbild" width="1280" height="800" role="img" aria-label="Interior da rede: à esquerda a imagem, ao centro 32 células com os seus padrões, à direita dez respostas"></canvas>
+    <p class="flug-fehler" hidden>Não foi possível carregar a demonstração. Recarregue a página.</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Iniciar treino</button>
+      <button type="button" data-tun="halt" hidden disabled>Pausar</button>
+      <button type="button" data-tun="weiter" disabled>Próximo exemplo</button>
+      <button type="button" data-tun="neu" disabled>Esquecer tudo</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-plus"></i><span>A favor, célula ativa</span></li>
+      <li><i class="z-minus"></i><span>Contra</span></li>
+    </ul>
+    <ul class="flug-summe vier">
+      <li><b data-wert="schritte">0</b> <span>Passos de aprendizagem</span></li>
+      <li><b data-wert="treffer">–</b> <span>certos em tipos de letra nunca vistos</span></li>
+      <li><b data-wert="gelesen">–</b> <span>lê a rede</span>, <b data-wert="sicher">–</b> <span>certeza</span></li>
+      <li><b data-wert="soll">–</b> <span>está certo</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Curva de aprendizagem: acertos em tipos de letra desconhecidos consoante os passos"></canvas>
+    <div class="malbereich">
+      <canvas class="malen" width="280" height="280" role="img" aria-label="Quadro para desenhar o seu caráter"></canvas>
+      <div>
+        <h3>Desenhe você</h3>
+        <p>Desenhe um dos dez caracteres no quadro. A rede só aprendeu letra impressa, por isso a escrita à mão é uma prova difícil.</p>
+        <div class="lern-knoepfe"><button type="button" data-tun="weg" disabled>Limpar o quadro</button></div>
+      </div>
+    </div>
+    <p>No Caelum Vision uma rede deste tipo um pouco maior volta a verificar as marcações dos esquemas elétricos. Num teste com imagens calculadas encontrou 92 por cento dos erros de leitura introduzidos de propósito, sem falsos alarmes em 658 caracteres. Nunca altera nada, só assinala dúvidas. Ignora 0 e O, porque muitas vezes a imagem não chega.</p>
+  </section>
+
+  <section class="flug" data-gewohnheit aria-labelledby="gewohnheit">
+    <h2 id="gewohnheit">2 · Aprender hábitos, como no Good Goose</h2>
+    <p>Good Goose é a nossa gansa para o ambiente de trabalho. A sua rede aprende que opção do menu é precisa e quando. Aqui treina com uma rotina inventada de 600 cliques. Quanto mais claro o campo, mais a rede sugere essa opção a essa hora.</p>
+    <div class="tageskarte">
+      <ul><li>Notas</li><li>Tarefas</li><li>Temporizador</li><li>Roteiro</li><li>Fazer uma pausa</li><li>Definições</li></ul>
+      <canvas class="tage" width="1152" height="288" role="img" aria-label="Mapa de 24 horas e seis opções, claro indica uma sugestão da rede"></canvas>
+      <div class="stunden" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+    </div>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Iniciar treino</button>
+      <button type="button" data-tun="halt" hidden disabled>Pausar</button>
+      <button type="button" data-tun="neu" disabled>Esquecer tudo</button>
+    </div>
+    <ul class="flug-summe drei">
+      <li><b data-wert="schritte">0</b> <span>Passos de aprendizagem</span></li>
+      <li><b data-wert="netz">–</b> <span>dos próximos cliques acertados pela rede</span></li>
+      <li><b data-wert="zaehlen">–</b> <span>acertados só contando</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Curva de aprendizagem: acertos da rede face à simples contagem"></canvas>
+    <p>Na gansa real tudo fica no PC. A rede só tem voz depois de 100 cliques e só se acertar mais do que a simples contagem. Ordena o menu e nunca aciona nada sozinha.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Um projeto para os três</figcaption>
+    <div class="weg">
+      <h2>Site</h2>
+      <ol><li>Imagem de 256 pontos</li><li>32 células</li><li>Dez caracteres</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Caelum Vision</h2>
+      <ol><li>Imagem de 256 pontos</li><li>64 células</li><li>Assinalar dúvidas</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Good Goose</h2>
+      <ol><li>Hora e últimos cliques</li><li>24 e 16 células</li><li>Ordenar o menu</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">Em que ponto estamos</h2>
+    <ul>
+      <li>A rede para o Vision está integrada e testada, mas ainda não está na versão publicada. Ainda não a medimos em planos reais digitalizados.</li>
+      <li>A rede para a gansa está programada e testada e chega com uma das próximas versões.</li>
+      <li>A página «Aprender por recompensa» mostra como uma rede aprende o caminho numa cidade.</li>
+    </ul>
+    <p><a href="/pt/labor/lernen/">Para a página «Aprender por recompensa»</a></p>
+    <p>Tudo é calculado no seu navegador. Nada é guardado nem enviado.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suíça</span>
+    <span><a href="/pt/uebersicht/">Mapa do site</a> · <a href="/impressum.html">Ficha técnica</a> · <a href="/datenschutz.html">Privacidade</a> · <a href="/agb.html">Termos e condições</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-netz-kern.js?v=1" defer></script>
+<script src="/assets/labor-netze.js?v=1" defer></script>
+</body>
+</html>

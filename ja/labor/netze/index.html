@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ニューラルネットワークをライブで · 学習中の内側を見る · Caelum GmbH</title>
+<meta name="description" content="ここでは二つの小さなネットワークが目の前で学習します。各セルの働きが見え、結果を自分で確かめられます。同じ設計を Caelum Vision と Good Goose で使っています。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/netze/">
+<meta property="og:title" content="ニューラルネットワークをライブで · Caelum GmbH">
+<meta property="og:description" content="学習中の内側を見る">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/netze/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg?v=563917b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ニューラルネットワークをライブで · 学習中の内側を見る">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
+<link rel="stylesheet" href="/assets/labor-netze.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/netze</p>
+    <h1>ニューラルネットワークをライブで：一つの設計、三つの仕事</h1>
+    <p>ここでは二つの小さなネットワークが目の前で学習します。各セルの働きが見え、結果を自分で確かめられます。同じ設計を Caelum Vision と Good Goose で使っています。</p>
+  </section>
+
+  <section class="flug" data-zeichen aria-labelledby="zeichen">
+    <h2 id="zeichen">1 · 文字を読む（Caelum Vision と同じ）</h2>
+    <p>プログラムが特に混同しやすい十文字です：0 と O、1 と I、2 と Z、5 と S、8 と B。訓練を始めて、セルが少しずつ整っていく様子をご覧ください。</p>
+    <canvas class="netzbild" width="1280" height="800" role="img" aria-label="ネットワークの内部：左に画像、中央に模様付きの 32 個のセル、右に十個の答え"></canvas>
+    <p class="flug-fehler" hidden>デモを読み込めませんでした。ページを再読み込みしてください。</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>訓練を始める</button>
+      <button type="button" data-tun="halt" hidden disabled>一時停止</button>
+      <button type="button" data-tun="weiter" disabled>次の例</button>
+      <button type="button" data-tun="neu" disabled>すべて忘れる</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-plus"></i><span>賛成、セルが活性</span></li>
+      <li><i class="z-minus"></i><span>反対</span></li>
+    </ul>
+    <ul class="flug-summe vier">
+      <li><b data-wert="schritte">0</b> <span>学習ステップ</span></li>
+      <li><b data-wert="treffer">–</b> <span>見たことのない書体での正答</span></li>
+      <li><b data-wert="gelesen">–</b> <span>ネットワークの読み</span>, <b data-wert="sicher">–</b> <span>確信</span></li>
+      <li><b data-wert="soll">–</b> <span>正解</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="学習曲線：未知の書体での正答率と学習ステップ"></canvas>
+    <div class="malbereich">
+      <canvas class="malen" width="280" height="280" role="img" aria-label="自分の文字を描く枠"></canvas>
+      <div>
+        <h3>自分で描く</h3>
+        <p>枠の中に十文字のどれかを描いてください。学習したのは活字だけなので、手書きは難しい試験です。</p>
+        <div class="lern-knoepfe"><button type="button" data-tun="weg" disabled>枠を消す</button></div>
+      </div>
+    </div>
+    <p>Caelum Vision では、この種の少し大きなネットワークが回路図の記号を再確認します。計算画像による試験では、わざと入れた読み誤りの 92 パーセントを見つけ、658 文字で誤報はありませんでした。自分では何も変更せず、疑いを知らせるだけです。画像だけでは足りないことが多いため、0 と O は対象外です。</p>
+  </section>
+
+  <section class="flug" data-gewohnheit aria-labelledby="gewohnheit">
+    <h2 id="gewohnheit">2 · 習慣を学ぶ（Good Goose と同じ）</h2>
+    <p>Good Goose はデスクトップのガチョウです。そのネットワークは、いつどのメニュー項目が必要かを学びます。ここでは 600 クリックの架空の一日で練習します。マスが明るいほど、その時刻にその項目を薦めます。</p>
+    <div class="tageskarte">
+      <ul><li>メモ</li><li>タスク</li><li>タイマー</li><li>ロードマップ</li><li>休憩する</li><li>設定</li></ul>
+      <canvas class="tage" width="1152" height="288" role="img" aria-label="24 時間と六つのメニュー項目の図。明るい所がネットワークの提案"></canvas>
+      <div class="stunden" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+    </div>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>訓練を始める</button>
+      <button type="button" data-tun="halt" hidden disabled>一時停止</button>
+      <button type="button" data-tun="neu" disabled>すべて忘れる</button>
+    </div>
+    <ul class="flug-summe drei">
+      <li><b data-wert="schritte">0</b> <span>学習ステップ</span></li>
+      <li><b data-wert="netz">–</b> <span>次のクリックをネットワークが的中</span></li>
+      <li><b data-wert="zaehlen">–</b> <span>数えるだけで的中</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="学習曲線：ネットワークの正答と単純な数え上げの比較"></canvas>
+    <p>実際のガチョウでは、すべて PC 内に残ります。ネットワークは 100 クリック後、しかも数えるより当たる場合だけ口を出せます。メニューを並べるだけで、自分から何かを実行することはありません。</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>三つに共通の設計</figcaption>
+    <div class="weg">
+      <h2>ウェブサイト</h2>
+      <ol><li>256 点の画像</li><li>32 個のセル</li><li>十文字</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Caelum Vision</h2>
+      <ol><li>256 点の画像</li><li>64 個のセル</li><li>疑いを知らせる</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Good Goose</h2>
+      <ol><li>時刻と直近のクリック</li><li>24 個と 16 個のセル</li><li>メニューを並べる</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">現在の状況</h2>
+    <ul>
+      <li>Vision 用のネットワークは組み込みと試験が済みましたが、配布版にはまだ入っていません。実際にスキャンした図面ではまだ測定していません。</li>
+      <li>ガチョウ用のネットワークは作成と試験が済み、今後の版に入ります。</li>
+      <li>「報酬による学習」のページでは、ネットワークが街の道を覚える様子を見られます。</li>
+    </ul>
+    <p><a href="/ja/labor/lernen/">「報酬による学習」のページへ</a></p>
+    <p>計算はすべてブラウザー内で行われ、保存も送信もしません。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-netz-kern.js?v=1" defer></script>
+<script src="/assets/labor-netze.js?v=1" defer></script>
+</body>
+</html>
