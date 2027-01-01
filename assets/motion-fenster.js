@@ -1480,6 +1480,39 @@
         .concat(karten.slice(i + 1).map(function (k) { return zeigen(k, false); }));
       reihe.forEach(function (fn) { if (haeppchen) haeppchen(fn); else setTimeout(fn, 0); });
     }
+    // 01.01.2027 (Redmi, #mf-eq quer gedreht): in anderer Breite sind die Karten darüber anders hoch, die Seite verrutschte um über 1700 px.
+    // Darum die Karte unter der Kopfzeile merken (Abstand oder Anteil) und nach einer neuen Breite dorthin zurückrollen.
+    (function () {
+      var KOPF = 80, breite = window.innerWidth, merk = null, offen = false, haltBis = 0, laeuft = false;
+      function merken() {
+        offen = false;
+        if (haltBis || window.innerWidth !== breite) return;   // mitten im Drehen: den Stand von vorher behalten
+        merk = null;
+        [].some.call(modulePlatz.children, function (k) {
+          var r = k.getBoundingClientRect();
+          if (!r.height || r.bottom <= KOPF + 4) return false;
+          if (r.top < window.innerHeight) merk = { k: k, top: r.top, teil: r.top < KOPF ? (KOPF - r.top) / r.height : -1 };
+          return true;
+        });
+        if (merk && merk.k === modulePlatz.firstElementChild && merk.top > KOPF + 4) merk = null;   // noch über den Karten: nichts festhalten
+      }
+      function halten() {   // jedes Bild auf die gleiche Sollstelle, darum egal, ob der Browser selbst schon ausgeglichen hat
+        if (!merk || !merk.k.isConnected || performance.now() > haltBis) { haltBis = 0; laeuft = false; merken(); return; }
+        var r = merk.k.getBoundingClientRect(), soll = merk.teil >= 0 ? KOPF - merk.teil * r.height : Math.min(merk.top, KOPF);
+        if (Math.abs(r.top - soll) > 1) window.scrollBy({ top: r.top - soll, behavior: 'instant' });
+        requestAnimationFrame(halten);
+      }
+      function los() { if (haltBis) { haltBis = 1; merk = null; } }   // der Mensch rollt selbst: sofort loslassen, alten Stand vergessen
+      window.addEventListener('scroll', function () { if (!offen) { offen = true; requestAnimationFrame(merken); } }, { passive: true });
+      ['touchstart', 'wheel', 'keydown'].forEach(function (n) { window.addEventListener(n, los, { passive: true }); });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth === breite) return;   // nur die Höhe (Adresszeile, Tastatur)
+        breite = window.innerWidth;
+        if (!merk) return;
+        haltBis = performance.now() + 600;
+        if (!laeuft) { laeuft = true; requestAnimationFrame(halten); }
+      });
+    })();
     function kartenAnker() { return /^mf-/.test(decodeURIComponent((location.hash || '').slice(1))); }
     if (kartenAnker() || !('IntersectionObserver' in window)) seqBauen();
     else {
