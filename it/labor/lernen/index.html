@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
-<link rel="stylesheet" href="/assets/labor-lernen.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -98,6 +98,67 @@
     <li><b>100 %</b><span>dopo 2000 viaggi</span></li>
   </ul>
 
+  <section class="flug netzbau" data-netz aria-labelledby="netz">
+    <h2 id="netz">Dal ricordare al capire: una rete neurale</h2>
+    <p>La tabella qui sopra ricorda una strada. Questa rete impara quanto dista ogni luogo da ogni altro. Perciò trova anche mete mai provate. Dopo l’allenamento metti una meta sulla mappa: le frecce girano subito.</p>
+    <canvas class="welt" width="1280" height="800" role="img" aria-label="Mappa di Sion con partenza, meta, quaranta mete di prova e le frecce della rete"></canvas>
+    <p class="flug-fehler" hidden>Impossibile caricare la dimostrazione. Ricarica la pagina.</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Allena la rete</button>
+      <button type="button" data-tun="halt" hidden disabled>Pausa</button>
+      <button type="button" data-tun="ziel" disabled>Altra meta</button>
+      <button type="button" data-tun="neu" disabled>Dimentica tutto</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-ziel"></i><span>Meta (rombo)</span></li>
+      <li><i class="z-start"></i><span>Avvia</span></li>
+      <li><i class="z-gut"></i><span>Meta di prova ben risolta</span></li>
+      <li><i class="z-offen"></i><span>Meta di prova non ancora buona</span></li>
+      <li><i class="z-spur"></i><span>Strada percorsa, tratteggiata: non arrivata</span></li>
+    </ul>
+    <ul class="flug-summe vier">
+      <li><b data-wert="schritte">0</b> <span>Passi di apprendimento</span></li>
+      <li><b data-wert="gut">0</b> <span>di 40 mete mai provate ben risolte</span></li>
+      <li><b data-wert="an">0</b> <span>raggiunte in tutto</span></li>
+      <li><b data-wert="stufe">0</b> <span>livello: a quanti campi di distanza si esercita</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Curva di apprendimento: quota di mete di prova ben risolte rispetto ai passi di apprendimento"></canvas>
+    <p>L’allenamento dura circa mezzo minuto sul PC, di più sul telefono.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Com’è fatta la rete</figcaption>
+    <div class="weg">
+      <h2>Guardare</h2>
+      <ol><li>Luogo e meta</li><li>Mappa interna: 24 numeri per campo</li><li>Questa mappa la disegna da sé</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Pensare</h2>
+      <ol><li>Primo strato: 64 cellule</li><li>Secondo strato: 64 cellule</li><li>Quattro stime: quanto manca?</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Esercitarsi</h2>
+      <ol><li>Prima le mete vicine</li><li>Se riesce, si va più lontano</li><li>E sempre qualcuna lontana</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="progressiv">
+    <h2 id="progressiv">Apprendimento progressivo: cosa aiuta davvero?</h2>
+    <p>Abbiamo confrontato tre piani, cinque prove ciascuno con 8000 passi. Ben risolto significa: al massimo il doppio del percorso più breve. I soli livelli non hanno aiutato. Solo il misto di mete vicine e lontane ha fatto il salto.</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Piano di apprendimento</th><th scope="col">Ben risolte, su 40</th><th scope="col">Raggiunte in tutto</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Senza allenamento</th><td>2</td><td>8</td></tr>
+          <tr><th scope="row">Solo mete a caso, per lo più lontane</th><td>13</td><td>23</td></tr>
+          <tr><th scope="row">Solo livelli, da vicino a lontano</th><td>11</td><td>22</td></tr>
+          <tr><th scope="row">Livelli più alcune mete lontane</th><td>28</td><td>36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>È una piccola rete con 17 692 numeri apprendibili, tutta in codice nostro. I modelli linguistici ne hanno molti miliardi.</p>
+  </section>
+
   <section aria-labelledby="forschung">
     <h2 id="forschung">Cosa prendiamo dalla ricerca</h2>
     <p>Il documentario «The Thinking Game» segue DeepMind dai videogiochi alla previsione della forma delle proteine. Cinque idee valgono anche per il nostro piccolo mondo:</p>
@@ -118,8 +179,8 @@
   <section aria-labelledby="grenzen">
     <h2 id="grenzen">Cosa non sa ancora fare</h2>
     <ul>
-      <li>Sposta la meta: il risultato crolla quasi a zero. Ha imparato questa sola strada, non a guidare in generale. Dopo altri 2000 viaggi di norma risolve di nuovo tutto.</li>
-      <li>Impara con una tabella, non con una rete neurale. In cambio ogni valore è visibile.</li>
+      <li>La tabella conosce una sola meta. Se la sposti, il risultato crolla quasi a zero finché non si esercita di nuovo.</li>
+      <li>La rete non trova ogni meta e alcuni percorsi sono decisamente troppo lunghi. Deve prima aver esplorato la mappa di Sion.</li>
       <li>Un campo misura 12,5 metri. Mancano sterzo, freni e altre auto.</li>
       <li>Nel nostro nucleo di gioco per Unity un piccolo regolatore impara già quanto sfondo regge un dispositivo. Conducenti che imparano lì non ci sono ancora.</li>
     </ul>
@@ -137,5 +198,7 @@
 <script src="/assets/sprache.js?v=12" defer></script>
 <script src="/assets/labor-lernen-kern.js?v=1" defer></script>
 <script src="/assets/labor-lernen.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz-kern.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz.js?v=1" defer></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
-<link rel="stylesheet" href="/assets/labor-lernen.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -98,6 +98,67 @@
     <li><b>100 %</b><span>2000 回後</span></li>
   </ul>
 
+  <section class="flug netzbau" data-netz aria-labelledby="netz">
+    <h2 id="netz">暗記から理解へ：ニューラルネットワーク</h2>
+    <p>上の表は一つの道を覚えます。このネットワークは、どの場所からどの場所までどれだけ離れているかを学びます。だから練習したことのない目的地も見つけられます。訓練後に地図へ目的地を置くと、矢印がすぐ向きを変えます。</p>
+    <canvas class="welt" width="1280" height="800" role="img" aria-label="出発点、目的地、40 の試験用目的地、ネットワークの矢印を示すシオンの地図"></canvas>
+    <p class="flug-fehler" hidden>デモを読み込めませんでした。ページを再読み込みしてください。</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>ネットワークを訓練</button>
+      <button type="button" data-tun="halt" hidden disabled>一時停止</button>
+      <button type="button" data-tun="ziel" disabled>別の目的地</button>
+      <button type="button" data-tun="neu" disabled>すべて忘れる</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-ziel"></i><span>目的地（ひし形）</span></li>
+      <li><i class="z-start"></i><span>スタート</span></li>
+      <li><i class="z-gut"></i><span>試験用目的地をうまく解決</span></li>
+      <li><i class="z-offen"></i><span>試験用目的地はまだ不十分</span></li>
+      <li><i class="z-spur"></i><span>走った道、破線は未到着</span></li>
+    </ul>
+    <ul class="flug-summe vier">
+      <li><b data-wert="schritte">0</b> <span>学習ステップ</span></li>
+      <li><b data-wert="gut">0</b> <span>/ 40 の未練習の目的地をうまく解決</span></li>
+      <li><b data-wert="an">0</b> <span>到達できた数の合計</span></li>
+      <li><b data-wert="stufe">0</b> <span>段階：練習する距離（マス）</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="学習曲線：学習ステップ数に対する、うまく解けた試験用目的地の割合"></canvas>
+    <p>訓練は PC で約 30 秒、スマートフォンではもっとかかります。</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>ネットワークの仕組み</figcaption>
+    <div class="weg">
+      <h2>見る</h2>
+      <ol><li>現在地と目的地</li><li>内部の地図：一マスに 24 個の数</li><li>この地図は自分で描く</li></ol>
+    </div>
+    <div class="weg">
+      <h2>考える</h2>
+      <ol><li>第一層：64 個のセル</li><li>第二層：64 個のセル</li><li>四つの見積もり：あとどれだけ？</li></ol>
+    </div>
+    <div class="weg">
+      <h2>練習する</h2>
+      <ol><li>まず近い目的地</li><li>できたら、もっと遠く</li><li>遠い目的地もいつも少し混ぜる</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="progressiv">
+    <h2 id="progressiv">段階的な学習：本当に役立つのは？</h2>
+    <p>三つの学習計画を、それぞれ 8000 ステップで 5 回ずつ比べました。うまく解決とは、最短経路の 2 倍以内のことです。段階だけでは役立ちませんでした。近い目的地と遠い目的地を混ぜて初めて大きく伸びました。</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">学習計画</th><th scope="col">うまく解決（40 中）</th><th scope="col">到達の合計</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">訓練なし</th><td>2</td><td>8</td></tr>
+          <tr><th scope="row">無作為の目的地のみ（多くは遠い）</th><td>13</td><td>23</td></tr>
+          <tr><th scope="row">段階のみ（近くから遠くへ）</th><td>11</td><td>22</td></tr>
+          <tr><th scope="row">段階に加えて遠い目的地も少し</th><td>28</td><td>36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>学習できる数が 17,692 個の小さなネットワークで、すべて自社のコードです。言語モデルには何十億もあります。</p>
+  </section>
+
   <section aria-labelledby="forschung">
     <h2 id="forschung">研究から学ぶこと</h2>
     <p>ドキュメンタリー「The Thinking Game」は、ビデオゲームからタンパク質の形の予測に至る DeepMind の歩みを追います。そのうち五つの考えは、私たちの小さな世界にも当てはまります：</p>
@@ -118,8 +179,8 @@
   <section aria-labelledby="grenzen">
     <h2 id="grenzen">まだできないこと</h2>
     <ul>
-      <li>目的地を移すと、成績はほぼゼロに落ちます。覚えたのはこの道だけで、運転そのものではありません。さらに 2000 回走ると、たいてい再びすべて解けます。</li>
-      <li>学習に使うのは表で、ニューラルネットワークではありません。その分、すべての値を確かめられます。</li>
+      <li>表が知っているのは一つの目的地だけです。移すと、練習し直すまで成績はほぼゼロに落ちます。</li>
+      <li>ネットワークはすべての目的地を見つけられるわけではなく、明らかに遠回りな道もあります。シオンの地図を事前に探索しておく必要があります。</li>
       <li>一マスは 12.5 メートル。ハンドル操作、ブレーキ、他の車はありません。</li>
       <li>Unity 用のゲームコアでは、機器がどれだけ背景を処理できるかを小さな調整器がすでに学習します。学習する運転手はまだいません。</li>
     </ul>
@@ -137,5 +198,7 @@
 <script src="/assets/sprache.js?v=12" defer></script>
 <script src="/assets/labor-lernen-kern.js?v=1" defer></script>
 <script src="/assets/labor-lernen.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz-kern.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz.js?v=1" defer></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
-<link rel="stylesheet" href="/assets/labor-lernen.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -98,6 +98,67 @@
     <li><b>100 %</b><span>après 2000 trajets</span></li>
   </ul>
 
+  <section class="flug netzbau" data-netz aria-labelledby="netz">
+    <h2 id="netz">De la mémoire à la compréhension : un réseau de neurones</h2>
+    <p>Le tableau ci-dessus retient un chemin. Ce réseau apprend la distance de chaque lieu à tous les autres. Il trouve donc aussi des buts jamais exercés. Après l’entraînement, placez un but sur la carte : les flèches tournent aussitôt.</p>
+    <canvas class="welt" width="1280" height="800" role="img" aria-label="Carte de Sion avec départ, but, quarante buts de test et les flèches du réseau"></canvas>
+    <p class="flug-fehler" hidden>La démonstration n’a pas pu être chargée. Veuillez recharger la page.</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Entraîner le réseau</button>
+      <button type="button" data-tun="halt" hidden disabled>Pause</button>
+      <button type="button" data-tun="ziel" disabled>Autre but</button>
+      <button type="button" data-tun="neu" disabled>Tout oublier</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-ziel"></i><span>But (losange)</span></li>
+      <li><i class="z-start"></i><span>Démarrer</span></li>
+      <li><i class="z-gut"></i><span>But de test bien résolu</span></li>
+      <li><i class="z-offen"></i><span>But de test pas encore bon</span></li>
+      <li><i class="z-spur"></i><span>Chemin parcouru, en pointillé : pas arrivé</span></li>
+    </ul>
+    <ul class="flug-summe vier">
+      <li><b data-wert="schritte">0</b> <span>Étapes d’apprentissage</span></li>
+      <li><b data-wert="gut">0</b> <span>sur 40 buts jamais exercés bien résolus</span></li>
+      <li><b data-wert="an">0</b> <span>atteints au total</span></li>
+      <li><b data-wert="stufe">0</b> <span>niveau : distance d’exercice en cases</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Courbe d’apprentissage : part des buts de test bien résolus selon le nombre de pas d’apprentissage"></canvas>
+    <p>L’entraînement dure environ une demi-minute sur PC, plus longtemps sur téléphone.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Comment le réseau est construit</figcaption>
+    <div class="weg">
+      <h2>Regarder</h2>
+      <ol><li>Lieu et but</li><li>Carte intérieure : 24 nombres par case</li><li>Il dessine lui-même cette carte</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Réfléchir</h2>
+      <ol><li>Première couche : 64 cellules</li><li>Deuxième couche : 64 cellules</li><li>Quatre estimations : encore combien ?</li></ol>
+    </div>
+    <div class="weg">
+      <h2>S’exercer</h2>
+      <ol><li>D’abord les buts proches</li><li>Quand ça réussit, plus loin</li><li>Et toujours quelques buts lointains</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="progressiv">
+    <h2 id="progressiv">Apprentissage progressif : qu’est-ce qui aide vraiment ?</h2>
+    <p>Nous avons comparé trois plans, cinq essais chacun avec 8000 pas d’apprentissage. Bien résolu signifie : au plus deux fois le chemin le plus court. Les niveaux seuls n’ont pas aidé. Seul le mélange de buts proches et lointains a fait la différence.</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Plan d’apprentissage</th><th scope="col">Bien résolus, sur 40</th><th scope="col">Atteints au total</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Sans entraînement</th><td>2</td><td>8</td></tr>
+          <tr><th scope="row">Seulement des buts au hasard, souvent lointains</th><td>13</td><td>23</td></tr>
+          <tr><th scope="row">Seulement des niveaux, du proche au lointain</th><td>11</td><td>22</td></tr>
+          <tr><th scope="row">Des niveaux et quelques buts lointains</th><td>28</td><td>36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>C’est un petit réseau de 17 692 nombres apprenables, entièrement dans notre propre code. Les modèles de langage en ont des milliards.</p>
+  </section>
+
   <section aria-labelledby="forschung">
     <h2 id="forschung">Ce que nous retenons de la recherche</h2>
     <p>Le documentaire « The Thinking Game » suit DeepMind des jeux vidéo à la prédiction de la forme des protéines. Cinq de ses idées conviennent à notre petit monde :</p>
@@ -118,8 +179,8 @@
   <section aria-labelledby="grenzen">
     <h2 id="grenzen">Ce qu’il ne sait pas encore faire</h2>
     <ul>
-      <li>Déplacez le but : le résultat tombe presque à zéro. Il a appris ce seul chemin, pas la conduite en soi. Après 2000 trajets de plus, il résout en général à nouveau tout.</li>
-      <li>Il apprend avec un tableau, pas avec un réseau de neurones. En contrepartie, chaque valeur est visible.</li>
+      <li>Le tableau ne connaît qu’un seul but. Si vous le déplacez, le résultat tombe presque à zéro jusqu’à un nouvel exercice.</li>
+      <li>Le réseau ne trouve pas tous les buts, et certains chemins sont nettement trop longs. Il doit avoir exploré la carte de Sion au préalable.</li>
       <li>Une case mesure 12,5 mètres. Il manque la direction, le freinage et les autres voitures.</li>
       <li>Dans notre noyau de jeu pour Unity, un petit régulateur apprend déjà combien d’arrière-plan un appareil supporte. Il n’y a pas encore de conducteurs qui apprennent.</li>
     </ul>
@@ -137,5 +198,7 @@
 <script src="/assets/sprache.js?v=12" defer></script>
 <script src="/assets/labor-lernen-kern.js?v=1" defer></script>
 <script src="/assets/labor-lernen.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz-kern.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz.js?v=1" defer></script>
 </body>
 </html>

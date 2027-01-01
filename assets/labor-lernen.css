@@ -19,3 +19,7 @@
 .lern-zeichen .z-wert { border: 0; background: rgba(143, 184, 240, .6); }
 .lern-zeichen .z-spur { height: 0; border: 0; border-top: 4px solid #F0A184; }
 @media (max-width: 720px) { .flug-summe.drei { grid-template-columns: minmax(0, 1fr); gap: 2px; } .flug canvas.kurve { aspect-ratio: 3 / 1; } }
+.lern-zeichen .z-start { background: #F0A184; }
+.flug-summe.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.netzbau { margin-bottom: 24px; }
+@media (max-width: 720px) { .flug-summe.vier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

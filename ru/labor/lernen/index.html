@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
-<link rel="stylesheet" href="/assets/labor-lernen.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -98,6 +98,67 @@
     <li><b>100 %</b><span>после 2000 поездок</span></li>
   </ul>
 
+  <section class="flug netzbau" data-netz aria-labelledby="netz">
+    <h2 id="netz">От запоминания к пониманию: нейронная сеть</h2>
+    <p>Таблица выше запоминает один путь. Эта сеть учится, как далеко от каждого места до любого другого. Поэтому она находит и цели, на которых никогда не тренировалась. После обучения поставьте цель на карте: стрелки сразу повернутся.</p>
+    <canvas class="welt" width="1280" height="800" role="img" aria-label="Карта Сьона со стартом, целью, сорока проверочными целями и стрелками сети"></canvas>
+    <p class="flug-fehler" hidden>Не удалось загрузить демонстрацию. Обновите страницу.</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Обучить сеть</button>
+      <button type="button" data-tun="halt" hidden disabled>Пауза</button>
+      <button type="button" data-tun="ziel" disabled>Другая цель</button>
+      <button type="button" data-tun="neu" disabled>Забыть всё</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-ziel"></i><span>Цель (ромб)</span></li>
+      <li><i class="z-start"></i><span>Старт</span></li>
+      <li><i class="z-gut"></i><span>Проверочная цель решена хорошо</span></li>
+      <li><i class="z-offen"></i><span>Проверочная цель пока не решена хорошо</span></li>
+      <li><i class="z-spur"></i><span>Пройденный путь, пунктир: не доехала</span></li>
+    </ul>
+    <ul class="flug-summe vier">
+      <li><b data-wert="schritte">0</b> <span>Шаги обучения</span></li>
+      <li><b data-wert="gut">0</b> <span>из 40 целей без тренировки решены хорошо</span></li>
+      <li><b data-wert="an">0</b> <span>достигнуто всего</span></li>
+      <li><b data-wert="stufe">0</b> <span>уровень: на сколько клеток она тренируется</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Кривая обучения: доля хорошо решённых проверочных целей в зависимости от числа шагов обучения"></canvas>
+    <p>Обучение занимает около полуминуты на ПК, на телефоне дольше.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Как устроена сеть</figcaption>
+    <div class="weg">
+      <h2>Смотреть</h2>
+      <ol><li>Место и цель</li><li>Внутренняя карта: 24 числа на клетку</li><li>Эту карту она рисует сама</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Думать</h2>
+      <ol><li>Первый слой: 64 ячейки</li><li>Второй слой: 64 ячейки</li><li>Четыре оценки: сколько ещё?</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Тренироваться</h2>
+      <ol><li>Сначала близкие цели</li><li>Получается — дальше</li><li>И всегда несколько дальних</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="progressiv">
+    <h2 id="progressiv">Постепенное обучение: что действительно помогает?</h2>
+    <p>Мы сравнили три плана, по пять запусков с 8000 шагов обучения. Хорошо решено — путь не более чем вдвое длиннее кратчайшего. Одни уровни не помогли. Скачок дала только смесь близких и дальних целей.</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">План обучения</th><th scope="col">Решено хорошо, из 40</th><th scope="col">Достигнуто всего</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Без обучения</th><td>2</td><td>8</td></tr>
+          <tr><th scope="row">Только случайные, в основном дальние цели</th><td>13</td><td>23</td></tr>
+          <tr><th scope="row">Только уровни, от близкого к дальнему</th><td>11</td><td>22</td></tr>
+          <tr><th scope="row">Уровни и несколько дальних целей</th><td>28</td><td>36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Это небольшая сеть с 17 692 обучаемыми числами, полностью на нашем собственном коде. У языковых моделей их многие миллиарды.</p>
+  </section>
+
   <section aria-labelledby="forschung">
     <h2 id="forschung">Что мы берём из науки</h2>
     <p>Документальный фильм «The Thinking Game» рассказывает о пути DeepMind от видеоигр до предсказания формы белков. Пять мыслей из него подходят и к нашему маленькому миру:</p>
@@ -118,8 +179,8 @@
   <section aria-labelledby="grenzen">
     <h2 id="grenzen">Чего она пока не умеет</h2>
     <ul>
-      <li>Переместите цель: результат падает почти до нуля. Машина выучила один этот путь, а не вождение вообще. После ещё 2000 поездок она обычно снова решает всё.</li>
-      <li>Она учится с помощью таблицы, а не нейронной сети. Зато можно посмотреть каждое значение.</li>
+      <li>Таблица знает только одну цель. Если её переместить, результат падает почти до нуля, пока машина не потренируется заново.</li>
+      <li>Сеть находит не каждую цель, а некоторые пути заметно длиннее нужного. Карту Сьона она должна сначала исследовать.</li>
       <li>Одна клетка — 12,5 метра. Руления, торможения и других машин нет.</li>
       <li>В нашем игровом ядре для Unity небольшой регулятор уже учится, сколько фона выдерживает устройство. Обучающихся водителей там пока нет.</li>
     </ul>
@@ -137,5 +198,7 @@
 <script src="/assets/sprache.js?v=12" defer></script>
 <script src="/assets/labor-lernen-kern.js?v=1" defer></script>
 <script src="/assets/labor-lernen.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz-kern.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz.js?v=1" defer></script>
 </body>
 </html>

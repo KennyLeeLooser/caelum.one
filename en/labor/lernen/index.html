@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
-<link rel="stylesheet" href="/assets/labor-lernen.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -98,6 +98,67 @@
     <li><b>100 %</b><span>after 2000 drives</span></li>
   </ul>
 
+  <section class="flug netzbau" data-netz aria-labelledby="netz">
+    <h2 id="netz">From memorising to understanding: a neural network</h2>
+    <p>The table above memorises one route. This network learns how far it is from every place to every other. That is why it also finds goals it has never practised. After training, place a goal on the map: the arrows turn at once.</p>
+    <canvas class="welt" width="1280" height="800" role="img" aria-label="Map of Sion with start, goal, forty test goals and the arrows of the network"></canvas>
+    <p class="flug-fehler" hidden>The demonstration could not be loaded. Please reload the page.</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Train the network</button>
+      <button type="button" data-tun="halt" hidden disabled>Pause</button>
+      <button type="button" data-tun="ziel" disabled>Another goal</button>
+      <button type="button" data-tun="neu" disabled>Forget everything</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-ziel"></i><span>Goal (diamond)</span></li>
+      <li><i class="z-start"></i><span>Start</span></li>
+      <li><i class="z-gut"></i><span>Test goal well solved</span></li>
+      <li><i class="z-offen"></i><span>Test goal not yet good</span></li>
+      <li><i class="z-spur"></i><span>Route driven, dashed: did not arrive</span></li>
+    </ul>
+    <ul class="flug-summe vier">
+      <li><b data-wert="schritte">0</b> <span>Training steps</span></li>
+      <li><b data-wert="gut">0</b> <span>of 40 never-practised goals well solved</span></li>
+      <li><b data-wert="an">0</b> <span>reached at all</span></li>
+      <li><b data-wert="stufe">0</b> <span>level: how many fields away it practises</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Learning curve: share of well-solved test goals over the number of learning steps"></canvas>
+    <p>Training takes about half a minute on a PC, longer on a phone.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>How the network is built</figcaption>
+    <div class="weg">
+      <h2>Look</h2>
+      <ol><li>Place and goal</li><li>Inner map: 24 numbers per field</li><li>It draws this map itself</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Think</h2>
+      <ol><li>First layer: 64 cells</li><li>Second layer: 64 cells</li><li>Four estimates: how far still?</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Practise</h2>
+      <ol><li>Near goals first</li><li>When it succeeds, go further</li><li>Plus always a few far ones</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="progressiv">
+    <h2 id="progressiv">Progressive learning: what really helps?</h2>
+    <p>We compared three learning plans, five runs each with 8000 learning steps. Well solved means at most twice as long as the shortest route. Levels alone did not help. Only the mix of near and far goals made the leap.</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Learning plan</th><th scope="col">Well solved, of 40</th><th scope="col">Reached at all</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Without training</th><td>2</td><td>8</td></tr>
+          <tr><th scope="row">Only random, mostly far goals</th><td>13</td><td>23</td></tr>
+          <tr><th scope="row">Only levels, from near to far</th><td>11</td><td>22</td></tr>
+          <tr><th scope="row">Levels plus some far goals</th><td>28</td><td>36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>This is a small network with 17,692 learnable numbers, entirely in our own code. Language models have many billions of them.</p>
+  </section>
+
   <section aria-labelledby="forschung">
     <h2 id="forschung">What we take from research</h2>
     <p>The documentary “The Thinking Game” follows DeepMind from video games to predicting protein shapes. Five of its ideas fit our small world:</p>
@@ -118,8 +179,8 @@
   <section aria-labelledby="grenzen">
     <h2 id="grenzen">What it cannot do yet</h2>
     <ul>
-      <li>Move the goal: the test result drops to almost zero. It has learned this one route, not driving as such. After 2000 more drives it typically solves everything again.</li>
-      <li>It learns with a table, not with a neural network. In return, every value can be inspected.</li>
+      <li>The table knows only one goal. Move it and the test result drops to almost zero until it has practised again.</li>
+      <li>The network does not find every goal, and some routes are clearly too long. It must have explored the map of Sion beforehand.</li>
       <li>One field measures 12.5 metres. Steering, braking and other cars are missing.</li>
       <li>In our game core for Unity a small controller already learns how much background a device can handle. Learning drivers do not exist there yet.</li>
     </ul>
@@ -137,5 +198,7 @@
 <script src="/assets/sprache.js?v=12" defer></script>
 <script src="/assets/labor-lernen-kern.js?v=1" defer></script>
 <script src="/assets/labor-lernen.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz-kern.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz.js?v=1" defer></script>
 </body>
 </html>

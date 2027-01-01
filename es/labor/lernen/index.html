@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
-<link rel="stylesheet" href="/assets/labor-lernen.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -98,6 +98,67 @@
     <li><b>100 %</b><span>tras 2000 viajes</span></li>
   </ul>
 
+  <section class="flug netzbau" data-netz aria-labelledby="netz">
+    <h2 id="netz">De memorizar a comprender: una red neuronal</h2>
+    <p>La tabla de arriba memoriza un camino. Esta red aprende la distancia de cada lugar a todos los demás. Por eso encuentra también metas que nunca ha practicado. Tras el entrenamiento, ponga una meta en el mapa: las flechas giran al instante.</p>
+    <canvas class="welt" width="1280" height="800" role="img" aria-label="Mapa de Sion con salida, meta, cuarenta metas de prueba y las flechas de la red"></canvas>
+    <p class="flug-fehler" hidden>No se pudo cargar la demostración. Vuelva a cargar la página.</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Entrenar la red</button>
+      <button type="button" data-tun="halt" hidden disabled>Pausar</button>
+      <button type="button" data-tun="ziel" disabled>Otra meta</button>
+      <button type="button" data-tun="neu" disabled>Olvidar todo</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-ziel"></i><span>Meta (rombo)</span></li>
+      <li><i class="z-start"></i><span>Iniciar</span></li>
+      <li><i class="z-gut"></i><span>Meta de prueba bien resuelta</span></li>
+      <li><i class="z-offen"></i><span>Meta de prueba aún no buena</span></li>
+      <li><i class="z-spur"></i><span>Camino recorrido, discontinuo: no llegó</span></li>
+    </ul>
+    <ul class="flug-summe vier">
+      <li><b data-wert="schritte">0</b> <span>Pasos de aprendizaje</span></li>
+      <li><b data-wert="gut">0</b> <span>de 40 metas nunca practicadas bien resueltas</span></li>
+      <li><b data-wert="an">0</b> <span>alcanzadas en total</span></li>
+      <li><b data-wert="stufe">0</b> <span>nivel: a cuántas casillas practica</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Curva de aprendizaje: proporción de metas de prueba bien resueltas según los pasos de aprendizaje"></canvas>
+    <p>El entrenamiento dura medio minuto en el PC y más en el móvil.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Así está construida la red</figcaption>
+    <div class="weg">
+      <h2>Mirar</h2>
+      <ol><li>Lugar y meta</li><li>Mapa interior: 24 números por casilla</li><li>Este mapa lo dibuja ella misma</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Pensar</h2>
+      <ol><li>Primera capa: 64 células</li><li>Segunda capa: 64 células</li><li>Cuatro estimaciones: ¿cuánto falta?</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Practicar</h2>
+      <ol><li>Primero las metas cercanas</li><li>Si lo logra, más lejos</li><li>Y siempre algunas lejanas</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="progressiv">
+    <h2 id="progressiv">Aprendizaje progresivo: ¿qué ayuda de verdad?</h2>
+    <p>Comparamos tres planes, cinco pruebas cada uno con 8000 pasos. Bien resuelto significa: como mucho el doble del camino más corto. Los niveles solos no ayudaron. Solo la mezcla de metas cercanas y lejanas dio el salto.</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Plan de aprendizaje</th><th scope="col">Bien resueltas, de 40</th><th scope="col">Alcanzadas en total</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Sin entrenamiento</th><td>2</td><td>8</td></tr>
+          <tr><th scope="row">Solo metas al azar, casi siempre lejanas</th><td>13</td><td>23</td></tr>
+          <tr><th scope="row">Solo niveles, de cerca a lejos</th><td>11</td><td>22</td></tr>
+          <tr><th scope="row">Niveles y además algunas metas lejanas</th><td>28</td><td>36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Es una red pequeña con 17 692 números aprendibles, toda en código propio. Los modelos de lenguaje tienen miles de millones.</p>
+  </section>
+
   <section aria-labelledby="forschung">
     <h2 id="forschung">Qué nos llevamos de la investigación</h2>
     <p>El documental «The Thinking Game» acompaña a DeepMind desde los videojuegos hasta la predicción de formas de proteínas. Cinco de sus ideas encajan en nuestro pequeño mundo:</p>
@@ -118,8 +179,8 @@
   <section aria-labelledby="grenzen">
     <h2 id="grenzen">Lo que aún no sabe hacer</h2>
     <ul>
-      <li>Mueva la meta: el resultado cae casi a cero. Ha aprendido este único camino, no a conducir en general. Tras 2000 viajes más suele resolverlo todo de nuevo.</li>
-      <li>Aprende con una tabla, no con una red neuronal. A cambio, cada valor se puede ver.</li>
+      <li>La tabla solo conoce una meta. Si la mueve, el resultado cae casi a cero hasta que vuelve a practicar.</li>
+      <li>La red no encuentra todas las metas y algunos caminos son claramente demasiado largos. Antes debe haber explorado el mapa de Sion.</li>
       <li>Una casilla mide 12,5 metros. Faltan la dirección, los frenos y otros coches.</li>
       <li>En nuestro núcleo de juego para Unity un pequeño regulador ya aprende cuánto fondo soporta un dispositivo. Aún no hay allí conductores que aprendan.</li>
     </ul>
@@ -137,5 +198,7 @@
 <script src="/assets/sprache.js?v=12" defer></script>
 <script src="/assets/labor-lernen-kern.js?v=1" defer></script>
 <script src="/assets/labor-lernen.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz-kern.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz.js?v=1" defer></script>
 </body>
 </html>

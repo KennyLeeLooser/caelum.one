@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
-<link rel="stylesheet" href="/assets/labor-lernen.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -98,6 +98,67 @@
     <li><b>100 %</b><span>2000 次后</span></li>
   </ul>
 
+  <section class="flug netzbau" data-netz aria-labelledby="netz">
+    <h2 id="netz">从记忆到理解：神经网络</h2>
+    <p>上面的表格只记住一条路线。这个网络学习的是从每个地点到其他任何地点有多远，因此也能找到从未练习过的目标。训练后在地图上设置目标，箭头会立即转向。</p>
+    <canvas class="welt" width="1280" height="800" role="img" aria-label="锡永地图，含起点、目标、四十个测试目标和网络的箭头"></canvas>
+    <p class="flug-fehler" hidden>演示无法加载，请刷新页面。</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>训练网络</button>
+      <button type="button" data-tun="halt" hidden disabled>暂停</button>
+      <button type="button" data-tun="ziel" disabled>换个目标</button>
+      <button type="button" data-tun="neu" disabled>全部忘记</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-ziel"></i><span>目标（菱形）</span></li>
+      <li><i class="z-start"></i><span>开始</span></li>
+      <li><i class="z-gut"></i><span>测试目标良好解决</span></li>
+      <li><i class="z-offen"></i><span>测试目标尚未达标</span></li>
+      <li><i class="z-spur"></i><span>行驶路线，虚线表示未到达</span></li>
+    </ul>
+    <ul class="flug-summe vier">
+      <li><b data-wert="schritte">0</b> <span>训练步数</span></li>
+      <li><b data-wert="gut">0</b> <span>/ 40 个从未练习的目标良好解决</span></li>
+      <li><b data-wert="an">0</b> <span>个目标总共到达</span></li>
+      <li><b data-wert="stufe">0</b> <span>级别：练习距离（格）</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="学习曲线：随学习步数变化的测试目标良好解决比例"></canvas>
+    <p>在电脑上训练约需半分钟，手机上更久。</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>网络结构</figcaption>
+    <div class="weg">
+      <h2>观察</h2>
+      <ol><li>位置和目标</li><li>内部地图：每格 24 个数字</li><li>这张地图由它自己绘制</li></ol>
+    </div>
+    <div class="weg">
+      <h2>思考</h2>
+      <ol><li>第一层：64 个单元</li><li>第二层：64 个单元</li><li>四个估计：还有多远？</li></ol>
+    </div>
+    <div class="weg">
+      <h2>练习</h2>
+      <ol><li>先练近处目标</li><li>成功后就更远</li><li>同时始终包含一些远处目标</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="progressiv">
+    <h2 id="progressiv">渐进学习：什么真正有用？</h2>
+    <p>我们比较了三种学习计划，每种运行五次，各 8000 个学习步。良好解决指路线不超过最短路线的两倍。仅靠分级没有帮助，只有近处与远处目标混合才带来飞跃。</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">学习计划</th><th scope="col">良好解决（共 40）</th><th scope="col">总共到达</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">未训练</th><td>2</td><td>8</td></tr>
+          <tr><th scope="row">仅随机目标，多数较远</th><td>13</td><td>23</td></tr>
+          <tr><th scope="row">仅分级，由近及远</th><td>11</td><td>22</td></tr>
+          <tr><th scope="row">分级并加入一些远处目标</th><td>28</td><td>36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>这是一个小型网络，有 17,692 个可学习的数字，完全由我们自己的代码实现。语言模型则有数十亿个。</p>
+  </section>
+
   <section aria-labelledby="forschung">
     <h2 id="forschung">我们从科研中学到什么</h2>
     <p>纪录片《The Thinking Game》讲述 DeepMind 从电子游戏走向蛋白质形状预测的历程。其中五个想法也适用于我们的小世界：</p>
@@ -118,8 +179,8 @@
   <section aria-labelledby="grenzen">
     <h2 id="grenzen">它还做不到什么</h2>
     <ul>
-      <li>移动目标：测试成绩几乎降到零。它学会的是这一条路线，而不是驾驶本身。再练习 2000 次后，通常又能全部解决。</li>
-      <li>它用表格学习，而不是神经网络。好处是每个数值都能查看。</li>
+      <li>表格只认识一个目标。移动目标后，成绩几乎降到零，直到重新练习。</li>
+      <li>网络并不能找到每个目标，有些路线明显过长。它必须事先探索过锡永的地图。</li>
       <li>一格为 12.5 米。没有转向、刹车和其他车辆。</li>
       <li>在我们的 Unity 游戏核心中，一个小型调节器已能学习设备可承受多少背景内容。会学习的驾驶者尚未实现。</li>
     </ul>
@@ -137,5 +198,7 @@
 <script src="/assets/sprache.js?v=12" defer></script>
 <script src="/assets/labor-lernen-kern.js?v=1" defer></script>
 <script src="/assets/labor-lernen.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz-kern.js?v=1" defer></script>
+<script src="/assets/labor-lernen-netz.js?v=1" defer></script>
 </body>
 </html>
