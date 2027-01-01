@@ -1,0 +1,58 @@
+/* Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   Labor › Tresor (07.12.2026): Koffer zum Anklicken, Schlüsselbund-Schaubild, Wartungskarten, Verfahrenstabelle. KI-Beitrag (Claude, GB-7). */
+.tr-koffer { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 14px; }
+.tr-bild { margin: 0; }
+.tr-bild svg { width: 100%; height: auto; display: block; }
+.tr-bild figcaption { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+
+.tr-griff { fill: none; stroke: var(--muted); stroke-width: 6; stroke-linecap: round; }
+.tr-schale { fill: color-mix(in srgb, var(--labor, #7BC47F) 6%, transparent); stroke: var(--line); stroke-width: 2; }
+.tr-deckel { transform-box: view-box; transform-origin: 40px 108px; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.tr-deckel-flaeche { fill: var(--bg-deep, #1F1E1D); stroke: var(--muted); stroke-width: 2; }
+.tr-koffer.offen .tr-deckel { transform: translateY(-34px) rotate(-4deg); }
+
+.tr-schloss { cursor: pointer; }
+.tr-schloss rect { fill: transparent; stroke: var(--muted); stroke-width: 2; transition: fill .3s, stroke .3s; }
+.tr-schloss circle { fill: none; stroke: var(--muted); stroke-width: 2; transition: fill .3s, stroke .3s; }
+.tr-schloss text { fill: var(--text-soft); font-size: 15px; font-weight: 600; }
+.tr-schloss:hover rect, .tr-schloss:focus-visible rect { stroke: var(--labor, #7BC47F); }
+.tr-schloss.an rect { stroke: var(--labor, #7BC47F); fill: color-mix(in srgb, var(--labor, #7BC47F) 18%, transparent); }
+.tr-schloss.an circle { fill: var(--labor, #7BC47F); stroke: var(--labor, #7BC47F); }
+.tr-schloss:focus { outline: none; }
+
+.tr-fach rect { fill: transparent; stroke: var(--line); stroke-width: 2; stroke-dasharray: 6 5; transition: stroke .3s, fill .3s; }
+.tr-fach text { fill: var(--muted); font-size: 14px; transition: fill .3s; }
+.tr-koffer.offen .tr-fach { cursor: pointer; }
+.tr-koffer.offen .tr-fach rect { stroke: var(--text-soft); stroke-dasharray: none; }
+.tr-koffer.offen .tr-fach text { fill: var(--text, #E8E6E1); }
+.tr-koffer.offen .tr-fach:hover rect, .tr-fach:focus-visible rect { stroke: var(--labor, #7BC47F); }
+.tr-fach.gewaehlt rect { stroke: var(--labor, #7BC47F) !important; fill: color-mix(in srgb, var(--labor, #7BC47F) 16%, transparent); }
+.tr-fach:focus { outline: none; }
+
+.tr-erklaer { border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-height: 180px; display: flex; flex-direction: column; gap: 8px; }
+.tr-erklaer h3 { margin: 0; font-size: 17px; }
+.tr-erklaer p { margin: 0; color: var(--text-soft); font-size: 14.5px; line-height: 1.55; }
+.tr-erklaer .tr-zu { align-self: flex-start; margin-top: auto; }
+.tr-erklaer .tr-zu[hidden] { display: none; }
+
+.tr-bund { max-width: 560px; margin-top: 14px; }
+.tr-pc rect { fill: transparent; stroke: var(--muted); stroke-width: 2; }
+.tr-pc text { fill: var(--text-soft); font-size: 14px; }
+.tr-gemeinsam rect { stroke: var(--labor, #7BC47F); fill: color-mix(in srgb, var(--labor, #7BC47F) 12%, transparent); }
+.tr-gemeinsam text { fill: var(--text, #E8E6E1); font-weight: 600; }
+.tr-fluss { fill: none; stroke: var(--labor, #7BC47F); stroke-width: 2; stroke-dasharray: 5 7; animation: tr-fluss 2.4s linear infinite; }
+.tr-fluss[data-n="1"] { animation-delay: .4s; }
+.tr-fluss[data-n="2"] { animation-delay: .8s; }
+@keyframes tr-fluss { to { stroke-dashoffset: -48; } }
+
+.tr-hinweis { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
+.tr-tabelle { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+.tr-tabelle th, .tr-tabelle td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tr-tabelle th { color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.tr-tabelle td:first-child { white-space: nowrap; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .tr-deckel { transition: none; } .tr-fluss { animation: none; } }
+@media (max-width: 760px) {
+  .tr-koffer { grid-template-columns: 1fr; }
+  .tr-tabelle td:first-child { white-space: normal; }
+}

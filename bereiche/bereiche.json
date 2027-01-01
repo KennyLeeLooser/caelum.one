@@ -91,7 +91,8 @@
         {"pikto": "chip", "titel": "Goose", "untertitel": "KI-Assistent auf eigenen Rechnern", "text": "Wie unser Assistent Goose Aufträge von allen Rechnern annimmt, mit eigenem Sprachmodell nachliest und nur mit Beleg antwortet.", "status": "Vorschau", "tags": ["KI", "Goose"], "link": "/labor/goose/", "knopf": "Zu Goose"},
         { "pikto": "chip", "titel": "KI auf eigenen Rechnern", "untertitel": "Server gegen Laptop", "text": "Sprachmodelle ohne Cloud: Wie schnell schreibt ein Server nur mit Prozessor, wie schnell ein Laptop mit Grafikkarte? Gemessen, nicht geschätzt.", "status": "Vorschau", "tags": ["KI", "GPU"], "link": "/labor/ki/", "knopf": "Zum KI-Vergleich" },
         { "pikto": "messen", "titel": "Datei-Analyse", "untertitel": "Der Platz-Wächter", "text": "Eine volle Platte legt alles lahm. Der Wächter greift bei 10 % frei ein, findet doppelte Ordner und alte Versionen – und prüft einen Ordner direkt im Browser.", "status": "Vorschau", "tags": ["Windows", "Linux"], "link": "/labor/dateien/", "knopf": "Zur Datei-Analyse" },
-        { "pikto": "pixel", "titel": "360°-Ansicht", "untertitel": "Ein Auto von allen Seiten", "text": "Ein Cabrio aus Blender, von allen Seiten gerendert: mit dem Finger drehen, zum Zoomen kneifen – auch am Handy. Bild und 3D-Modell liegen deckungsgleich übereinander.", "status": "Vorschau", "tags": ["Browser", "Handy"], "link": "/labor/360/cabrio/betrachter.html?bg=dunkel", "knopf": "360° ansehen" }
+        { "pikto": "pixel", "titel": "360°-Ansicht", "untertitel": "Ein Auto von allen Seiten", "text": "Ein Cabrio aus Blender, von allen Seiten gerendert: mit dem Finger drehen, zum Zoomen kneifen – auch am Handy. Bild und 3D-Modell liegen deckungsgleich übereinander.", "status": "Vorschau", "tags": ["Browser", "Handy"], "link": "/labor/360/cabrio/betrachter.html?bg=dunkel", "knopf": "360° ansehen" },
+      { "pikto":"usb","titel":"Tresor","untertitel":"Daten sicher verwahren","text":"Ein Koffer aus Stick und Code, eine verschlüsselte Kopie offline und ein Schlüsselbund, der sich ohne Konflikte abgleicht – zum Anklicken erklärt.","status":"Vorschau","tags":["Sicherheit","Schlüssel-App"],"link":"/labor/tresor/","knopf":"Zum Tresor" }
       ],
       "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
@@ -850,6 +851,83 @@
       "h1": "Bewegung wird Musik. Gemeinsam, in Runden.",
       "text": "Die Caelum Station ist der nächste Schritt nach Caelum Motion: Mehrere Leute spielen mit Handy, Joy-Con oder im Browser zusammen, die Station mischt alle Runden, und das Radio sendet den Mix live an alle, die zuhören.",
       "module": ["station-web"], "stile": ["/assets/station.css?v=6"], "skripte": ["/assets/station-web.js?v=4"]
+    },
+    {
+      "id": "labor/tresor",
+      "_hinweis": "Freigegeben durch Kenny Looser (GB-8) 2027-01-01. Unterseite vom Labor (Auftrag Kenny 07.12.2026 „Wissensblatt Vault/Tresor und Synchronisation mit der Schlüsselbund-Applikation, den Koffer visualisieren“). Quelle nur gelesen: CaelumSchluessel, Pandora Terra, STOLPERSTEINE S261/S280. Öffentlich: keine Pfade, Gerätenamen, Ports, Codelängen oder Ablageorte von Schlüsseln. Hülle von Hand.",
+      "unterseite": true,
+      "titel": "Tresor",
+      "info": "Daten sicher verwahren",
+      "farbe": "#7BC47F",
+      "ueber": "/labor/tresor",
+      "h1": "Daten verwahren wie in einem Koffer",
+      "text": "Was im Team wichtig ist, liegt verschlüsselt an zwei getrennten Orten: in der Cloud und offline in einem Koffer aus Stick und Code. Hier zeigen wir, wie das zusammenspielt.",
+      "kartenTitel": "Die Bausteine",
+      "kartenId": "bausteine",
+      "karten": [
+        {
+          "pikto": "usb",
+          "titel": "Der Koffer",
+          "untertitel": "Stick und Code zusammen",
+          "text": "Ein Stick allein öffnet nichts, ein Code allein auch nicht. Erst beides zusammen öffnet die drei Fächer.",
+          "status": "Vorschau",
+          "tags": [
+            "Schlüssel-App"
+          ],
+          "link": "#koffer",
+          "knopf": "Koffer ausprobieren"
+        },
+        {
+          "pikto": "netz",
+          "titel": "Zwei Ablagen",
+          "untertitel": "Cloud und offline",
+          "text": "Jedes Projekt wird verschlüsselt, bevor es den PC verlässt, und liegt dann an zwei getrennten Orten.",
+          "status": "Vorschau",
+          "tags": [
+            "restic"
+          ],
+          "link": "#tresor-weg",
+          "knopf": "Zum Datenweg"
+        },
+        {
+          "pikto": "liste",
+          "titel": "Der Schlüsselbund",
+          "untertitel": "Abgleich ohne Konflikte",
+          "text": "Jeder PC schreibt nur seine eigene Datei. Daraus baut jeder PC denselben gemeinsamen Bund.",
+          "status": "Vorschau",
+          "tags": [
+            "Synchronisation"
+          ],
+          "link": "#bund",
+          "knopf": "Zum Schlüsselbund"
+        }
+      ],
+      "module": [
+        "tresor"
+      ],
+      "stile": [
+        "/assets/labor-seiten.css?v=8",
+        "/assets/labor-python.css?v=3",
+        "/assets/labor-tresor.css?v=1"
+      ],
+      "skripte": [
+        "/assets/labor-tresor.js?v=1"
+      ],
+      "wieTitel": "Drei Regeln für den Tresor",
+      "wie": [
+        [
+          "Zwei Schlüssel",
+          "Was man hat (Stick) und was man weiss (Code) – nie nur eines."
+        ],
+        [
+          "Zwei Orte",
+          "Eine Kopie im Netz, eine offline. Ein Fehler trifft nie beide."
+        ],
+        [
+          "Prüfen statt glauben",
+          "Erst lesend prüfen, dann reparieren. Eine Sicherung zählt erst, wenn sie sich öffnen lässt."
+        ]
+      ]
     }
   ]
 }
