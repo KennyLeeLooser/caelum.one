@@ -12,7 +12,7 @@
 <meta property="og:title" content="Geokern · Caelum GmbH">
 <meta property="og:description" content="Des géodonnées naît un monde">
 <meta property="og:url" content="https://www.caelum.one/fr/labor/geokern/">
-<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg?v=49eee4a">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Geokern · Des géodonnées naît un monde">
@@ -117,6 +117,20 @@
       <li>Départ, arrivée et environ un point de contrôle par kilomètre avec temps intermédiaire</li>
       <li>Sur la plupart des trajets, un classement de la montagne dans la montée la plus raide</li>
       <li>Des points de vue sur les longs ponts</li>
+    </ul>
+  </section>
+
+  <section class="baustein" aria-labelledby="terrain-creator">
+    <h2 id="terrain-creator">Terrain Creator</h2>
+    <p><strong>En développement</strong></p>
+    <p>Le Terrain Creator donne une surface au sol. Il lit l’altitude, la pente et le type de sol, puis répartit jusqu’à 16 matériaux par tuile, avec des transitions douces.</p>
+    <figure><img src="/assets/labor-geokern/terrain-duenen.webp" width="1400" height="596" alt="Dunes de sable clair avec des touffes d’herbe, à gauche une plage humide et la mer" loading="lazy"><figcaption>Jeu Côte : sable sec et mouillé, rides et herbe des dunes. Ce terrain est inventé, il sert aux tests.</figcaption></figure>
+    <figure><img src="/assets/labor-geokern/terrain-sitten.webp" width="1400" height="596" alt="Colline rocheuse avec des prés et une bande de circulation sombre à son pied" loading="lazy"><figcaption>Jeu Suisse sur des altitudes mesurées : la colline des châteaux à Sion. Là où la pente est forte, la roche apparaît.</figcaption></figure>
+    <ul>
+      <li>Aujourd’hui, il tourne chez nous dans le navigateur, avec deux jeux de 16 matériaux chacun : Suisse et Côte.</li>
+      <li>Chaque matériau porte aussi des valeurs d’adhérence, de résistance au roulement et de poussière, pour que le sable se conduise autrement que l’asphalte.</li>
+      <li>Prochaine étape, Unity : élever, abaisser et peindre le sol, dans l’éditeur et pendant le jeu.</li>
+      <li>Viendra ensuite le Haus Creator : construire des maisons pour des mondes de jeu, sur un sol encore modifiable par la suite.</li>
     </ul>
   </section>
 

@@ -12,7 +12,7 @@
 <meta property="og:title" content="Geokern · Caelum GmbH">
 <meta property="og:description" content="Geodata becomes a world">
 <meta property="og:url" content="https://www.caelum.one/en/labor/geokern/">
-<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg?v=49eee4a">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Geokern · Geodata becomes a world">
@@ -117,6 +117,20 @@
       <li>Start, finish and a checkpoint with a split time roughly every kilometre</li>
       <li>On most routes, a climb challenge on the steepest ascent</li>
       <li>Viewpoints on long bridges</li>
+    </ul>
+  </section>
+
+  <section class="baustein" aria-labelledby="terrain-creator">
+    <h2 id="terrain-creator">Terrain Creator</h2>
+    <p><strong>In development</strong></p>
+    <p>The Terrain Creator gives the ground a surface. It reads height, slope and ground type and then spreads up to 16 materials per tile, with soft transitions.</p>
+    <figure><img src="/assets/labor-geokern/terrain-duenen.webp" width="1400" height="596" alt="Pale sand dunes with patches of grass, a wet beach and the sea on the left" loading="lazy"><figcaption>Coast set: dry and wet sand, ripples and dune grass. This terrain is invented and used for testing.</figcaption></figure>
+    <figure><img src="/assets/labor-geokern/terrain-sitten.webp" width="1400" height="596" alt="Rocky hill with meadows and a dark transport strip at its foot" loading="lazy"><figcaption>Switzerland set on measured heights: the castle hill in Sion. Where the slope gets steep, rock shows through.</figcaption></figure>
+    <ul>
+      <li>Today it runs in our browser, with two sets of 16 materials each: Switzerland and Coast.</li>
+      <li>Each material also carries values for grip, rolling resistance and dust, so that sand drives differently from asphalt.</li>
+      <li>Next it comes to Unity: raise, lower and paint the ground, in the editor and in the running game.</li>
+      <li>After that comes the Haus Creator: building houses for game worlds, on ground that can still be changed later.</li>
     </ul>
   </section>
 

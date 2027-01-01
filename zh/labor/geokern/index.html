@@ -12,7 +12,7 @@
 <meta property="og:title" content="Geokern · Caelum GmbH">
 <meta property="og:description" content="用地理数据构建世界">
 <meta property="og:url" content="https://www.caelum.one/zh/labor/geokern/">
-<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg?v=49eee4a">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Geokern · 用地理数据构建世界">
@@ -117,6 +117,20 @@
       <li>起点、终点，以及大约每公里一个带分段计时的检查点</li>
       <li>多数路线在最陡坡段设有爬坡赛段</li>
       <li>长桥上的观景点</li>
+    </ul>
+  </section>
+
+  <section class="baustein" aria-labelledby="terrain-creator">
+    <h2 id="terrain-creator">Terrain Creator</h2>
+    <p><strong>开发中</strong></p>
+    <p>Terrain Creator 为地面赋予表面。它读取高度、坡度和地面类型，并据此在每个图块上分布最多 16 种材质，过渡柔和。</p>
+    <figure><img src="/assets/labor-geokern/terrain-duenen.webp" width="1400" height="596" alt="浅色沙丘上长着片片草丛，左侧是湿润的海滩和大海" loading="lazy"><figcaption>海岸材质组：干沙与湿沙、沙纹和沙丘草。此地形为虚构，用于测试。</figcaption></figure>
+    <figure><img src="/assets/labor-geokern/terrain-sitten.webp" width="1400" height="596" alt="岩石山丘与草地，山脚下有一条深色交通带" loading="lazy"><figcaption>瑞士材质组，基于实测高程：锡永的城堡山。坡度陡峭处露出岩石。</figcaption></figure>
+    <ul>
+      <li>目前它在我们内部的浏览器中运行，有两组材质，每组 16 种：瑞士和海岸。</li>
+      <li>每种材质还带有抓地力、滚动阻力和扬尘数值，因此在沙地上行驶与在沥青路上不同。</li>
+      <li>下一步是引入 Unity：在编辑器和运行中的游戏里抬高、降低和绘制地面。</li>
+      <li>随后是 Haus Creator：为游戏世界建造房屋，其地面之后仍可修改。</li>
     </ul>
   </section>
 
