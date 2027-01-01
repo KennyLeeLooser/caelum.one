@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geokern · 地理データから世界をつくる · Caelum GmbH</title>
+<meta name="description" content="Geokernは実在のルートとその周辺を再現します。各モジュールはデータを受け取り、一つの仕事だけをして、結果を次へ渡します。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/geokern/">
+<meta property="og:title" content="Geokern · Caelum GmbH">
+<meta property="og:description" content="地理データから世界をつくる">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/geokern/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg?v=49eee4a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Geokern · 地理データから世界をつくる">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/geokern</p>
+    <h1>Geokern：地理データから走れる世界をつくる</h1>
+    <p>Geokernは実在のルートとその周辺を再現します。各モジュールはデータを受け取り、一つの仕事だけをして、結果を次へ渡します。</p>
+  </section>
+
+  <figure class="wege reihen">
+    <figcaption>データからゲームまでの流れ</figcaption>
+    <div class="weg">
+      <h2>データ</h2>
+      <ol><li>道路と建物</li><li>標高と湖底</li><li>樹木の高さ</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Geokern</h2>
+      <ol><li>ルートと地形コア</li><li>水、森、草地</li><li>道路と建物の配置</li></ol>
+    </div>
+    <div class="weg">
+      <h2>出力</h2>
+      <ol><li>GLB形式の3D道路</li><li>ブラウザーで走行</li><li>Unityのゲーム世界</li></ol>
+    </div>
+  </figure>
+
+  <p>画像はすべてレーゲンスドルフ近郊のカッツェン湖の同じ範囲です。3×2キロメートルを南から見ています。見やすいように高さは2倍に強調しています。</p>
+
+  <section class="baustein" aria-labelledby="strecke">
+    <h2 id="strecke">1 · ルート</h2>
+    <figure><img src="/assets/labor-geokern/strecke.webp" width="1400" height="596" alt="道路の線と、区間の境目を示す明るい点だけの板"><figcaption>最初にあるのは線だけです。明るい点ごとに新しい区間が始まり、トンネルは薄く描いています。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>入力するもの</dt><dd>地図上のいくつかの経由点</dd></div>
+      <div><dt>モジュールの働き</dt><dd>実際の道路に沿って経路を探し、標高を取得して、全体を約400メートルごとに分けます。</dd></div>
+      <div><dt>出てくるもの</dt><dd>標高断面つきの線。このルートは全長14.9 km、38区間です。</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="terrain">
+    <h2 id="terrain">2 · 地形コア</h2>
+    <figure><img src="/assets/labor-geokern/gelaende.webp" width="1400" height="596" alt="丘、のり面、高速道路の切り通しが見えるむき出しの地形" loading="lazy"><figcaption>むき出しの地形です。丘やのり面、高速道路の道筋が分かります。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>入力するもの</dt><dd>swisstopoの実測標高。2メートルごとに1点</dd></div>
+      <div><dt>モジュールの働き</dt><dd>土地を1キロメートルのタイルに分けます。近くは細かく、遠くは粗くします。道路の下は地面を少し下げ、路面から突き出ないようにします。</dd></div>
+      <div><dt>出てくるもの</dt><dd>走行に合わせて少しずつ読み込まれる地形</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="wasser">
+    <h2 id="wasser">3 · 水</h2>
+    <figure><img src="/assets/labor-geokern/wasser.webp" width="1400" height="596" alt="空の湖盆が二つある地形。岸は水色、深い所は濃い青" loading="lazy"><figcaption>ここでは底が見えるように水を省いています。色が濃いほど深くなります。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>入力するもの</dt><dd>水域の輪郭と、スイスの大きな湖22か所の実測湖底</dd></div>
+      <div><dt>モジュールの働き</dt><dd>すべての湖と幅の広い川に底を与えます。実測がない場合は、面積や幅から深さを推定します。このカッツェン湖も推定です。</dd></div>
+      <div><dt>出てくるもの</dt><dd>湖底と水面という二つの別々の面</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="natur">
+    <h2 id="natur">4 · 森と草地</h2>
+    <figure><img src="/assets/labor-geokern/natur.webp" width="1400" height="596" alt="二つの青い湖を囲む深い森と、畑や点在する木々のある風景" loading="lazy"><figcaption>この範囲には約12,600本の木があり、それぞれ計測された位置に立っています。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>入力するもの</dt><dd>航空レーザー計測による樹木の高さと、地図の土地利用</dd></div>
+      <div><dt>モジュールの働き</dt><dd>木の頂点を一つずつ探し、広葉樹と針葉樹を見分け、草地、畑、湿地、市街地を色分けします。</dd></div>
+      <div><dt>出てくるもの</dt><dd>一本ごとの位置、高さ、種類</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="bau">
+    <h2 id="bau">5 · 道路と建物</h2>
+    <figure><img src="/assets/labor-geokern/zusammen.webp" width="1400" height="596" alt="同じ風景に、オレンジ色で示した道路と簡素な明るい建物を加えたもの" loading="lazy"><figcaption>すべてを合わせた姿です。見やすいようにルートは太く、色をつけて描いています。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>入力するもの</dt><dd>手順1のルートと、建物の輪郭と高さ</dd></div>
+      <div><dt>モジュールの働き</dt><dd>Blenderが区間ごとに、路面、路肩、ガードレールのある道路を作ります。建物は簡単な立体として横に並びます。</dd></div>
+      <div><dt>出てくるもの</dt><dd>区間ごとにGLB形式の3Dファイルが一つ。約200 KBと小さめです</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="spiel">
+    <h2 id="spiel">6 · 走って遊ぶ</h2>
+    <p>最後に、Geokernはルートにゲームを重ねます。同じデータがブラウザーでもUnityでも動きます。</p>
+    <ul>
+      <li>スタート、ゴール、そして約1キロメートルごとに途中計時のチェックポイント</li>
+      <li>ほとんどのルートで、最も急な上りに山岳賞</li>
+      <li>長い橋の上の展望ポイント</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">現在の状況</h2>
+    <ul>
+      <li>スイス国内の29ルートを計算済みで、木は合計340万本です。</li>
+      <li>屋根、窓、よろい戸のある建物は制作中です。今はまだ簡単な立体です。</li>
+      <li>Geokernは社内で動いています。オンラインではまだ試せません。</li>
+    </ul>
+    <p>データ：標高と湖底 © swisstopo · 樹木の高さ © BAFU、国家森林調査 LFI · 道路、建物、土地区画 © OpenStreetMap協力者 (ODbL)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

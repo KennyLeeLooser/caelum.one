@@ -1,0 +1,22 @@
+/* Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/geokern/: je Baustein ein Bild und Hinein, Macht, Heraus. Ergänzt erklaerseite.css.
+   KI-Beitrag (Claude, GB-7), 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. */
+.baustein { margin: 0 0 56px; }
+.baustein figure { margin: 0 0 16px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.baustein img { display: block; width: 100%; height: auto; }
+.baustein figcaption { margin: 12px 0 0; color: var(--text-soft); font-size: 14px; }
+.dreier { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+.dreier > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+.dreier > div:last-child { border-color: var(--accent); }
+.dreier dt { margin: 0 0 4px; color: var(--text-soft); font-size: 14px; }
+.dreier dd { margin: 0; }
+@media (max-width: 720px) {
+  .baustein { margin-bottom: 40px; }
+  .baustein figure { padding: 8px; }
+  .dreier { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+/* Die Felder einer Zeile gehören zusammen, folgen aber nicht aufeinander: keine Linien, nur die Ergebniszeile betont */
+.wege.reihen .weg li + li::before { content: none; }
+.wege.reihen .weg ol { gap: 12px; }
+.wege.reihen .weg li:last-child { border-color: var(--line); }
+.wege.reihen .weg:last-child li { border-color: var(--accent); }

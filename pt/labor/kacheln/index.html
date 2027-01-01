@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mosaicos 3D · Carregar mundos grandes por partes · Caelum GmbH</title>
+<meta name="description" content="Uma paisagem inteira não cabe na memória de um jogo. Por isso cortamo-la em mosaicos, grosseiros ao longe e finos ao perto. Assim a quantidade de dados mantém-se pequena, mesmo que o mundo cresça.">
+<link rel="canonical" href="https://www.caelum.one/pt/labor/kacheln/">
+<meta property="og:title" content="3D-Kacheln · Caelum GmbH">
+<meta property="og:description" content="Carregar mundos grandes por partes">
+<meta property="og:url" content="https://www.caelum.one/pt/labor/kacheln/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-kacheln.jpg?v=cc649e0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mosaicos 3D · Carregar mundos grandes por partes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/pt/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/pt/labor/">Laboratório</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/kacheln</p>
+    <h1>Mosaicos 3D: carregar só o que se vê</h1>
+    <p>Uma paisagem inteira não cabe na memória de um jogo. Por isso cortamo-la em mosaicos, grosseiros ao longe e finos ao perto. Assim a quantidade de dados mantém-se pequena, mesmo que o mundo cresça.</p>
+  </section>
+
+  <section class="flug" data-kachelflug aria-labelledby="flug">
+    <h2 id="flug">Experimente: um voo sobre Sion</h2>
+    <p>Mova o controlo para a esquerda e a câmara desce. Cada moldura é um mosaico de 1 quilómetro. A seleção é calculada com os nossos ficheiros reais.</p>
+    <canvas width="1280" height="800" role="img" aria-label="Vista vertical de Sion com as molduras dos mosaicos carregados"></canvas>
+    <p class="flug-fehler" hidden>Não foi possível carregar a demonstração. Recarregue a página.</p>
+    <div class="flug-regler">
+      <label for="flughoehe">Altura de voo</label>
+      <input type="range" id="flughoehe" min="0" max="100" value="100" step="1">
+      <output for="flughoehe"><span data-wert="hoehe">8000</span> m</output>
+    </div>
+    <div class="flug-wahl" role="group" aria-labelledby="fehlerwahl">
+      <span id="fehlerwahl">Erro permitido no ecrã</span>
+      <button type="button" data-grenze="8" aria-pressed="false">8 píxeis · mais nítido</button>
+      <button type="button" data-grenze="16" aria-pressed="true">16 píxeis · habitual</button>
+      <button type="button" data-grenze="32" aria-pressed="false">32 píxeis · mais leve</button>
+    </div>
+    <ul class="flug-summe">
+      <li><b data-wert="mb">–</b> <span>de 47,4 MB carregados</span></li>
+      <li><b data-wert="dateien">–</b> <span>de 129 ficheiros carregados</span></li>
+    </ul>
+    <progress data-wert="balken" max="47.4" value="0" aria-label="de 47,4 MB carregados"></progress>
+    <ul class="flug-stufen">
+      <li class="st-grob"><b data-wert="grob">–</b> <span>Terreno grosseiro, 40 m</span></li>
+      <li class="st-fein"><b data-wert="fein">–</b> <span>Terreno fino, 8 m</span></li>
+      <li class="st-nah"><b data-wert="nah">–</b> <span>Árvores e casas</span></li>
+      <li class="st-fenster"><b data-wert="fenster">–</b> <span>Janelas e portas</span></li>
+    </ul>
+    <p>Com o valor habitual nenhuma vista precisa de mais de 24,4 MB, pouco mais de metade. Se o terreno crescer, juntam-se novos mosaicos. Uma vista próxima não carrega mais por isso.</p>
+  </section>
+
+  <section aria-labelledby="regel">
+    <h2 id="regel">Quando chega o nível seguinte?</h2>
+    <p>Cada mosaico tem um número: quantos metros se pode desviar do nível mais fino. O programa calcula quantos píxeis isso representa no ecrã. Se forem mais do que o permitido, carrega o nível mais fino.</p>
+    <p class="formel">Píxeis = desvio em metros × altura do ecrã ÷ (distância × 1,15)</p>
+    <p>O 1,15 corresponde a um ângulo de visão de 60 graus. Com 1080 píxeis de altura e 16 permitidos, o terreno fino chega a cerca de 3,5 km, árvores e casas a 2,3 km, janelas a 400 m.</p>
+  </section>
+
+  <section class="folge" aria-labelledby="glb">
+    <h2 id="glb">Do bloco à casa</h2>
+    <p>Quatro vezes o mesmo local em Sion. Cada nível é um ficheiro GLB próprio. Por isso podemos trocar um nível sem reconstruir o resto do mundo.</p>
+    <ol>
+      <li><img src="/assets/labor-kacheln/haus-1.webp" width="1400" height="700" alt="" loading="lazy"><h3>1 · Bloco</h3><p>Só contorno e altura do mapa. Era assim que as casas estavam até agora.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-2.webp" width="1400" height="700" alt="" loading="lazy"><h3>2 · Telhado e cor</h3><p>Formas de telhado medidas pela swisstopo. O ano de construção e o uso do registo de edifícios determinam o estilo.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-3.webp" width="1400" height="700" alt="" loading="lazy"><h3>3 · Janelas e portas</h3><p>Um ficheiro à parte, acrescentado só muito perto. As janelas são colocadas por regras, não fotografadas.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-4.webp" width="1400" height="700" alt="" loading="lazy"><h3>4 · No sítio certo</h3><p>Juntam-se terreno, árvores e estrada. Cada mosaico conhece o seu lugar na Terra, incluindo a curvatura.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="tausch">
+    <h2 id="tausch">Como trocamos um modelo</h2>
+    <ol>
+      <li>Modelo em GLB, calculado a partir de dados ou feito no Blender</li>
+      <li>Indicar local, altura e rotação</li>
+      <li>Exportar como mosaico e testar com o validador oficial</li>
+      <li>Substituir o ficheiro antigo, o resto fica</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="spiel">
+    <h2 id="spiel">O que um mundo de jogo precisa a mais</h2>
+    <p>O Cesium mostra mosaicos no navegador e no Unity. Mas um jogo coloca mais perguntas do que um mapa. É assim que o Cesium e o nosso Geokern respondem:</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Pergunta</th><th scope="col">Cesium</th><th scope="col">Geokern</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Quanto fica na memória?</th><td>O que se vê fica carregado. O resto é removido acima de 512 MB.</td><td>Só estão carregados os troços e mosaicos em redor do veículo.</td></tr>
+          <tr><th scope="row">O que acontece longe da origem?</th><td>O Unity perde precisão após alguns quilómetros. Por isso o Cesium move a origem com a câmara.</td><td>A origem acompanha o veículo. Cada troço tem a sua própria âncora.</td></tr>
+          <tr><th scope="row">Sobre o que anda o carro?</th><td>Cada mosaico pode ter uma malha de colisão. Mas muda com o nível de detalhe.</td><td>Na nossa própria estrada. Mantém sempre o mesmo detalhe, por isso nada salta.</td></tr>
+          <tr><th scope="row">Como se desenham 100 000 árvores?</th><td>Guarda-se uma árvore e desenha-se muitas vezes. No navegador funciona; no Unity, a versão 1.26.1 mostrou-nos só um exemplar.</td><td>Um componente nosso lê as posições do mosaico e desenha as árvores no Unity.</td></tr>
+          <tr><th scope="row">O que sabe o jogo sobre uma casa?</th><td>As propriedades viajam no mosaico e podem ser consultadas.</td><td>Inclui ano, estilo e pisos das 917 casas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="offen">
+    <h2 id="offen">O que ainda falta</h2>
+    <ul>
+      <li>Para já só Sion existe em mosaicos: 32 quilómetros quadrados, 917 casas e 100 649 árvores.</li>
+      <li>A nossa lista nomeia cada mosaico. Para países inteiros, a norma prevê uma grelha fixa que dispensa uma lista longa.</li>
+      <li>As casas aparecem de uma vez. Falta um nível intermédio simples para a distância.</li>
+      <li>Ainda não medimos a fluidez nem os dados no telemóvel.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="quellen">
+    <h2 id="quellen">Fontes</h2>
+    <ul class="quellen">
+      <li><a href="https://github.com/CesiumGS/3d-tiles/tree/main/specification" rel="noopener">A norma 3D Tiles</a></li>
+      <li><a href="https://github.com/CesiumGS/3d-tiles/tree/main/specification/ImplicitTiling" rel="noopener">A grelha fixa para grandes áreas</a></li>
+      <li><a href="https://cesium.com/learn/cesium-unity/ref-doc/classCesiumForUnity_1_1Cesium3DTileset.html" rel="noopener">Cesium para Unity: definições dos mosaicos</a></li>
+      <li><a href="https://cesium.com/learn/cesium-unity/ref-doc/classCesiumForUnity_1_1CesiumOriginShift.html" rel="noopener">Cesium para Unity: origem móvel</a></li>
+      <li><a href="https://cesium.com/learn/cesiumjs/ref-doc/Cesium3DTileset.html" rel="noopener">CesiumJS: mosaicos no navegador</a></li>
+    </ul>
+    <p>Dados: altitudes, edifícios e imagem aérea © swisstopo · alturas das árvores © FOEN, Inventário Florestal Nacional · registo de edifícios © Serviço Federal de Estatística · estradas, contornos e áreas © contribuidores do OpenStreetMap (ODbL)</p>
+    <p>Consultado a 1 de janeiro de 2027. Cesium é uma marca do seu proprietário. Usamos os componentes abertos e não estamos ligados à Cesium.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suíça</span>
+    <span><a href="/pt/uebersicht/">Mapa do site</a> · <a href="/impressum.html">Ficha técnica</a> · <a href="/datenschutz.html">Privacidade</a> · <a href="/agb.html">Termos e condições</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-kacheln.js?v=1" defer></script>
+</body>
+</html>

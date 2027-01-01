@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geokern · Geodata becomes a world · Caelum GmbH</title>
+<meta name="description" content="The Geokern recreates real routes and their surroundings. Each building block takes data, does exactly one thing and passes the result on.">
+<link rel="canonical" href="https://www.caelum.one/en/labor/geokern/">
+<meta property="og:title" content="Geokern · Caelum GmbH">
+<meta property="og:description" content="Geodata becomes a world">
+<meta property="og:url" content="https://www.caelum.one/en/labor/geokern/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg?v=49eee4a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Geokern · Geodata becomes a world">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/en/labor/">Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/geokern</p>
+    <h1>The Geokern: geodata becomes a world you can drive through</h1>
+    <p>The Geokern recreates real routes and their surroundings. Each building block takes data, does exactly one thing and passes the result on.</p>
+  </section>
+
+  <figure class="wege reihen">
+    <figcaption>The path from data to game</figcaption>
+    <div class="weg">
+      <h2>Data</h2>
+      <ol><li>Roads and buildings</li><li>Elevations and lake beds</li><li>Tree heights</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Geokern</h2>
+      <ol><li>Route and terrain core</li><li>Water, forest and meadow</li><li>Road and buildings</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Output</h2>
+      <ol><li>3D road as GLB</li><li>Driving in the browser</li><li>Game world in Unity</li></ol>
+    </div>
+  </figure>
+
+  <p>All images show the same area around the Katzensee lake near Regensdorf: 3 by 2 kilometres, seen from the south. Heights are drawn twice as strong so you can make them out.</p>
+
+  <section class="baustein" aria-labelledby="strecke">
+    <h2 id="strecke">1 · Route</h2>
+    <figure><img src="/assets/labor-geokern/strecke.webp" width="1400" height="596" alt="Empty slab with the road line and bright dots at the section boundaries"><figcaption>It starts with nothing but a line. Each bright dot begins a new section; the tunnel is drawn faintly.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>What goes in</dt><dd>A few waypoints on the map</dd></div>
+      <div><dt>What the block does</dt><dd>It finds the way along real roads, fetches the elevations and splits everything into pieces of about 400 metres.</dd></div>
+      <div><dt>What comes out</dt><dd>A line with an elevation profile. This one is 14.9 km long and has 38 sections.</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="terrain">
+    <h2 id="terrain">2 · Terrain core</h2>
+    <figure><img src="/assets/labor-geokern/gelaende.webp" width="1400" height="596" alt="Bare terrain with hills, embankments and the motorway cutting" loading="lazy"><figcaption>The bare terrain. You can make out hills, embankments and the course of the motorway.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>What goes in</dt><dd>Measured elevations from swisstopo, one value every 2 metres</dd></div>
+      <div><dt>What the block does</dt><dd>It cuts the land into 1-kilometre tiles: fine up close, coarse far away. Under the road it lowers the ground slightly so nothing pokes through the surface.</dd></div>
+      <div><dt>What comes out</dt><dd>Terrain that loads piece by piece as you drive</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="wasser">
+    <h2 id="wasser">3 · Water</h2>
+    <figure><img src="/assets/labor-geokern/wasser.webp" width="1400" height="596" alt="Terrain with two empty lake basins, from light blue at the shore to dark blue in the deep" loading="lazy"><figcaption>The water is left out here so you can see the bed. The darker, the deeper.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>What goes in</dt><dd>Outlines of lakes and rivers, plus the surveyed beds of 22 large Swiss lakes</dd></div>
+      <div><dt>What the block does</dt><dd>It gives every lake and wide river a bed. Where no survey exists, it estimates the depth from area or width. That is the case here at the Katzensee.</dd></div>
+      <div><dt>What comes out</dt><dd>Lake bed and water surface as two separate surfaces</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="natur">
+    <h2 id="natur">4 · Forest and meadow</h2>
+    <figure><img src="/assets/labor-geokern/natur.webp" width="1400" height="596" alt="Landscape with dense forest around two blue lakes, with fields and single trees" loading="lazy"><figcaption>This area holds around 12,600 trees, each in its measured place.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>What goes in</dt><dd>Tree heights from airborne laser surveys, plus land use from the map</dd></div>
+      <div><dt>What the block does</dt><dd>It finds every treetop, tells broadleaf from conifer and colours meadow, field, reed and settlement differently.</dd></div>
+      <div><dt>What comes out</dt><dd>A place, a height and a type for every tree</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="bau">
+    <h2 id="bau">5 · Road and buildings</h2>
+    <figure><img src="/assets/labor-geokern/zusammen.webp" width="1400" height="596" alt="The same landscape with the road marked in orange and simple light-coloured buildings" loading="lazy"><figcaption>Everything together. The route is drawn wider and in colour for clarity.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>What goes in</dt><dd>The route from step 1, plus the outline and height of the buildings</dd></div>
+      <div><dt>What the block does</dt><dd>Blender turns each section into a piece of road with surface, edge and guardrails. The buildings stand beside it as simple shapes.</dd></div>
+      <div><dt>What comes out</dt><dd>One 3D file in GLB format per section, only about 200 KB</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="spiel">
+    <h2 id="spiel">6 · Drive and play</h2>
+    <p>Finally, the Geokern lays a game over the route. The same data runs in the browser and in Unity.</p>
+    <ul>
+      <li>Start, finish and a checkpoint with a split time roughly every kilometre</li>
+      <li>On most routes, a climb challenge on the steepest ascent</li>
+      <li>Viewpoints on long bridges</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">Where we are</h2>
+    <ul>
+      <li>29 routes in Switzerland have been computed, with 3.4 million trees in total.</li>
+      <li>Buildings with roofs, windows and shutters are in progress. Today they are still simple shapes.</li>
+      <li>The Geokern runs in-house. It is not online to try yet.</li>
+    </ul>
+    <p>Data: elevations and lake beds © swisstopo · tree heights © FOEN, National Forest Inventory NFI · roads, buildings and land areas © OpenStreetMap contributors (ODbL)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Switzerland</span>
+    <span><a href="/en/uebersicht/">Overview</a> · <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Terms</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

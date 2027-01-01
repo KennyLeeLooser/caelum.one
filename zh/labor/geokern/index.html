@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geokern · 用地理数据构建世界 · Caelum GmbH</title>
+<meta name="description" content="Geokern 重现真实路线及其周边环境。每个模块接收数据，只做一件事，然后把结果传给下一步。">
+<link rel="canonical" href="https://www.caelum.one/zh/labor/geokern/">
+<meta property="og:title" content="Geokern · Caelum GmbH">
+<meta property="og:description" content="用地理数据构建世界">
+<meta property="og:url" content="https://www.caelum.one/zh/labor/geokern/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg?v=49eee4a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Geokern · 用地理数据构建世界">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/labor/">实验室</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/geokern</p>
+    <h1>Geokern：用地理数据构建可以驾驶的世界</h1>
+    <p>Geokern 重现真实路线及其周边环境。每个模块接收数据，只做一件事，然后把结果传给下一步。</p>
+  </section>
+
+  <figure class="wege reihen">
+    <figcaption>从数据到游戏的过程</figcaption>
+    <div class="weg">
+      <h2>数据</h2>
+      <ol><li>道路和建筑</li><li>高程和湖底</li><li>树高</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Geokern</h2>
+      <ol><li>路线与地形核心</li><li>水域、森林和草地</li><li>道路与建筑</li></ol>
+    </div>
+    <div class="weg">
+      <h2>输出</h2>
+      <ol><li>GLB 格式的三维道路</li><li>在浏览器中驾驶</li><li>Unity 中的游戏世界</li></ol>
+    </div>
+  </figure>
+
+  <p>所有图片显示的都是雷根斯多夫附近卡岑湖的同一区域：3 乘 2 公里，从南面看。为便于辨认，高度放大了一倍。</p>
+
+  <section class="baustein" aria-labelledby="strecke">
+    <h2 id="strecke">1 · 路线</h2>
+    <figure><img src="/assets/labor-geokern/strecke.webp" width="1400" height="596" alt="空白底板，上有道路线和标示分段边界的亮点"><figcaption>起初只有一条线。每个亮点是新一段的起点，隧道以浅色绘出。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>输入</dt><dd>地图上的几个途经点</dd></div>
+      <div><dt>模块的作用</dt><dd>沿真实道路寻找路径，获取高程，并把整条路线分成约 400 米的小段。</dd></div>
+      <div><dt>结果</dt><dd>一条带高程剖面的线。这条长 14.9 公里，共 38 段。</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="terrain">
+    <h2 id="terrain">2 · 地形核心</h2>
+    <figure><img src="/assets/labor-geokern/gelaende.webp" width="1400" height="596" alt="裸露的地形，可见丘陵、边坡和高速公路路堑" loading="lazy"><figcaption>裸露的地形。可以看出丘陵、边坡和高速公路的走向。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>输入</dt><dd>swisstopo 的实测高程，每 2 米一个数值</dd></div>
+      <div><dt>模块的作用</dt><dd>把地面切成 1 公里的瓦片：近处精细，远处粗略。道路下方的地面会略微降低，以免穿出路面。</dd></div>
+      <div><dt>结果</dt><dd>随驾驶逐块加载的地形</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="wasser">
+    <h2 id="wasser">3 · 水域</h2>
+    <figure><img src="/assets/labor-geokern/wasser.webp" width="1400" height="596" alt="地形上有两个空的湖盆，岸边浅蓝，深处深蓝" loading="lazy"><figcaption>这里去掉了水，以便看到湖底。颜色越深，水越深。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>输入</dt><dd>水体轮廓，以及 22 个瑞士大湖的实测湖底</dd></div>
+      <div><dt>模块的作用</dt><dd>为每个湖泊和较宽的河流生成水底。没有实测数据时，按面积或宽度估算深度，这里的卡岑湖就是如此。</dd></div>
+      <div><dt>结果</dt><dd>湖底和水面两个独立的面</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="natur">
+    <h2 id="natur">4 · 森林和草地</h2>
+    <figure><img src="/assets/labor-geokern/natur.webp" width="1400" height="596" alt="两个蓝色湖泊周围是茂密的森林，还有田野和零星树木" loading="lazy"><figcaption>这一区域约有 12600 棵树，每棵都位于实测位置。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>输入</dt><dd>机载激光测得的树高，以及地图中的土地用途</dd></div>
+      <div><dt>模块的作用</dt><dd>找出每个树顶，区分阔叶树和针叶树，并用不同颜色表示草地、农田、湿地和居民区。</dd></div>
+      <div><dt>结果</dt><dd>每棵树的位置、高度和类型</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="bau">
+    <h2 id="bau">5 · 道路与建筑</h2>
+    <figure><img src="/assets/labor-geokern/zusammen.webp" width="1400" height="596" alt="同一景观，道路以橙色标出，并有简单的浅色建筑" loading="lazy"><figcaption>全部组合在一起。为清楚起见，路线画得更宽并加了颜色。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>输入</dt><dd>第 1 步的路线，以及建筑的轮廓和高度</dd></div>
+      <div><dt>模块的作用</dt><dd>Blender 把每一段做成带路面、路缘和护栏的道路模型。建筑以简单形体立在旁边。</dd></div>
+      <div><dt>结果</dt><dd>每段一个 GLB 格式的三维文件，仅约 200 KB</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="spiel">
+    <h2 id="spiel">6 · 驾驶与游戏</h2>
+    <p>最后，Geokern 在路线上加入游戏。同一份数据可用于浏览器和 Unity。</p>
+    <ul>
+      <li>起点、终点，以及大约每公里一个带分段计时的检查点</li>
+      <li>多数路线在最陡坡段设有爬坡赛段</li>
+      <li>长桥上的观景点</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">目前进展</h2>
+    <ul>
+      <li>已计算瑞士的 29 条路线，共有 340 万棵树。</li>
+      <li>带屋顶、窗户和百叶窗的建筑正在制作中。目前仍是简单形体。</li>
+      <li>Geokern 目前在我们内部运行，尚未在线开放试用。</li>
+    </ul>
+    <p>数据：高程和湖底 © swisstopo · 树高 © BAFU，国家森林清查 LFI · 道路、建筑和用地 © OpenStreetMap 贡献者 (ODbL)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

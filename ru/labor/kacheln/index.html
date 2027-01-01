@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D-тайлы · Большие миры загружаются по частям · Caelum GmbH</title>
+<meta name="description" content="Целый ландшафт не помещается в память игры. Поэтому мы режем его на тайлы: грубые для дали и подробные вблизи. Объём данных остаётся небольшим, даже если мир растёт.">
+<link rel="canonical" href="https://www.caelum.one/ru/labor/kacheln/">
+<meta property="og:title" content="3D-Kacheln · Caelum GmbH">
+<meta property="og:description" content="Большие миры загружаются по частям">
+<meta property="og:url" content="https://www.caelum.one/ru/labor/kacheln/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-kacheln.jpg?v=cc649e0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D-тайлы · Большие миры загружаются по частям">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ru/labor/">Лаборатория</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/kacheln</p>
+    <h1>3D-тайлы: загружать только то, что видно</h1>
+    <p>Целый ландшафт не помещается в память игры. Поэтому мы режем его на тайлы: грубые для дали и подробные вблизи. Объём данных остаётся небольшим, даже если мир растёт.</p>
+  </section>
+
+  <section class="flug" data-kachelflug aria-labelledby="flug">
+    <h2 id="flug">Попробуйте сами: полёт над Сьоном</h2>
+    <p>Сдвиньте ползунок влево, и камера опустится. Каждая рамка — тайл размером 1 километр. Выбор рассчитан по нашим настоящим файлам.</p>
+    <canvas width="1280" height="800" role="img" aria-label="Вид на Сьон строго сверху с рамками загруженных тайлов"></canvas>
+    <p class="flug-fehler" hidden>Не удалось загрузить демонстрацию. Обновите страницу.</p>
+    <div class="flug-regler">
+      <label for="flughoehe">Высота полёта</label>
+      <input type="range" id="flughoehe" min="0" max="100" value="100" step="1">
+      <output for="flughoehe"><span data-wert="hoehe">8000</span> m</output>
+    </div>
+    <div class="flug-wahl" role="group" aria-labelledby="fehlerwahl">
+      <span id="fehlerwahl">Допустимая ошибка на экране</span>
+      <button type="button" data-grenze="8" aria-pressed="false">8 пикселей · чётче</button>
+      <button type="button" data-grenze="16" aria-pressed="true">16 пикселей · обычно</button>
+      <button type="button" data-grenze="32" aria-pressed="false">32 пикселя · экономнее</button>
+    </div>
+    <ul class="flug-summe">
+      <li><b data-wert="mb">–</b> <span>из 47,4 МБ загружено</span></li>
+      <li><b data-wert="dateien">–</b> <span>из 129 файлов загружено</span></li>
+    </ul>
+    <progress data-wert="balken" max="47.4" value="0" aria-label="из 47,4 МБ загружено"></progress>
+    <ul class="flug-stufen">
+      <li class="st-grob"><b data-wert="grob">–</b> <span>Грубый рельеф, 40 м</span></li>
+      <li class="st-fein"><b data-wert="fein">–</b> <span>Подробный рельеф, 8 м</span></li>
+      <li class="st-nah"><b data-wert="nah">–</b> <span>Деревья и дома</span></li>
+      <li class="st-fenster"><b data-wert="fenster">–</b> <span>Окна и двери</span></li>
+    </ul>
+    <p>При обычном значении ни один вид не требует больше 24,4 МБ, то есть чуть больше половины. Если территория растёт, добавляются новые тайлы. Отдельный вид вблизи всё равно не загружает больше.</p>
+  </section>
+
+  <section aria-labelledby="regel">
+    <h2 id="regel">Когда загружается следующий уровень?</h2>
+    <p>У каждого тайла есть число: на сколько метров он может отличаться от более подробного уровня. Программа вычисляет, сколько это пикселей на экране. Если больше допустимого, она загружает более подробный уровень.</p>
+    <p class="formel">Пиксели = отклонение в метрах × высота экрана ÷ (расстояние × 1,15)</p>
+    <p>Число 1,15 соответствует углу обзора 60 градусов. При высоте экрана 1080 пикселей и 16 допустимых пикселях подробный рельеф появляется примерно с 3,5 км, деревья и дома с 2,3 км, окна с 400 м.</p>
+  </section>
+
+  <section class="folge" aria-labelledby="glb">
+    <h2 id="glb">От блока к дому</h2>
+    <p>Одно и то же место в Сьоне четыре раза. Каждый уровень — отдельный файл GLB. Поэтому один уровень можно заменить, не перестраивая остальной мир.</p>
+    <ol>
+      <li><img src="/assets/labor-kacheln/haus-1.webp" width="1400" height="700" alt="" loading="lazy"><h3>1 · Блок</h3><p>Только контур и высота с карты. Так дома выглядели до сих пор.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-2.webp" width="1400" height="700" alt="" loading="lazy"><h3>2 · Крыша и цвет</h3><p>Измеренные формы крыш от swisstopo. Год постройки и назначение из реестра зданий определяют стиль.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-3.webp" width="1400" height="700" alt="" loading="lazy"><h3>3 · Окна и двери</h3><p>Отдельный файл, который добавляется только совсем вблизи. Окна расставлены по правилам, а не сфотографированы.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-4.webp" width="1400" height="700" alt="" loading="lazy"><h3>4 · На своём месте</h3><p>Добавляются рельеф, деревья и дорога. Каждый тайл знает своё место на Земле, с учётом её кривизны.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="tausch">
+    <h2 id="tausch">Как мы заменяем модель</h2>
+    <ol>
+      <li>Модель в GLB: рассчитана по данным или сделана в Blender</li>
+      <li>Указать место, высоту и поворот</li>
+      <li>Сохранить как тайл и проверить официальным валидатором</li>
+      <li>Заменить старый файл, остальное остаётся</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="spiel">
+    <h2 id="spiel">Что ещё нужно игровому миру</h2>
+    <p>Cesium показывает тайлы в браузере и в Unity. Но игра задаёт больше вопросов, чем карта. Вот как на них отвечают Cesium и наш Geokern:</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Вопрос</th><th scope="col">Cesium</th><th scope="col">Geokern</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Сколько остаётся в памяти?</th><td>Видимое остаётся загруженным. Остальное удаляется свыше 512 МБ.</td><td>Загружены только участки и тайлы вокруг машины.</td></tr>
+          <tr><th scope="row">Что происходит вдали от начала координат?</th><td>Через несколько километров Unity теряет точность. Поэтому Cesium сдвигает начало координат вместе с камерой.</td><td>Начало координат движется вместе с машиной. У каждого участка своя опорная точка.</td></tr>
+          <tr><th scope="row">По чему едет машина?</th><td>У каждого тайла может быть сетка столкновений. Но она меняется вместе с уровнем детализации.</td><td>По нашей собственной дороге. Её детализация не меняется, поэтому рывков нет.</td></tr>
+          <tr><th scope="row">Как нарисовать 100 000 деревьев?</th><td>Одно дерево хранится и рисуется много раз. В браузере это работает, а в Unity версия 1.26.1 показала у нас только один образец.</td><td>Наш собственный компонент читает места из тайла и сам рисует деревья в Unity.</td></tr>
+          <tr><th scope="row">Что игра знает о доме?</th><td>Свойства хранятся в тайле, и их можно запросить.</td><td>Год постройки, стиль и этажность 917 домов включены.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="offen">
+    <h2 id="offen">Чего ещё не хватает</h2>
+    <ul>
+      <li>Пока в виде тайлов есть только Сьон: 32 квадратных километра, 917 домов и 100 649 деревьев.</li>
+      <li>В нашем списке каждый тайл указан отдельно. Для целых стран стандарт предусматривает постоянную сетку без длинного списка.</li>
+      <li>Дома появляются сразу. Не хватает простого промежуточного уровня для дали.</li>
+      <li>На телефоне мы ещё не измеряли частоту кадров и объём данных.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="quellen">
+    <h2 id="quellen">Источники</h2>
+    <ul class="quellen">
+      <li><a href="https://github.com/CesiumGS/3d-tiles/tree/main/specification" rel="noopener">Стандарт 3D Tiles</a></li>
+      <li><a href="https://github.com/CesiumGS/3d-tiles/tree/main/specification/ImplicitTiling" rel="noopener">Постоянная сетка для больших территорий</a></li>
+      <li><a href="https://cesium.com/learn/cesium-unity/ref-doc/classCesiumForUnity_1_1Cesium3DTileset.html" rel="noopener">Cesium для Unity: настройки тайлов</a></li>
+      <li><a href="https://cesium.com/learn/cesium-unity/ref-doc/classCesiumForUnity_1_1CesiumOriginShift.html" rel="noopener">Cesium для Unity: подвижное начало координат</a></li>
+      <li><a href="https://cesium.com/learn/cesiumjs/ref-doc/Cesium3DTileset.html" rel="noopener">CesiumJS: тайлы в браузере</a></li>
+    </ul>
+    <p>Данные: высоты, здания и аэрофотоснимок © swisstopo · высоты деревьев © FOEN, Национальная лесная инвентаризация · реестр зданий © Федеральное статистическое управление · дороги, контуры и площади © участники OpenStreetMap (ODbL)</p>
+    <p>Проверено 1 января 2027 года. Cesium — товарный знак своего владельца. Мы используем открытые компоненты и не связаны с Cesium.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-kacheln.js?v=1" defer></script>
+</body>
+</html>
