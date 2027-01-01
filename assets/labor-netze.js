@@ -21,7 +21,8 @@
   function zeichen() {
     var feld = document.querySelector("[data-zeichen]"); if (!feld) return;
     var bild = feld.querySelector("canvas.netzbild"), c = bild.getContext("2d"), linie = feld.querySelector("canvas.kurve"), malen = feld.querySelector("canvas.malen"), mc = malen.getContext("2d", { willReadFrequently: true }), aus = werte(feld), Z = "", L = [], P = [], netz = null, beispiel = 0, verlauf = [], eigenes = null, ENDE = 1500;
-    function neu() { netz = window.CaelumNetz([256, 32, 10], 1); for (var i = 0; i < netz.w[0].length; i++) netz.w[0][i] *= 0.1; verlauf = [];   // leises Anfangsrauschen, damit das Gelernte sichtbar wird }
+    // leises Anfangsrauschen, damit das Gelernte in den Zellen sichtbar wird
+    function neu() { netz = window.CaelumNetz([256, 32, 10], 1); for (var i = 0; i < netz.w[0].length; i++) netz.w[0][i] *= 0.1; verlauf = []; }
     function treffer() { var n = 0; P.forEach(function (p) { if (netz.bestes(p[0]) === p[1]) n++; }); return n / P.length; }
     function punkte(x, px, py, s, skala) { for (var i = 0; i < 256; i++) { c.fillStyle = farbe(x[i] * skala); c.fillRect(px + i % 16 * s, py + (i >> 4) * s, s + 0.5, s + 0.5); } }
     function zeichnen() {
