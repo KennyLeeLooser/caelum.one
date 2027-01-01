@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ジオプロジェクト · 走行からゲームの世界へ · Caelum GmbH</title>
+<meta name="description" content="Vision が実際の走行を測り、Geokern が風景を作り、Atlas が世界を見せます。その間をつなぐのが、どれでも読める 3D タイルです。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/geo/">
+<meta property="og:title" content="ジオプロジェクト · Caelum GmbH">
+<meta property="og:description" content="走行からゲームの世界へ">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/geo/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geo.jpg?v=22cb391">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ジオプロジェクト · 走行からゲームの世界へ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/geo</p>
+    <h1>私たちのジオプロジェクトとそのつながり</h1>
+    <p>Vision が実際の走行を測り、Geokern が風景を作り、Atlas が世界を見せます。その間をつなぐのが、どれでも読める 3D タイルです。</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>三つの道、一つの目標</figcaption>
+    <div class="weg">
+      <h2>ドライブ</h2>
+      <ol><li>スマートフォンが位置と速度を測定</li><li>小型コンピューターが収集</li><li>ゲーム内の交通に使う速度</li></ol>
+    </div>
+    <div class="weg">
+      <h2>作る</h2>
+      <ol><li>オープンな地理データ</li><li>Geokern が風景を計算</li><li>GLB と 3D タイル</li></ol>
+    </div>
+    <div class="weg">
+      <h2>見せる</h2>
+      <ol><li>ブラウザーの Atlas</li><li>Unity の Cesium</li><li>走れるゲームの世界</li></ol>
+    </div>
+  </figure>
+
+  <section class="baustein" aria-labelledby="vision">
+    <h2 id="vision">1 · Vision：実際の走行</h2>
+    <dl class="dreier">
+      <div><dt>入力するもの</dt><dd>スマートフォンの位置・高さ・速度、希望すれば画像も</dd></div>
+      <div><dt>モジュールの働き</dt><dd>Geokern が走行跡を道路地図に重ね、実際の速度を学びます。</dd></div>
+      <div><dt>出てくるもの</dt><dd>ゲーム内の車の速度と目標タイム。この部分はまだ開発中です。</dd></div>
+    </dl>
+    <p>ここでは走行跡をあえて表示しません。走行は個人データであり、自社のコンピューターにのみ保存します。</p>
+  </section>
+
+  <section class="baustein" aria-labelledby="geokern">
+    <h2 id="geokern">2 · Geokern：風景</h2>
+    <figure><img src="/assets/labor-geokern/zusammen.webp" width="1400" height="596" alt="同じ風景に、オレンジ色で示した道路と簡素な明るい建物を加えたもの" loading="lazy"><figcaption>カッツェン湖畔の土地。すべてオープンデータから計算しました。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>入力するもの</dt><dd>標高、水域、樹高、道路、家</dd></div>
+      <div><dt>モジュールの働き</dt><dd>六つの部品がそこからルート、地形、水、森、道路、ゲームを組み立てます。</dd></div>
+      <div><dt>出てくるもの</dt><dd>スイス国内の 29 ルート</dd></div>
+    </dl>
+    <p><a href="/ja/labor/geokern/">六つの部品をすべて見る</a></p>
+  </section>
+
+  <section class="baustein" aria-labelledby="kacheln">
+    <h2 id="kacheln">3 · 3D タイル：共通の言葉</h2>
+    <figure><img src="/assets/labor-kacheln/zoom-2000.webp" width="1600" height="1000" alt="" loading="lazy"><figcaption>タイル化したシオン。幅 2 キロメートル、真上からの眺め。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>入力するもの</dt><dd>Geokern の地形、水、森、家、道路</dd></div>
+      <div><dt>モジュールの働き</dt><dd>ツールが世界を小さなファイルに分け、いつどれが必要かを記録します。</dd></div>
+      <div><dt>出てくるもの</dt><dd>ブラウザーと Unity が同じように読めるタイルセット</dd></div>
+    </dl>
+    <p><a href="/ja/labor/kacheln/">タイルの上を自分で飛ぶ</a></p>
+  </section>
+
+  <section class="baustein" aria-labelledby="atlas">
+    <h2 id="atlas">4 · Atlas：世界を見る</h2>
+    <figure><img src="/assets/labor-kacheln/bern.webp" width="1400" height="700" alt="アーレ川に囲まれたベルン旧市街、赤い屋根の簡単な 3D モデル" loading="lazy"><figcaption>自作のベルンのモデル：家 2667 棟、97 パーセントは高さを実測。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>入力するもの</dt><dd>世界地図、国のデータ、都市モデル</dd></div>
+      <div><dt>モジュールの働き</dt><dd>ブラウザーの CesiumJS で、地球全体から一本の通りまで案内します。</dd></div>
+      <div><dt>出てくるもの</dt><dd>拡大できる世界地図。次は自作の都市モデルを加えます。</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">現在の状況</h2>
+    <ul>
+      <li>Atlas は oneunitedflower.ch で公開しています。</li>
+      <li>Geokern と 3D タイルは社内で動いています。</li>
+      <li>次は Atlas と Geokern が同じタイルを使えるようにします。</li>
+    </ul>
+    <p>データ：標高・建物・航空写真 © swisstopo · 樹高 © FOEN 国家森林調査 · 建物登録 © 連邦統計局 · 道路・輪郭・土地利用 © OpenStreetMap 貢献者 (ODbL)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

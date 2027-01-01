@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D タイル · 大きな世界を少しずつ読み込む · Caelum GmbH</title>
+<meta name="description" content="風景全体はゲームのメモリに収まりません。そこで遠くは粗く、近くは細かいタイルに切り分けます。世界が広がってもデータ量は小さいままです。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/kacheln/">
+<meta property="og:title" content="3D-Kacheln · Caelum GmbH">
+<meta property="og:description" content="大きな世界を少しずつ読み込む">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/kacheln/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-kacheln.jpg?v=cc649e0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D タイル · 大きな世界を少しずつ読み込む">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/kacheln</p>
+    <h1>3D タイル：見えるものだけを読み込む</h1>
+    <p>風景全体はゲームのメモリに収まりません。そこで遠くは粗く、近くは細かいタイルに切り分けます。世界が広がってもデータ量は小さいままです。</p>
+  </section>
+
+  <section class="flug" data-kachelflug aria-labelledby="flug">
+    <h2 id="flug">試してみよう：シオン上空の飛行</h2>
+    <p>スライダーを左に動かすとカメラが下がります。枠はそれぞれ 1 キロメートルのタイルです。選択は実際のファイルで計算しています。</p>
+    <canvas width="1280" height="800" role="img" aria-label="シオンを真上から見た図と、読み込み済みタイルの枠"></canvas>
+    <p class="flug-fehler" hidden>デモを読み込めませんでした。ページを再読み込みしてください。</p>
+    <div class="flug-regler">
+      <label for="flughoehe">飛行高度</label>
+      <input type="range" id="flughoehe" min="0" max="100" value="100" step="1">
+      <output for="flughoehe"><span data-wert="hoehe">8000</span> m</output>
+    </div>
+    <div class="flug-wahl" role="group" aria-labelledby="fehlerwahl">
+      <span id="fehlerwahl">画面上の許容誤差</span>
+      <button type="button" data-grenze="8" aria-pressed="false">8 ピクセル · より鮮明</button>
+      <button type="button" data-grenze="16" aria-pressed="true">16 ピクセル · 標準</button>
+      <button type="button" data-grenze="32" aria-pressed="false">32 ピクセル · より軽い</button>
+    </div>
+    <ul class="flug-summe">
+      <li><b data-wert="mb">–</b> <span>/ 47.4 MB を読み込み</span></li>
+      <li><b data-wert="dateien">–</b> <span>/ 129 ファイルを読み込み</span></li>
+    </ul>
+    <progress data-wert="balken" max="47.4" value="0" aria-label="/ 47.4 MB を読み込み"></progress>
+    <ul class="flug-stufen">
+      <li class="st-grob"><b data-wert="grob">–</b> <span>粗い地形、40 m</span></li>
+      <li class="st-fein"><b data-wert="fein">–</b> <span>細かい地形、8 m</span></li>
+      <li class="st-nah"><b data-wert="nah">–</b> <span>木と家</span></li>
+      <li class="st-fenster"><b data-wert="fenster">–</b> <span>窓とドア</span></li>
+    </ul>
+    <p>標準の設定では、どの視点も 24.4 MB 以下、全体の半分強で済みます。土地が広がればタイルは増えますが、近くからの一つの視点で読み込む量は増えません。</p>
+  </section>
+
+  <section aria-labelledby="regel">
+    <h2 id="regel">次の段階はいつ読み込まれるか</h2>
+    <p>各タイルには、より細かい段階と最大何メートル違うかを示す数値が付いています。プログラムはそれが画面上で何ピクセルになるかを計算し、許容値を超えると細かい段階を読み込みます。</p>
+    <p class="formel">ピクセル = ずれ（m）× 画面の高さ ÷（距離 × 1.15）</p>
+    <p>1.15 は視野角 60 度の場合の値です。画面の高さ 1080 ピクセル、許容 16 ピクセルなら、細かい地形は約 3.5 km、木と家は 2.3 km、窓は 400 m から現れます。</p>
+  </section>
+
+  <section class="folge" aria-labelledby="glb">
+    <h2 id="glb">箱から家へ</h2>
+    <p>シオンの同じ場所を 4 回示します。各段階は独立した GLB ファイルなので、世界の残りを作り直さずに一段階だけ差し替えられます。</p>
+    <ol>
+      <li><img src="/assets/labor-kacheln/haus-1.webp" width="1400" height="700" alt="" loading="lazy"><h3>1 · 箱</h3><p>地図の輪郭と高さだけ。これまでの家はこの姿でした。</p></li>
+      <li><img src="/assets/labor-kacheln/haus-2.webp" width="1400" height="700" alt="" loading="lazy"><h3>2 · 屋根と色</h3><p>swisstopo が計測した屋根の形。建物登録の建築年と用途からスタイルを決めます。</p></li>
+      <li><img src="/assets/labor-kacheln/haus-3.webp" width="1400" height="700" alt="" loading="lazy"><h3>3 · 窓とドア</h3><p>ごく近くでだけ加わる別ファイル。窓は写真ではなく、規則に従って配置しています。</p></li>
+      <li><img src="/assets/labor-kacheln/haus-4.webp" width="1400" height="700" alt="" loading="lazy"><h3>4 · 正しい場所に</h3><p>地形、木、道路が加わります。各タイルは地球の丸みも含めて自分の位置を知っています。</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="tausch">
+    <h2 id="tausch">モデルを差し替える手順</h2>
+    <ol>
+      <li>GLB モデル（データから計算、または Blender で作成）</li>
+      <li>場所、高さ、回転を指定</li>
+      <li>タイルとして書き出し、公式の検証ツールで確認</li>
+      <li>古いファイルだけを置き換え、残りはそのまま</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="spiel">
+    <h2 id="spiel">ゲームの世界にさらに必要なもの</h2>
+    <p>Cesium はブラウザーと Unity でタイルを表示します。しかしゲームには地図以上の課題があります。Cesium と Geokern の答えは次のとおりです。</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">質問</th><th scope="col">Cesium</th><th scope="col">Geokern</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">メモリにどれだけ残すか</th><td>見えるものは保持し、それ以外は 512 MB を超えると削除します。</td><td>車両周辺の区間とタイルだけを読み込みます。</td></tr>
+          <tr><th scope="row">原点から遠いとどうなるか</th><td>Unity は数キロ離れると精度が落ちます。そこで Cesium は原点をカメラと一緒に動かします。</td><td>原点は車両と一緒に移動し、区間ごとに固有の基準点があります。</td></tr>
+          <tr><th scope="row">車は何の上を走るか</th><td>各タイルに衝突メッシュを持たせられますが、詳細度とともに変わります。</td><td>自作の道路の上です。細かさが常に同じなので、がたつきません。</td></tr>
+          <tr><th scope="row">10 万本の木をどう描くか</th><td>1 本の木を保存し、何度も描きます。ブラウザーでは動きますが、Unity ではバージョン 1.26.1 で見本が 1 本しか表示されませんでした。</td><td>自作の部品がタイルから位置を読み取り、Unity で木を描きます。</td></tr>
+          <tr><th scope="row">ゲームは家について何を知っているか</th><td>属性はタイルに含まれ、問い合わせできます。</td><td>917 棟すべての建築年、スタイル、階数を含みます。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="offen">
+    <h2 id="offen">まだ足りないもの</h2>
+    <ul>
+      <li>タイル化済みはまだシオンだけです：32 平方キロメートル、家 917 棟、木 100,649 本。</li>
+      <li>現在の一覧はタイルを一つずつ挙げています。国全体には、長い一覧が不要な固定グリッドが標準に用意されています。</li>
+      <li>家は一度に現れます。遠景用の簡単な中間段階がまだありません。</li>
+      <li>スマートフォンでのフレームレートとデータ量はまだ測定していません。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="quellen">
+    <h2 id="quellen">出典</h2>
+    <ul class="quellen">
+      <li><a href="https://github.com/CesiumGS/3d-tiles/tree/main/specification" rel="noopener">3D Tiles 標準</a></li>
+      <li><a href="https://github.com/CesiumGS/3d-tiles/tree/main/specification/ImplicitTiling" rel="noopener">広い地域のための固定グリッド</a></li>
+      <li><a href="https://cesium.com/learn/cesium-unity/ref-doc/classCesiumForUnity_1_1Cesium3DTileset.html" rel="noopener">Cesium for Unity：タイルの設定</a></li>
+      <li><a href="https://cesium.com/learn/cesium-unity/ref-doc/classCesiumForUnity_1_1CesiumOriginShift.html" rel="noopener">Cesium for Unity：移動する原点</a></li>
+      <li><a href="https://cesium.com/learn/cesiumjs/ref-doc/Cesium3DTileset.html" rel="noopener">CesiumJS：ブラウザーのタイル</a></li>
+    </ul>
+    <p>データ：標高・建物・航空写真 © swisstopo · 樹高 © FOEN 国家森林調査 · 建物登録 © 連邦統計局 · 道路・輪郭・土地利用 © OpenStreetMap 貢献者 (ODbL)</p>
+    <p>2027 年 1 月 1 日に確認。Cesium は所有者の商標です。当社はオープンな部品を使用しており、Cesium とは提携していません。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-kacheln.js?v=1" defer></script>
+</body>
+</html>

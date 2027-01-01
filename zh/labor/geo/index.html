@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>地理项目 · 从行驶到游戏世界 · Caelum GmbH</title>
+<meta name="description" content="Vision 测量真实行驶，Geokern 构建地景，Atlas 展示世界。连接它们的是大家都能读取的 3D 瓦片。">
+<link rel="canonical" href="https://www.caelum.one/zh/labor/geo/">
+<meta property="og:title" content="地理项目 · Caelum GmbH">
+<meta property="og:description" content="从行驶到游戏世界">
+<meta property="og:url" content="https://www.caelum.one/zh/labor/geo/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geo.jpg?v=22cb391">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="地理项目 · 从行驶到游戏世界">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/labor/">实验室</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/geo</p>
+    <h1>我们的地理项目及其关联</h1>
+    <p>Vision 测量真实行驶，Geokern 构建地景，Atlas 展示世界。连接它们的是大家都能读取的 3D 瓦片。</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>三条路，一个目标</figcaption>
+    <div class="weg">
+      <h2>驾驶</h2>
+      <ol><li>手机测量位置和速度</li><li>小型计算机收集</li><li>供游戏交通使用的速度</li></ol>
+    </div>
+    <div class="weg">
+      <h2>构建</h2>
+      <ol><li>开放地理数据</li><li>Geokern 计算地景</li><li>GLB 和 3D 瓦片</li></ol>
+    </div>
+    <div class="weg">
+      <h2>显示</h2>
+      <ol><li>浏览器中的 Atlas</li><li>Unity 中的 Cesium</li><li>可驾驶的游戏世界</li></ol>
+    </div>
+  </figure>
+
+  <section class="baustein" aria-labelledby="vision">
+    <h2 id="vision">1 · Vision：真实行驶</h2>
+    <dl class="dreier">
+      <div><dt>输入</dt><dd>来自手机的位置、高度和速度，可选附带图片</dd></div>
+      <div><dt>模块的作用</dt><dd>Geokern 把轨迹对应到道路地图上，并学习那里的真实车速。</dd></div>
+      <div><dt>结果</dt><dd>供游戏车辆使用的速度和目标时间。此部分仍在开发中。</dd></div>
+    </dl>
+    <p>我们有意不在此展示轨迹：行驶记录属于个人数据，只保存在我们自己的计算机上。</p>
+  </section>
+
+  <section class="baustein" aria-labelledby="geokern">
+    <h2 id="geokern">2 · Geokern：地景</h2>
+    <figure><img src="/assets/labor-geokern/zusammen.webp" width="1400" height="596" alt="同一景观，道路以橙色标出，并有简单的浅色建筑" loading="lazy"><figcaption>卡岑湖畔的一片土地，完全由开放数据计算而成。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>输入</dt><dd>高程、水域、树高、道路和房屋</dd></div>
+      <div><dt>模块的作用</dt><dd>六个模块将其组合成路线、地形、水域、森林、道路和游戏。</dd></div>
+      <div><dt>结果</dt><dd>瑞士境内 29 条路线</dd></div>
+    </dl>
+    <p><a href="/zh/labor/geokern/">查看全部六个模块</a></p>
+  </section>
+
+  <section class="baustein" aria-labelledby="kacheln">
+    <h2 id="kacheln">3 · 3D 瓦片：共同语言</h2>
+    <figure><img src="/assets/labor-kacheln/zoom-2000.webp" width="1600" height="1000" alt="" loading="lazy"><figcaption>锡永的瓦片，宽 2 公里，垂直俯视。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>输入</dt><dd>来自 Geokern 的地形、水域、森林、房屋和道路</dd></div>
+      <div><dt>模块的作用</dt><dd>工具把世界拆分成小文件，并记录何时需要哪一个。</dd></div>
+      <div><dt>结果</dt><dd>浏览器和 Unity 都能同样读取的瓦片集</dd></div>
+    </dl>
+    <p><a href="/zh/labor/kacheln/">亲自飞越瓦片</a></p>
+  </section>
+
+  <section class="baustein" aria-labelledby="atlas">
+    <h2 id="atlas">4 · Atlas：观看世界</h2>
+    <figure><img src="/assets/labor-kacheln/bern.webp" width="1400" height="700" alt="阿勒河湾中的伯尔尼老城，红色屋顶的简易 3D 模型" loading="lazy"><figcaption>我们自制的伯尔尼模型：2667 栋房屋，其中 97% 的高度为实测。</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>输入</dt><dd>世界地图、国家数据和城市模型</dd></div>
+      <div><dt>模块的作用</dt><dd>在浏览器中借助 CesiumJS，从整个地球一直看到一条街道。</dd></div>
+      <div><dt>结果</dt><dd>可缩放的世界地图。接下来将加入我们自己的城市模型。</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">目前进展</h2>
+    <ul>
+      <li>Atlas 已在 oneunitedflower.ch 公开。</li>
+      <li>Geokern 和 3D 瓦片目前在我们内部运行。</li>
+      <li>下一步，Atlas 和 Geokern 将使用相同的瓦片。</li>
+    </ul>
+    <p>数据：高程、建筑与航拍 © swisstopo · 树高 © FOEN 国家森林清查 · 建筑登记 © 联邦统计局 · 道路、轮廓与用地 © OpenStreetMap 贡献者 (ODbL)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

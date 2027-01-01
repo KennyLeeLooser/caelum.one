@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projetos geo · Da viagem ao mundo de jogo · Caelum GmbH</title>
+<meta name="description" content="O Vision mede viagens reais, o Geokern constrói a paisagem, o Atlas mostra o mundo. Entre eles estão mosaicos 3D que todos conseguem ler.">
+<link rel="canonical" href="https://www.caelum.one/pt/labor/geo/">
+<meta property="og:title" content="Projetos geo · Caelum GmbH">
+<meta property="og:description" content="Da viagem ao mundo de jogo">
+<meta property="og:url" content="https://www.caelum.one/pt/labor/geo/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geo.jpg?v=22cb391">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Projetos geo · Da viagem ao mundo de jogo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/pt/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/pt/labor/">Laboratório</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/geo</p>
+    <h1>Os nossos projetos geo e como se ligam</h1>
+    <p>O Vision mede viagens reais, o Geokern constrói a paisagem, o Atlas mostra o mundo. Entre eles estão mosaicos 3D que todos conseguem ler.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Três caminhos, um destino</figcaption>
+    <div class="weg">
+      <h2>Condução</h2>
+      <ol><li>O telemóvel mede local e velocidade</li><li>Um pequeno computador recolhe</li><li>Velocidades para o trânsito no jogo</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Construir</h2>
+      <ol><li>Geodados abertos</li><li>O Geokern calcula a paisagem</li><li>GLB e mosaicos 3D</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Mostrar</h2>
+      <ol><li>Atlas no navegador</li><li>Cesium no Unity</li><li>Mundo de jogo para conduzir</li></ol>
+    </div>
+  </figure>
+
+  <section class="baustein" aria-labelledby="vision">
+    <h2 id="vision">1 · Vision: viagens reais</h2>
+    <dl class="dreier">
+      <div><dt>O que entra</dt><dd>Local, altura e velocidade do telemóvel, com imagens se desejado</dd></div>
+      <div><dt>O que o módulo faz</dt><dd>O Geokern coloca o percurso no mapa de estradas e aprende a que velocidade se circula realmente.</dd></div>
+      <div><dt>O que sai</dt><dd>Velocidades e tempos-alvo para os carros do jogo. Esta parte ainda está em desenvolvimento.</dd></div>
+    </dl>
+    <p>Não mostramos aqui nenhum percurso de propósito: as viagens são dados pessoais e ficam nos nossos próprios computadores.</p>
+  </section>
+
+  <section class="baustein" aria-labelledby="geokern">
+    <h2 id="geokern">2 · Geokern: a paisagem</h2>
+    <figure><img src="/assets/labor-geokern/zusammen.webp" width="1400" height="596" alt="A mesma paisagem com a estrada assinalada a laranja e edifícios claros e simples" loading="lazy"><figcaption>Um pedaço de terra junto ao Katzensee, calculado só com dados abertos.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>O que entra</dt><dd>Altitudes, águas, alturas das árvores, estradas e casas</dd></div>
+      <div><dt>O que o módulo faz</dt><dd>Seis módulos transformam-nos em percurso, terreno, água, floresta, estrada e jogo.</dd></div>
+      <div><dt>O que sai</dt><dd>29 percursos na Suíça</dd></div>
+    </dl>
+    <p><a href="/pt/labor/geokern/">Ver os seis módulos</a></p>
+  </section>
+
+  <section class="baustein" aria-labelledby="kacheln">
+    <h2 id="kacheln">3 · Mosaicos 3D: a linguagem comum</h2>
+    <figure><img src="/assets/labor-kacheln/zoom-2000.webp" width="1600" height="1000" alt="" loading="lazy"><figcaption>Sion em mosaicos, com 2 quilómetros de largura, vista de cima.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>O que entra</dt><dd>Terreno, água, floresta, casas e estrada do Geokern</dd></div>
+      <div><dt>O que o módulo faz</dt><dd>Uma ferramenta divide o mundo em pequenos ficheiros e regista quando cada um é necessário.</dd></div>
+      <div><dt>O que sai</dt><dd>Um conjunto de mosaicos que o navegador e o Unity leem da mesma forma</dd></div>
+    </dl>
+    <p><a href="/pt/labor/kacheln/">Sobrevoar os mosaicos</a></p>
+  </section>
+
+  <section class="baustein" aria-labelledby="atlas">
+    <h2 id="atlas">4 · Atlas: ver o mundo</h2>
+    <figure><img src="/assets/labor-kacheln/bern.webp" width="1400" height="700" alt="Centro histórico de Berna na curva do Aare, modelo 3D simples com telhados vermelhos" loading="lazy"><figcaption>Berna como modelo próprio: 2667 casas, com altura medida em 97 por cento.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>O que entra</dt><dd>Mapa-múndi, dados de países e modelos de cidades</dd></div>
+      <div><dt>O que o módulo faz</dt><dd>Leva do globo inteiro até uma rua, no navegador com CesiumJS.</dd></div>
+      <div><dt>O que sai</dt><dd>Um mapa-múndi para ampliar. Os nossos modelos de cidades vêm a seguir.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">Em que ponto estamos</h2>
+    <ul>
+      <li>O Atlas é público em oneunitedflower.ch.</li>
+      <li>O Geokern e os mosaicos 3D funcionam internamente.</li>
+      <li>A seguir, o Atlas e o Geokern deverão usar os mesmos mosaicos.</li>
+    </ul>
+    <p>Dados: altitudes, edifícios e imagem aérea © swisstopo · alturas das árvores © FOEN, Inventário Florestal Nacional · registo de edifícios © Serviço Federal de Estatística · estradas, contornos e áreas © contribuidores do OpenStreetMap (ODbL)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suíça</span>
+    <span><a href="/pt/uebersicht/">Mapa do site</a> · <a href="/impressum.html">Ficha técnica</a> · <a href="/datenschutz.html">Privacidade</a> · <a href="/agb.html">Termos e condições</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

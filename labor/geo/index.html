@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geoprojekte · Von der Fahrt zur Spielwelt · Caelum GmbH</title>
+<meta name="description" content="Vision misst echte Fahrten, der Geokern baut die Landschaft, der Atlas zeigt die Welt. Dazwischen liegen 3D-Kacheln, die alle lesen können.">
+<link rel="canonical" href="https://www.caelum.one/labor/geo/">
+<meta property="og:title" content="Geoprojekte · Caelum GmbH">
+<meta property="og:description" content="Von der Fahrt zur Spielwelt">
+<meta property="og:url" content="https://www.caelum.one/labor/geo/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geo.jpg?v=22cb391">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Geoprojekte · Von der Fahrt zur Spielwelt">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/labor/">Labor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/geo</p>
+    <h1>Unsere Geoprojekte und wie sie zusammenhängen</h1>
+    <p>Vision misst echte Fahrten, der Geokern baut die Landschaft, der Atlas zeigt die Welt. Dazwischen liegen 3D-Kacheln, die alle lesen können.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Drei Wege, ein Ziel</figcaption>
+    <div class="weg">
+      <h2>Fahren</h2>
+      <ol><li>Handy misst Ort und Tempo</li><li>Kleiner Rechner sammelt</li><li>Tempo für den Verkehr im Spiel</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Bauen</h2>
+      <ol><li>Offene Geodaten</li><li>Geokern rechnet die Landschaft</li><li>GLB und 3D-Kacheln</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Zeigen</h2>
+      <ol><li>Atlas im Browser</li><li>Cesium in Unity</li><li>Spielwelt zum Fahren</li></ol>
+    </div>
+  </figure>
+
+  <section class="baustein" aria-labelledby="vision">
+    <h2 id="vision">1 · Vision: echte Fahrten</h2>
+    <dl class="dreier">
+      <div><dt>Das geht hinein</dt><dd>Ort, Höhe und Tempo vom Handy, auf Wunsch mit Bildern</dd></div>
+      <div><dt>Das macht der Baustein</dt><dd>Der Geokern legt die Spur auf die Strassenkarte und lernt, wie schnell dort wirklich gefahren wird.</dd></div>
+      <div><dt>Das kommt heraus</dt><dd>Tempo und Zielzeiten für Autos im Spiel. Dieser Teil ist noch in Arbeit.</dd></div>
+    </dl>
+    <p>Wir zeigen hier bewusst keine Spur: Fahrten sind persönliche Daten und bleiben auf unseren eigenen Rechnern.</p>
+  </section>
+
+  <section class="baustein" aria-labelledby="geokern">
+    <h2 id="geokern">2 · Geokern: die Landschaft</h2>
+    <figure><img src="/assets/labor-geokern/zusammen.webp" width="1400" height="596" alt="Dieselbe Landschaft mit orange markierter Strasse und einfachen hellen Häusern" loading="lazy"><figcaption>Ein Stück Land am Katzensee, ganz aus offenen Daten gerechnet.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Das geht hinein</dt><dd>Höhen, Gewässer, Baumhöhen, Strassen und Häuser</dd></div>
+      <div><dt>Das macht der Baustein</dt><dd>Sechs Bausteine setzen daraus Strecke, Gelände, Wasser, Wald, Strasse und Spiel zusammen.</dd></div>
+      <div><dt>Das kommt heraus</dt><dd>29 Strecken in der Schweiz</dd></div>
+    </dl>
+    <p><a href="/labor/geokern/">Alle sechs Bausteine ansehen</a></p>
+  </section>
+
+  <section class="baustein" aria-labelledby="kacheln">
+    <h2 id="kacheln">3 · 3D-Kacheln: die gemeinsame Sprache</h2>
+    <figure><img src="/assets/labor-kacheln/zoom-2000.webp" width="1600" height="1000" alt="" loading="lazy"><figcaption>Sitten als Kacheln, 2 Kilometer breit, senkrecht von oben gesehen.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Das geht hinein</dt><dd>Gelände, Wasser, Wald, Häuser und Strasse aus dem Geokern</dd></div>
+      <div><dt>Das macht der Baustein</dt><dd>Ein Werkzeug zerlegt die Welt in kleine Dateien und merkt sich, ab wann welche nötig ist.</dd></div>
+      <div><dt>Das kommt heraus</dt><dd>Ein Kachelsatz, den Browser und Unity gleich lesen</dd></div>
+    </dl>
+    <p><a href="/labor/kacheln/">Selbst über die Kacheln fliegen</a></p>
+  </section>
+
+  <section class="baustein" aria-labelledby="atlas">
+    <h2 id="atlas">4 · Atlas: die Welt ansehen</h2>
+    <figure><img src="/assets/labor-kacheln/bern.webp" width="1400" height="700" alt="Altstadt von Bern in der Aareschlaufe als einfaches 3D-Modell mit roten Dächern" loading="lazy"><figcaption>Bern als eigenes Modell: 2667 Häuser, bei 97 Prozent ist die Höhe gemessen.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Das geht hinein</dt><dd>Weltkarte, Länderdaten und Stadtmodelle</dd></div>
+      <div><dt>Das macht der Baustein</dt><dd>Er führt vom ganzen Globus bis in eine Strasse hinein, im Browser mit CesiumJS.</dd></div>
+      <div><dt>Das kommt heraus</dt><dd>Eine Weltkarte zum Zoomen. Die eigenen Stadtmodelle kommen als Nächstes dazu.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">Wo wir stehen</h2>
+    <ul>
+      <li>Der Atlas ist öffentlich auf oneunitedflower.ch.</li>
+      <li>Geokern und 3D-Kacheln laufen bei uns intern.</li>
+      <li>Als Nächstes sollen Atlas und Geokern dieselben Kacheln benutzen.</li>
+    </ul>
+    <p>Daten: Höhen, Gebäude und Luftbild © swisstopo · Baumhöhen © BAFU, Landesforstinventar LFI · Gebäuderegister © Bundesamt für Statistik · Strassen, Umrisse und Flächen © OpenStreetMap-Mitwirkende (ODbL)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/uebersicht/">Übersicht</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

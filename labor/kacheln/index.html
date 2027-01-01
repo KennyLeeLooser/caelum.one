@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D-Kacheln · Grosse Welten stückweise laden · Caelum GmbH</title>
+<meta name="description" content="Eine ganze Landschaft passt in keinen Spielspeicher. Darum zerschneiden wir sie in Kacheln, grob für die Ferne und fein für die Nähe. So bleibt die Datenmenge klein, auch wenn die Welt wächst.">
+<link rel="canonical" href="https://www.caelum.one/labor/kacheln/">
+<meta property="og:title" content="3D-Kacheln · Caelum GmbH">
+<meta property="og:description" content="Grosse Welten stückweise laden">
+<meta property="og:url" content="https://www.caelum.one/labor/kacheln/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-kacheln.jpg?v=cc649e0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D-Kacheln · Grosse Welten stückweise laden">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/labor/">Labor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/kacheln</p>
+    <h1>3D-Kacheln: nur laden, was man sieht</h1>
+    <p>Eine ganze Landschaft passt in keinen Spielspeicher. Darum zerschneiden wir sie in Kacheln, grob für die Ferne und fein für die Nähe. So bleibt die Datenmenge klein, auch wenn die Welt wächst.</p>
+  </section>
+
+  <section class="flug" data-kachelflug aria-labelledby="flug">
+    <h2 id="flug">Selbst ausprobieren: Flug über Sitten</h2>
+    <p>Schieben Sie den Regler nach links, dann sinkt die Kamera. Jeder Rahmen ist eine Kachel von 1 Kilometer. Die Auswahl rechnet mit unseren echten Dateien.</p>
+    <canvas width="1280" height="800" role="img" aria-label="Blick senkrecht von oben auf Sitten mit den Rahmen der geladenen Kacheln"></canvas>
+    <p class="flug-fehler" hidden>Die Vorführung konnte nicht geladen werden. Bitte laden Sie die Seite neu.</p>
+    <div class="flug-regler">
+      <label for="flughoehe">Flughöhe</label>
+      <input type="range" id="flughoehe" min="0" max="100" value="100" step="1">
+      <output for="flughoehe"><span data-wert="hoehe">8000</span> m</output>
+    </div>
+    <div class="flug-wahl" role="group" aria-labelledby="fehlerwahl">
+      <span id="fehlerwahl">Erlaubter Fehler am Bildschirm</span>
+      <button type="button" data-grenze="8" aria-pressed="false">8 Pixel · schärfer</button>
+      <button type="button" data-grenze="16" aria-pressed="true">16 Pixel · üblich</button>
+      <button type="button" data-grenze="32" aria-pressed="false">32 Pixel · sparsamer</button>
+    </div>
+    <ul class="flug-summe">
+      <li><b data-wert="mb">–</b> <span>von 47,4 MB geladen</span></li>
+      <li><b data-wert="dateien">–</b> <span>von 129 Dateien geladen</span></li>
+    </ul>
+    <progress data-wert="balken" max="47.4" value="0" aria-label="von 47,4 MB geladen"></progress>
+    <ul class="flug-stufen">
+      <li class="st-grob"><b data-wert="grob">–</b> <span>Gelände grob, 40 m</span></li>
+      <li class="st-fein"><b data-wert="fein">–</b> <span>Gelände fein, 8 m</span></li>
+      <li class="st-nah"><b data-wert="nah">–</b> <span>Bäume und Häuser</span></li>
+      <li class="st-fenster"><b data-wert="fenster">–</b> <span>Fenster und Türen</span></li>
+    </ul>
+    <p>Beim üblichen Wert braucht kein Blick mehr als 24,4 MB, also gut die Hälfte. Wird das Land grösser, kommen neue Kacheln dazu. Der einzelne Blick lädt aus der Nähe trotzdem nicht mehr.</p>
+  </section>
+
+  <section aria-labelledby="regel">
+    <h2 id="regel">Wann kommt die nächste Stufe?</h2>
+    <p>Jede Kachel trägt eine Zahl: um wie viele Meter sie höchstens von der feineren Stufe abweicht. Das Programm rechnet aus, wie viele Pixel das am Bildschirm ausmacht. Sind es mehr als erlaubt, lädt es die feinere Stufe.</p>
+    <p class="formel">Pixel = Abweichung in Metern × Bildhöhe ÷ (Abstand × 1,15)</p>
+    <p>Die 1,15 gehören zu einem Blickwinkel von 60 Grad. Bei 1080 Pixeln Bildhöhe und 16 erlaubten Pixeln kommt das feine Gelände ab rund 3,5 km Abstand, Bäume und Häuser ab 2,3 km, Fenster ab 400 m.</p>
+  </section>
+
+  <section class="folge" aria-labelledby="glb">
+    <h2 id="glb">Vom Klotz zum Haus</h2>
+    <p>Viermal derselbe Ort in Sitten. Jede Stufe ist eine eigene GLB-Datei. Darum können wir eine Stufe austauschen, ohne den Rest der Welt neu zu bauen.</p>
+    <ol>
+      <li><img src="/assets/labor-kacheln/haus-1.webp" width="1400" height="700" alt="" loading="lazy"><h3>1 · Klotz</h3><p>Nur Umriss und Höhe aus der Karte. So standen die Häuser bisher da.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-2.webp" width="1400" height="700" alt="" loading="lazy"><h3>2 · Dach und Farbe</h3><p>Gemessene Dachformen von swisstopo. Baujahr und Nutzung aus dem Gebäuderegister bestimmen den Stil.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-3.webp" width="1400" height="700" alt="" loading="lazy"><h3>3 · Fenster und Türen</h3><p>Eine eigene Datei, die erst ganz nah dazukommt. Die Fenster sind nach Regeln gesetzt, nicht fotografiert.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-4.webp" width="1400" height="700" alt="" loading="lazy"><h3>4 · Am richtigen Ort</h3><p>Gelände, Bäume und Strasse dazu. Jede Kachel kennt ihren Platz auf der Erde, auch mit der Erdkrümmung.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="tausch">
+    <h2 id="tausch">So tauschen wir ein Modell aus</h2>
+    <ol>
+      <li>Modell als GLB, aus Daten gerechnet oder aus Blender</li>
+      <li>Ort, Höhe und Drehung angeben</li>
+      <li>Als Kachel ausgeben und mit dem offiziellen Prüfprogramm testen</li>
+      <li>Alte Datei ersetzen, der Rest bleibt</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="spiel">
+    <h2 id="spiel">Was eine Spielwelt zusätzlich braucht</h2>
+    <p>Cesium zeigt Kacheln im Browser und in Unity. Ein Spiel stellt aber mehr Fragen als eine Karte. So beantworten sie Cesium und unser Geokern:</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Frage</th><th scope="col">Cesium</th><th scope="col">Geokern</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wie viel bleibt im Speicher?</th><td>Was man sieht, bleibt geladen. Alles andere wird ab 512 MB entfernt.</td><td>Nur die Abschnitte und Kacheln rund ums Fahrzeug sind geladen.</td></tr>
+          <tr><th scope="row">Was passiert weit weg vom Nullpunkt?</th><td>Unity rechnet nach einigen Kilometern ungenau. Cesium verschiebt darum den Nullpunkt mit der Kamera.</td><td>Der Nullpunkt wandert mit dem Fahrzeug. Jeder Abschnitt hat seinen eigenen Anker.</td></tr>
+          <tr><th scope="row">Worauf fährt das Auto?</th><td>Jede Kachel kann ein Kollisionsnetz haben. Es ändert sich aber mit der Detailstufe.</td><td>Auf unserer eigenen Strasse. Sie bleibt immer gleich fein, darum ruckelt nichts.</td></tr>
+          <tr><th scope="row">Wie zeichnet man 100 000 Bäume?</th><td>Ein Baum wird gespeichert und oft gezeichnet. Im Browser klappt das, in Unity zeigte Version 1.26.1 bei uns nur ein Musterstück.</td><td>Ein eigener Baustein liest die Plätze aus der Kachel und zeichnet die Bäume in Unity selbst.</td></tr>
+          <tr><th scope="row">Was weiss das Spiel über ein Haus?</th><td>Merkmale reisen in der Kachel mit und lassen sich abfragen.</td><td>Baujahr, Stil und Stockwerke der 917 Häuser sind dabei.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="offen">
+    <h2 id="offen">Was noch fehlt</h2>
+    <ul>
+      <li>Als Kacheln gibt es erst Sitten: 32 Quadratkilometer, 917 Häuser und 100 649 Bäume.</li>
+      <li>Unsere Liste nennt jede Kachel einzeln. Für ganze Länder sieht der Standard ein festes Raster vor, das ohne lange Liste auskommt.</li>
+      <li>Häuser erscheinen auf einmal. Eine einfache Zwischenstufe für die Ferne fehlt.</li>
+      <li>Auf dem Handy haben wir Bildrate und Datenmenge noch nicht gemessen.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="quellen">
+    <h2 id="quellen">Quellen</h2>
+    <ul class="quellen">
+      <li><a href="https://github.com/CesiumGS/3d-tiles/tree/main/specification" rel="noopener">Der Standard 3D Tiles</a></li>
+      <li><a href="https://github.com/CesiumGS/3d-tiles/tree/main/specification/ImplicitTiling" rel="noopener">Das feste Raster für grosse Gebiete</a></li>
+      <li><a href="https://cesium.com/learn/cesium-unity/ref-doc/classCesiumForUnity_1_1Cesium3DTileset.html" rel="noopener">Cesium für Unity: Einstellungen der Kacheln</a></li>
+      <li><a href="https://cesium.com/learn/cesium-unity/ref-doc/classCesiumForUnity_1_1CesiumOriginShift.html" rel="noopener">Cesium für Unity: wandernder Nullpunkt</a></li>
+      <li><a href="https://cesium.com/learn/cesiumjs/ref-doc/Cesium3DTileset.html" rel="noopener">CesiumJS: Kacheln im Browser</a></li>
+    </ul>
+    <p>Daten: Höhen, Gebäude und Luftbild © swisstopo · Baumhöhen © BAFU, Landesforstinventar LFI · Gebäuderegister © Bundesamt für Statistik · Strassen, Umrisse und Flächen © OpenStreetMap-Mitwirkende (ODbL)</p>
+    <p>Nachgelesen am 1. Januar 2027. Cesium ist eine Marke ihres Inhabers. Wir nutzen die offenen Bausteine und sind nicht mit Cesium verbunden.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/uebersicht/">Übersicht</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-kacheln.js?v=1" defer></script>
+</body>
+</html>

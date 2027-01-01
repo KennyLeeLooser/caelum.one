@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Геопроекты · От поездки к игровому миру · Caelum GmbH</title>
+<meta name="description" content="Vision измеряет реальные поездки, Geokern строит ландшафт, Atlas показывает мир. Между ними — 3D-тайлы, которые понимают все.">
+<link rel="canonical" href="https://www.caelum.one/ru/labor/geo/">
+<meta property="og:title" content="Геопроекты · Caelum GmbH">
+<meta property="og:description" content="От поездки к игровому миру">
+<meta property="og:url" content="https://www.caelum.one/ru/labor/geo/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geo.jpg?v=22cb391">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Геопроекты · От поездки к игровому миру">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ru/labor/">Лаборатория</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/geo</p>
+    <h1>Наши геопроекты и как они связаны</h1>
+    <p>Vision измеряет реальные поездки, Geokern строит ландшафт, Atlas показывает мир. Между ними — 3D-тайлы, которые понимают все.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Три пути, одна цель</figcaption>
+    <div class="weg">
+      <h2>Езда</h2>
+      <ol><li>Телефон измеряет место и скорость</li><li>Мини-компьютер собирает</li><li>Скорости для движения в игре</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Постройка</h2>
+      <ol><li>Открытые геоданные</li><li>Geokern рассчитывает ландшафт</li><li>GLB и 3D-тайлы</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Показать</h2>
+      <ol><li>Atlas в браузере</li><li>Cesium в Unity</li><li>Игровой мир для езды</li></ol>
+    </div>
+  </figure>
+
+  <section class="baustein" aria-labelledby="vision">
+    <h2 id="vision">1 · Vision: реальные поездки</h2>
+    <dl class="dreier">
+      <div><dt>Что на входе</dt><dd>Место, высота и скорость с телефона, по желанию с фотографиями</dd></div>
+      <div><dt>Что делает модуль</dt><dd>Geokern накладывает трек на карту дорог и узнаёт, с какой скоростью там ездят на самом деле.</dd></div>
+      <div><dt>Что на выходе</dt><dd>Скорости и целевое время для машин в игре. Эта часть ещё в работе.</dd></div>
+    </dl>
+    <p>Мы намеренно не показываем здесь трек: поездки — личные данные и остаются на наших собственных компьютерах.</p>
+  </section>
+
+  <section class="baustein" aria-labelledby="geokern">
+    <h2 id="geokern">2 · Geokern: ландшафт</h2>
+    <figure><img src="/assets/labor-geokern/zusammen.webp" width="1400" height="596" alt="Тот же ландшафт с дорогой, выделенной оранжевым, и простыми светлыми зданиями" loading="lazy"><figcaption>Участок земли у озера Катцензе, полностью рассчитанный по открытым данным.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Что на входе</dt><dd>Высоты, водоёмы, высоты деревьев, дороги и дома</dd></div>
+      <div><dt>Что делает модуль</dt><dd>Шесть модулей собирают из этого маршрут, рельеф, воду, лес, дорогу и игру.</dd></div>
+      <div><dt>Что на выходе</dt><dd>29 маршрутов в Швейцарии</dd></div>
+    </dl>
+    <p><a href="/ru/labor/geokern/">Посмотреть все шесть модулей</a></p>
+  </section>
+
+  <section class="baustein" aria-labelledby="kacheln">
+    <h2 id="kacheln">3 · 3D-тайлы: общий язык</h2>
+    <figure><img src="/assets/labor-kacheln/zoom-2000.webp" width="1600" height="1000" alt="" loading="lazy"><figcaption>Сьон в виде тайлов, ширина 2 километра, вид строго сверху.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Что на входе</dt><dd>Рельеф, вода, лес, дома и дорога из Geokern</dd></div>
+      <div><dt>Что делает модуль</dt><dd>Инструмент делит мир на небольшие файлы и запоминает, когда какой нужен.</dd></div>
+      <div><dt>Что на выходе</dt><dd>Набор тайлов, который одинаково читают браузер и Unity</dd></div>
+    </dl>
+    <p><a href="/ru/labor/kacheln/">Полетать над тайлами самому</a></p>
+  </section>
+
+  <section class="baustein" aria-labelledby="atlas">
+    <h2 id="atlas">4 · Atlas: увидеть мир</h2>
+    <figure><img src="/assets/labor-kacheln/bern.webp" width="1400" height="700" alt="Старый город Берна в излучине Ааре, простая 3D-модель с красными крышами" loading="lazy"><figcaption>Берн как собственная модель: 2667 домов, у 97 процентов высота измерена.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Что на входе</dt><dd>Карта мира, данные о странах и модели городов</dd></div>
+      <div><dt>Что делает модуль</dt><dd>Он ведёт от всего земного шара до отдельной улицы, в браузере с CesiumJS.</dd></div>
+      <div><dt>Что на выходе</dt><dd>Карта мира с масштабированием. Следующими добавятся собственные модели городов.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">Где мы сейчас</h2>
+    <ul>
+      <li>Atlas открыт для всех на oneunitedflower.ch.</li>
+      <li>Geokern и 3D-тайлы пока работают у нас внутри компании.</li>
+      <li>Следующий шаг: Atlas и Geokern будут использовать одни и те же тайлы.</li>
+    </ul>
+    <p>Данные: высоты, здания и аэрофотоснимок © swisstopo · высоты деревьев © FOEN, Национальная лесная инвентаризация · реестр зданий © Федеральное статистическое управление · дороги, контуры и площади © участники OpenStreetMap (ODbL)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

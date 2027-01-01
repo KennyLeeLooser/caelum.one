@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D tiles · Loading large worlds piece by piece · Caelum GmbH</title>
+<meta name="description" content="A whole landscape does not fit into a game’s memory. So we cut it into tiles, coarse for the distance and fine for close up. The amount of data stays small even when the world grows.">
+<link rel="canonical" href="https://www.caelum.one/en/labor/kacheln/">
+<meta property="og:title" content="3D-Kacheln · Caelum GmbH">
+<meta property="og:description" content="Loading large worlds piece by piece">
+<meta property="og:url" content="https://www.caelum.one/en/labor/kacheln/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-kacheln.jpg?v=cc649e0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D tiles · Loading large worlds piece by piece">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/en/labor/">Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/kacheln</p>
+    <h1>3D tiles: load only what you see</h1>
+    <p>A whole landscape does not fit into a game’s memory. So we cut it into tiles, coarse for the distance and fine for close up. The amount of data stays small even when the world grows.</p>
+  </section>
+
+  <section class="flug" data-kachelflug aria-labelledby="flug">
+    <h2 id="flug">Try it yourself: a flight over Sion</h2>
+    <p>Move the slider to the left and the camera descends. Each frame is a tile of 1 kilometre. The selection is calculated with our real files.</p>
+    <canvas width="1280" height="800" role="img" aria-label="View straight down on Sion with the frames of the loaded tiles"></canvas>
+    <p class="flug-fehler" hidden>The demonstration could not be loaded. Please reload the page.</p>
+    <div class="flug-regler">
+      <label for="flughoehe">Flight height</label>
+      <input type="range" id="flughoehe" min="0" max="100" value="100" step="1">
+      <output for="flughoehe"><span data-wert="hoehe">8000</span> m</output>
+    </div>
+    <div class="flug-wahl" role="group" aria-labelledby="fehlerwahl">
+      <span id="fehlerwahl">Allowed error on screen</span>
+      <button type="button" data-grenze="8" aria-pressed="false">8 pixels · sharper</button>
+      <button type="button" data-grenze="16" aria-pressed="true">16 pixels · usual</button>
+      <button type="button" data-grenze="32" aria-pressed="false">32 pixels · leaner</button>
+    </div>
+    <ul class="flug-summe">
+      <li><b data-wert="mb">–</b> <span>of 47.4 MB loaded</span></li>
+      <li><b data-wert="dateien">–</b> <span>of 129 files loaded</span></li>
+    </ul>
+    <progress data-wert="balken" max="47.4" value="0" aria-label="of 47.4 MB loaded"></progress>
+    <ul class="flug-stufen">
+      <li class="st-grob"><b data-wert="grob">–</b> <span>Coarse terrain, 40 m</span></li>
+      <li class="st-fein"><b data-wert="fein">–</b> <span>Fine terrain, 8 m</span></li>
+      <li class="st-nah"><b data-wert="nah">–</b> <span>Trees and houses</span></li>
+      <li class="st-fenster"><b data-wert="fenster">–</b> <span>Windows and doors</span></li>
+    </ul>
+    <p>At the usual setting no view needs more than 24.4 MB, a little over half. If the land grows, new tiles are added. A single close view still loads no more than before.</p>
+  </section>
+
+  <section aria-labelledby="regel">
+    <h2 id="regel">When does the next level load?</h2>
+    <p>Each tile carries a number: by how many metres it may differ from the finer level. The program works out how many pixels that is on screen. If it is more than allowed, it loads the finer level.</p>
+    <p class="formel">Pixels = deviation in metres × screen height ÷ (distance × 1.15)</p>
+    <p>The 1.15 belongs to a viewing angle of 60 degrees. With a screen height of 1080 pixels and 16 allowed pixels, fine terrain appears from about 3.5 km, trees and houses from 2.3 km, windows from 400 m.</p>
+  </section>
+
+  <section class="folge" aria-labelledby="glb">
+    <h2 id="glb">From block to house</h2>
+    <p>The same place in Sion four times. Each level is its own GLB file. That is why we can replace one level without rebuilding the rest of the world.</p>
+    <ol>
+      <li><img src="/assets/labor-kacheln/haus-1.webp" width="1400" height="700" alt="" loading="lazy"><h3>1 · Block</h3><p>Just outline and height from the map. This is how the houses looked until now.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-2.webp" width="1400" height="700" alt="" loading="lazy"><h3>2 · Roof and colour</h3><p>Measured roof shapes from swisstopo. Year of construction and use from the building register determine the style.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-3.webp" width="1400" height="700" alt="" loading="lazy"><h3>3 · Windows and doors</h3><p>A separate file that is added only at close range. The windows are placed by rules, not photographed.</p></li>
+      <li><img src="/assets/labor-kacheln/haus-4.webp" width="1400" height="700" alt="" loading="lazy"><h3>4 · In the right place</h3><p>Terrain, trees and road are added. Each tile knows its place on Earth, including the curvature.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="tausch">
+    <h2 id="tausch">How we replace a model</h2>
+    <ol>
+      <li>Model as GLB, calculated from data or made in Blender</li>
+      <li>Set place, height and rotation</li>
+      <li>Export as a tile and test with the official validator</li>
+      <li>Replace the old file, the rest stays</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="spiel">
+    <h2 id="spiel">What a game world also needs</h2>
+    <p>Cesium displays tiles in the browser and in Unity. But a game asks more questions than a map. This is how Cesium and our Geokern answer them:</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Question</th><th scope="col">Cesium</th><th scope="col">Geokern</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">How much stays in memory?</th><td>What you see stays loaded. Everything else is removed above 512 MB.</td><td>Only the sections and tiles around the vehicle are loaded.</td></tr>
+          <tr><th scope="row">What happens far from the origin?</th><td>Unity becomes inaccurate after a few kilometres. So Cesium moves the origin with the camera.</td><td>The origin travels with the vehicle. Each section has its own anchor.</td></tr>
+          <tr><th scope="row">What does the car drive on?</th><td>Each tile can have a collision mesh. But it changes with the level of detail.</td><td>On our own road. It always keeps the same detail, so nothing jolts.</td></tr>
+          <tr><th scope="row">How do you draw 100,000 trees?</th><td>One tree is stored and drawn many times. This works in the browser; in Unity, version 1.26.1 showed us only a single sample.</td><td>Our own component reads the positions from the tile and draws the trees in Unity itself.</td></tr>
+          <tr><th scope="row">What does the game know about a house?</th><td>Properties travel inside the tile and can be queried.</td><td>Year, style and number of floors are included for all 917 houses.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="offen">
+    <h2 id="offen">What is still missing</h2>
+    <ul>
+      <li>So far only Sion exists as tiles: 32 square kilometres, 917 houses and 100,649 trees.</li>
+      <li>Our list names every tile individually. For whole countries the standard offers a fixed grid that needs no long list.</li>
+      <li>Houses appear all at once. A simple in-between level for the distance is missing.</li>
+      <li>We have not yet measured frame rate and data volume on a phone.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="quellen">
+    <h2 id="quellen">Sources</h2>
+    <ul class="quellen">
+      <li><a href="https://github.com/CesiumGS/3d-tiles/tree/main/specification" rel="noopener">The 3D Tiles standard</a></li>
+      <li><a href="https://github.com/CesiumGS/3d-tiles/tree/main/specification/ImplicitTiling" rel="noopener">The fixed grid for large areas</a></li>
+      <li><a href="https://cesium.com/learn/cesium-unity/ref-doc/classCesiumForUnity_1_1Cesium3DTileset.html" rel="noopener">Cesium for Unity: tile settings</a></li>
+      <li><a href="https://cesium.com/learn/cesium-unity/ref-doc/classCesiumForUnity_1_1CesiumOriginShift.html" rel="noopener">Cesium for Unity: moving origin</a></li>
+      <li><a href="https://cesium.com/learn/cesiumjs/ref-doc/Cesium3DTileset.html" rel="noopener">CesiumJS: tiles in the browser</a></li>
+    </ul>
+    <p>Data: heights, buildings and aerial image © swisstopo · tree heights © FOEN, National Forest Inventory NFI · building register © Federal Statistical Office · roads, outlines and areas © OpenStreetMap contributors (ODbL)</p>
+    <p>Checked on 1 January 2027. Cesium is a trademark of its owner. We use the open components and are not affiliated with Cesium.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Switzerland</span>
+    <span><a href="/en/uebersicht/">Overview</a> · <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Terms</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-kacheln.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/kacheln/: Flug über die Kacheln und Bildfolge. Ergänzt erklaerseite.css und labor-geokern.css.
+   KI-Beitrag (Claude, GB-7), 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. */
+.flug { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.flug h2 { margin-top: 0; }
+.flug canvas { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: 10px; background: var(--bg-deep); }
+.flug-regler { display: grid; grid-template-columns: max-content minmax(0, 1fr) 5.5em; gap: 14px; align-items: center; margin: 16px 0; color: var(--text); }
+.flug-regler input { width: 100%; min-height: 32px; margin: 0; accent-color: var(--accent); }
+.flug-regler output { text-align: right; font-variant-numeric: tabular-nums; }
+.flug-wahl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 20px; color: var(--text-soft); font-size: 15px; }
+.flug-wahl > span { margin-right: 6px; }
+.flug-wahl button { min-height: 40px; padding: 6px 14px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: 10px; cursor: pointer; }
+.flug-wahl button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.flug-wahl button:focus-visible, .flug-regler input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.flug-summe, .flug-stufen { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px 20px; }
+.flug-summe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.flug-summe b { color: var(--text); font-size: 26px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.flug progress { display: block; width: 100%; height: 10px; margin: 0 0 16px; accent-color: var(--accent); }
+.flug-stufen { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 16px; }
+.flug-stufen li { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-top: 3px solid var(--muted); border-radius: 8px; font-size: 14px; }
+.flug-stufen b { display: block; color: var(--text); font-size: 18px; font-variant-numeric: tabular-nums; }
+.flug-stufen .st-fein { border-top-color: #8FB8F0; }
+.flug-stufen .st-nah, .flug-stufen .st-fenster { border-top-color: #F0A184; }
+.formel { padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--surface); color: var(--text); }
+.folge ol { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+.folge li { margin: 0; }
+.folge img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.folge h3 { margin: 12px 0 4px; color: var(--text); }
+.tabelle tbody th { color: var(--text); font-weight: 600; width: 26%; }
+@media (max-width: 720px) {
+  .flug { padding: 14px; }
+  .flug-regler { grid-template-columns: minmax(0, 1fr) auto; }
+  .flug-regler input { grid-column: 1 / -1; grid-row: 2; min-height: 44px; }
+  .flug-wahl > span { width: 100%; }
+  .flug-stufen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .folge ol { grid-template-columns: minmax(0, 1fr); }
+}
