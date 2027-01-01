@@ -12,7 +12,7 @@
 <meta property="og:title" content="Neural networks live · Caelum GmbH">
 <meta property="og:description" content="Looking inside while they learn">
 <meta property="og:url" content="https://www.caelum.one/en/labor/netze/">
-<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg?v=563917b">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Neural networks live · Looking inside while they learn">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
 <link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
-<link rel="stylesheet" href="/assets/labor-netze.css?v=1">
+<link rel="stylesheet" href="/assets/labor-netze.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -43,6 +43,64 @@
     <p class="ueber">/labor/netze</p>
     <h1>Neural networks live: one design, three tasks</h1>
     <p>Here two small networks train before your eyes. You see every cell at work and can test the result yourself. We use the same design in Caelum Vision and in Good Goose.</p>
+  </section>
+
+  <section class="bauplan" aria-labelledby="bauplan">
+    <h2 id="bauplan">How we build a neural network</h2>
+    <p>We plan a network with these six building blocks. Two examples show them: a lottery test with 2012 real EuroMillions draws and a game character that learns to run and jump.</p>
+    <ol class="bausteine">
+      <li>
+        <h3>Input</h3>
+        <p>What does the network see?</p>
+        <dl><dt>Lottery test</dt><dd>the last 20 draws</dd><dt>Game character</dt><dd>obstacles, speed and goal</dd></dl>
+      </li>
+      <li>
+        <h3>Output</h3>
+        <p>What should it say?</p>
+        <dl><dt>Lottery test</dt><dd>a chance for every number</dd><dt>Game character</dt><dd>turn, choose speed, jump</dd></dl>
+      </li>
+      <li>
+        <h3>Network shape</h3>
+        <p>How are the data connected?</p>
+        <dl><dt>Lottery test</dt><dd>transformer, good for sequences</dd><dt>Game character</dt><dd>two layers of 128 cells each</dd></dl>
+      </li>
+      <li>
+        <h3>Measure of error</h3>
+        <p>How wrong was it?</p>
+        <dl><dt>Lottery test</dt><dd>distance from the real draw</dd><dt>Game character</dt><dd>points for getting closer, deduction for a fall</dd></dl>
+      </li>
+      <li>
+        <h3>Practice</h3>
+        <p>How does it learn?</p>
+        <dl><dt>Lottery test</dt><dd>going through old draws again and again</dd><dt>Game character</dt><dd>512 characters try things out at once</dd></dl>
+      </li>
+      <li>
+        <h3>Check</h3>
+        <p>Can it really do it?</p>
+        <dl><dt>Lottery test</dt><dd>400 draws it has never seen</dd><dt>Game character</dt><dd>1000 runs in unfamiliar practice worlds</dd></dl>
+      </li>
+    </ol>
+  </section>
+
+  <figure class="wege schleife">
+    <figcaption>How learning works</figcaption>
+    <div class="weg">
+      <h2>One learning step</h2>
+      <ol><li>Guess</li><li>Measure the error</li><li>Adjust the weights slightly</li><li>Start again</li></ol>
+    </div>
+  </figure>
+
+  <section class="gegenprobe" aria-labelledby="gegenprobe">
+    <h2 id="gegenprobe">The cross-check guards against fooling yourself</h2>
+    <p>If a network finds nothing, is it the network or the data? That is why the same network also gets invented draws with a built-in pattern. There it finds the pattern, in the real draws it does not.</p>
+    <h3>Correct numbers per ticket, on average</h3>
+    <ul class="balken">
+      <li><span>Pure chance</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="50" height="10"/></svg><b>0.50</b></li>
+      <li><span>Network, real draws</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="52" height="10"/></svg><b>0.52</b></li>
+      <li><span>Network, built-in pattern</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="180" height="10"/></svg><b>1.80</b></li>
+    </ul>
+    <p>The small difference between 0.50 and 0.52 is normal fluctuation. Nobody can predict lottery numbers, not even a network.</p>
+    <p>The game character, by contrast, has something to learn: after 75 seconds of training it reached the goal in 80 to 82 of 100 runs, with a fixed rule in 73. This applies to a simplified practice ground, it is not yet built into the game.</p>
   </section>
 
   <section class="flug" data-zeichen aria-labelledby="zeichen">

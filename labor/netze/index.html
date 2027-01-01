@@ -11,7 +11,7 @@
 <meta property="og:title" content="Neuronale Netze live · Caelum GmbH">
 <meta property="og:description" content="Beim Lernen hineinschauen">
 <meta property="og:url" content="https://www.caelum.one/labor/netze/">
-<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg?v=563917b">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Neuronale Netze live · Beim Lernen hineinschauen">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
 <link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
-<link rel="stylesheet" href="/assets/labor-netze.css?v=1">
+<link rel="stylesheet" href="/assets/labor-netze.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -42,6 +42,64 @@
     <p class="ueber">/labor/netze</p>
     <h1>Neuronale Netze live: ein Bauplan, drei Aufgaben</h1>
     <p>Hier trainieren zwei kleine Netze vor Ihren Augen. Sie sehen jede Zelle arbeiten und können das Ergebnis selbst prüfen. Denselben Bauplan nutzen wir in Caelum Vision und in Good Goose.</p>
+  </section>
+
+  <section class="bauplan" aria-labelledby="bauplan">
+    <h2 id="bauplan">So bauen wir ein neuronales Netz</h2>
+    <p>Mit diesen sechs Bausteinen planen wir ein Netz. Zwei Beispiele zeigen sie: ein Lotto-Test mit 2012 echten Ziehungen von EuroMillions und eine Spielfigur, die laufen und springen lernt.</p>
+    <ol class="bausteine">
+      <li>
+        <h3>Eingabe ins Netz</h3>
+        <p>Was sieht das Netz?</p>
+        <dl><dt>Lotto-Test</dt><dd>die letzten 20 Ziehungen</dd><dt>Spielfigur</dt><dd>Hindernisse, Tempo und Ziel</dd></dl>
+      </li>
+      <li>
+        <h3>Ausgabe des Netzes</h3>
+        <p>Was soll es sagen?</p>
+        <dl><dt>Lotto-Test</dt><dd>eine Chance für jede Zahl</dd><dt>Spielfigur</dt><dd>drehen, Tempo wählen, springen</dd></dl>
+      </li>
+      <li>
+        <h3>Netzform</h3>
+        <p>Wie hängen die Daten zusammen?</p>
+        <dl><dt>Lotto-Test</dt><dd>Transformer, gut für Abfolgen</dd><dt>Spielfigur</dt><dd>zwei Schichten mit je 128 Zellen</dd></dl>
+      </li>
+      <li>
+        <h3>Fehlermass</h3>
+        <p>Wie falsch lag es?</p>
+        <dl><dt>Lotto-Test</dt><dd>Abstand zur echten Ziehung</dd><dt>Spielfigur</dt><dd>Punkte fürs Näherkommen, Abzug beim Sturz</dd></dl>
+      </li>
+      <li>
+        <h3>Übung</h3>
+        <p>Wie lernt es?</p>
+        <dl><dt>Lotto-Test</dt><dd>alte Ziehungen immer wieder durchgehen</dd><dt>Spielfigur</dt><dd>512 Figuren probieren gleichzeitig aus</dd></dl>
+      </li>
+      <li>
+        <h3>Prüfung</h3>
+        <p>Kann es das wirklich?</p>
+        <dl><dt>Lotto-Test</dt><dd>400 Ziehungen, die es nie gesehen hat</dd><dt>Spielfigur</dt><dd>1000 Läufe in fremden Übungswelten</dd></dl>
+      </li>
+    </ol>
+  </section>
+
+  <figure class="wege schleife">
+    <figcaption>So läuft das Lernen ab</figcaption>
+    <div class="weg">
+      <h2>Ein Lernschritt</h2>
+      <ol><li>Raten</li><li>Fehler messen</li><li>Gewichte leicht anpassen</li><li>Von vorn beginnen</li></ol>
+    </div>
+  </figure>
+
+  <section class="gegenprobe" aria-labelledby="gegenprobe">
+    <h2 id="gegenprobe">Die Gegenprobe schützt vor Selbsttäuschung</h2>
+    <p>Findet ein Netz nichts, liegt es am Netz oder an den Daten? Darum bekommt dasselbe Netz auch erfundene Ziehungen mit eingebautem Muster. Dort findet es das Muster, in den echten Ziehungen nicht.</p>
+    <h3>Richtige Zahlen je Tipp, im Durchschnitt</h3>
+    <ul class="balken">
+      <li><span>Reiner Zufall</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="50" height="10"/></svg><b>0,50</b></li>
+      <li><span>Netz, echte Ziehungen</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="52" height="10"/></svg><b>0,52</b></li>
+      <li><span>Netz, eingebautes Muster</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="180" height="10"/></svg><b>1,80</b></li>
+    </ul>
+    <p>Der kleine Unterschied zwischen 0,50 und 0,52 ist normales Schwanken. Lottozahlen kann niemand vorhersagen, auch kein Netz.</p>
+    <p>Bei der Spielfigur gibt es dagegen etwas zu lernen: Nach 75 Sekunden Training kam sie in 80 bis 82 von 100 Läufen ans Ziel, mit einer festen Regel in 73. Das gilt für einen vereinfachten Übungsplatz, im Spiel ist sie noch nicht eingebaut.</p>
   </section>
 
   <section class="flug" data-zeichen aria-labelledby="zeichen">

@@ -12,7 +12,7 @@
 <meta property="og:title" content="Réseaux de neurones en direct · Caelum GmbH">
 <meta property="og:description" content="Regarder à l’intérieur pendant l’apprentissage">
 <meta property="og:url" content="https://www.caelum.one/fr/labor/netze/">
-<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg?v=563917b">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Réseaux de neurones en direct · Regarder à l’intérieur pendant l’apprentissage">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
 <link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
-<link rel="stylesheet" href="/assets/labor-netze.css?v=1">
+<link rel="stylesheet" href="/assets/labor-netze.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -43,6 +43,64 @@
     <p class="ueber">/labor/netze</p>
     <h1>Réseaux de neurones en direct : un plan, trois tâches</h1>
     <p>Ici, deux petits réseaux s’entraînent sous vos yeux. Vous voyez chaque cellule travailler et pouvez vérifier le résultat. Nous utilisons le même plan dans Caelum Vision et dans Good Goose.</p>
+  </section>
+
+  <section class="bauplan" aria-labelledby="bauplan">
+    <h2 id="bauplan">Comment nous construisons un réseau de neurones</h2>
+    <p>Nous planifions un réseau avec ces six éléments. Deux exemples les montrent : un test de loterie avec 2012 vrais tirages d’EuroMillions et un personnage de jeu qui apprend à courir et à sauter.</p>
+    <ol class="bausteine">
+      <li>
+        <h3>Entrée</h3>
+        <p>Que voit le réseau ?</p>
+        <dl><dt>Test de loterie</dt><dd>les 20 derniers tirages</dd><dt>Personnage de jeu</dt><dd>obstacles, vitesse et but</dd></dl>
+      </li>
+      <li>
+        <h3>Sortie</h3>
+        <p>Que doit-il dire ?</p>
+        <dl><dt>Test de loterie</dt><dd>une chance pour chaque numéro</dd><dt>Personnage de jeu</dt><dd>tourner, choisir la vitesse, sauter</dd></dl>
+      </li>
+      <li>
+        <h3>Forme du réseau</h3>
+        <p>Comment les données sont-elles liées ?</p>
+        <dl><dt>Test de loterie</dt><dd>transformer, adapté aux suites</dd><dt>Personnage de jeu</dt><dd>deux couches de 128 cellules chacune</dd></dl>
+      </li>
+      <li>
+        <h3>Mesure de l’erreur</h3>
+        <p>À quel point s’est-il trompé ?</p>
+        <dl><dt>Test de loterie</dt><dd>écart avec le vrai tirage</dd><dt>Personnage de jeu</dt><dd>des points en s’approchant, un malus en cas de chute</dd></dl>
+      </li>
+      <li>
+        <h3>Exercice</h3>
+        <p>Comment apprend-il ?</p>
+        <dl><dt>Test de loterie</dt><dd>parcourir sans cesse d’anciens tirages</dd><dt>Personnage de jeu</dt><dd>512 personnages essaient en même temps</dd></dl>
+      </li>
+      <li>
+        <h3>Contrôle</h3>
+        <p>En est-il vraiment capable ?</p>
+        <dl><dt>Test de loterie</dt><dd>400 tirages jamais vus</dd><dt>Personnage de jeu</dt><dd>1000 parcours dans des mondes d’exercice inconnus</dd></dl>
+      </li>
+    </ol>
+  </section>
+
+  <figure class="wege schleife">
+    <figcaption>Comment se déroule l’apprentissage</figcaption>
+    <div class="weg">
+      <h2>Un pas d’apprentissage</h2>
+      <ol><li>Deviner</li><li>Mesurer l’erreur</li><li>Ajuster légèrement les poids</li><li>Recommencer</li></ol>
+    </div>
+  </figure>
+
+  <section class="gegenprobe" aria-labelledby="gegenprobe">
+    <h2 id="gegenprobe">La contre-épreuve évite de se tromper soi-même</h2>
+    <p>Si un réseau ne trouve rien, est-ce la faute du réseau ou des données ? Le même réseau reçoit donc aussi des tirages inventés avec un motif caché. Là, il trouve le motif, dans les vrais tirages non.</p>
+    <h3>Bons numéros par grille, en moyenne</h3>
+    <ul class="balken">
+      <li><span>Pur hasard</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="50" height="10"/></svg><b>0,50</b></li>
+      <li><span>Réseau, vrais tirages</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="52" height="10"/></svg><b>0,52</b></li>
+      <li><span>Réseau, motif caché</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="180" height="10"/></svg><b>1,80</b></li>
+    </ul>
+    <p>Le petit écart entre 0,50 et 0,52 est une variation normale. Personne ne peut prédire les numéros du loto, pas même un réseau.</p>
+    <p>Le personnage de jeu, lui, a quelque chose à apprendre : après 75 secondes d’entraînement, il atteint le but dans 80 à 82 parcours sur 100, contre 73 avec une règle fixe. Cela vaut pour un terrain d’exercice simplifié, il n’est pas encore intégré au jeu.</p>
   </section>
 
   <section class="flug" data-zeichen aria-labelledby="zeichen">

@@ -12,7 +12,7 @@
 <meta property="og:title" content="实时神经网络 · Caelum GmbH">
 <meta property="og:description" content="在学习时看到内部">
 <meta property="og:url" content="https://www.caelum.one/zh/labor/netze/">
-<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg?v=563917b">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="实时神经网络 · 在学习时看到内部">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
 <link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
-<link rel="stylesheet" href="/assets/labor-netze.css?v=1">
+<link rel="stylesheet" href="/assets/labor-netze.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -43,6 +43,64 @@
     <p class="ueber">/labor/netze</p>
     <h1>实时神经网络：一种结构，三项任务</h1>
     <p>这里有两个小型网络在您眼前训练。您能看到每个单元的工作，并可亲自检验结果。Caelum Vision 和 Good Goose 采用相同的结构。</p>
+  </section>
+
+  <section class="bauplan" aria-labelledby="bauplan">
+    <h2 id="bauplan">我们如何构建神经网络</h2>
+    <p>我们用这六个组成部分来规划网络。两个例子加以说明：用 2012 期真实的 EuroMillions 开奖做的彩票测试，以及一个学习奔跑和跳跃的游戏角色。</p>
+    <ol class="bausteine">
+      <li>
+        <h3>输入</h3>
+        <p>网络看到什么？</p>
+        <dl><dt>彩票测试</dt><dd>最近 20 期开奖</dd><dt>游戏角色</dt><dd>障碍、速度和目标</dd></dl>
+      </li>
+      <li>
+        <h3>输出</h3>
+        <p>它应该给出什么？</p>
+        <dl><dt>彩票测试</dt><dd>每个号码的概率</dd><dt>游戏角色</dt><dd>转向、选择速度、跳跃</dd></dl>
+      </li>
+      <li>
+        <h3>网络形式</h3>
+        <p>数据之间有何联系？</p>
+        <dl><dt>彩票测试</dt><dd>Transformer，适合序列</dd><dt>游戏角色</dt><dd>两层，每层 128 个单元</dd></dl>
+      </li>
+      <li>
+        <h3>误差度量</h3>
+        <p>错了多少？</p>
+        <dl><dt>彩票测试</dt><dd>与真实开奖的差距</dd><dt>游戏角色</dt><dd>靠近得分，摔倒扣分</dd></dl>
+      </li>
+      <li>
+        <h3>练习</h3>
+        <p>它如何学习？</p>
+        <dl><dt>彩票测试</dt><dd>反复学习过往开奖</dd><dt>游戏角色</dt><dd>512 个角色同时尝试</dd></dl>
+      </li>
+      <li>
+        <h3>校验</h3>
+        <p>它真的会吗？</p>
+        <dl><dt>彩票测试</dt><dd>400 期从未见过的开奖</dd><dt>游戏角色</dt><dd>在陌生练习世界中跑 1000 次</dd></dl>
+      </li>
+    </ol>
+  </section>
+
+  <figure class="wege schleife">
+    <figcaption>学习过程</figcaption>
+    <div class="weg">
+      <h2>一个学习步</h2>
+      <ol><li>猜测</li><li>测量误差</li><li>略微调整权重</li><li>重新开始</li></ol>
+    </div>
+  </figure>
+
+  <section class="gegenprobe" aria-labelledby="gegenprobe">
+    <h2 id="gegenprobe">对照试验防止自欺</h2>
+    <p>如果网络什么也没找到，问题在网络还是在数据？因此同一个网络也会得到带有内置规律的虚构开奖。在那里它找到了规律，在真实开奖中则没有。</p>
+    <h3>每注平均猜中的号码数</h3>
+    <ul class="balken">
+      <li><span>纯随机</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="50" height="10"/></svg><b>0.50</b></li>
+      <li><span>网络，真实开奖</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="52" height="10"/></svg><b>0.52</b></li>
+      <li><span>网络，内置规律</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="180" height="10"/></svg><b>1.80</b></li>
+    </ul>
+    <p>0.50 与 0.52 之间的微小差别属于正常波动。没有人能预测彩票号码，网络也不能。</p>
+    <p>游戏角色则确实有东西可学：训练 75 秒后，它在 100 次奔跑中有 80 至 82 次到达目标，使用固定规则时为 73 次。这是在简化的练习场中的结果，尚未装入游戏。</p>
   </section>
 
   <section class="flug" data-zeichen aria-labelledby="zeichen">

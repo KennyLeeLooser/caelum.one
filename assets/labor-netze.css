@@ -12,3 +12,21 @@
 .lern-zeichen .z-plus { border: 0; background: #F0A184; }
 .lern-zeichen .z-minus { border: 0; background: #8FB8F0; }
 @media (max-width: 720px) { .malbereich { grid-template-columns: minmax(0, 1fr); } .flug canvas.netzbild { aspect-ratio: 8 / 5; } .tageskarte { grid-template-columns: 6em minmax(0, 1fr); } .flug canvas.tage { aspect-ratio: 2 / 1; } }
+.bausteine { list-style: none; counter-reset: stein; margin: 20px 0 32px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bausteine > li { counter-increment: stein; margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.bausteine h3 { margin: 0; color: var(--text); }
+.bausteine h3::before { content: counter(stein) " · "; color: var(--link); }
+.bausteine p { margin: 4px 0 12px; }
+.bausteine dl { margin: 0; }
+.bausteine dt { color: var(--text-soft); font-size: 14px; }
+.bausteine dd { margin: 0 0 8px; color: var(--text); }
+.gegenprobe { margin-bottom: 40px; }
+.balken { list-style: none; margin: 12px 0 20px; padding: 0; display: grid; gap: 10px; }
+.balken li { margin: 0; display: grid; grid-template-columns: 15em minmax(0, 1fr) 3.5em; gap: 12px; align-items: center; }
+.balken svg { width: 100%; height: 16px; background: var(--surface); border-radius: 4px; }
+.balken rect { fill: var(--muted); }
+.balken li:last-child rect { fill: var(--accent); }
+.balken b { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .bausteine { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .bausteine { grid-template-columns: minmax(0, 1fr); } .balken li { grid-template-columns: minmax(0, 1fr) 3.5em; } .balken span { grid-column: 1 / -1; } }
+@media (min-width: 901px) { .wege.schleife .weg ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

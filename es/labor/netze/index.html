@@ -12,7 +12,7 @@
 <meta property="og:title" content="Redes neuronales en directo · Caelum GmbH">
 <meta property="og:description" content="Mirar dentro mientras aprenden">
 <meta property="og:url" content="https://www.caelum.one/es/labor/netze/">
-<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg?v=563917b">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Redes neuronales en directo · Mirar dentro mientras aprenden">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
 <link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
-<link rel="stylesheet" href="/assets/labor-netze.css?v=1">
+<link rel="stylesheet" href="/assets/labor-netze.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -43,6 +43,64 @@
     <p class="ueber">/labor/netze</p>
     <h1>Redes neuronales en directo: un plano, tres tareas</h1>
     <p>Aquí dos redes pequeñas entrenan ante sus ojos. Ve trabajar cada célula y puede comprobar el resultado. Usamos el mismo plano en Caelum Vision y en Good Goose.</p>
+  </section>
+
+  <section class="bauplan" aria-labelledby="bauplan">
+    <h2 id="bauplan">Así construimos una red neuronal</h2>
+    <p>Planificamos una red con estos seis elementos. Dos ejemplos los muestran: una prueba de lotería con 2012 sorteos reales de EuroMillions y un personaje de juego que aprende a correr y saltar.</p>
+    <ol class="bausteine">
+      <li>
+        <h3>Entrada de datos</h3>
+        <p>¿Qué ve la red?</p>
+        <dl><dt>Prueba de lotería</dt><dd>los últimos 20 sorteos</dd><dt>Personaje de juego</dt><dd>obstáculos, velocidad y meta</dd></dl>
+      </li>
+      <li>
+        <h3>Salida</h3>
+        <p>¿Qué debe decir?</p>
+        <dl><dt>Prueba de lotería</dt><dd>una probabilidad para cada número</dd><dt>Personaje de juego</dt><dd>girar, elegir la velocidad, saltar</dd></dl>
+      </li>
+      <li>
+        <h3>Forma de la red</h3>
+        <p>¿Cómo se relacionan los datos?</p>
+        <dl><dt>Prueba de lotería</dt><dd>transformer, bueno para secuencias</dd><dt>Personaje de juego</dt><dd>dos capas de 128 células cada una</dd></dl>
+      </li>
+      <li>
+        <h3>Medida del error</h3>
+        <p>¿Cuánto se equivocó?</p>
+        <dl><dt>Prueba de lotería</dt><dd>distancia al sorteo real</dd><dt>Personaje de juego</dt><dd>puntos al acercarse, descuento al caer</dd></dl>
+      </li>
+      <li>
+        <h3>Práctica</h3>
+        <p>¿Cómo aprende?</p>
+        <dl><dt>Prueba de lotería</dt><dd>repasar una y otra vez sorteos antiguos</dd><dt>Personaje de juego</dt><dd>512 personajes prueban a la vez</dd></dl>
+      </li>
+      <li>
+        <h3>Verificación</h3>
+        <p>¿De verdad sabe hacerlo?</p>
+        <dl><dt>Prueba de lotería</dt><dd>400 sorteos nunca vistos</dd><dt>Personaje de juego</dt><dd>1000 recorridos en mundos de práctica desconocidos</dd></dl>
+      </li>
+    </ol>
+  </section>
+
+  <figure class="wege schleife">
+    <figcaption>Así transcurre el aprendizaje</figcaption>
+    <div class="weg">
+      <h2>Un paso de aprendizaje</h2>
+      <ol><li>Adivinar</li><li>Medir el error</li><li>Ajustar un poco los pesos</li><li>Volver a empezar</li></ol>
+    </div>
+  </figure>
+
+  <section class="gegenprobe" aria-labelledby="gegenprobe">
+    <h2 id="gegenprobe">La contraprueba evita engañarse</h2>
+    <p>Si una red no encuentra nada, ¿es por la red o por los datos? Por eso la misma red recibe también sorteos inventados con un patrón incorporado. Allí encuentra el patrón, en los sorteos reales no.</p>
+    <h3>Números acertados por apuesta, de media</h3>
+    <ul class="balken">
+      <li><span>Puro azar</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="50" height="10"/></svg><b>0,50</b></li>
+      <li><span>Red, sorteos reales</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="52" height="10"/></svg><b>0,52</b></li>
+      <li><span>Red, patrón incorporado</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="180" height="10"/></svg><b>1,80</b></li>
+    </ul>
+    <p>La pequeña diferencia entre 0,50 y 0,52 es una oscilación normal. Nadie puede predecir los números de la lotería, tampoco una red.</p>
+    <p>El personaje de juego, en cambio, sí tiene algo que aprender: tras 75 segundos de entrenamiento llegó a la meta en 80 a 82 de 100 recorridos, con una regla fija en 73. Esto vale para un campo de práctica simplificado, aún no está integrado en el juego.</p>
   </section>
 
   <section class="flug" data-zeichen aria-labelledby="zeichen">

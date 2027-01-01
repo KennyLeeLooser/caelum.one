@@ -12,7 +12,7 @@
 <meta property="og:title" content="Нейронные сети вживую · Caelum GmbH">
 <meta property="og:description" content="Заглянуть внутрь во время обучения">
 <meta property="og:url" content="https://www.caelum.one/ru/labor/netze/">
-<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg?v=563917b">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-netze.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Нейронные сети вживую · Заглянуть внутрь во время обучения">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
 <link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
 <link rel="stylesheet" href="/assets/labor-lernen.css?v=2">
-<link rel="stylesheet" href="/assets/labor-netze.css?v=1">
+<link rel="stylesheet" href="/assets/labor-netze.css?v=2">
 </head>
 <body class="dev">
 <!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
@@ -43,6 +43,64 @@
     <p class="ueber">/labor/netze</p>
     <h1>Нейронные сети вживую: один план, три задачи</h1>
     <p>Здесь две маленькие сети обучаются у вас на глазах. Видно работу каждой ячейки, а результат можно проверить самому. Тот же план мы используем в Caelum Vision и Good Goose.</p>
+  </section>
+
+  <section class="bauplan" aria-labelledby="bauplan">
+    <h2 id="bauplan">Как мы строим нейронную сеть</h2>
+    <p>Мы планируем сеть из этих шести элементов. Их показывают два примера: проверка лотереи на 2012 настоящих тиражах EuroMillions и игровой персонаж, который учится бегать и прыгать.</p>
+    <ol class="bausteine">
+      <li>
+        <h3>Вход</h3>
+        <p>Что видит сеть?</p>
+        <dl><dt>Проверка лотереи</dt><dd>последние 20 тиражей</dd><dt>Игровой персонаж</dt><dd>препятствия, скорость и цель</dd></dl>
+      </li>
+      <li>
+        <h3>Выход</h3>
+        <p>Что она должна сказать?</p>
+        <dl><dt>Проверка лотереи</dt><dd>шанс для каждого числа</dd><dt>Игровой персонаж</dt><dd>повернуть, выбрать скорость, прыгнуть</dd></dl>
+      </li>
+      <li>
+        <h3>Форма сети</h3>
+        <p>Как связаны данные?</p>
+        <dl><dt>Проверка лотереи</dt><dd>трансформер, хорош для последовательностей</dd><dt>Игровой персонаж</dt><dd>два слоя по 128 ячеек</dd></dl>
+      </li>
+      <li>
+        <h3>Мера ошибки</h3>
+        <p>Насколько она ошиблась?</p>
+        <dl><dt>Проверка лотереи</dt><dd>отличие от настоящего тиража</dd><dt>Игровой персонаж</dt><dd>очки за приближение, штраф за падение</dd></dl>
+      </li>
+      <li>
+        <h3>Тренировка</h3>
+        <p>Как она учится?</p>
+        <dl><dt>Проверка лотереи</dt><dd>снова и снова проходить старые тиражи</dd><dt>Игровой персонаж</dt><dd>512 персонажей пробуют одновременно</dd></dl>
+      </li>
+      <li>
+        <h3>Контроль</h3>
+        <p>Действительно ли она это умеет?</p>
+        <dl><dt>Проверка лотереи</dt><dd>400 тиражей, которых она не видела</dd><dt>Игровой персонаж</dt><dd>1000 забегов в незнакомых учебных мирах</dd></dl>
+      </li>
+    </ol>
+  </section>
+
+  <figure class="wege schleife">
+    <figcaption>Как проходит обучение</figcaption>
+    <div class="weg">
+      <h2>Один шаг обучения</h2>
+      <ol><li>Угадать</li><li>Измерить ошибку</li><li>Слегка подправить веса</li><li>Начать сначала</li></ol>
+    </div>
+  </figure>
+
+  <section class="gegenprobe" aria-labelledby="gegenprobe">
+    <h2 id="gegenprobe">Контрольный опыт защищает от самообмана</h2>
+    <p>Если сеть ничего не нашла, дело в сети или в данных? Поэтому та же сеть получает и выдуманные тиражи со встроенной закономерностью. Там она её находит, в настоящих тиражах нет.</p>
+    <h3>Верных чисел на билет, в среднем</h3>
+    <ul class="balken">
+      <li><span>Чистая случайность</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="50" height="10"/></svg><b>0,50</b></li>
+      <li><span>Сеть, настоящие тиражи</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="52" height="10"/></svg><b>0,52</b></li>
+      <li><span>Сеть, встроенная закономерность</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect width="180" height="10"/></svg><b>1,80</b></li>
+    </ul>
+    <p>Небольшая разница между 0,50 и 0,52 — обычное колебание. Предсказать числа лотереи не может никто, и сеть тоже.</p>
+    <p>А игровому персонажу есть чему учиться: после 75 секунд обучения он доходил до цели в 80–82 забегах из 100, по жёсткому правилу — в 73. Это относится к упрощённой площадке, в игру он ещё не встроен.</p>
   </section>
 
   <section class="flug" data-zeichen aria-labelledby="zeichen">
