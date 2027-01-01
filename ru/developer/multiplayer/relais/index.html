@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caelum Relais · Вход на игровой сервер · Caelum GmbH</title>
+<meta name="description" content="Game Design › Мультиплеер › Linux-сервер › Реле: как Raspberry Pi «relais» направляет каждого игрока на нужный игровой сервер – попробуйте сами.">
+<link rel="canonical" href="https://www.caelum.one/ru/developer/multiplayer/relais/">
+<meta property="og:title" content="Caelum Relais · Caelum GmbH">
+<meta property="og:description" content="Der Eingang zum Spielserver – zum Ausprobieren.">
+<meta property="og:url" content="https://www.caelum.one/ru/developer/multiplayer/relais/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer-multiplayer-relais.jpg?v=3a41fcd">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Caelum Relais · Вход на игровой сервер">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+<link rel="stylesheet" href="/assets/relais.css?v=2">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Auftrag Kenny („in caelum.one visuell zeigen was genau passiert inkl. relais applikation“), Freigabe (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ru/developer/">Все демо</a>
+      <a class="dev-schalter an" href="/ru/" aria-label="Выйти из раздела разработчика, назад на сайт компании" title="Назад на сайт компании"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">Game Design › Мультиплеер › Linux-сервер › Реле</p>
+    <p class="datum">В разработке · 21 декабря 2026</p>
+    <h1>Caelum Relais: вход на игровой сервер</h1>
+    <p>Кто играет онлайн, никогда не общается с нашим игровым сервером напрямую. Каждый пакет сначала приходит на маленький Raspberry Pi по имени «relais». Реле решает, какой сервер получит игрока, и подменяет сервер, если тот отказал.</p>
+  </section>
+
+  <h2>Попробуйте сами</h2>
+  <p>Каждая точка — пакет данных. Выключите большой сервер, заставьте одного игрока слать слишком много или добавьте игроков.</p>
+  <p class="hinweis">Щелчок по свободному месту добавляет игрока, щелчок по игроку останавливает его. Без вмешательства сценарий идёт сам.</p>
+
+  <div class="relais-buehne" id="relais-buehne">
+    <svg class="relais-bild" id="relais-bild" viewBox="0 0 960 440" role="img" aria-label="Схема: игроки отправляют пакеты на реле, реле передаёт их на X99 или на Pi-сервер."></svg>
+    <div class="relais-knoepfe" role="group" aria-label="Проба">
+      <button type="button" id="relais-ablauf">Запустить сценарий</button>
+      <button type="button" id="relais-x99">Выключить X99</button>
+      <button type="button" id="relais-flut">Игрок шлёт слишком много</button>
+      <button type="button" id="relais-dazu">Добавить игрока</button>
+      <button type="button" id="relais-modus">Режим: авто</button>
+    </div>
+    <p class="relais-lage" id="relais-lage" aria-live="polite">Все игроки едут на X99.</p>
+  </div>
+
+  <h2>Что при этом происходит</h2>
+  <ol class="weiter">
+    <li><b>Прибытие</b> Игра отправляет на реле 30 пакетов в секунду. Реле не читает пакеты, а только запоминает, от кого они пришли.</li>
+    <li><b>Пересылка</b> Для каждого игрока реле открывает отдельный выход. Поэтому сервер видит каждого игрока отдельно, хотя все приходят через один Pi.</li>
+    <li><b>Отказ</b> Если сервер не отвечает 3 секунды, реле блокирует его и отправляет игроков на следующий сервер. Посреди гонки, без перезапуска.</li>
+    <li><b>Возвращение</b> Через 15 секунд сервер снова может получать игроков. Если он откажет снова, реле ждёт вдвое дольше, но не более 5 минут.</li>
+    <li><b>Защита</b> Кто шлёт больше 120 пакетов в секунду, теряет излишек. Не более 64 игроков, из них 8 с одного подключения. Кто молчит 60 секунд, выбывает.</li>
+  </ol>
+
+  <h2>Приложение на Pi</h2>
+  <p>Реле — отдельная программа, один файл для Raspberry Pi. Она работает как служба и сама запускается после отключения питания. На экране Pi монитор показывает, что происходит. Монитор ниже повторяет пробу выше.</p>
+  <figure class="relais-monitor">
+    <pre class="code-fassung" id="relais-monitor" aria-label="Monitor des Relais"></pre>
+    <figcaption><b>caelum-relais monitor</b>Клавиши: m = сменить режим, g = рабочий стол вкл./выкл., w = разбудить X99, q = выход.</figcaption>
+  </figure>
+
+  <div class="offen">
+    <div><b>Авто</b><p>Новые игроки попадают на первый ответивший сервер: сначала X99, затем Pi-сервер.</p></div>
+    <div><b>Фиксированный</b><p>Все новые игроки идут на определённый сервер, например во время работ на X99.</p></div>
+    <div><b>Управление только в студии</b><p>Состояние читается по адресу, доступному только на самом Pi. Снаружи никто не может сменить режим.</p></div>
+  </div>
+
+  <h2>Проверена</h2>
+  <div class="fakten">
+    <div><p class="gross">9</p><p>автоматических тестов с настоящими сетевыми соединениями: пересылка, отказ, защитные пределы, простой, состояние и монитор.</p></div>
+    <div><p class="gross">3 s</p><p>до блокировки молчащего сервера и перехода игроков.</p></div>
+    <div><p class="gross">1</p><p>файл для Pi, без других программ.</p></div>
+  </div>
+
+  <p class="quelle"><a href="/ru/developer/multiplayer/">Назад к разделу «Мультиплеер · Linux-сервер»</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/relais-schaubild.js?v=3" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

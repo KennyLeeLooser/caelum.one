@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>多人游戏 · 面向欧洲和瑞士的 Linux 服务器 · Caelum GmbH</title>
+<meta name="description" content="Game Design › 多人游戏 › MMORPG › Linux 服务器：来自欧洲和瑞士的玩家如何连接我们的游戏服务器——通过游戏应用、在浏览器中或作为受邀访客。">
+<link rel="canonical" href="https://www.caelum.one/zh/developer/multiplayer/">
+<meta property="og:title" content="多人游戏 · Linux 服务器 · Caelum GmbH">
+<meta property="og:description" content="Mitspielen aus Europa und der Schweiz.">
+<meta property="og:url" content="https://www.caelum.one/zh/developer/multiplayer/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer-multiplayer.jpg?v=3bad80e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="多人游戏 · 面向欧洲和瑞士的 Linux 服务器">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Auftrag Kenny („direkt auf caelum.one unter Game Design, Multiplayer, MMORPG, Linux-Server“), Freigabe (GB-8) offen. Nachtrag 25.12.: Verweis auf /rennen/. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/developer/">全部演示</a>
+      <a class="dev-schalter an" href="/zh/" aria-label="离开开发者区域，返回公司网站" title="返回公司网站"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">Game Design › 多人游戏 › MMORPG › Linux 服务器</p>
+    <p class="datum">建设中 · 2026年12月21日</p>
+    <h1>在欧洲和瑞士各地一起玩</h1>
+    <p>我们的在线赛车运行在工作室自己的 Linux 服务器上。此前只有工作室的电脑能访问它。现在我们通过三种方式向欧洲和瑞士的玩家开放。</p>
+    <p><a href="/zh/rennen/">立即加入：浏览器中的 Caelum Online</a></p>
+  </section>
+
+  <h2>服务器</h2>
+  <p>一台没有显示器的 Linux 电脑运行游戏世界。服务器运行在容器中，没有管理员权限，处理器和内存有固定上限。它检查玩家的每条消息并判定碰撞。无论使用哪种画面，所有玩家都在同一个世界中驾驶。</p>
+
+  <h2>通往服务器的三种方式</h2>
+  <div class="offen">
+    <div><b>通过游戏应用</b><p>服务器前面有一台小型 Raspberry Pi。它只放行来自欧洲和瑞士的连接，并限制单个发送方可发送的数据量。服务器本身从不直接暴露在互联网上。</p></div>
+    <div><b>在浏览器中</b><p>浏览器通过网络服务的隧道连接。工作室为此不开放任何端口。国家规则只允许欧洲和瑞士，并且只有 caelum.one 的页面可以连接。</p></div>
+    <div><b>作为受邀访客</b><p>访客通过私有网络进入。接受邀请的人只能看到游戏服务器，看不到工作室的其他内容。</p></div>
+  </div>
+
+  <h2>为什么是欧洲和瑞士</h2>
+  <ul>
+    <li><b>路径短：</b>赛车需要快速响应。从欧洲出发，数据在百分之几秒内到达。</li>
+    <li><b>更少干扰流量：</b>国家过滤器挡住了来自世界各地的大部分自动请求。</li>
+    <li><b>不能替代安全措施：</b>过滤器只是第一道关卡。保护服务器的是它的资源限制和对每条消息的检查。</li>
+  </ul>
+
+  <h2 id="server-ort">公共服务器放在哪里</h2>
+  <p>外部玩家需要一台全天候可访问的计算机。可选方案是工作室里的 Raspberry Pi 和 Oracle Cloud 上的免费计算机。</p>
+  <div class="offen">
+    <div><b>工作室里的 Raspberry Pi · 已选定</b><p>Pi 放在服务器旁边，自己向外建立连接。无需服务商账户，无需信用卡，路由器上也不开任何门。功耗约 5 瓦。</p></div>
+    <div><b>Oracle Cloud · 备用</b><p>苏黎世数据中心里的一台免费计算机，线路很快。Oracle 注册时要求信用卡，而且计算机放在外部服务商那里。第一次尝试时，信用卡验证和安全方面都出了问题。</p></div>
+    <div><b>没有 Pi 时的应急方案</b><p>如果没有可用的 Pi，就由我们 Google 账户中的一项服务保持入口开放。这只用于应急，直到 Pi 恢复运行。</p></div>
+  </div>
+
+  <h2>我们的方案</h2>
+  <ul>
+    <li><b>Pi 优先：</b>服务器留在工作室，一切归我们所有。对于四人到几十人的首批比赛，工作室的线路完全够用。</li>
+    <li><b>需要时再用 Oracle：</b>只有当数百人同时驾驶、工作室线路不再够用时，我们才会再试 Oracle。届时使用一张专用卡，并设置 1 瑞郎起的费用警报。</li>
+    <li><b>处处同样的防护：</b>无论是 Pi、Oracle 还是应急方案：国家过滤、服务器限制和对每条消息的检查都保持不变。</li>
+  </ul>
+  <p><a href="/zh/developer/multiplayer/relais/">Caelum Relais：树莓派如何转发玩家——亲自试试</a></p>
+
+  <h2>实测</h2>
+  <div class="fakten">
+    <div><p class="gross">6</p><p>名测试车手在同一场比赛中，四名通过浏览器连接，两名通过游戏应用。他们会相互碰撞，就像在同一个地方。</p></div>
+    <div><p class="gross">0.5 毫秒</p><p>是服务器一个节拍的平均时长。一个节拍最长可为 33 毫秒。</p></div>
+    <div><p class="gross">14 kB/s</p><p>是每位玩家接收的数据量，两种方式相同。</p></div>
+  </div>
+
+  <h2>接下来的计划</h2>
+  <ol class="weiter">
+    <li><b>正式开放</b>路由器、Raspberry Pi 和隧道将完成设置并从外部测试。</li>
+    <li><b>浏览器中的比赛</b>自 12 月 24 日起可在手机和电脑上使用。</li>
+    <li><b>大量玩家</b>世界被划分为多个区段，让数百人可以同时驾驶。</li>
+  </ol>
+
+  <p class="quelle"><a href="/zh/developer/#online-titel">返回在线游戏</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

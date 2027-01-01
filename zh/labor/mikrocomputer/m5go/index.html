@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M5GO IoT Kit · Caelum GmbH</title>
+<meta name="description" content="M5Stack 的 M5GO IoT Kit 概览：套件里有什么，设备里有什么，接口如何分配，以及连接时要注意什么。">
+<link rel="canonical" href="https://www.caelum.one/zh/labor/mikrocomputer/m5go/">
+<meta property="og:title" content="M5GO IoT Kit · Caelum GmbH">
+<meta property="og:description" content="Ein ESP32 mit Bildschirm, Akku und sechs Sensoren: Anschlüsse, Belegung und Stolperfallen">
+<meta property="og:url" content="https://www.caelum.one/zh/labor/mikrocomputer/m5go/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-mikrocomputer-m5go.jpg?v=98a9f0e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="M5GO IoT Kit">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-m5.css?v=3">
+</head>
+<body class="dev m5-seite">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 24.12.2026 – M5GO IoT Kit als Steckbrief (Kenny: „alles so in caelum.one“, „unter Caelum Flash gleich den M5 einbinden“); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/labor/mikrocomputer/">微型计算机</a>
+      <a href="/zh/labor/">实验室</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/mikrocomputer/m5go</p>
+    <h1>M5GO IoT Kit</h1>
+    <p>M5Stack 的一个小方块，带屏幕、电池、十个彩色 LED 和六个外接传感器。这里说明套件里有什么，设备里有什么，以及连接时要注意什么。</p>
+  </section>
+
+  <section aria-labelledby="kapQuelle">
+    <h2 id="kapQuelle">数据来源</h2>
+    <p>本页所有数值均来自厂商的产品页面，查阅日期为2026年12月23日。我们尚未在设备上实测。等有 M5GO 接到我们的电脑上，我们会补上实测值。</p>
+    <p><a href="https://docs.m5stack.com/en/core/M5GO_IoT_Kit" rel="noopener noreferrer">前往 M5Stack 产品页面</a></p>
+  </section>
+
+  <section aria-labelledby="kapKit">
+    <h2 id="kapKit">套件内容</h2>
+    <div class="box">
+      <ul>
+        <li>1 台 M5GO：带屏幕和电池的设备</li>
+        <li>6 个外接传感器：环境（ENV-II）、人体感应（PIR）、旋钮（Angle）、红外（IR）、RGB LED 和一个分线器（Hub）</li>
+        <li>4 根传感器连接线</li>
+        <li>4 块 LEGO 积木和 12 个 LEGO 连接件</li>
+        <li>1 根 USB-C 线，长 20 cm</li>
+        <li>螺丝、一把内六角扳手和说明书</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZahlen">
+    <h2 id="kapZahlen">设备参数</h2>
+    <div class="box">
+      <ul>
+        <li>芯片：ESP32-D0WDQ6-V3，双核 240 MHz</li>
+        <li>存储：16 MB 闪存和 520 KB 内存</li>
+        <li>无线：2.4 GHz Wi-Fi</li>
+        <li>屏幕：2 英寸，320 × 240 像素，IPS</li>
+        <li>电池：500 mAh，通过 USB-C 或背面的磁吸触点充电</li>
+        <li>内置传感器：旋转和加速度（MPU6886）、磁场（BMM150）和一个麦克风</li>
+        <li>输出：1 W 扬声器和 10 个 RGB LED</li>
+        <li>操作：屏幕下方三个按键，另有一个红色的开关机按键</li>
+        <li>存储卡：最大 16 GB</li>
+        <li>尺寸：54 × 54 × 21 mm，重量：56 g</li>
+        <li>编程：可用 UIFlow、Arduino、ESP-IDF 或 PlatformIO</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapPins">
+    <h2 id="kapPins">接口</h2>
+    <p class="m5-hinweis">依据厂商资料，尚未在开发板上实测。连接前请与板上丝印核对。</p>
+    <div class="box">
+      <h3>三个传感器连接器</h3>
+      <ul>
+        <li>Port A，红色：I²C，SDA 接 G21，SCL 接 G22</li>
+        <li>Port B，黑色：GPIO 和模拟，G26 和 G36</li>
+        <li>Port C，蓝色：UART，TX 接 G17，RX 接 G16</li>
+        <li>每个连接器有四根线：地、5 V 和两路信号。</li>
+        <li>所有引脚都工作在 3.3 V。输入端加 5 V 可能烧毁芯片。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>设备内已占用</h3>
+      <ul>
+        <li>按键 A、B 和 C：G39、G38 和 G37</li>
+        <li>扬声器：G25</li>
+        <li>10 个 RGB LED：G15</li>
+        <li>麦克风：G34</li>
+        <li>屏幕和存储卡共用 SPI 总线：G23、G19 和 G18</li>
+        <li>与 Port A 相同的 I²C 上挂着三个芯片：电源芯片（地址 0x75）、运动传感器（0x68）和磁场传感器（0x10）。自己接的传感器需要用别的地址。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>M5-Bus 的 30 个引脚</h3>
+      <p>模块通过底部的这组排针插接。左侧是奇数引脚，右侧是偶数引脚。</p>
+      <div class="m5-tabelle">
+        <table>
+          <thead><tr><th scope="col">引脚</th><th scope="col">信号</th><th scope="col">引脚</th><th scope="col">信号</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>GND</td><td>2</td><td>G35 (ADC)</td></tr>
+            <tr><td>3</td><td>GND</td><td>4</td><td>G36 (ADC)</td></tr>
+            <tr><td>5</td><td>GND</td><td>6</td><td>RST</td></tr>
+            <tr><td>7</td><td>G23 (MOSI)</td><td>8</td><td>G25 (DAC)</td></tr>
+            <tr><td>9</td><td>G19 (MISO)</td><td>10</td><td>G26 (DAC)</td></tr>
+            <tr><td>11</td><td>G18 (SCK)</td><td>12</td><td>3V3</td></tr>
+            <tr><td>13</td><td>G3 (RXD0)</td><td>14</td><td>G1 (TXD0)</td></tr>
+            <tr><td>15</td><td>G16 (RXD2)</td><td>16</td><td>G17 (TXD2)</td></tr>
+            <tr><td>17</td><td>G21 (SDA)</td><td>18</td><td>G22 (SCL)</td></tr>
+            <tr><td>19</td><td>G2</td><td>20</td><td>G5</td></tr>
+            <tr><td>21</td><td>G12</td><td>22</td><td>G13</td></tr>
+            <tr><td>23</td><td>G15</td><td>24</td><td>G0</td></tr>
+            <tr><td>25</td><td>HPWR</td><td>26</td><td>G34</td></tr>
+            <tr><td>27</td><td>HPWR</td><td>28</td><td>5V</td></tr>
+            <tr><td>29</td><td>HPWR</td><td>30</td><td>BAT</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapAchtung">
+    <h2 id="kapAchtung">需要注意的地方</h2>
+    <div class="box">
+      <h3>G15 上的 LED</h3>
+      <p>厂商要求把该引脚设为开漏输出。在 Arduino 中只需一行：</p>
+      <p><code>pinMode(15, OUTPUT_OPEN_DRAIN);</code></p>
+    </div>
+    <ul>
+      <li>磁铁会干扰磁场传感器。需要用指南针的话，请让磁铁远离设备。</li>
+      <li>带 2018.2A 丝印的旧版电路板无法使用 USB-C 对 USB-C 的线。这时改用 USB-A 对 USB-C 的线即可。</li>
+      <li>如果屏幕显示的颜色对调了，说明 M5Stack 库太旧。从 0.2.8 版起颜色正确。</li>
+      <li>只要 USB 线在供电，设备就无法关机。不接线时：快速按两下红色按键。</li>
+      <li>引脚 G34 到 G39 只能读取。不能用它们做开关输出。</li>
+      <li>Wi-Fi 运行时，G26 不能读取模拟值。</li>
+      <li>G0、G2、G5、G12 和 G15 在上电时决定芯片的启动方式。如果这些引脚上接了不合适的东西，设备就无法启动。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapPc">
+    <h2 id="kapPc">在 Windows 电脑上</h2>
+    <p>与 CoreS3 不同，M5GO 的芯片不带 USB。由一个单独的芯片把 USB 转成串口：按生产年份不同，是 CP2104 或 CH9102。Windows 需要该芯片厂商的驱动。</p>
+    <div class="box">
+      <h3>设备里是哪种芯片？</h3>
+      <p>该命令先记下所有设备，等待开发板插入，然后只显示新出现的设备。</p>
+      <p><code>$vorher = Get-PnpDevice -PresentOnly | ForEach-Object InstanceId; Read-Host 'Board einstecken, dann Enter'; Get-PnpDevice -PresentOnly | Where-Object { $vorher -notcontains $_.InstanceId } | Format-Table Status, Class, FriendlyName, InstanceId -AutoSize</code></p>
+      <p>最后一列是厂商 ID：10C4 是 Silicon Labs 的 CP210x，1A86 是 WCH 的 CH9102。</p>
+    </div>
+    <div class="box">
+      <h3>读取芯片</h3>
+      <p>只读取，不做任何更改。显示芯片、版本和存储容量。</p>
+      <p><code>python -m esptool --port COM5 flash-id</code></p>
+      <p>COM5 只是示例：你那里是 Windows 分配给开发板的编号。</p>
+    </div>
+    <p class="m5-hinweis">这两条命令我们已在 CoreS3 上试过，在 M5GO 上还没有。</p>
+    <p><a href="/zh/labor/mikrocomputer/m5stack/">前往 M5Stack CoreS3</a></p>
+  </section>
+
+  <section aria-labelledby="kapBau">
+    <h2 id="kapBau">厂商做过的改动</h2>
+    <p>这款套件自2018年起就有。生产年份不同，设备内部也有所不同。</p>
+    <ul>
+      <li>2019年6月：新的运动传感器，MPU6886 和 BMM150 取代 MPU9250</li>
+      <li>2019年7月：IPS 屏幕取代 TN 屏幕</li>
+      <li>2019年11月：500 mAh 电池取代 600 mAh 电池</li>
+      <li>2020年6月：套件中的环境传感器 ENV-II 取代 ENV</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">下一步</h2>
+    <ul>
+      <li>在我们的烧录软件中，M5GO 已作为开发板录入，包含全部 30 个引脚及其警告。</li>
+      <li>接上一台设备，确定 USB 芯片，并读取芯片。</li>
+      <li>在刷入自己的内容之前，先把出厂固件备份两次并比对。</li>
+      <li>逐个实测接口和六个传感器。</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/labor-kopieren.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

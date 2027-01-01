@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>开发日志 · 伯尔尼街道世界 · Caelum GmbH</title>
+<meta name="description" content="开发日志：我们如何用开放地理数据把伯尔尼的真实街道变成游戏赛道——栏杆、护栏和封路位置都准确。">
+<link rel="canonical" href="https://www.caelum.one/zh/developer/devlog/">
+<meta property="og:title" content="开发日志 · 伯尔尼街道世界 · Caelum GmbH">
+<meta property="og:description" content="Eine echte Berner Strasse wird zur Spielstrecke.">
+<meta property="og:url" content="https://www.caelum.one/zh/developer/devlog/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer-devlog.jpg?v=a4b7502">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="开发日志 · 伯尔尼街道世界">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/developer/">全部演示</a>
+      <a class="dev-schalter an" href="/zh/" aria-label="离开开发者区域，返回公司网站" title="返回公司网站"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/developer/devlog</p>
+    <p class="datum">开发日志 · 2026 年 12 月 21 日</p>
+    <h1>伯尔尼的一条真实街道变成游戏赛道</h1>
+    <p>我们用真实地理数据构建游戏世界：道路来自 OpenStreetMap，高程来自 swisstopo。本周的重点是路边细节：桥梁栏杆、护栏以及路线终点的路障，沿着从熊苑到瓦伯恩的 7.5 公里分布。</p>
+  </section>
+
+  <figure class="held">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="瓦伯恩的弯道，尽头是一道横跨车道的红白路障" width="1600" height="900">
+    <figcaption>瓦伯恩，驶向路线终点的路障。</figcaption>
+  </figure>
+  <p class="hinweis">这些是测试渲染图，地形和材质尚未加入。道路下方的深蓝色不是水，而是空白区域，以后会放入地形。使用 Blender Cycles 渲染。</p>
+
+  <h2>数据决定什么放在哪里</h2>
+  <div class="fakten">
+    <div><p class="gross">0</p><p>条护栏——OpenStreetMap 在这条 7.5 公里路线上没有记录任何护栏，所以 Aargauerstalden 上也没有。</p></div>
+    <div><p class="gross">60 米</p><p>——Kornhaus 桥之后右侧的护栏由一条替代规则生成：如果道路旁 12 米处的地面至少低 3 米，就放置护栏。</p></div>
+    <div><p class="gross">372 米</p><p>——Kornhaus 桥两侧的栏杆，由 2 米模块组成，在两段 400 米路段的接缝处没有缺口。</p></div>
+  </div>
+
+  <h2>沿途风景</h2>
+  <div class="galerie" id="galerie">
+    <figure><button type="button" class="zoom" aria-label="放大：Kornhaus 桥 · 人行道"><img src="/developer/devlog/bilder/r2_gelaender.jpg" alt="Kornhaus 桥 · 人行道" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Kornhaus 桥 · 人行道</b>人行道外缘的 2 米模块栏杆，两侧连续不断。</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="放大：Kornhaus 桥 · 驾驶视角"><img src="/developer/devlog/bilder/r2_fahrer.jpg" alt="Kornhaus 桥 · 驾驶视角" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Kornhaus 桥 · 驾驶视角</b>驶上桥面。栏杆在两段之间的接缝处连续不断。</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="放大：Aargauerstalden · 上坡"><img src="/developer/devlog/bilder/r3_bergauf.jpg" alt="Aargauerstalden · 上坡" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Aargauerstalden · 上坡</b>没有护栏：OpenStreetMap 在此处没有记录，地面落差也不够陡。</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="放大：桥后斜坡 · 近景"><img src="/developer/devlog/bilder/r3b_naeher.jpg" alt="桥后斜坡 · 近景" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>桥后斜坡 · 近景</b>依替代规则生成的带立柱护栏，位于路缘石与人行道之间。</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="放大：桥后斜坡 · 驾驶视角"><img src="/developer/devlog/bilder/r3b_fahrer.jpg" alt="桥后斜坡 · 驾驶视角" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>桥后斜坡 · 驾驶视角</b>右侧 60 米护栏，起点处有端头。</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="放大：瓦伯恩 · 路线终点"><img src="/developer/devlog/bilder/r4_sperrung.jpg" alt="瓦伯恩 · 路线终点" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>瓦伯恩 · 路线终点</b>横跨整个车道的红白路障，由四块独立的面板组成。</figcaption></figure>
+  </div>
+
+  <h2>一张图，三台电脑</h2>
+  <div class="zwei">
+    <figure class="verbund">
+      <img src="/developer/devlog/bilder/verbund.jpg" alt="带栏杆的 Kornhaus 桥，由三条水平条带拼接而成" loading="lazy" width="1280" height="720">
+      <span class="streifen s1">电脑 1 · 上</span>
+      <span class="streifen s2">电脑 2 · 中</span>
+      <span class="streifen s3">电脑 3 · 下</span>
+      <i class="naht n1"></i><i class="naht n2"></i>
+    </figure>
+    <div>
+      <p>同一张图分成三条，在三台电脑上渲染后再拼接。看不到接缝：与整张渲染图的差异仅为 255 中的 0.05。</p>
+      <div class="zeiten">
+        <div class="zeile"><span>一台电脑</span><i class="balken b100"></i><b>93 秒</b></div>
+        <div class="zeile"><span>三台合力</span><i class="balken akzent b86"></i><b>80 秒</b></div>
+        <div class="zeile"><span>电脑 1</span><i class="balken b19"></i><b>17.8 秒</b></div>
+        <div class="zeile"><span>电脑 2</span><i class="balken b86"></i><b>79.9 秒</b></div>
+        <div class="zeile"><span>电脑 3</span><i class="balken b46"></i><b>42.9 秒</b></div>
+      </div>
+      <p class="hinweis">中间带栏杆的条带耗时最长。所以今后我们把工作分成小块：谁空闲就领取下一块。</p>
+    </div>
+  </div>
+
+  <h2>积木式道路</h2>
+  <div class="zwei">
+    <img src="/developer/devlog/bilder/r5_kette.jpg" alt="由直道、弯道和路口组成的两条道路链，俯视图" loading="lazy" width="1600" height="900">
+    <p>除了真实路线，还有预制的 3D 路段：直道、弯道、路口。把它们连在一起，就能拼出适合同一个世界的新路线。</p>
+  </div>
+
+  <h2>尚缺什么</h2>
+  <div class="offen">
+    <div><b>地形</b><p>道路目前还悬浮在空中。下一步加入根据高程数据生成的地形。</p></div>
+    <div><b>材质</b><p>沥青、混凝土和金属目前还是纯色。我们素材库中的材质随后加入。</p></div>
+    <div><b>桥面</b><p>Kornhaus 桥下目前还是实心底座，之后会换成横跨山谷的纤细桥面。</p></div>
+  </div>
+
+  <h2>下一步</h2>
+  <ol class="weiter">
+    <li><b>地形与材质</b>下一批渲染图将展示路线所在的地貌。</li>
+    <li><b>进入游戏</b>路障由四块独立面板组成。在 Unity 中，每块面板都可以被单独撞飞。</li>
+    <li><b>更多部件</b>逐一打磨栏杆、锥筒和标志，每个部件做多个变体。</li>
+    <li><b>分布式渲染</b>空闲的电脑会自行领取下一块。正在运行的游戏优先。</li>
+  </ol>
+
+  <p class="quelle">地图数据 © OpenStreetMap 贡献者 · 高程 © swisstopo</p>
+</main>
+
+<dialog class="gross" id="gross">
+  <button type="button" class="zu" id="zu" aria-label="关闭">×</button>
+  <img id="gbild" alt="">
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/devlog.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

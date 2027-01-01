@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Um PC com Windows torna-se um servidor Linux · Caelum GmbH</title>
+<meta name="description" content="O nosso primeiro projeto de servidor gerido: um posto de trabalho X99 passa de Windows para Linux e trabalha como servidor para os restantes computadores.">
+<link rel="canonical" href="https://www.caelum.one/pt/labor/linux/server/">
+<meta property="og:title" content="Servidor Linux · Caelum GmbH">
+<meta property="og:description" content="Um PC com Windows torna-se um servidor Linux">
+<meta property="og:url" content="https://www.caelum.one/pt/labor/linux/server/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-server.jpg?v=3fac237">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Um PC com Windows torna-se um servidor Linux">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Server und Smartphone: Termux in beide Richtungen“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Praxistest: Lernt die KI unsere Befehle?“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Praxistest zweite Runde (Plan Server A/B/C, Auftrag Kenny 18.12.2026); 21.12.2026 – Praxistest dritte Runde: Befehle für Unity (Auftrag Kenny 21.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/pt/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/pt/labor/linux/">Linux</a>
+      <a href="/pt/labor/">Laboratório</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/server</p>
+    <h1>Um PC com Windows torna-se um servidor Linux</h1>
+    <p>O nosso primeiro projeto de servidor gerido: um posto de trabalho X99 passa de Windows para Linux e, a partir daí, trabalha como servidor para os restantes computadores da Caelum.</p>
+  </section>
+
+  <section aria-labelledby="kapAusgang">
+    <h2 id="kapAusgang">Ponto de partida</h2>
+    <p>Na Caelum, vários PC com Windows trabalham em conjunto. Um deles, um computador com placa-mãe X99 e processador Xeon, deixou de ser necessário como posto de trabalho. Em vez de o desativar, transformámo-lo: Windows fora, Linux dentro, nova função como servidor.</p>
+
+    <div class="box">
+      <h3>O computador</h3>
+      <ul>
+        <li>Placa-mãe ASUS X99-S</li>
+        <li>Intel Xeon E5-2630 v3 com 8 núcleos e 16 threads</li>
+        <li>30 GB de memória, SSD NVMe como disco do sistema</li>
+        <li>Sistema operativo: Ubuntu 26.04 LTS, configurado em dezembro de 2026</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapGesteuert">
+    <h2 id="kapGesteuert">O que significa «gerido»</h2>
+    <p>Controlamos a transformação e o funcionamento a partir da nossa central Windows, juntamente com os assistentes de IA Claude e Codex.</p>
+    <ul>
+      <li>A pessoa decide e autoriza, a IA executa e verifica.</li>
+      <li>Os comandos com direitos de administrador e todos os inícios de sessão são escritos pela própria pessoa.</li>
+      <li>Cada passo é documentado: o que está verificado e o que ainda está em aberto.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapZusammen">
+    <h2 id="kapZusammen">Como colaboram o Linux e o Windows</h2>
+    <p>Todos os computadores estão ligados através de uma rede privada cifrada. O servidor Linux não é acessível do exterior e, mesmo dentro da nossa rede, apenas dispositivos selecionados podem aceder aos seus serviços.</p>
+
+    <div class="box">
+      <h3>Terminal</h3>
+      <p>Os PC com Windows e o smartphone abrem uma consola no servidor. O início de sessão faz-se apenas com chave, nunca com palavra-passe.</p>
+    </div>
+
+    <div class="box">
+      <h3>Ecrã</h3>
+      <p>O ambiente de trabalho do servidor pode ser controlado remotamente a partir da central e do smartphone. Em sentido inverso, o servidor vê os ecrãs dos PC com Windows.</p>
+    </div>
+
+    <div class="box">
+      <h3>Inteligência artificial</h3>
+      <p>O servidor executa modelos de linguagem locais, entre eles o Qwen e o Mistral. A sua placa gráfica é demasiado antiga para isso, por isso calcula no processador. Assume os modelos grandes que precisam de muita memória; as respostas rápidas vêm de um PC com Windows e uma placa gráfica moderna. Tudo corre localmente, sem nuvem.</p>
+    </div>
+
+    <div class="box">
+      <h3>A renderização e a compilação têm prioridade</h3>
+      <p>O servidor aceita pedidos da central: renderizar imagens com o Blender e compilar projetos Unity. Estes pedidos têm prioridade. Um modelo de linguagem só é carregado quando o servidor está livre. Se estiver a decorrer um pedido de IA, o trabalho aguarda até este terminar.</p>
+      <p>Depois, a central verifica ela própria cada resultado: o ficheiro existe, o registo está sem erros? Só então o recolhe.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZentrale">
+    <h2 id="kapZentrale">A central: como um PC controla o servidor</h2>
+    <p>O servidor é controlado a partir de um PC Windows, a nossa central. Comunica com ele através de uma ligação cifrada, e o acesso faz-se apenas com chave.</p>
+
+    <div class="box">
+      <h3>Duas partes, uma só linguagem</h3>
+      <p>No servidor corre um pequeno programa que recebe comandos e devolve cada resposta num formato fixo e legível por máquina. A sua contraparte na central envia os comandos, lê as respostas e mostra-as. O assistente de IA usa os mesmos comandos que nós.</p>
+    </div>
+
+    <div class="box">
+      <h3>O que a central faz</h3>
+      <ul>
+        <li>Consultar o estado: carga de cada núcleo, memória, modelos carregados e se o servidor está livre nesse momento.</li>
+        <li>Carregar e descarregar modelos de linguagem, mas apenas quando o servidor está livre.</li>
+        <li>Enviar trabalhos de renderização e de compilação para Blender e Unity, e obter imagens de pré-visualização.</li>
+        <li>Verificar os resultados e só depois trazê-los de volta.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Registado como competência para a IA</h3>
+      <p>A forma como a central trabalha com o servidor está guardada como um guia fixo para o assistente de IA: que comandos existem, o que a pessoa escreve ela própria e o que nunca acontece sem um sim. Assim, cada novo chat trabalha da mesma forma, sem termos de voltar a explicar.</p>
+    </div>
+
+    <div class="box">
+      <h3>Em viagem: mais PCs como central</h3>
+      <p>Hoje a central é um PC de secretária. O próximo passo é que os nossos outros PCs Windows também possam assumir este papel, por exemplo quando trabalhamos em viagem sem a central. Cada um recebe a sua própria chave e o mesmo guia. O servidor continua a processar os trabalhos um após o outro, venham de que PC vierem.</p>
+    </div>
+
+    <div class="box">
+      <h3>Os servidores de empresa continuam independentes</h3>
+      <p>Isto não se aplica aos servidores que montamos para empresas: o programa de controlo não faz parte da sua imagem e a nossa central não os controla. A manutenção remota só acontece com o consentimento da empresa.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapAnmelden">
+    <h2 id="kapAnmelden">Iniciar sessão e alterar a palavra-passe</h2>
+    <p>É assim que iniciamos sessão nos nossos servidores, incluindo as máquinas de teste dos servidores de empresa. Os valores dos exemplos são inventados.</p>
+
+    <div class="box">
+      <h3>Duas formas de entrar</h3>
+      <ul>
+        <li>Consola no ecrã: nome de utilizador e palavra-passe. Numa máquina de teste, é a sua janela no ambiente de trabalho.</li>
+        <li>Terminal através de uma ligação cifrada: o acesso faz-se com chave, não é preciso palavra-passe.</li>
+      </ul>
+      <p>No terminal fica assim:</p>
+      <p><code>ssh benutzer@server.beispiel</code></p>
+    </div>
+
+    <div class="box">
+      <h3>O pedido da palavra-passe</h3>
+      <ul>
+        <li>Ao escrever não aparece nenhum carácter, nem sequer asteriscos. No Linux isto é normal: continue a escrever e confirme com Enter.</li>
+        <li>Na janela de uma máquina virtual, colar normalmente não funciona. Nesse caso, escreva a palavra-passe à mão e tenha atenção a caracteres parecidos, como um L minúsculo e um I maiúsculo.</li>
+        <li>No terminal é possível colar a palavra-passe; no Windows, com o botão direito ou Ctrl+Shift+V.</li>
+        <li>Os comandos com direitos de administrador começam por sudo e pedem a própria palavra-passe. No nosso caso, esses comandos são sempre escritos por uma pessoa.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Alterar a palavra-passe</h3>
+      <p>Com sessão iniciada com o próprio utilizador:</p>
+      <p><code>passwd</code></p>
+      <p>Primeiro o servidor pede a palavra-passe atual e depois duas vezes a nova. No fim, indica que a palavra-passe foi alterada.</p>
+    </div>
+
+    <div class="box">
+      <h3>Máquina de teste no Windows: iniciar sessão através do WSL</h3>
+      <p>As nossas máquinas de teste correm no Windows dentro do WSL, a parte Linux do Windows. Aí, a chave de teste pertence ao administrador root. Os valores entre parênteses angulares são marcadores.</p>
+      <p>A partir de uma consola Linux no WSL, com sudo, porque a chave pertence a root:</p>
+      <p><code>sudo ssh -i &lt;schluesseldatei&gt; -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p &lt;port&gt; benutzer@127.0.0.1</code></p>
+      <p>A partir do PowerShell do Windows, sem sudo, porque aqui o WSL arranca diretamente como root:</p>
+      <p><code>wsl.exe -d &lt;distribution&gt; -u root -- ssh -t -i &lt;schluesseldatei&gt; -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p &lt;port&gt; benutzer@127.0.0.1</code></p>
+      <p>As duas opções StrictHostKeyChecking e UserKnownHostsFile aplicam-se apenas a máquinas de teste: são reinstaladas em cada execução e recebem sempre uma nova chave de anfitrião. Nos servidores reais, a verificação da chave de anfitrião mantém-se ativa.</p>
+      <p>No Windows Terminal criamos um perfil próprio para cada máquina de teste. Assim basta um clique no menu.</p>
+    </div>
+
+    <div class="box">
+      <h3>Acompanhar em direto a construção de uma máquina de teste</h3>
+      <p>A construção decorre em três passos: instalar, configurar o servidor e verificar. Entre os passos, a máquina de teste reinicia. Uma sessão aberta é interrompida nesse momento, o que é normal. Os valores entre parênteses angulares são marcadores de posição.</p>
+      <p>Dentro da máquina de teste, com sessão iniciada com o próprio utilizador. O registo da construção pertence ao root, por isso o sudo pede a palavra-passe:</p>
+      <p><code>sudo tail -f /var/log/caelum/bau-*.log</code></p>
+      <p>A partir do Windows PowerShell, sem iniciar sessão e sem palavra-passe. A máquina de teste escreve a sua saída através de uma porta série num ficheiro do WSL, e lemos esse ficheiro com:</p>
+      <p><code>wsl.exe -d &lt;distribution&gt; -u root -- tail -f &lt;ergebnisordner&gt;/2-bau.log</code></p>
+      <p>tail -f mostra o fim de um ficheiro e depois cada nova linha à medida que chega. Com Ctrl+C a leitura para; a construção continua. Durante a construção não alteramos nada na máquina de teste.</p>
+      <p>No fim da construção aparece CAELUM-BAU-EXIT=0 se tudo correu bem. Qualquer outro número significa que um passo falhou. Qual, indica-o o registo acima.</p>
+    </div>
+
+    <div class="box">
+      <h3>Máquinas de teste e servidores reais</h3>
+      <p>Uma máquina de teste é reinstalada em cada execução de teste. Uma palavra-passe alterada lá desaparece depois, e volta a valer a palavra-passe de teste. Cada servidor real deverá receber no primeiro arranque a sua própria palavra-passe, que terá de ser alterada no primeiro início de sessão. Estamos a trabalhar nisso agora.</p>
+    </div>
+
+    <div class="box">
+      <h3>Resolução de problemas: o Ambiente de Trabalho Remoto recusa o início de sessão</h3>
+      <p>Se o servidor iniciar sessão automaticamente após arrancar, o seu porta-chaves fica bloqueado. O controlo remoto do ambiente de trabalho não encontra então as suas credenciais, e o Windows indica que as credenciais não funcionaram. Por isso configuramos o acesso remoto como início de sessão remoto através do sistema. As suas credenciais não dependem do porta-chaves.</p>
+      <p>Definir novamente as credenciais do acesso remoto. O sudo pede primeiro a sua própria palavra-passe e depois o servidor pede a nova palavra-passe do acesso remoto. Só a pede uma vez, por isso escreva devagar:</p>
+      <p><code>sudo grdctl --system rdp set-credentials benutzer</code></p>
+      <p>Depois reinicie o serviço para que adote as novas credenciais:</p>
+      <p><code>sudo systemctl restart gnome-remote-desktop.service</code></p>
+      <p>Se o mesmo utilizador já tiver sessão iniciada no ecrã do servidor, o início de sessão remoto não o deixa entrar uma segunda vez. Por isso, no nosso servidor partilhamos também a sessão em curso. O porta-chaves recebe uma palavra-passe vazia e fica aberto após o início de sessão automático. O Ambiente de Trabalho Remoto chega então diretamente ao ambiente de trabalho, e o início de sessão remoto com ecrã de entrada fica como reserva numa porta própria.</p>
+      <p>Um porta-chaves sem palavra-passe fica guardado sem encriptação no disco. Só o aceitamos porque o servidor inicia sessão automaticamente de qualquer forma e só é acessível através da nossa rede privada.</p>
+      <p>Se um xrdp antigo ocupar a porta do Ambiente de Trabalho Remoto, desativamo-lo:</p>
+      <p><code>sudo systemctl disable --now xrdp-sesman xrdp &amp;&amp; sudo systemctl mask xrdp</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapArbeiten">
+    <h2 id="kapArbeiten">Como trabalhamos com o servidor</h2>
+    <p>O servidor trata os pedidos de forma autónoma. Escrevemos o que há a fazer. O assistente de IA Claude executa-o no servidor e deixa um relatório.</p>
+
+    <div class="box">
+      <h3>Entregar um pedido</h3>
+      <p>Um pedido é um texto curto. Chega da consola, de um dos PC com Windows ou como ficheiro de texto do smartphone, através de uma pasta partilhada. O servidor verifica de 15 em 15 minutos e trata os pedidos um a seguir ao outro.</p>
+    </div>
+
+    <div class="box">
+      <h3>Três níveis</h3>
+      <ul>
+        <li>Nível 1, só leitura: o servidor verifica e relata. Não altera nada. É a predefinição.</li>
+        <li>Nível 2, ramo próprio: as alterações são feitas numa cópia de trabalho separada do projeto. Só são integradas depois de uma pessoa as ter revisto.</li>
+        <li>Nível 3, plano e sim: o servidor apresenta primeiro um plano com uma pergunta de sim ou não. Só depois do sim altera o projeto, e é feita previamente uma cópia de segurança de cada ficheiro.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Verificar antes de dar um resultado como válido</h3>
+      <p>Cada projeto tem um comando de verificação fixo, por exemplo os testes. Corre num ambiente isolado, sem acesso à rede, em que só é possível escrever na pasta de trabalho. No fim, o servidor verifica ele próprio mais uma vez. O resultado consta do relatório.</p>
+    </div>
+
+    <div class="box">
+      <h3>Relatório e pergunta no smartphone</h3>
+      <p>Quando um pedido está concluído, chega uma notificação ao smartphone. O relatório indica primeiro o resultado, depois o que foi verificado ou alterado e o que fica em aberto. A uma pergunta respondemos diretamente no smartphone com sim ou não.</p>
+    </div>
+
+    <div class="box">
+      <h3>Limites</h3>
+      <ul>
+        <li>O servidor só escreve em projetos que registámos previamente.</li>
+        <li>Aos outros computadores só acede em leitura, através de uma lista fixa de verificações.</li>
+        <li>Nunca publica, integra, reinicia nem apaga por si próprio.</li>
+        <li>Os pedidos da pasta partilhada só podem fazer mais do que ler se vierem de um dispositivo selecionado. Um sim também só conta a partir daí.</li>
+        <li>Não lê credenciais nem chaves.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapTermux">
+    <h2 id="kapTermux">Servidor e smartphone: Termux nos dois sentidos</h2>
+    <p>No smartphone corre o Termux, uma consola Linux para Android. Assim, o smartphone é um pequeno computador Linux na nossa rede: chega ao servidor, e o servidor chega a ele.</p>
+
+    <div class="box">
+      <h3>Do smartphone para o servidor</h3>
+      <ul>
+        <li>Consola: a partir do Termux abrimos uma consola no servidor, com início de sessão por chave.</li>
+        <li>Pedidos: basta um ficheiro de texto na pasta partilhada. O próprio Termux sincroniza a pasta com o servidor.</li>
+        <li>Sim ou não: a pergunta do servidor é um ficheiro na mesma pasta. Escrevemos lá a resposta.</li>
+        <li>Sinal de vida: a cada minuto, o Termux comunica que o smartphone está acessível.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Do servidor para o smartphone</h3>
+      <ul>
+        <li>Notificações: o servidor deixa uma mensagem apenas para o smartphone. Cerca de um minuto depois, o Termux mostra-a como notificação do Android.</li>
+        <li>Consola: o servidor abre uma consola no Termux, também apenas com chave.</li>
+        <li>Configuração e manutenção: quando o smartphone está ligado a um dos nossos PC, o servidor configura o Termux através desse PC, instala pacotes e põe os scripts na mesma versão que os seus.</li>
+        <li>Ecrã: um PC com Windows espelha o ecrã do smartphone. É assim que verificamos o que lá chega.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>O que protege o smartphone</h3>
+      <ul>
+        <li>Uma notificação diz apenas que um relatório está pronto, nunca o seu conteúdo.</li>
+        <li>Não contornamos as proteções do Android. Uma pessoa confirma cada nova aplicação no dispositivo.</li>
+        <li>Para cada ficheiro da pasta partilhada, o servidor verifica que dispositivo o alterou por último.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapPraxis">
+    <h2 id="kapPraxis">Teste prático: a IA aprende os nossos comandos?</h2>
+    <p>O nosso assistente GOOSE deve compreender mensagens curtas: com erros de escrita, em várias línguas e com as nossas próprias palavras. Para isso não voltamos a treinar nenhum modelo. A IA aprende a partir de uma lista de exemplos confirmados por uma pessoa. A 18 de dezembro de 2026 medimos isto no servidor e num PC Windows com placa gráfica: 20 frases de teste, 9 comandos, 13 exemplos confirmados.</p>
+
+    <div class="box">
+      <h3>Carga e hardware</h3>
+      <ul>
+        <li>Durante o teste, o processador do servidor, com 16 threads, esteve a cerca de 70 por cento de carga. A IA não utiliza a sua placa gráfica.</li>
+        <li>Modelo com 1,5 mil milhões de parâmetros: 1,2 GB de memória, 0,7 segundos por frase.</li>
+        <li>Modelo com 3 mil milhões de parâmetros: 2,2 GB de memória, 1,3 segundos por frase.</li>
+        <li>Modelo com 7 mil milhões de parâmetros: 5,1 GB de memória, 2,3 segundos por frase.</li>
+        <li>O mesmo modelo de 7 mil milhões no PC Windows: 4,9 GB de memória gráfica, 0,3 segundos por frase, quase nove vezes mais rápido.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Progresso da aprendizagem</h3>
+      <ul>
+        <li>1,5 mil milhões de parâmetros: 10 de 20 frases sem exemplos, 11 de 20 com exemplos.</li>
+        <li>3 mil milhões de parâmetros: 13 de 20 sem exemplos, 15 de 20 com exemplos.</li>
+        <li>7 mil milhões de parâmetros: 16 de 20 sem exemplos, 19 de 20 com exemplos, igual no servidor e no PC Windows.</li>
+        <li>Sem qualquer modelo de linguagem, apenas comparando com a lista de exemplos: 7 de 20 em 0,3 milissegundos. Nenhuma frase foi executada de forma errada; nas restantes, o sistema pergunta.</li>
+      </ul>
+      <p>Só com a lista de exemplos foram compreendidos, por exemplo, «los gehts» como aprovação e «was macht trio grad», porque «trio» é o nome que damos a uma sessão de terminal.</p>
+    </div>
+
+    <div class="box">
+      <h3>O que retiramos daqui</h3>
+      <ul>
+        <li>Aprender sem novo treino funciona: com a lista de exemplos, o mesmo modelo compreende até mais três frases.</li>
+        <li>Os modelos muito pequenos correm depressa no processador, mas compreendem pouco. No dia a dia basta um modelo com 7 mil milhões de parâmetros.</li>
+        <li>Até o melhor modelo interpretou uma frase pouco clara como um comando. Por isso, a IA pede um sim antes de tudo o que altere alguma coisa.</li>
+        <li>Removemos um modelo muito grande: ocupava 18 GB e respondia demasiado devagar para esta finalidade.</li>
+        <li>O próximo servidor terá de 64 a 128 GB de memória e, se necessário, uma placa gráfica potente.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Segunda ronda: modelos mais recentes e diferentes</h3>
+      <p>Para as nossas ofertas de servidores para empresas testámos no mesmo dia mais quatro modelos: as mesmas 20 frases, o mesmo servidor, apenas o processador.</p>
+      <ul>
+        <li>Nova geração, 1,7 mil milhões de parâmetros: 13 de 20 com exemplos, 1,9 GB de memória, 0,9 segundos por frase.</li>
+        <li>Nova geração, 4 mil milhões de parâmetros: 19 de 20 com exemplos, 3,2 GB de memória, 2,4 segundos por frase.</li>
+        <li>Nova geração, 8 mil milhões de parâmetros: 20 de 20 com exemplos, 6,0 GB de memória, 3,4 segundos por frase.</li>
+        <li>Modelo de outro fabricante, 7 mil milhões de parâmetros: 17 de 20 com exemplos, 5,1 GB de memória, 2,0 segundos por frase.</li>
+        <li>Sem exemplos, cada modelo da nova geração compreendeu apenas 13 de 20 frases. É neles que a lista de exemplos tem mais efeito.</li>
+        <li>O modelo de 4 mil milhões compreende tanto quanto o anterior de 7 mil milhões e precisa de cerca de um terço menos de memória. É o nosso candidato para o servidor mais pequeno.</li>
+        <li>Nos servidores para empresas verificamos cada licença: o modelo de 3 mil milhões da primeira ronda só está autorizado para investigação e por isso não vai para servidores de clientes.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Terceira ronda: comandos para Unity</h3>
+      <p>Em 19 de dezembro de 2026 verificámos se o GOOSE também entende comandos para o Unity. O alvo é a nossa bancada, um projeto de treino no servidor. Novamente 20 frases de teste, desta vez em alemão, inglês, francês e espanhol, 10 comandos e 13 exemplos confirmados, apenas com o processador.</p>
+      <ul>
+        <li>Geração mais recente, 4 mil milhões de parâmetros: 18 de 20, 3,2 GB de memória, 2,4 segundos por frase.</li>
+        <li>Geração mais recente, 8 mil milhões de parâmetros: 20 de 20, 6,0 GB de memória, 3,4 segundos por frase.</li>
+        <li>O modelo de 4 mil milhões só falhou as duas frases que querem alterar algo: apagar uma cena e iniciar uma compilação.</li>
+        <li>A lista de exemplos não acrescentou nada aqui, porque as palavras do Unity são mais inequívocas do que os nossos próprios termos.</li>
+        <li>Por isso a interpretação nunca decide sozinha: tudo o que altera algo no projeto para e espera pelo sim de uma pessoa.</li>
+      </ul>
+      <p>Em 21 de dezembro de 2026 correu a primeira ação real: o GOOSE quis iniciar os testes da bancada, parou e perguntou. Só depois do sim correram, exatamente uma vez, e os três testes passaram.</p>
+      <p>Apagar, alterar pacotes ou executar código próprio: o GOOSE não o consegue fazer no Unity, nem sequer com um sim.</p>
+    </div>
+    <p>O teste é repetível: as mesmas frases, as mesmas definições, sem acaso. Após cada nova ronda de exemplos confirmados medimos outra vez e vemos assim o que a IA aprendeu.</p>
+  </section>
+
+  <section aria-labelledby="kapGelernt">
+    <h2 id="kapGelernt">O que aprendemos</h2>
+    <ul>
+      <li>O hardware de estação de trabalho mais antigo é bem aproveitável como servidor Linux, também para IA local, se as tarefas forem distribuídas de forma adequada.</li>
+      <li>Segurança primeiro: primeiro acesso apenas com chave e rede privada, depois os serviços.</li>
+      <li>O trabalho autónomo precisa de níveis claros: ler é a predefinição, só se escreve com verificação e o servidor só intervém no projeto depois de um sim.</li>
+      <li>Um smartphone com Termux é um membro de pleno direito da rede: envia pedidos, responde a perguntas e recebe notificações, sem uma aplicação própria.</li>
+      <li>Um procedimento fixo facilita a transformação seguinte: instalar o Linux, configurar o acesso seguro, incluir na rede privada, restringir os acessos, configurar as ferramentas de IA, iniciar os serviços, incluir o servidor na gestão.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">O que se segue</h2>
+    <ul>
+      <li>O servidor aparece no Pandora, a nossa interface de gestão, ao lado de todos os outros computadores – com estado em direto, ecrã e terminal.</li>
+      <li>Uma vista em direto mostra a carga de cada núcleo, a memória e os modelos em execução.</li>
+      <li>Os nossos programas Windows vão ter versões para Linux, primeiro o Pandora e o GOOSE.</li>
+      <li>Se forem adicionados mais servidores, a central distribui os pedidos pelo computador que estiver livre.</li>
+    </ul>
+    <p><a href="/pt/labor/linux/">Para a página Linux</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suíça</span>
+    <span><a href="/pt/uebersicht/">Mapa do site</a> · <a href="/impressum.html">Ficha técnica</a> · <a href="/datenschutz.html">Privacidade</a> · <a href="/agb.html">Termos e condições</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

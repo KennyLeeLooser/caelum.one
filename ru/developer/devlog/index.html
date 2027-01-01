@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devlog · Уличный мир Берн · Caelum GmbH</title>
+<meta name="description" content="Дневник разработки: как настоящая улица Берна из открытых геоданных становится игровой трассой – перила, отбойники и перекрытие на своих местах.">
+<link rel="canonical" href="https://www.caelum.one/ru/developer/devlog/">
+<meta property="og:title" content="Devlog · Уличный мир Берн · Caelum GmbH">
+<meta property="og:description" content="Eine echte Berner Strasse wird zur Spielstrecke.">
+<meta property="og:url" content="https://www.caelum.one/ru/developer/devlog/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer-devlog.jpg?v=a4b7502">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devlog · Уличный мир Берн">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ru/developer/">Все демо</a>
+      <a class="dev-schalter an" href="/ru/" aria-label="Выйти из раздела разработчика, назад на сайт компании" title="Назад на сайт компании"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/developer/devlog</p>
+    <p class="datum">Devlog · 21 декабря 2026</p>
+    <h1>Настоящая улица Берна становится игровой трассой</h1>
+    <p>Мы строим игровой мир из настоящих геоданных: дороги из OpenStreetMap, высоты от swisstopo. На этой неделе занимались деталями у обочины: перилами моста, отбойниками и ограждением в конце маршрута — по всем 7,5 км от Медвежьего рва до Ваберна.</p>
+  </section>
+
+  <figure class="held">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="Извилистая дорога в Ваберне, в конце красно-белое ограждение поперёк проезжей части" width="1600" height="900">
+    <figcaption>Ваберн, подъезд к ограждению в конце маршрута.</figcaption>
+  </figure>
+  <p class="hinweis">Это тестовые рендеры. Рельефа и материалов пока нет. Тёмно-синее под дорогой — не вода, а пустое пространство, где позже будет рельеф. Рендер в Blender Cycles.</p>
+
+  <h2>Данные решают, что где стоит</h2>
+  <div class="fakten">
+    <div><p class="gross">0</p><p>отбойников знает OpenStreetMap на 7,5 км этого маршрута. Поэтому на Ааргауэрштальдене его нет.</p></div>
+    <div><p class="gross">60 м</p><p>отбойника справа после моста Корнхаус ставит запасное правило: если земля в 12 м от дороги лежит минимум на 3 м ниже, там ставится отбойник.</p></div>
+    <div><p class="gross">372 м</p><p>перил с обеих сторон моста Корнхаус из 2-метровых модулей, без разрыва на стыке двух участков по 400 м.</p></div>
+  </div>
+
+  <h2>В пути по маршруту</h2>
+  <div class="galerie" id="galerie">
+    <figure><button type="button" class="zoom" aria-label="Увеличить: мост Корнхаус · тротуар"><img src="/developer/devlog/bilder/r2_gelaender.jpg" alt="Мост Корнхаус · тротуар" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Мост Корнхаус · тротуар</b> Перила из 2-метровых модулей по внешнему краю тротуара, сплошные с обеих сторон.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Увеличить: мост Корнхаус · вид водителя"><img src="/developer/devlog/bilder/r2_fahrer.jpg" alt="Мост Корнхаус · вид водителя" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Мост Корнхаус · вид водителя</b> Въезд на мост. Перила идут без разрыва через стык двух участков.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Увеличить: Ааргауэрштальден · в гору"><img src="/developer/devlog/bilder/r3_bergauf.jpg" alt="Ааргауэрштальден · в гору" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Ааргауэрштальден · в гору</b> Отбойника нет: OpenStreetMap здесь его не знает, а склон недостаточно крутой.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Увеличить: склон после моста · вблизи"><img src="/developer/devlog/bilder/r3b_naeher.jpg" alt="Склон после моста · вблизи" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Склон после моста · вблизи</b> Отбойник со стойками по запасному правилу, между бордюром и тротуаром.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Увеличить: склон после моста · вид водителя"><img src="/developer/devlog/bilder/r3b_fahrer.jpg" alt="Склон после моста · вид водителя" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Склон после моста · вид водителя</b> 60 м отбойника справа, с концевым элементом в начале.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Увеличить: Ваберн · конец маршрута"><img src="/developer/devlog/bilder/r4_sperrung.jpg" alt="Ваберн · конец маршрута" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Ваберн · конец маршрута</b> Красно-белое ограждение во всю ширину проезжей части из четырёх отдельных секций.</figcaption></figure>
+  </div>
+
+  <h2>Одно изображение, три компьютера</h2>
+  <div class="zwei">
+    <figure class="verbund">
+      <img src="/developer/devlog/bilder/verbund.jpg" alt="Мост Корнхаус с перилами, собранный из трёх горизонтальных полос" loading="lazy" width="1280" height="720">
+      <span class="streifen s1">Компьютер 1 · верх</span>
+      <span class="streifen s2">Компьютер 2 · середина</span>
+      <span class="streifen s3">Компьютер 3 · низ</span>
+      <i class="naht n1"></i><i class="naht n2"></i>
+    </figure>
+    <div>
+      <p>Одно и то же изображение отрендерено тремя полосами на трёх компьютерах и затем собрано. Швов не видно: отличие от целиком отрендеренного изображения — 0,05 из 255.</p>
+      <div class="zeiten">
+        <div class="zeile"><span>Один компьютер</span><i class="balken b100"></i><b>93 с</b></div>
+        <div class="zeile"><span>Три вместе</span><i class="balken akzent b86"></i><b>80 с</b></div>
+        <div class="zeile"><span>Компьютер 1</span><i class="balken b19"></i><b>17,8 с</b></div>
+        <div class="zeile"><span>Компьютер 2</span><i class="balken b86"></i><b>79,9 с</b></div>
+        <div class="zeile"><span>Компьютер 3</span><i class="balken b46"></i><b>42,9 с</b></div>
+      </div>
+      <p class="hinweis">Дольше всего считается средняя полоса с перилами. Поэтому дальше мы делим работу на маленькие плитки: кто свободен, берёт следующую.</p>
+    </div>
+  </div>
+
+  <h2>Дороги из блоков</h2>
+  <div class="zwei">
+    <img src="/developer/devlog/bilder/r5_kette.jpg" alt="Две цепочки дорожных участков из прямых, поворотов и перекрёстка, вид сверху" loading="lazy" width="1600" height="900">
+    <p>Помимо настоящего маршрута есть готовые 3D-элементы: прямые, повороты, перекрёсток. Соединённые вместе, они образуют новые трассы для того же мира.</p>
+  </div>
+
+  <h2>Чего ещё не хватает</h2>
+  <div class="offen">
+    <div><b>Рельеф</b><p>Дорога пока висит в пустоте. Следующим шагом добавится рельеф из данных о высотах.</p></div>
+    <div><b>Материалы</b><p>Асфальт, бетон и металл пока одноцветные. Материалы из нашей библиотеки появятся позже.</p></div>
+    <div><b>Пролёт моста</b><p>Под мостом Корнхаус пока сплошное основание. Там появится лёгкий пролёт над долиной.</p></div>
+  </div>
+
+  <h2>Что дальше</h2>
+  <ol class="weiter">
+    <li><b>Рельеф и материалы</b> Следующие рендеры покажут маршрут в его ландшафте.</li>
+    <li><b>В игру</b> Ограждение состоит из четырёх отдельных секций. В Unity каждую можно отбросить по отдельности.</li>
+    <li><b>Больше деталей</b> Дорабатывать перила, конусы и знаки по одному, с несколькими вариантами каждой детали.</li>
+    <li><b>Распределённый рендер</b> Свободные компьютеры сами берут следующую плитку. Запущенная игра в приоритете.</li>
+  </ol>
+
+  <p class="quelle">Картографические данные © участники OpenStreetMap · Высоты © swisstopo</p>
+</main>
+
+<dialog class="gross" id="gross">
+  <button type="button" class="zu" id="zu" aria-label="Закрыть">×</button>
+  <img id="gbild" alt="">
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/devlog.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

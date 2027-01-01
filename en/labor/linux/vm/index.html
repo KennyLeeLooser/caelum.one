@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Linux VM for every PC · Caelum GmbH</title>
+<meta name="description" content="How we build an Ubuntu VM in VMware Workstation once by hand, export it as a sealed image and clone it from one PC to the others.">
+<link rel="canonical" href="https://www.caelum.one/en/labor/linux/vm/">
+<meta property="og:title" content="Linux-VM · Caelum GmbH">
+<meta property="og:description" content="A Linux VM for every PC: build once, then clone">
+<meta property="og:url" content="https://www.caelum.one/en/labor/linux/vm/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-vm.jpg?v=33ce111">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Linux VM for every PC">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 19.12.2026 – Linux-VM klonen (Auftrag Kenny 19.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/en/labor/linux/">Linux</a>
+      <a href="/en/labor/">Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/vm</p>
+    <h1>A Linux VM for every PC: build once, then clone</h1>
+    <p>Each of our Windows PCs carries Ubuntu in a virtual machine. We built the first two by hand. Since December 2026 the VM is created once as a sealed image and goes from one PC to all the other computers.</p>
+  </section>
+
+  <section aria-labelledby="kapPc">
+    <h2 id="kapPc">A PC and its VM</h2>
+    <p>The Windows PC runs VMware Workstation, and inside it Ubuntu 26.04 LTS. The VM sits in its own network behind the PC and cannot be reached from outside.</p>
+
+    <div class="box">
+      <h3>What connects the VM to the PC</h3>
+      <ul>
+        <li>A terminal from the PC into the VM, signed in with a key only.</li>
+        <li>A shared folder for files in both directions.</li>
+        <li>The encrypted private network through which the other computers and the smartphone also reach the VM.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>What is set up in the VM</h3>
+      <ul>
+        <li>Terminal sign-in with a key only, administrator rights only with your own password.</li>
+        <li>Firefox as a regular package and the Swiss keyboard layout.</li>
+        <li>A sign of life every five minutes and file synchronisation with the Windows PCs.</li>
+        <li>The AI assistants Claude and Codex.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapHand">
+    <h2 id="kapHand">Built by hand: the first two PCs</h2>
+    <p>We set up the first two VMs step by step. That produced the procedure the image now brings along all at once.</p>
+
+    <div class="box">
+      <h3>The procedure</h3>
+      <ol>
+        <li>Install VMware Workstation silently, only with a verified checksum and the manufacturer’s signature.</li>
+        <li>Install Ubuntu 24.04 from the verified ISO file, not just try it out.</li>
+        <li>Set up the network, shared folder and keys.</li>
+        <li>Run a setup script in the VM: computer name, private network, secure access, sign of life, synchronisation and programs.</li>
+        <li>Upgrade to Ubuntu 26.04 and check the package sources that the upgrade disables.</li>
+        <li>Accept from the PC: open a terminal and get a fixed check line back.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>What went wrong</h3>
+      <ul>
+        <li>The silent installer reported success but had installed nothing. Since then, the only thing that counts is whether the program is really there afterwards.</li>
+        <li>Networking through the PC’s network card failed. Since then, every VM gets its own network behind its PC.</li>
+        <li>The upgrade to the new Ubuntu version disabled two package sources.</li>
+      </ul>
+      <p>Each of these points cost time, and on every PC all over again. That is why we no longer build every PC from scratch.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapMaster">
+    <h2 id="kapMaster">From PC to image: the master copy</h2>
+    <p>Instead of building every VM anew, we copy a finished VM and turn it into an image for everyone.</p>
+
+    <div class="box">
+      <h3>Six steps to the image</h3>
+      <ol>
+        <li>Copy: the disk of the finished VM is copied while the source keeps working. The copy gets its own name.</li>
+        <li>Start as a copy: VMware asks whether the VM was moved or copied. The answer “copied” gives it a new hardware ID and a new network address. The network card stays disconnected on first start.</li>
+        <li>Let the file system be checked: because the source was still writing during the copy, Ubuntu may check the file system on first start. That is normal.</li>
+        <li>Seal: a script removes everything in the copy that belongs only to the source PC, such as the computer name, the device keys and the IDs in the private network and in synchronisation. A person types the command because it needs administrator rights.</li>
+        <li>Shut down: when the script reports “sealed”, the copy is switched off and not started again afterwards.</li>
+        <li>Export: the switched-off copy becomes an OVA file, an open format for virtual machines, together with its checksum.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Why seal</h3>
+      <p>A 1:1 copy would have the same keys and IDs as the original. Two VMs with the same ID throw each other out of the private network. Simply signing out in the copy would be wrong, because that signs out the original too. That is why the seal removes the IDs while the copy is offline.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">The commands in detail</h2>
+    <p>This is how the procedure looks on our computers. The values in angle brackets are placeholders.</p>
+
+    <div class="box">
+      <h3>Prepare the copy, on the Windows PC</h3>
+      <p>Two lines in the copy’s settings file before it starts for the first time. The first answers the question “moved or copied?” in advance with “copied”, the second keeps the network card disconnected at start:</p>
+      <p><code>uuid.action = "create"</code></p>
+      <p><code>ethernet0.startConnected = "FALSE"</code></p>
+      <p>Then switch on the copy with a window:</p>
+      <p><code>vmrun -T ws start &lt;kopie&gt;.vmx gui</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Seal, in the copy’s terminal</h3>
+      <p>A person signs in to the copy and starts the seal. sudo asks for your own password:</p>
+      <p><code>sudo CAELUM_VM_KOPIE=ja ./vm-versiegeln.sh &lt;benutzer&gt;</code></p>
+      <p>With CAELUM_VM_KOPIE=ja the person explicitly confirms that they are working in the copy and not in the original. When the script reports “sealed”, this follows:</p>
+      <p><code>sudo poweroff</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Export, on the Windows PC</h3>
+      <p>Only once the copy is off. The ovftool utility comes with VMware Workstation:</p>
+      <p><code>ovftool &lt;kopie&gt;.vmx &lt;abbild&gt;.ova</code></p>
+      <p><code>Get-FileHash &lt;abbild&gt;.ova</code></p>
+      <p>The checksum goes into its own file next to the image.</p>
+    </div>
+
+    <div class="box">
+      <h3>Distribute and check, from the same PC</h3>
+      <p>Copy over the encrypted connection, then recompute the checksum at the destination and compare:</p>
+      <p><code>scp &lt;abbild&gt;.ova &lt;ziel-pc&gt;:&lt;ordner&gt;/</code></p>
+      <p><code>ssh &lt;ziel-pc&gt; Get-FileHash &lt;ordner&gt;\&lt;abbild&gt;.ova</code></p>
+      <p>On the target, ovftool imports it again, under the name of the new PC:</p>
+      <p><code>ovftool --name=&lt;neuer-name&gt; &lt;abbild&gt;.ova &lt;vm-ordner&gt;</code></p>
+      <p>Then two lines go into the settings file, before the first start. They tell the VM which station it becomes and which PC it runs on. Because the image is sealed, the network card may stay connected:</p>
+      <p><code>guestinfo.caelum.station = "&lt;nummer&gt;"</code></p>
+      <p><code>guestinfo.caelum.laeuftauf = "&lt;ziel-pc&gt;"</code></p>
+      <p><code>ethernet0.startConnected = "TRUE"</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZiel">
+    <h2 id="kapZiel">From image to the next PC</h2>
+
+    <div class="box">
+      <h3>Test first, then distribute</h3>
+      <ol>
+        <li>Test import: before we distribute, we import the image once for a target PC and check the first start.</li>
+        <li>First start: the VM generates new keys and IDs and receives the name of its PC.</li>
+        <li>Report in: a small reporter registers the new VM in the network of computers. Only then does it appear in our management.</li>
+        <li>Distribute: the image travels over an encrypted connection from the source PC to each target PC. There we recompute the checksum. If it does not match, the file is not used.</li>
+        <li>Sign in: a person confirms the sign-in to the private network.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Everything from one PC</h3>
+      <p>The whole procedure runs from a single Windows PC. It opens the terminals into the VMs and onto the target PCs, starts and stops VMs, exports the image, distributes it and checks the result. The AI assistant carries out the steps; the person types the passwords and gives approval.</p>
+    </div>
+
+    <div class="box">
+      <h3>Not through file synchronisation</h3>
+      <p>Images are large and should not sit permanently on every computer. That is why a Linux image never goes through file synchronisation, but deliberately over an encrypted connection or on a USB stick.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapGelernt">
+    <h2 id="kapGelernt">What we learned</h2>
+    <ul>
+      <li>A success code proves nothing. We always check whether the result is really there.</li>
+      <li>We do not stop a VM that is currently working just to export it. We copy it and work with the copy.</li>
+      <li>A copy needs its own identity before it goes onto the network for the first time.</li>
+      <li>Every file that goes from one computer to another has a checksum that is recomputed at the destination.</li>
+      <li>ovftool does not accept these two lines during import. We write them into the settings file ourselves afterwards.</li>
+      <li>A VM started over a remote connection ends with that connection. That is why the check script shuts it down cleanly itself at the end.</li>
+    </ul>
+    <p>Status 22 December 2026: the master is sealed and exported. The image went to three PCs over the encrypted connection, and each copy got its own name at its first start. Still open are the sign-ins that only a person does. This page grows along with the work.</p>
+    <p><a href="/en/labor/linux/">To the Linux page</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Switzerland</span>
+    <span><a href="/en/uebersicht/">Overview</a> · <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Terms</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

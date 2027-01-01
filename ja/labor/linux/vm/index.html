@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>すべての PC に Linux VM を · Caelum GmbH</title>
+<meta name="description" content="VMware Workstation で Ubuntu VM を一度だけ手作業で構築し、封印イメージとして書き出し、1 台の PC から他へクローンする方法。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/linux/vm/">
+<meta property="og:title" content="Linux-VM · Caelum GmbH">
+<meta property="og:description" content="すべてのPCにLinux VMを：一度作って、あとはクローン">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/linux/vm/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-vm.jpg?v=33ce111">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="すべての PC に Linux VM を">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 19.12.2026 – Linux-VM klonen (Auftrag Kenny 19.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/linux/">Linux</a>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/vm</p>
+    <h1>すべてのPCにLinux VMを：一度作って、あとはクローン</h1>
+    <p>当社のWindows PCにはそれぞれ、仮想マシン上のUbuntuが入っています。最初の2台は手作業で構築しました。2026年12月からは、VMを一度だけ封印済みイメージとして作成し、1台のPCから他のコンピューターへ配布しています。</p>
+  </section>
+
+  <section aria-labelledby="kapPc">
+    <h2 id="kapPc">1台のPCとそのVM</h2>
+    <p>Windows PCではVMware Workstationが動き、その中でUbuntu 26.04 LTSが動作します。VMはPCの背後にある専用ネットワークにあり、外部からは接続できません。</p>
+
+    <div class="box">
+      <h3>VMとPCをつなぐもの</h3>
+      <ul>
+        <li>PCからVMへのターミナル。ログインは鍵のみ。</li>
+        <li>双方向でファイルをやり取りする共有フォルダー。</li>
+        <li>暗号化されたプライベートネットワーク。他のコンピューターやスマートフォンもこれを通じてVMに接続します。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>VMに設定されている内容</h3>
+      <ul>
+        <li>ターミナルへのログインは鍵のみ、管理者権限は本人のパスワードのみ。</li>
+        <li>通常パッケージ版のFirefoxとスイス配列キーボード。</li>
+        <li>5分ごとの生存通知と、Windows PCとのファイル同期。</li>
+        <li>AIアシスタントのClaudeとCodex。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapHand">
+    <h2 id="kapHand">手作業での構築：最初の2台</h2>
+    <p>最初の2台のVMは一歩ずつ構築しました。そこから生まれた手順を、今はイメージがまとめて持ち込みます。</p>
+
+    <div class="box">
+      <h3>手順</h3>
+      <ol>
+        <li>VMware Workstationをサイレントインストール。チェックサムとメーカー署名を確認したものだけを使用。</li>
+        <li>確認済みのISOファイルからUbuntu 24.04をインストールする。試用だけで終わらせない。</li>
+        <li>ネットワーク、共有フォルダー、鍵を設定する。</li>
+        <li>VM内でセットアップスクリプトを実行：コンピューター名、プライベートネットワーク、安全なアクセス、生存通知、同期、プログラム。</li>
+        <li>Ubuntu 26.04にアップグレードし、アップグレードで無効になるパッケージソースを確認する。</li>
+        <li>PCから受け入れ確認：ターミナルを開き、決まった確認行が返ってくることを見る。</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>うまくいかなかったこと</h3>
+      <ul>
+        <li>サイレントインストーラーは成功と報告したのに、何もインストールしていませんでした。それ以来、その後プログラムが本当にあるかどうかだけを見ています。</li>
+        <li>PCのネットワークカード経由の接続は失敗しました。それ以来、各VMはそのPCの背後に専用ネットワークを持ちます。</li>
+        <li>新しいUbuntuバージョンへのアップグレードで、2つのパッケージソースが無効になりました。</li>
+      </ul>
+      <p>どの箇所も時間がかかり、しかもPCごとに繰り返しました。だから今は、PCを一台ずつゼロから作ることはしません。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapMaster">
+    <h2 id="kapMaster">PCからイメージへ：マスターコピー</h2>
+    <p>VMを毎回作り直す代わりに、完成したVMをコピーして全員用のイメージにします。</p>
+
+    <div class="box">
+      <h3>6つのステップでイメージへ</h3>
+      <ol>
+        <li>コピー：完成したVMのディスクをコピーし、元のVMはそのまま作業を続けます。コピーには独自の名前を付けます。</li>
+        <li>コピーとして起動：VMwareが「移動したか、コピーしたか」を尋ねます。「コピーした」と答えると、新しいハードウェアIDと新しいネットワークアドレスが割り当てられます。初回起動時はネットワークカードを切断したままにします。</li>
+        <li>ファイルシステムのチェック：コピー中も元のVMが書き込みを続けていたため、初回起動時にUbuntuがファイルシステムをチェックすることがあります。これは正常です。</li>
+        <li>封印：スクリプトが、コピーから元のPCだけに属するもの（コンピューター名、デバイス鍵、プライベートネットワークと同期のIDなど）をすべて取り除きます。管理者権限が必要なため、コマンドは人が入力します。</li>
+        <li>シャットダウン：スクリプトが「封印済み」と表示したら、コピーの電源を切り、その後は起動しません。</li>
+        <li>エクスポート：電源を切ったコピーから、仮想マシン用のオープン形式であるOVAファイルとそのチェックサムを作成します。</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>なぜ封印するのか</h3>
+      <p>1対1のコピーは、元のVMと同じ鍵とIDを持ってしまいます。同じIDを持つ2台のVMは、プライベートネットワークで互いを追い出し合います。コピー側で単にログアウトするのは誤りで、元のVMまでログアウトしてしまいます。だから封印は、コピーがオフラインのうちにIDを取り除きます。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">コマンドの詳細</h2>
+    <p>当社のコンピューターでの手順は次のとおりです。山括弧内の値はプレースホルダーです。</p>
+
+    <div class="box">
+      <h3>Windows PCでコピーを準備する</h3>
+      <p>初回起動の前に、コピーの設定ファイルに2行を追加します。1行目は「移動したか、コピーしたか」という質問にあらかじめ「コピーした」と答え、2行目は起動時にネットワークカードを切断したままにします：</p>
+      <p><code>uuid.action = "create"</code></p>
+      <p><code>ethernet0.startConnected = "FALSE"</code></p>
+      <p>次に、ウィンドウ付きでコピーを起動します：</p>
+      <p><code>vmrun -T ws start &lt;kopie&gt;.vmx gui</code></p>
+    </div>
+
+    <div class="box">
+      <h3>コピーのターミナルで封印する</h3>
+      <p>人がコピーにログインし、封印を実行します。sudoは本人のパスワードを求めます：</p>
+      <p><code>sudo CAELUM_VM_KOPIE=ja ./vm-versiegeln.sh &lt;benutzer&gt;</code></p>
+      <p>CAELUM_VM_KOPIE=ja を付けることで、作業しているのが元のVMではなくコピーであることを本人が明示的に確認します。スクリプトが「封印済み」と表示したら、続けて：</p>
+      <p><code>sudo poweroff</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Windows PCでエクスポートする</h3>
+      <p>コピーの電源が切れてから行います。ovftoolはVMware Workstationに同梱されています：</p>
+      <p><code>ovftool &lt;kopie&gt;.vmx &lt;abbild&gt;.ova</code></p>
+      <p><code>Get-FileHash &lt;abbild&gt;.ova</code></p>
+      <p>チェックサムはイメージの隣の別ファイルに保存します。</p>
+    </div>
+
+    <div class="box">
+      <h3>同じPCから配布して確認する</h3>
+      <p>暗号化された接続でコピーし、その後、宛先でチェックサムを計算し直して比較します：</p>
+      <p><code>scp &lt;abbild&gt;.ova &lt;ziel-pc&gt;:&lt;ordner&gt;/</code></p>
+      <p><code>ssh &lt;ziel-pc&gt; Get-FileHash &lt;ordner&gt;\&lt;abbild&gt;.ova</code></p>
+      <p>対象の PC では、新しい PC の名前で ovftool により再びインポートします。</p>
+      <p><code>ovftool --name=&lt;neuer-name&gt; &lt;abbild&gt;.ova &lt;vm-ordner&gt;</code></p>
+      <p>続いて、最初の起動の前に設定ファイルへ 2 行を書き込みます。VM がどのステーションになり、どの PC で動くかを伝える行です。イメージは封印済みなので、ネットワークカードは接続したままで構いません。</p>
+      <p><code>guestinfo.caelum.station = "&lt;nummer&gt;"</code></p>
+      <p><code>guestinfo.caelum.laeuftauf = "&lt;ziel-pc&gt;"</code></p>
+      <p><code>ethernet0.startConnected = "TRUE"</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZiel">
+    <h2 id="kapZiel">イメージから次のPCへ</h2>
+
+    <div class="box">
+      <h3>まず試験、それから配布</h3>
+      <ol>
+        <li>試験インポート：配布の前に、対象PC用として一度イメージをインポートし、初回起動を確認します。</li>
+        <li>初回起動：VMが新しい鍵とIDを生成し、自分のPCの名前を受け取ります。</li>
+        <li>登録：小さな通知ツールが新しいVMをコンピューター群に登録します。そうして初めて、当社の管理画面に表示されます。</li>
+        <li>配布：イメージは暗号化された接続で元のPCから各対象PCへ送られます。そこでチェックサムを計算し直し、一致しなければファイルは使いません。</li>
+        <li>ログイン：プライベートネットワークへのログインは人が承認します。</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>すべてを1台のPCから</h3>
+      <p>手順全体は1台のWindows PCから行います。そのPCがVMや対象PCへのターミナルを開き、VMの起動と停止、イメージのエクスポートと配布、結果の確認を行います。手順を実行するのはAIアシスタントで、パスワードの入力と承認は人が行います。</p>
+    </div>
+
+    <div class="box">
+      <h3>ファイル同期は使わない</h3>
+      <p>イメージは大きく、すべてのコンピューターに常に置いておくべきではありません。そのためLinuxイメージはファイル同期を使わず、暗号化された接続かUSBメモリで、必要な先にだけ届けます。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapGelernt">
+    <h2 id="kapGelernt">得られた知見</h2>
+    <ul>
+      <li>成功コードは何も証明しません。結果が本当にあるかを必ず確認します。</li>
+      <li>作業中のVMを、エクスポートのために止めることはしません。コピーして、そのコピーで作業します。</li>
+      <li>コピーは、初めてネットワークにつながる前に独自のIDを持つ必要があります。</li>
+      <li>コンピューター間で送るファイルにはすべてチェックサムがあり、宛先で計算し直します。</li>
+      <li>ovftool はインポート時にこの 2 行を受け付けません。そのため後から自分たちで設定ファイルに書き込みます。</li>
+      <li>リモート接続で起動した VM は、その接続が切れると一緒に終了します。そのため確認スクリプトが最後に自分できちんとシャットダウンします。</li>
+    </ul>
+    <p>2026年12月22日時点：マスターは封印してエクスポート済みです。イメージは暗号化された接続で 3 台の PC に届き、各コピーは最初の起動で自分の名前を得ました。残っているのは人にしかできないサインインです。このページは作業とともに育ちます。</p>
+    <p><a href="/ja/labor/linux/">Linux のページへ</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

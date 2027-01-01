@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mise en place et accompagnement · Caelum GmbH</title>
+<meta name="description" content="Comment nous configurons un nouvel ordinateur selon le standard Caelum et l’accompagnons ensuite : sauvegarde avec rclone, Linux sur chaque PC, mises à jour de sécurité.">
+<link rel="canonical" href="https://www.caelum.one/fr/aufbau/">
+<meta property="og:title" content="Mise en place et accompagnement · Caelum GmbH">
+<meta property="og:description" content="Einen Rechner nach Caelum-Standard einrichten und begleiten">
+<meta property="og:url" content="https://www.caelum.one/fr/aufbau/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/aufbau.jpg?v=34cc2b0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mise en place et accompagnement">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 16.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/fr/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/fr/partner/">Partenaires</a>
+      <a href="/fr/community/">Communauté</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/aufbau</p>
+    <h1>Mise en place et accompagnement</h1>
+    <p>Voici comment nous configurons un nouvel ordinateur selon le standard Caelum et l’accompagnons ensuite. Startup.one met en place l’ordinateur, CAELUM Pandora prend le relais au quotidien. Les connexions et les mots de passe sont toujours saisis par une personne ; le programme montre l’étape et la vérifie ensuite.</p>
+  </section>
+
+  <section aria-labelledby="kapCaelum">
+    <h2 id="kapCaelum">Chapitre Caelum</h2>
+    <p>Caelum signifie le ciel : tout ce qui relie l’ordinateur au cloud.</p>
+
+    <div class="box">
+      <h3>Sauvegarde dans Google Drive avec rclone</h3>
+      <p>rclone relie l’ordinateur au Google Drive de l’entreprise. Pandora y dépose la sauvegarde chiffrée.</p>
+      <p><strong>Chemin :</strong> La connexion se trouve dans le fichier rclone.conf du dossier %APPDATA%\rclone, sous l’entrée « caelum-drive ».</p>
+      <p><strong>Logique :</strong></p>
+      <ol>
+        <li>Startup.one installe rclone (winget, pour l’utilisateur connecté).</li>
+        <li>Si l’entrée « caelum-drive » manque, un script Pandora la crée. La personne saisit elle-même l’ID client et le secret, puis se connecte à Google dans le navigateur.</li>
+        <li>L’étape n’est considérée comme terminée que lorsque rclone reçoit réellement une réponse de Google via l’entrée. Un fichier présent ne suffit pas.</li>
+        <li>Les identifiants ne figurent jamais dans le profil, dans le rapport ni sur cette page.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Linux sur chaque ordinateur</h3>
+      <p>Chaque ordinateur reçoit son propre Linux dans Windows (WSL), 30 Go au maximum, isolé de Windows. Le bureau s’ouvre dans le navigateur et n’est accessible que dans le réseau propre à l’entreprise.</p>
+      <p><strong>Mises à jour automatiques :</strong> Chaque jour, Linux installe lui-même les mises à jour de sécurité d’Ubuntu et ne redémarre jamais tout seul pour cela.</p>
+    </div>
+
+    <div class="box">
+      <h3>Poste de travail ou agent</h3>
+      <p>À chaque installation, on choisit dans Startup.one l'usage de l'ordinateur.</p>
+      <ul>
+        <li>Poste de travail : tout pour la création et le développement de jeux – Unity avec les modules pour Windows, le web et Android, Blender avec les extensions Caelum, et le projet de jeu.</li>
+        <li>Agent : un ordinateur pour les tâches de fond et l'IA – un Linux isolé pour l'agent, un serveur d'IA local et l'adhésion au réseau d'ordinateurs.</li>
+      </ul>
+      <p>Le poste de travail réunit ce qui a grandi sur les deux premiers ordinateurs de l'entreprise. L'agent est la copie de l'ordinateur qui répartit aujourd'hui les tâches dans le réseau.</p>
+    </div>
+
+    <div class="box">
+      <h3>L'expérience de quatre ordinateurs</h3>
+      <p>Quatre nouveaux ordinateurs (A à D) ont été installés avec Startup.one. Chaque passage est classé comme rapport : chaque ordinateur apprend du précédent.</p>
+      <ol>
+        <li>L'ordinateur A était prêt en une nuit, sauf les étapes que seule une personne peut faire.</li>
+        <li>Les ordinateurs B et C ont tourné en parallèle. On a vu : sans connexion à GitHub, les projets ne peuvent pas être récupérés, et Startup.one s'arrête volontairement devant des modifications locales au lieu de les écraser.</li>
+        <li>Grâce à cette expérience, l'ordinateur D n'a pris qu'une journée.</li>
+      </ol>
+      <p>Ce que fait toujours une personne : les connexions, les licences, le chiffrement du disque et le mot de passe de la sauvegarde. Startup.one montre ces étapes mais ne tape jamais de mot de passe.</p>
+    </div>
+
+    <div class="box">
+      <h3>Accompagnement</h3>
+      <p>Après la mise en place, Startup.one revérifie chaque étape et montre ce qui reste à faire. Pandora sauvegarde chaque soir et tient les programmes à jour.</p>
+      <p><a href="/fr/pandora/">Vers la page Pandora</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suisse</span>
+    <span><a href="/fr/uebersicht/">Plan du site</a> · <a href="/impressum.html">Mentions légales</a> · <a href="/datenschutz.html">Confidentialité</a> · <a href="/agb.html">CGV</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

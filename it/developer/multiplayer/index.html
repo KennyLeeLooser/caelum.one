@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Multigiocatore · Server Linux per l'Europa e la Svizzera · Caelum GmbH</title>
+<meta name="description" content="Game Design › Multigiocatore › MMORPG › Server Linux: come i giocatori dall'Europa e dalla Svizzera raggiungono il nostro server di gioco – con l'app di gioco, nel browser o come ospiti invitati.">
+<link rel="canonical" href="https://www.caelum.one/it/developer/multiplayer/">
+<meta property="og:title" content="Multigiocatore · Server Linux · Caelum GmbH">
+<meta property="og:description" content="Mitspielen aus Europa und der Schweiz.">
+<meta property="og:url" content="https://www.caelum.one/it/developer/multiplayer/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer-multiplayer.jpg?v=3bad80e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Multigiocatore · Server Linux per l’Europa e la Svizzera">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Auftrag Kenny („direkt auf caelum.one unter Game Design, Multiplayer, MMORPG, Linux-Server“), Freigabe (GB-8) offen. Nachtrag 25.12.: Verweis auf /rennen/. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/it/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/it/developer/">Tutte le demo</a>
+      <a class="dev-schalter an" href="/it/" aria-label="Esci dall’area sviluppatori, torna al sito aziendale" title="Torna al sito aziendale"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">Game Design › Multigiocatore › MMORPG › Server Linux</p>
+    <p class="datum">In costruzione · 21 dicembre 2026</p>
+    <h1>Giocare da tutta l'Europa e dalla Svizzera</h1>
+    <p>La nostra corsa online gira su un nostro server Linux in studio. Finora solo i computer dello studio potevano raggiungerlo. Ora lo apriamo ai giocatori dall'Europa e dalla Svizzera, in tre modi.</p>
+    <p><a href="/it/rennen/">Corri subito: Caelum Online nel browser</a></p>
+  </section>
+
+  <h2>Il server</h2>
+  <p>Un computer Linux senza schermo gestisce il mondo di gioco. Il server gira in un container, senza diritti di amministratore, con un limite fisso di processore e memoria. Controlla ogni messaggio dei giocatori e decide sulle collisioni. Tutti i giocatori guidano nello stesso mondo, qualunque grafica usino.</p>
+
+  <h2>Tre vie verso il server</h2>
+  <div class="offen">
+    <div><b>Con l'app di gioco</b><p>Un piccolo Raspberry Pi sta davanti al server. Lascia passare solo connessioni dall'Europa e dalla Svizzera e limita quanto può inviare un singolo mittente. Il server stesso non è mai direttamente su Internet.</p></div>
+    <div><b>Nel browser</b><p>Il browser si collega tramite un tunnel di un servizio di rete. In studio non c'è nessuna porta aperta per questo. Una regola per paese ammette solo l'Europa e la Svizzera, e solo le pagine di caelum.one possono collegarsi.</p></div>
+    <div><b>Come ospite invitato</b><p>Gli ospiti entrano tramite una rete privata. Chi accetta un invito vede solo il server di gioco e nient'altro dello studio.</p></div>
+  </div>
+
+  <h2>Perché l'Europa e la Svizzera</h2>
+  <ul>
+    <li><b>Percorsi brevi:</b> Una corsa richiede risposte rapide. Dall'Europa i dati arrivano in pochi centesimi di secondo.</li>
+    <li><b>Meno traffico di disturbo:</b> Il filtro per paese tiene lontana la maggior parte delle richieste automatiche da tutto il mondo.</li>
+    <li><b>Non sostituisce la sicurezza:</b> Il filtro è solo il primo ostacolo. Il server è protetto dai suoi limiti e dal controllo di ogni messaggio.</li>
+  </ul>
+
+  <h2 id="server-ort">Dove si trova il server pubblico</h2>
+  <p>Per i giocatori dall'esterno serve un computer raggiungibile giorno e notte. La scelta era tra un Raspberry Pi in studio e un computer gratuito su Oracle Cloud.</p>
+  <div class="offen">
+    <div><b>Raspberry Pi in studio · scelto</b><p>Il Pi sta accanto al server e apre da sé la connessione verso l'esterno. Nessun account presso un fornitore, nessuna carta di credito, nessuna porta aperta sul router. Consuma circa 5 watt.</p></div>
+    <div><b>Oracle Cloud · riserva</b><p>Un computer gratuito nel data center di Zurigo con una linea veloce. Oracle chiede una carta di credito all'iscrizione e il computer si trova presso un fornitore esterno. Al primo tentativo ci sono stati problemi con la verifica della carta e con la sicurezza.</p></div>
+    <div><b>Via d'emergenza senza Pi</b><p>Se nessun Pi è pronto, un servizio tramite il nostro account Google tiene aperto l'accesso. È pensato solo per le emergenze, finché il Pi non torna a funzionare.</p></div>
+  </div>
+
+  <h2>La nostra soluzione</h2>
+  <ul>
+    <li><b>Prima il Pi:</b> Il server resta in studio e tutto è nostro. Per le prime gare, da quattro a qualche decina di giocatori, la linea dello studio basta senza problemi.</li>
+    <li><b>Oracle più avanti, se serve:</b> Solo quando centinaia di giocatori guideranno insieme e la linea dello studio non basterà più, riproveremo Oracle. Allora con una carta usata solo per questo scopo e un avviso di costo da 1 franco.</li>
+    <li><b>La stessa protezione ovunque:</b> Che sia il Pi, Oracle o la via d'emergenza: il filtro per paese, i limiti del server e il controllo di ogni messaggio restano gli stessi.</li>
+  </ul>
+  <p><a href="/it/developer/multiplayer/relais/">Caelum Relais: come il Pi inoltra i giocatori – da provare</a></p>
+
+  <h2>Misurato</h2>
+  <div class="fakten">
+    <div><p class="gross">6</p><p>piloti di prova in una corsa, quattro tramite la connessione browser e due tramite l'app di gioco. Si scontrano come se fossero nello stesso posto.</p></div>
+    <div><p class="gross">0,5 ms</p><p>dura in media un ciclo del server. Un ciclo può durare 33 ms.</p></div>
+    <div><p class="gross">14 kB/s</p><p>riceve un giocatore, uguale su entrambe le vie.</p></div>
+  </div>
+
+  <h2>Cosa arriva dopo</h2>
+  <ol class="weiter">
+    <li><b>Attivazione</b> Router, Raspberry Pi e tunnel vengono configurati e verificati dall'esterno.</li>
+    <li><b>Corsa nel browser</b> Attivo dal 24 dicembre su smartphone e PC.</li>
+    <li><b>Molti giocatori</b> Il mondo viene diviso in sezioni, così che centinaia possano guidare contemporaneamente.</li>
+  </ol>
+
+  <p class="quelle"><a href="/it/developer/#online-titel">Torna al gioco online</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Svizzera</span>
+    <span><a href="/it/uebersicht/">Panoramica</a> · <a href="/impressum.html">Note legali</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Condizioni generali</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

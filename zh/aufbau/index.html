@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>搭建与陪伴 · Caelum GmbH</title>
+<meta name="description" content="我们如何按照 Caelum 标准设置新电脑并在之后持续陪伴:用 rclone 备份、每台电脑上的 Linux、安全更新。">
+<link rel="canonical" href="https://www.caelum.one/zh/aufbau/">
+<meta property="og:title" content="搭建与陪伴 · Caelum GmbH">
+<meta property="og:description" content="Einen Rechner nach Caelum-Standard einrichten und begleiten">
+<meta property="og:url" content="https://www.caelum.one/zh/aufbau/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/aufbau.jpg?v=34cc2b0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="搭建与陪伴">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 16.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/partner/">合作伙伴</a>
+      <a href="/zh/community/">社区</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/aufbau</p>
+    <h1>搭建与陪伴</h1>
+    <p>这就是我们按照 Caelum 标准设置新电脑并在之后持续陪伴的方式。Startup.one 负责搭建电脑,CAELUM Pandora 接管日常工作。登录和密码始终由人来输入;程序只显示步骤,并在之后进行检查。</p>
+  </section>
+
+  <section aria-labelledby="kapCaelum">
+    <h2 id="kapCaelum">Caelum 章节</h2>
+    <p>Caelum 代表天空:一切把电脑与云连接起来的东西。</p>
+
+    <div class="box">
+      <h3>用 rclone 备份到 Google 云端硬盘</h3>
+      <p>rclone 将电脑连接到公司的 Google 云端硬盘。Pandora 在那里存放加密备份。</p>
+      <p><strong>路径:</strong>连接保存在 %APPDATA%\rclone 文件夹的 rclone.conf 文件中,条目名为“caelum-drive”。</p>
+      <p><strong>逻辑:</strong></p>
+      <ol>
+        <li>Startup.one 安装 rclone(winget,为当前登录的用户)。</li>
+        <li>如果缺少条目“caelum-drive”,由 Pandora 脚本创建。客户端 ID 和密钥由本人亲自输入,然后在浏览器中登录 Google。</li>
+        <li>只有当 rclone 通过该条目真正收到 Google 的回应时,这一步才算完成。仅有文件存在是不够的。</li>
+        <li>登录凭据绝不会出现在配置文件、报告或本页上。</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>每台电脑上的 Linux</h3>
+      <p>每台电脑都在 Windows 中获得自己的 Linux(WSL),最多 30 GB,与 Windows 隔离。桌面在浏览器中打开,只能在公司自己的网络内访问。</p>
+      <p><strong>自动更新:</strong> Linux 每天自动安装 Ubuntu 的安全更新,并且绝不会因此自行重启。</p>
+    </div>
+
+    <div class="box">
+      <h3>工作站还是代理</h3>
+      <p>每次安装时，在 Startup.one 中选择这台电脑的用途。</p>
+      <ul>
+        <li>工作站：设计和游戏开发所需的一切——带 Windows、Web 和 Android 模块的 Unity、带 Caelum 扩展的 Blender，以及游戏项目。</li>
+        <li>代理：用于后台任务和 AI 的电脑——为代理隔离的 Linux、本地 AI 服务器，以及加入电脑网络。</li>
+      </ul>
+      <p>工作站汇集了公司前两台电脑上逐步形成的一切。代理是如今在网络中分配任务的那台电脑的副本。</p>
+    </div>
+
+    <div class="box">
+      <h3>四台电脑的经验</h3>
+      <p>四台新电脑（A 到 D）用 Startup.one 完成了设置。每次运行都会存为报告，这样下一台电脑就能从上一台学习。</p>
+      <ol>
+        <li>电脑 A 一夜之间就完成了，只剩下必须由人完成的步骤。</li>
+        <li>电脑 B 和 C 并行运行。结果表明：没有登录 GitHub 就无法获取项目；遇到本地更改时，Startup.one 会有意停下，而不是覆盖它们。</li>
+        <li>有了这些经验，电脑 D 只用了一天。</li>
+      </ol>
+      <p>始终由人完成的事：登录、许可证、磁盘加密和备份密码。Startup.one 会显示这些步骤，但从不输入密码。</p>
+    </div>
+
+    <div class="box">
+      <h3>陪伴</h3>
+      <p>搭建完成后,Startup.one 会再次检查每一步,并显示还有哪些未完成。Pandora 每晚进行备份,并让程序保持最新。</p>
+      <p><a href="/zh/pandora/">前往 Pandora 页面</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

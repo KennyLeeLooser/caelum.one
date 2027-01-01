@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una VM Linux per ogni PC · Caelum GmbH</title>
+<meta name="description" content="Come costruiamo una volta a mano una VM Ubuntu in VMware Workstation, la esportiamo come immagine sigillata e la cloniamo da un PC agli altri.">
+<link rel="canonical" href="https://www.caelum.one/it/labor/linux/vm/">
+<meta property="og:title" content="Linux-VM · Caelum GmbH">
+<meta property="og:description" content="Una VM Linux per ogni PC: costruirla una volta, poi clonarla">
+<meta property="og:url" content="https://www.caelum.one/it/labor/linux/vm/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-vm.jpg?v=33ce111">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una VM Linux per ogni PC">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 19.12.2026 – Linux-VM klonen (Auftrag Kenny 19.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/it/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/it/labor/linux/">Linux</a>
+      <a href="/it/labor/">Laboratorio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/vm</p>
+    <h1>Una VM Linux per ogni PC: costruirla una volta, poi clonarla</h1>
+    <p>Ognuno dei nostri PC Windows ospita Ubuntu in una macchina virtuale. Le prime due le abbiamo costruite a mano. Da dicembre 2026 la VM nasce una sola volta come immagine sigillata e passa da un PC agli altri computer.</p>
+  </section>
+
+  <section aria-labelledby="kapPc">
+    <h2 id="kapPc">Un PC e la sua VM</h2>
+    <p>Sul PC Windows gira VMware Workstation e, al suo interno, Ubuntu 26.04 LTS. La VM sta in una rete propria dietro al PC e non è raggiungibile dall’esterno.</p>
+
+    <div class="box">
+      <h3>Cosa collega la VM al PC</h3>
+      <ul>
+        <li>Un terminale dal PC alla VM, accesso solo con chiave.</li>
+        <li>Una cartella condivisa per i file in entrambe le direzioni.</li>
+        <li>La rete privata cifrata attraverso cui anche gli altri computer e lo smartphone raggiungono la VM.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Cosa è configurato nella VM</h3>
+      <ul>
+        <li>Accesso al terminale solo con chiave, diritti di amministratore solo con la propria password.</li>
+        <li>Firefox come pacchetto normale e la tastiera svizzera.</li>
+        <li>Un segnale di vita ogni cinque minuti e una sincronizzazione dei file con i PC Windows.</li>
+        <li>Gli assistenti IA Claude e Codex.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapHand">
+    <h2 id="kapHand">Costruite a mano: i primi due PC</h2>
+    <p>Abbiamo allestito le prime due VM passo dopo passo. Da lì è nato il procedimento che oggi l’immagine porta con sé in un colpo solo.</p>
+
+    <div class="box">
+      <h3>Il procedimento</h3>
+      <ol>
+        <li>Installare VMware Workstation in modo silenzioso, solo con checksum verificato e firma del produttore.</li>
+        <li>Installare Ubuntu 24.04 dal file ISO verificato, non solo provarlo.</li>
+        <li>Configurare rete, cartella condivisa e chiavi.</li>
+        <li>Avviare uno script di configurazione nella VM: nome del computer, rete privata, accesso sicuro, segnale di vita, sincronizzazione e programmi.</li>
+        <li>Aggiornare a Ubuntu 26.04 e controllare le sorgenti dei pacchetti che l’aggiornamento disattiva.</li>
+        <li>Collaudo dal PC: aprire un terminale e ricevere una riga di controllo fissa.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Cosa è andato storto</h3>
+      <ul>
+        <li>L’installer silenzioso segnalava successo, ma non aveva installato nulla. Da allora conta solo se il programma c’è davvero dopo.</li>
+        <li>La rete tramite la scheda di rete del PC non ha funzionato. Da allora ogni VM ha una rete propria dietro al suo PC.</li>
+        <li>L’aggiornamento alla nuova versione di Ubuntu ha disattivato due sorgenti di pacchetti.</li>
+      </ul>
+      <p>Ognuno di questi punti è costato tempo, e da capo su ogni PC. Per questo non costruiamo più ogni PC da zero.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapMaster">
+    <h2 id="kapMaster">Dal PC all’immagine: la copia master</h2>
+    <p>Invece di ricostruire ogni VM, copiamo una VM finita e ne ricaviamo un’immagine per tutti.</p>
+
+    <div class="box">
+      <h3>L’immagine in sei passi</h3>
+      <ol>
+        <li>Copiare: il disco della VM finita viene copiato, l’originale continua a lavorare. La copia riceve un nome proprio.</li>
+        <li>Avviare come copia: VMware chiede se la VM è stata spostata o copiata. La risposta «copiata» le assegna un nuovo identificativo hardware e un nuovo indirizzo di rete. La scheda di rete resta scollegata al primo avvio.</li>
+        <li>Lasciar controllare il file system: poiché l’originale stava ancora scrivendo durante la copia, Ubuntu potrebbe controllare il file system al primo avvio. È normale.</li>
+        <li>Sigillare: uno script rimuove dalla copia tutto ciò che appartiene solo al PC di origine, come il nome del computer, le chiavi del dispositivo e gli identificativi nella rete privata e nella sincronizzazione. Il comando lo digita una persona, perché richiede diritti di amministratore.</li>
+        <li>Spegnere: quando lo script segnala «sigillato», la copia viene spenta e non viene più avviata.</li>
+        <li>Esportare: dalla copia spenta nasce un file OVA, un formato aperto per macchine virtuali, insieme al suo checksum.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Perché sigillare</h3>
+      <p>Una copia 1:1 avrebbe le stesse chiavi e gli stessi identificativi dell’originale. Due VM con lo stesso identificativo si buttano fuori a vicenda dalla rete privata. Disconnettersi semplicemente nella copia sarebbe sbagliato, perché disconnette anche l’originale. Per questo il sigillo rimuove gli identificativi finché la copia è offline.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">I comandi nel dettaglio</h2>
+    <p>Ecco come si svolge il procedimento sui nostri computer. I valori tra parentesi angolari sono segnaposto.</p>
+
+    <div class="box">
+      <h3>Preparare la copia, sul PC Windows</h3>
+      <p>Due righe nel file di configurazione della copia, prima del suo primo avvio. La prima risponde in anticipo «copiata» alla domanda «spostata o copiata?», la seconda tiene scollegata la scheda di rete all’avvio:</p>
+      <p><code>uuid.action = "create"</code></p>
+      <p><code>ethernet0.startConnected = "FALSE"</code></p>
+      <p>Poi accendere la copia con finestra:</p>
+      <p><code>vmrun -T ws start &lt;kopie&gt;.vmx gui</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Sigillare, nel terminale della copia</h3>
+      <p>Una persona accede alla copia e avvia il sigillo. sudo chiede la propria password:</p>
+      <p><code>sudo CAELUM_VM_KOPIE=ja ./vm-versiegeln.sh &lt;benutzer&gt;</code></p>
+      <p>Con CAELUM_VM_KOPIE=ja la persona conferma esplicitamente di lavorare nella copia e non nell’originale. Quando lo script segnala «sigillato», segue:</p>
+      <p><code>sudo poweroff</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Esportare, sul PC Windows</h3>
+      <p>Solo quando la copia è spenta. Lo strumento ovftool è incluso in VMware Workstation:</p>
+      <p><code>ovftool &lt;kopie&gt;.vmx &lt;abbild&gt;.ova</code></p>
+      <p><code>Get-FileHash &lt;abbild&gt;.ova</code></p>
+      <p>Il checksum va in un file a parte accanto all’immagine.</p>
+    </div>
+
+    <div class="box">
+      <h3>Distribuire e verificare, dallo stesso PC</h3>
+      <p>Copiare tramite la connessione cifrata, poi ricalcolare il checksum a destinazione e confrontarlo:</p>
+      <p><code>scp &lt;abbild&gt;.ova &lt;ziel-pc&gt;:&lt;ordner&gt;/</code></p>
+      <p><code>ssh &lt;ziel-pc&gt; Get-FileHash &lt;ordner&gt;\&lt;abbild&gt;.ova</code></p>
+      <p>Sul PC di destinazione si importa di nuovo con ovftool, con il nome del nuovo PC:</p>
+      <p><code>ovftool --name=&lt;neuer-name&gt; &lt;abbild&gt;.ova &lt;vm-ordner&gt;</code></p>
+      <p>Poi si aggiungono due righe al file di configurazione, prima del primo avvio. Dicono alla VM quale stazione diventa e su quale PC gira. Poiché l’immagine è sigillata, la scheda di rete può restare collegata:</p>
+      <p><code>guestinfo.caelum.station = "&lt;nummer&gt;"</code></p>
+      <p><code>guestinfo.caelum.laeuftauf = "&lt;ziel-pc&gt;"</code></p>
+      <p><code>ethernet0.startConnected = "TRUE"</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZiel">
+    <h2 id="kapZiel">Dall’immagine al PC successivo</h2>
+
+    <div class="box">
+      <h3>Prima una prova, poi la distribuzione</h3>
+      <ol>
+        <li>Importazione di prova: prima di distribuire, importiamo l’immagine una volta per un PC di destinazione e verifichiamo il primo avvio.</li>
+        <li>Primo avvio: la VM genera nuove chiavi e nuovi identificativi e riceve il nome del suo PC.</li>
+        <li>Segnalarsi: un piccolo segnalatore registra la nuova VM nella rete di computer. Solo allora compare nella nostra gestione.</li>
+        <li>Distribuire: l’immagine passa su una connessione cifrata dal PC di origine a ogni PC di destinazione. Lì ricalcoliamo il checksum. Se non corrisponde, il file non viene usato.</li>
+        <li>Accesso: una persona conferma l’accesso alla rete privata.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Tutto da un solo PC</h3>
+      <p>L’intero procedimento parte da un unico PC Windows. Apre i terminali verso le VM e i PC di destinazione, avvia e ferma le VM, esporta l’immagine, la distribuisce e verifica il risultato. L’assistente IA esegue i passi, la persona digita le password e dà il via libera.</p>
+    </div>
+
+    <div class="box">
+      <h3>Non tramite la sincronizzazione dei file</h3>
+      <p>Le immagini sono grandi e non devono restare in modo permanente su tutti i computer. Per questo un’immagine Linux non passa mai dalla sincronizzazione dei file, ma in modo mirato tramite una connessione cifrata o su una chiavetta USB.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapGelernt">
+    <h2 id="kapGelernt">Che cosa abbiamo imparato</h2>
+    <ul>
+      <li>Un codice di successo non dimostra nulla. Verifichiamo sempre se il risultato c’è davvero.</li>
+      <li>Non fermiamo una VM al lavoro solo per esportarla. La copiamo e lavoriamo con la copia.</li>
+      <li>Una copia ha bisogno di una propria identità prima di andare in rete per la prima volta.</li>
+      <li>Ogni file che passa da un computer all’altro ha un checksum che viene ricalcolato a destinazione.</li>
+      <li>ovftool non accetta queste due righe durante l’importazione. Le scriviamo noi dopo nel file di configurazione.</li>
+      <li>Una VM avviata tramite una connessione remota termina con quella connessione. Per questo lo script di verifica la spegne da sé in modo pulito alla fine.</li>
+    </ul>
+    <p>Stato al 22 dicembre 2026: il master è sigillato ed esportato. L’immagine è arrivata su tre PC tramite la connessione cifrata e ogni copia ha ricevuto il proprio nome al primo avvio. Restano aperti gli accessi che fa solo una persona. Questa pagina cresce con il lavoro.</p>
+    <p><a href="/it/labor/linux/">Alla pagina Linux</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Svizzera</span>
+    <span><a href="/it/uebersicht/">Panoramica</a> · <a href="/impressum.html">Note legali</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Condizioni generali</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

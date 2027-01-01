@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>每台电脑一个 Linux 虚拟机 · Caelum GmbH</title>
+<meta name="description" content="我们如何在 VMware Workstation 中手工搭建一次 Ubuntu 虚拟机，导出为封存镜像，再从一台电脑克隆到其他电脑。">
+<link rel="canonical" href="https://www.caelum.one/zh/labor/linux/vm/">
+<meta property="og:title" content="Linux-VM · Caelum GmbH">
+<meta property="og:description" content="每台电脑一个 Linux 虚拟机：只构建一次，然后克隆">
+<meta property="og:url" content="https://www.caelum.one/zh/labor/linux/vm/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-vm.jpg?v=33ce111">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="每台电脑一个 Linux 虚拟机">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 19.12.2026 – Linux-VM klonen (Auftrag Kenny 19.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/labor/linux/">Linux</a>
+      <a href="/zh/labor/">实验室</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/vm</p>
+    <h1>每台电脑一个 Linux 虚拟机：只构建一次，然后克隆</h1>
+    <p>我们的每台 Windows 电脑都在虚拟机中运行 Ubuntu。前两台是手动搭建的。自 2026 年 12 月起，虚拟机只创建一次，作为封存的镜像，再从一台电脑分发到其他计算机。</p>
+  </section>
+
+  <section aria-labelledby="kapPc">
+    <h2 id="kapPc">一台电脑及其虚拟机</h2>
+    <p>Windows 电脑上运行 VMware Workstation，其中运行 Ubuntu 26.04 LTS。虚拟机位于电脑后面的独立网络中，外部无法访问。</p>
+
+    <div class="box">
+      <h3>虚拟机与电脑之间的连接</h3>
+      <ul>
+        <li>从电脑到虚拟机的终端，仅用密钥登录。</li>
+        <li>一个双向传输文件的共享文件夹。</li>
+        <li>加密的私有网络，其他计算机和智能手机也通过它访问虚拟机。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>虚拟机中的配置</h3>
+      <ul>
+        <li>终端登录仅用密钥，管理员权限仅凭本人密码。</li>
+        <li>以普通软件包安装的 Firefox 和瑞士键盘布局。</li>
+        <li>每五分钟一次存活信号，以及与 Windows 电脑的文件同步。</li>
+        <li>AI 助手 Claude 和 Codex。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapHand">
+    <h2 id="kapHand">手动搭建：最初的两台电脑</h2>
+    <p>前两台虚拟机是一步一步搭建的。由此形成的流程，如今由镜像一次性带入。</p>
+
+    <div class="box">
+      <h3>流程</h3>
+      <ol>
+        <li>静默安装 VMware Workstation，仅使用校验和与厂商签名均已验证的安装包。</li>
+        <li>从已验证的 ISO 文件安装 Ubuntu 24.04，而不只是试用。</li>
+        <li>设置网络、共享文件夹和密钥。</li>
+        <li>在虚拟机中运行配置脚本：计算机名、私有网络、安全访问、存活信号、同步和程序。</li>
+        <li>升级到 Ubuntu 26.04，并检查升级时被禁用的软件源。</li>
+        <li>从电脑验收：打开终端，收到固定的检查行。</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>遇到的问题</h3>
+      <ul>
+        <li>静默安装程序报告成功，却什么也没装。从那以后，只看程序之后是否真的存在。</li>
+        <li>通过电脑网卡联网失败了。从那以后，每台虚拟机都在其电脑后面拥有独立的网络。</li>
+        <li>升级到新版 Ubuntu 时禁用了两个软件源。</li>
+      </ul>
+      <p>这些问题每处都耗费时间，而且每台电脑都要重来一遍。所以我们不再逐台从头搭建。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapMaster">
+    <h2 id="kapMaster">从电脑到镜像：母版副本</h2>
+    <p>我们不再逐台重建虚拟机，而是复制一台已完成的虚拟机，把它做成大家通用的镜像。</p>
+
+    <div class="box">
+      <h3>六步生成镜像</h3>
+      <ol>
+        <li>复制：复制已完成虚拟机的磁盘，源虚拟机继续工作。副本获得自己的名称。</li>
+        <li>作为副本启动：VMware 会询问虚拟机是被移动还是被复制。回答“已复制”会为它分配新的硬件标识和新的网络地址。首次启动时网卡保持断开。</li>
+        <li>让系统检查文件系统：由于复制时源虚拟机仍在写入，Ubuntu 首次启动时可能会检查文件系统。这是正常的。</li>
+        <li>封存：脚本会从副本中删除所有只属于源电脑的内容，例如计算机名、设备密钥以及私有网络和同步中的标识。该命令需要管理员权限，因此由人来输入。</li>
+        <li>关机：脚本显示“已封存”后，关闭副本，此后不再启动。</li>
+        <li>导出：已关机的副本生成一个 OVA 文件（虚拟机的开放格式），并附带其校验和。</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>为什么要封存</h3>
+      <p>一比一的副本会与原虚拟机拥有相同的密钥和标识。两台标识相同的虚拟机会在私有网络中互相把对方挤下线。在副本中直接注销是错误的，因为这也会让原虚拟机注销。因此，封存会在副本离线时删除这些标识。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">命令详解</h2>
+    <p>以下是在我们的计算机上的实际流程。尖括号中的值是占位符。</p>
+
+    <div class="box">
+      <h3>在 Windows 电脑上准备副本</h3>
+      <p>在副本首次启动前，在其配置文件中加入两行。第一行预先对“移动还是复制？”回答“已复制”，第二行让网卡在启动时保持断开：</p>
+      <p><code>uuid.action = "create"</code></p>
+      <p><code>ethernet0.startConnected = "FALSE"</code></p>
+      <p>然后以窗口模式启动副本：</p>
+      <p><code>vmrun -T ws start &lt;kopie&gt;.vmx gui</code></p>
+    </div>
+
+    <div class="box">
+      <h3>在副本的终端中封存</h3>
+      <p>由人登录副本并启动封存。sudo 会要求输入本人密码：</p>
+      <p><code>sudo CAELUM_VM_KOPIE=ja ./vm-versiegeln.sh &lt;benutzer&gt;</code></p>
+      <p>加上 CAELUM_VM_KOPIE=ja，表示操作者明确确认自己是在副本而不是原虚拟机中操作。脚本显示“已封存”后，接着执行：</p>
+      <p><code>sudo poweroff</code></p>
+    </div>
+
+    <div class="box">
+      <h3>在 Windows 电脑上导出</h3>
+      <p>仅在副本关机后进行。ovftool 工具随 VMware Workstation 提供：</p>
+      <p><code>ovftool &lt;kopie&gt;.vmx &lt;abbild&gt;.ova</code></p>
+      <p><code>Get-FileHash &lt;abbild&gt;.ova</code></p>
+      <p>校验和保存在镜像旁边的单独文件中。</p>
+    </div>
+
+    <div class="box">
+      <h3>从同一台电脑分发并检查</h3>
+      <p>通过加密连接复制，然后在目标端重新计算校验和并比对：</p>
+      <p><code>scp &lt;abbild&gt;.ova &lt;ziel-pc&gt;:&lt;ordner&gt;/</code></p>
+      <p><code>ssh &lt;ziel-pc&gt; Get-FileHash &lt;ordner&gt;\&lt;abbild&gt;.ova</code></p>
+      <p>在目标电脑上，再用 ovftool 以新电脑的名称导入：</p>
+      <p><code>ovftool --name=&lt;neuer-name&gt; &lt;abbild&gt;.ova &lt;vm-ordner&gt;</code></p>
+      <p>然后在首次启动之前，向设置文件写入两行。它们告诉虚拟机将成为哪个站点、运行在哪台电脑上。由于镜像已封印，网卡可以保持连接：</p>
+      <p><code>guestinfo.caelum.station = "&lt;nummer&gt;"</code></p>
+      <p><code>guestinfo.caelum.laeuftauf = "&lt;ziel-pc&gt;"</code></p>
+      <p><code>ethernet0.startConnected = "TRUE"</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZiel">
+    <h2 id="kapZiel">从镜像到下一台电脑</h2>
+
+    <div class="box">
+      <h3>先试验，再分发</h3>
+      <ol>
+        <li>试验导入：分发之前，先为一台目标电脑导入一次镜像，检查首次启动。</li>
+        <li>首次启动：虚拟机生成新的密钥和标识，并获得所在电脑的名称。</li>
+        <li>登记：一个小型上报程序把新虚拟机登记到计算机联合体中。之后它才会出现在我们的管理界面里。</li>
+        <li>分发：镜像通过加密连接从源电脑传到每台目标电脑。我们在目标端重新计算校验和，不一致则不使用该文件。</li>
+        <li>登录：私有网络的登录由人来确认。</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>一切都在一台电脑上完成</h3>
+      <p>整个流程都从一台 Windows 电脑进行。它打开通往虚拟机和目标电脑的终端，启动和停止虚拟机，导出并分发镜像，并检查结果。步骤由 AI 助手执行，密码由人输入并由人批准。</p>
+    </div>
+
+    <div class="box">
+      <h3>不通过文件同步</h3>
+      <p>镜像体积很大，不应长期存放在每台计算机上。因此 Linux 镜像从不通过文件同步，而是通过加密连接或 U 盘定向传送。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapGelernt">
+    <h2 id="kapGelernt">我们的收获</h2>
+    <ul>
+      <li>成功代码什么也证明不了。我们总是检查结果是否真的存在。</li>
+      <li>正在工作的虚拟机，我们不会为了导出而停下它。我们复制它，用副本来操作。</li>
+      <li>副本在首次联网之前，必须拥有自己的身份。</li>
+      <li>每个从一台计算机传到另一台的文件都有校验和，并在目标端重新计算。</li>
+      <li>ovftool 在导入时不接受这两行，所以我们之后自己把它们写入设置文件。</li>
+      <li>通过远程连接启动的虚拟机会随连接一起结束。因此检查脚本在最后自己把它正常关机。</li>
+    </ul>
+    <p>2026年12月22日状态：母版已封印并导出。镜像通过加密连接到达三台电脑，每个副本在首次启动时获得了自己的名称。剩下的是只能由人完成的登录。本页面随工作一同成长。</p>
+    <p><a href="/zh/labor/linux/">前往 Linux 页面</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

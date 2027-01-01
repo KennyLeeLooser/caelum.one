@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- KI-Beitrag (Codex, GB-7), 10.12.2026. Freigabe Kenny (GB-8) offen. -->
+<html lang="it">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' wss://spiel.caelum.one; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Development · Caelum GmbH</title>
+<meta name="description" content="Demo, laboratorio, Good Goose, visualizzatore 3D e negozio di hardware di Caelum GmbH.">
+<link rel="canonical" href="https://www.caelum.one/it/developer/">
+<meta property="og:title" content="Development · Caelum GmbH">
+<meta property="og:description" content="Demo, laboratorio, Good Goose, visualizzatore 3D e negozio di hardware di Caelum GmbH.">
+<meta property="og:url" content="https://www.caelum.one/it/developer/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer.jpg?v=83df73a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Development">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/entwicklung.css?v=3">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+<link rel="stylesheet" href="/assets/spielauswahl.css?v=1">
+<link rel="stylesheet" href="/assets/serverstand.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 20.11.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/it/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a class="dev-schalter an" href="/it/" aria-label="Esci da Development e torna al sito aziendale" title="Torna al sito aziendale"><span class="spur"><i></i></span><b>Development</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/developer</p>
+    <h1>Development</h1>
+  </section>
+
+  <section class="demos" aria-label="Development">
+    <article class="demo"><div class="inhalt"><h2><a href="#demo-titel">Demo</a></h2><p>Giochi e demo dal nostro studio</p>
+      <ul class="entwicklung-links">
+        <li><a href="#second">Second: casa, gare, skateboard</a></li>
+        <li><a href="#first">First: laboratorio di fisica</a></li>
+        <li><a href="#atlas">Atlas: il mondo come mappa</a></li>
+      </ul>
+    </div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/it/labor/?von=developer">Laboratorio</a></h2>
+      <ul class="entwicklung-links">
+        <li><a href="/it/labor/linux/?von=developer">Linux</a></li>
+        <li><a href="/it/labor/mikrocomputer/?von=developer">Microcomputer</a></li>
+        <li><a href="/it/labor/python/?von=developer">Python</a></li>
+        <li><a href="/it/labor/vision/?von=developer">Caelum Vision</a></li>
+        <li><a href="/it/labor/vermessung/?von=developer">Misura</a></li>
+        <li><a href="/it/labor/busse/?von=developer">Sistemi bus</a></li>
+      </ul>
+    </div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/it/produkte/goose/">Good Goose</a></h2></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/it/produkte/viewer/">Caelum 3D-Viewer</a></h2><p><a href="/it/#p-viewer">Prova nel browser</a></p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="#version-control">Unity Version Control</a></h2><p>Come i nostri progetti Unity conservano la loro cronologia</p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/it/developer/switch/">Console · Nintendo Switch</a></h2><p>Giochi prima di tutto per la portatile</p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/store/?von=developer">Negozio di hardware</a></h2><p>Vendita non ancora aperta</p></div></article>
+  </section>
+
+  <section class="wie" aria-labelledby="demo-titel">
+    <h2 id="demo-titel">Demo</h2>
+    <!-- Spielauswahl: Titel, Rubriken und Karten füllt developer.js aus demos.json. Die Reiter stehen schon hier, damit /developer/#first eine echte Sprungmarke ist -->
+    <div class="spiele" id="spiele">
+      <button type="button" id="second">Second</button>
+      <button type="button" id="first">First</button>
+      <button type="button" id="atlas">Atlas</button>
+    </div>
+    <div id="spiel">
+      <p class="spiel-text" id="spiel-text" hidden></p>
+      <div class="rubriken" id="rubriken" hidden></div>
+      <div class="demos" id="demos"><p class="leer">Caricamento demo …</p></div>
+    </div>
+  </section>
+
+  <section class="devlog-hinweis" aria-label="Devlog">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="Strada tortuosa a Wabern, alla fine una barriera bianca e rossa di traverso sulla carreggiata" loading="lazy" width="1600" height="900">
+    <div>
+      <p class="ueber">Devlog · 21 dicembre 2026</p>
+      <h2>Una vera strada di Berna diventa un percorso di gioco</h2>
+      <p>Parapetti, guardrail e barriera al posto giusto, da dati geografici aperti.</p>
+      <a class="btn" href="/it/developer/devlog/">Leggi il devlog</a>
+    </div>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 21.12.2026 – Online-Spiel und Skalierung. Freigabe Kenny (GB-8) offen. -->
+  <section class="wie online" aria-labelledby="online-titel">
+    <h2 id="online-titel">Gioco online: dalla gara a quattro all’MMO</h2>
+    <p>Il nostro primo gioco online è la gara RC del progetto di gioco. Un nucleo comune senza grafica gestisce connessione, gara e classifica. Ogni motore grafico dello studio può usarlo.</p>
+    <ol>
+      <li><b>Fase 1 – quattro giocatori:</b> Quattro computer dello studio gareggiano tra loro. Ognuno guida la propria auto, il server controlla che la guida sia plausibile.</li>
+      <li><b>Fase 2 – server proprio:</b> Il server gira come piccolo programma in un container, con un limite fisso per processore e memoria.</li>
+      <li><b>Fase 3 – browser:</b> La stessa gara nel browser su questa pagina. <a href="/it/rennen/">Guida nel browser</a></li>
+      <li><b>Fase 4 – 250 giocatori:</b> Molti giocatori contemporaneamente su piste del nostro mondo di gioco.</li>
+    </ol>
+    <p><a href="/it/developer/online/">Apri il menu iniziale</a></p>
+    <h3>Misurato</h3>
+    <ul>
+      <li>200 piloti di prova via rete: nessun pacchetto perso, un ciclo del server dura in media 11 ms su 33 ms.</li>
+      <li>250 piloti di prova su un server: in media 10 ms per ciclo.</li>
+    </ul>
+    <h3>Come il gioco cresce fino al maggior numero possibile di giocatori</h3>
+    <ul>
+      <li><b>Vedere solo ciò che è vicino:</b> Ogni giocatore riceve solo le auto della propria sezione e delle sezioni vicine, al massimo 32. Il suo flusso di dati resta così a circa 14 kB/s, indipendentemente da quanti giocano.</li>
+      <li><b>Dividere il mondo in sezioni:</b> Le piste sono divise in sezioni di 400 m. Un processo server gestisce più sezioni. Quando è pieno, cede sezioni a un altro processo.</li>
+      <li><b>Più computer invece di computer più grandi:</b> Un distributore dice a ogni giocatore quale server gestisce la sua sezione. Oltre il confine il giocatore mantiene il suo posto e prosegue senza riavvio.</li>
+      <li><b>Raddoppiare i luoghi affollati:</b> Se troppi giocatori si accalcano in una sezione, si apre un secondo livello della stessa sezione.</li>
+      <li><b>Restare equi:</b> Con molti giocatori il server ricalcola da sé la guida invece di limitarsi a controllarla.</li>
+      <li><b>Calcolo:</b> Secondo le nostre misure un processo gestisce alcune centinaia di giocatori a 30 cicli al secondo. Con le sezioni il numero cresce con ogni computer. Il limite sono allora rete e costi, non il gioco.</li>
+    </ul>
+    <p><a class="btn" href="/it/developer/multiplayer/">Server Linux: giocare dall'Europa e dalla Svizzera</a></p>
+  </section>
+
+  <section class="wie">
+    <h2>Come arriva qui una demo</h2>
+    <ol>
+      <li><b>Costruire:</b> Il gioco nasce in Unity con i nostri moduli (Caelum Physics, Caelum Master).</li>
+      <li><b>Versione web:</b> Dallo stesso progetto nasce una build WebGL per il browser.</li>
+      <li><b>Mostrare:</b> La build arriva su questa pagina. Sul telefono testiamo i nostri giochi con Caelum RE-PLAY.</li>
+    </ol>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 20.12.2026 – Freigabe Kenny (GB-8) offen. Auftrag Kenny: Version Control „auf caelum.one unter unity beschreiben“. -->
+  <section class="wie" id="version-control" aria-labelledby="uvcs-titel">
+    <h2 id="uvcs-titel">Unity Version Control</h2>
+    <p>I nostri progetti Unity si trovano in Unity Version Control. Ogni check-in registra cosa è cambiato, chi l’ha fatto e perché. Così ogni stato resta conservato e tutti i computer lavorano sullo stesso progetto.</p>
+    <ol>
+      <li><b>Lavorare:</b> Un agente IA fa il check-in, crea rami per le prove e blocca le scene mentre ci lavora.</li>
+      <li><b>Sorvegliare:</b> CAELUM Pandora controlla ogni 15 minuti e segnala quando file di cache di Unity finiscono nel progetto, un blocco resta dimenticato o un computer resta indietro. Pandora legge soltanto: non fa mai check-in e non cancella nulla.</li>
+      <li><b>Tornare indietro:</b> Se qualcosa si rompe, recuperiamo lo stato di ieri.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Svizzera</span>
+    <span><a href="/it/uebersicht/">Panoramica</a> · <a href="/impressum.html">Note legali</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Condizioni generali</a></span>
+  </div>
+</footer>
+<script src="/assets/developer.js?v=4" defer></script>
+<script src="/assets/serverstand.js?v=2" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

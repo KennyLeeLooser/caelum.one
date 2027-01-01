@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Когда Linux перестаёт запускаться · Caelum GmbH</title>
+<meta name="description" content="Windows и Linux на одном ПК: как устроены Secure Boot, shim и GRUB, как снова запустить Linux, и словарь команд GRUB.">
+<link rel="canonical" href="https://www.caelum.one/ru/labor/linux/startprobleme/">
+<meta property="og:title" content="Когда Linux перестаёт запускаться · Caelum GmbH">
+<meta property="og:description" content="Secure Boot, shim и GRUB">
+<meta property="og:url" content="https://www.caelum.one/ru/labor/linux/startprobleme/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-startprobleme.jpg?v=c33e29a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Когда Linux перестаёт запускаться">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Startprobleme Windows/Linux, Lexikon GRUB (Auftrag Kenny 22.12.2026); Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ru/labor/linux/">Linux</a>
+      <a href="/ru/labor/">Лаборатория</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/startprobleme</p>
+    <h1>Windows и Linux на одном ПК: когда Linux перестаёт запускаться</h1>
+    <p>Наш Linux-сервер делит жёсткий диск с Windows. После перезагрузки Linux перестал запускаться, и сервер полдня отсутствовал в сети. Здесь мы рассказываем, что за этим стояло, как мы его вернули и какие настройки предотвращают это в будущем.</p>
+  </section>
+
+  <section aria-labelledby="kapBegriffe">
+    <h2 id="kapBegriffe">Что происходит при включении</h2>
+    <p>Между включением и рабочим столом Linux последовательно проходят четыре этапа. Каждый проверяет следующий.</p>
+
+    <div class="box">
+      <h3>Четыре этапа</h3>
+      <ul>
+        <li>UEFI: прошивка материнской платы, раньше называвшаяся BIOS. Она выбирает, какой загрузчик запускается первым.</li>
+        <li>Secure Boot: прошивка запускает только загрузчики с действительной подписью.</li>
+        <li>shim: небольшой загрузчик, подписанный Microsoft. Он делает Linux загружаемым при Secure Boot и в свою очередь проверяет GRUB и ядро.</li>
+        <li>GRUB: меню загрузки Linux. Он загружает ядро, основу операционной системы, и запускает его.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapFall">
+    <h2 id="kapFall">Что пошло не так</h2>
+    <p>Загрузочная запись прошивки указывала уже не на shim, а прямо на GRUB. Такие записи может изменить, например, обновление Windows.</p>
+
+    <div class="box">
+      <h3>Последствия</h3>
+      <ul>
+        <li>GRUB не находил проверку shim и сообщал «shim protocol not found».</li>
+        <li>Без проверки GRUB при Secure Boot не может загрузить ядро. Затем появилось «you need to load the kernel first».</li>
+        <li>ПК запускал то Windows, то только командную строку GRUB, но никогда Linux.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Что не помогает</h3>
+      <p>Загрузка ядра вручную в GRUB срывается на той же проверке. Причина в пути загрузки, а не в ядре.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZurueck">
+    <h2 id="kapZurueck">Как вернулся Linux</h2>
+    <p>В командной строке GRUB мы вручную запустили shim. Затем shim заново загружает GRUB, на этот раз с проверкой, и Linux запускается.</p>
+
+    <div class="box">
+      <h3>Три команды в grub&gt;</h3>
+      <p><code>search --file --set=root /EFI/ubuntu/shimx64.efi</code></p>
+      <p><code>chainloader /EFI/ubuntu/shimx64.efi</code></p>
+      <p><code>boot</code></p>
+      <p>Если первая команда сообщает, что файл отсутствует, ls покажет содержимое папки EFI.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBios">
+    <h2 id="kapBios">Настройки прошивки</h2>
+    <p>Чтобы Linux запускался надёжно, мы настраиваем прошивку так. Каждый пункт можно вернуть, данные при этом не меняются.</p>
+
+    <div class="box">
+      <h3>Как войти</h3>
+      <ul>
+        <li>При включении нажать Del или F2.</li>
+        <li>Без ловли момента: ввести команду fwsetup в grub&gt;.</li>
+        <li>Из Windows: Параметры, Восстановление, Особые варианты загрузки, затем Поиск и устранение неисправностей и Параметры встроенного ПО UEFI.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Что мы настраиваем</h3>
+      <ul>
+        <li>Boot Option 1: ubuntu, Boot Option 2: Windows Boot Manager.</li>
+        <li>Secure Boot: включён, если загрузочная запись указывает на shim. Иначе временно выключен.</li>
+        <li>Fast Boot: выключен. Иначе прошивка часто не распознаёт USB-клавиатуру до загрузки.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Клавиатура не работает</h3>
+      <p>Подключить проводную клавиатуру сзади к материнской плате в порт USB 2.0, не через хаб. Беспроводные клавиатуры до загрузки часто не распознаются.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapLexikon">
+    <h2 id="kapLexikon">Словарь: команды в GRUB</h2>
+    <p>Эти команды нам понадобились. В меню выбирают стрелками и подтверждают клавишей Enter; мышь там не работает.</p>
+
+    <div class="box">
+      <h3>normal</h3>
+      <p><code>normal</code></p>
+      <p>Снова загружает обычное меню загрузки из командной строки grub&gt;.</p>
+    </div>
+
+    <div class="box">
+      <h3>e</h3>
+      <p>Редактирует выбранную запись в меню загрузки. Изменение действует только на этот запуск.</p>
+    </div>
+
+    <div class="box">
+      <h3>init=/bin/bash</h3>
+      <p><code>init=/bin/bash</code></p>
+      <p>Добавленное в конец строки, начинающейся с linux, запускает Linux прямо в командную строку с правами администратора. Так можно, например, заново задать забытый пароль. Запуск клавишей F10 или Ctrl и X.</p>
+    </div>
+
+    <div class="box">
+      <h3>search</h3>
+      <p><code>search --file --set=root /EFI/ubuntu/shimx64.efi</code></p>
+      <p>Ищет раздел, на котором лежит файл, и делает его отправной точкой для следующих команд.</p>
+    </div>
+
+    <div class="box">
+      <h3>chainloader</h3>
+      <p><code>chainloader /EFI/ubuntu/shimx64.efi</code></p>
+      <p>Загружает другой загрузчик, например shim или загрузчик Windows.</p>
+    </div>
+
+    <div class="box">
+      <h3>boot</h3>
+      <p><code>boot</code></p>
+      <p>Запускает то, что было загружено перед этим.</p>
+    </div>
+
+    <div class="box">
+      <h3>fwsetup</h3>
+      <p><code>fwsetup</code></p>
+      <p>Перезагружает ПК сразу в настройки прошивки.</p>
+    </div>
+
+    <div class="box">
+      <h3>ls</h3>
+      <p><code>ls</code></p>
+      <p>Показывает диски и разделы. С путём показывает содержимое папки.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapMeldungen">
+    <h2 id="kapMeldungen">Словарь: сообщения при запуске</h2>
+    <p>Мы видели эти сообщения, и вот что они означают.</p>
+
+    <div class="box">
+      <h3>shim protocol not found</h3>
+      <p>Secure Boot включён, но GRUB запущен без shim. Решение: запустить shim через chainloader, направить загрузочную запись на shim или временно выключить Secure Boot.</p>
+    </div>
+
+    <div class="box">
+      <h3>you need to load the kernel first</h3>
+      <p>Сообщение-следствие: ядро не было загружено, поэтому запускать нечего. Настоящая причина в предыдущем сообщении.</p>
+    </div>
+
+    <div class="box">
+      <h3>Verifying shim SBAT data failed</h3>
+      <p>Прошивка считает версию shim устаревшей. Решение: временно выключить Secure Boot, запустить Linux и обновить shim.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapDauer">
+    <h2 id="kapDauer">Надёжная профилактика</h2>
+    <p>Когда Linux вернулся, три вещи помогают сохранить это. Все требуют прав администратора.</p>
+
+    <div class="box">
+      <h3>Всегда показывать меню загрузки</h3>
+      <p>Задать два значения в файле /etc/default/grub, затем заново записать GRUB:</p>
+      <p><code>GRUB_TIMEOUT_STYLE=menu</code></p>
+      <p><code>GRUB_TIMEOUT=5</code></p>
+      <p><code>sudo update-grub</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Поддерживать shim в актуальном состоянии</h3>
+      <p><code>sudo apt update &amp;&amp; sudo apt install --only-upgrade shim-signed grub-efi-amd64-signed</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Проверить загрузочную запись</h3>
+      <p>Показывает загрузочные записи прошивки. Запись ubuntu должна указывать на shimx64.efi.</p>
+      <p><code>sudo efibootmgr -v</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapLehre">
+    <h2 id="kapLehre">Чему мы научились</h2>
+    <p>Больше всего времени ушло не на неисправность, а на взаимопонимание.</p>
+
+    <div class="box">
+      <h3>Наши правила с тех пор</h3>
+      <ul>
+        <li>У каждой команды указано, куда её вводить: в командную строку GRUB, в терминал Linux или в PowerShell Windows.</li>
+        <li>Пароли вводятся только на самом устройстве, никогда в чат.</li>
+        <li>После каждой перезагрузки мы проверяем, вернулся ли сервер в частную сеть.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

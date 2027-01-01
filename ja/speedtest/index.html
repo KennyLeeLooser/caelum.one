@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speedtest · Caelum GmbH</title>
+<meta name="description" content="caelum.one でダウンロード・アップロード・Ping・ジッターを測定。ブラウザから最寄りの Cloudflare データセンターへ、アカウント不要、当方での保存なし。">
+<link rel="canonical" href="https://www.caelum.one/ja/speedtest/">
+<meta property="og:title" content="Speedtest · Caelum GmbH">
+<meta property="og:description" content="Leitung messen: Download, Upload, Ping und Jitter">
+<meta property="og:url" content="https://www.caelum.one/ja/speedtest/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/speedtest.jpg?v=a33c56f">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Speedtest">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/speedtest.css?v=2">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. Speedtest auf caelum.one (Konzept Netzwerk B.3 Variante b, Wunsch Kenny 09.12.2026 „Eigene Seite, Cloudflare“). KI-Beitrag (Claude, GB-7), 09.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/partner/">パートナー</a>
+      <a href="/ja/community/">コミュニティ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap st">
+  <section class="kopf">
+    <p class="ueber">/speedtest</p>
+    <h1>Speedtest</h1>
+    <p>いまの回線速度を測定します：ダウンロード、アップロード、Ping、ジッター。測定はブラウザ内で直接、最寄りの Cloudflare データセンターに対して行います。</p>
+  </section>
+
+  <section class="st-feld" aria-labelledby="stTitel">
+    <h2 class="st-unsichtbar" id="stTitel">測定</h2>
+    <div class="st-tacho">
+      <svg viewBox="0 0 240 170" role="img" aria-labelledby="stTachoText">
+        <title id="stTachoText">現在の測定のメーター</title>
+        <path class="st-bahn" d="M 36 150 A 96 96 0 1 1 204 150"/>
+        <path class="st-wert" id="stBogen" d="M 36 150 A 96 96 0 1 1 204 150"/>
+        <g class="st-skala" id="stSkala"></g>
+      </svg>
+      <div class="st-anzeige">
+        <output class="st-zahl" id="stZahl" aria-live="off">–</output>
+        <span class="st-einheit" id="stEinheit">Mbit/s</span>
+        <span class="st-phase" id="stPhase" role="status" aria-live="polite">準備完了</span>
+      </div>
+    </div>
+
+    <div class="st-knoepfe">
+      <button class="btn st-start" type="button" id="stStart">測定を開始</button>
+      <button class="btn st-zweit" type="button" id="stStopp" hidden>キャンセル</button>
+    </div>
+
+    <dl class="st-werte">
+      <div class="st-w" id="stWDown"><dt>ダウンロード</dt><dd><b id="stDown">–</b> <span>Mbit/s</span></dd></div>
+      <div class="st-w" id="stWUp"><dt>アップロード</dt><dd><b id="stUp">–</b> <span>Mbit/s</span></dd></div>
+      <div class="st-w" id="stWPing"><dt>Ping</dt><dd><b id="stPing">–</b> <span>ms</span></dd></div>
+      <div class="st-w" id="stWJitter"><dt>ジッター</dt><dd><b id="stJitter">–</b> <span>ms</span></dd></div>
+    </dl>
+    <p class="st-ort" id="stOrt" hidden><span>Cloudflare 経由で測定</span><span id="stColo"></span></p>
+    <p class="st-meldung" id="stMeldung" role="alert" hidden></p>
+  </section>
+
+  <section class="st-verlauf" id="stVerlauf" hidden aria-labelledby="stVerlaufTitel">
+    <div class="st-verlauf-kopf">
+      <h2 id="stVerlaufTitel">最近の測定結果</h2>
+      <div>
+        <button class="btn st-zweit st-klein" type="button" id="stKopieren">結果をコピー</button>
+        <button class="btn st-zweit st-klein" type="button" id="stLeeren">履歴を削除</button>
+      </div>
+    </div>
+    <div class="st-tabelle">
+      <table>
+        <thead><tr><th>時間</th><th>ダウンロード</th><th>アップロード</th><th>Ping</th><th>ジッター</th></tr></thead>
+        <tbody id="stListe"></tbody>
+      </table>
+    </div>
+    <p class="st-klein">履歴はブラウザ内だけに保存され、私たちに送られることはありません。</p>
+  </section>
+
+  <section class="st-info">
+    <div class="box">
+      <h3>測定の仕組み</h3>
+      <p>「測定を開始」をクリックしたときだけ、ページは speed.cloudflare.com に接続します。まず Ping とジッターのために小さなリクエストを 20 回送り、その後、複数の接続を同時に使って約 8 秒のダウンロードと 6 秒のアップロードを行います。接続が立ち上がるまで時間がかかるため、最初の 1 秒は計算に入れません。</p>
+      <p>回線によっては、1 回の測定で数百メガバイトを使います。データ量に上限のあるモバイル回線では、Wi-Fi での測定をおすすめします。</p>
+    </div>
+    <div class="box">
+      <h3>数値の意味</h3>
+      <p><strong>ダウンロードとアップロード</strong>は、回線が 1 秒あたりに処理できる量を示します。<strong>Ping</strong>は往復にかかる時間、<strong>ジッター</strong>はその揺らぎで、ビデオ通話やゲームで重要です。</p>
+      <p>結果はあなたの端末と回線についてのもので、このウェブサイトのものではありません。Wi-Fi、ネットワーク上のほかの機器、ブラウザが測定に影響します。</p>
+    </div>
+    <div class="box">
+      <h3>回線を何日も見守る</h3>
+      <p>スピードテストはその瞬間のスナップショットです。Pandora は PC からルーターごとの回線を毎分チェックし、プロバイダーに送れるレポートを作成します。</p>
+      <p><a href="/ja/pandora/">Pandora のページへ</a> · <a href="https://www.speedtest.net/" target="_blank" rel="noopener noreferrer">Speedtest.net でセカンドオピニオン ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html#speedtest">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/speedtest.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

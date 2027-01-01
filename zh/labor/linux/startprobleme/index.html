@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>当 Linux 无法再启动时 · Caelum GmbH</title>
+<meta name="description" content="同一台电脑上的 Windows 和 Linux：理解 Secure Boot、shim 和 GRUB，让 Linux 重新启动，并附 GRUB 命令词典。">
+<link rel="canonical" href="https://www.caelum.one/zh/labor/linux/startprobleme/">
+<meta property="og:title" content="当 Linux 无法再启动时 · Caelum GmbH">
+<meta property="og:description" content="Secure Boot、shim 和 GRUB">
+<meta property="og:url" content="https://www.caelum.one/zh/labor/linux/startprobleme/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-startprobleme.jpg?v=c33e29a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="当 Linux 无法再启动时">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Startprobleme Windows/Linux, Lexikon GRUB (Auftrag Kenny 22.12.2026); Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/labor/linux/">Linux</a>
+      <a href="/zh/labor/">实验室</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/startprobleme</p>
+    <h1>同一台电脑上的 Windows 和 Linux：当 Linux 无法再启动时</h1>
+    <p>我们的 Linux 服务器与 Windows 共用一块硬盘。一次重启后 Linux 无法再启动，服务器在网络中缺席了半天。这里说明背后的原因、我们如何恢复它，以及哪些设置能避免再次发生。</p>
+  </section>
+
+  <section aria-labelledby="kapBegriffe">
+    <h2 id="kapBegriffe">开机时发生了什么</h2>
+    <p>从开机到 Linux 桌面，依次经过四个阶段。每个阶段都会检查下一个。</p>
+
+    <div class="box">
+      <h3>四个阶段</h3>
+      <ul>
+        <li>UEFI：主板固件，以前称为 BIOS。它决定首先运行哪个引导程序。</li>
+        <li>Secure Boot：固件只启动带有有效签名的引导程序。</li>
+        <li>shim：一个由 Microsoft 签名的小型引导程序。它让 Linux 在 Secure Boot 下可以启动，并依次检查 GRUB 和内核。</li>
+        <li>GRUB：Linux 的启动菜单。它加载内核，也就是操作系统的核心，并启动它。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapFall">
+    <h2 id="kapFall">哪里出了问题</h2>
+    <p>固件的启动项不再指向 shim，而是直接指向 GRUB。这类启动项可能会被例如 Windows 更新改动。</p>
+
+    <div class="box">
+      <h3>后果</h3>
+      <ul>
+        <li>GRUB 找不到 shim 的校验，报告“shim protocol not found”。</li>
+        <li>没有校验，GRUB 在 Secure Boot 下不得加载内核。随后出现“you need to load the kernel first”。</li>
+        <li>电脑有时启动 Windows，有时只进入 GRUB 命令行，但从不启动 Linux。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>无效的做法</h3>
+      <p>在 GRUB 中手动加载内核会在同一校验处失败。原因在于启动路径，而不在内核。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZurueck">
+    <h2 id="kapZurueck">Linux 是如何恢复的</h2>
+    <p>我们在 GRUB 命令行中手动启动了 shim。shim 随后重新加载 GRUB，这次带有校验，Linux 便能启动。</p>
+
+    <div class="box">
+      <h3>在 grub&gt; 下的三个命令</h3>
+      <p><code>search --file --set=root /EFI/ubuntu/shimx64.efi</code></p>
+      <p><code>chainloader /EFI/ubuntu/shimx64.efi</code></p>
+      <p><code>boot</code></p>
+      <p>如果第一个命令提示文件不存在，ls 会显示 EFI 文件夹的内容。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBios">
+    <h2 id="kapBios">固件中的设置</h2>
+    <p>为了让 Linux 长期稳定启动，我们这样设置固件。每一项都可以恢复，不会改动任何数据。</p>
+
+    <div class="box">
+      <h3>如何进入</h3>
+      <ul>
+        <li>开机时按 Del 或 F2。</li>
+        <li>无需掐准时机：在 grub&gt; 下输入命令 fwsetup。</li>
+        <li>从 Windows 进入：设置、恢复、高级启动，然后选择疑难解答和 UEFI 固件设置。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>我们的设置</h3>
+      <ul>
+        <li>Boot Option 1：ubuntu，Boot Option 2：Windows Boot Manager。</li>
+        <li>Secure Boot：如果启动项指向 shim 则开启，否则暂时关闭。</li>
+        <li>Fast Boot：关闭。否则固件在启动前常常识别不到 USB 键盘。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>键盘不起作用</h3>
+      <p>把有线键盘插到主板背面的 USB 2.0 接口上，不要经过集线器。无线键盘在启动前常常无法被识别。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapLexikon">
+    <h2 id="kapLexikon">词典：GRUB 中的命令</h2>
+    <p>这些命令是我们用到的。在菜单中用方向键选择，按回车确认；那里不能用鼠标。</p>
+
+    <div class="box">
+      <h3>normal</h3>
+      <p><code>normal</code></p>
+      <p>从 grub&gt; 命令行重新加载普通启动菜单。</p>
+    </div>
+
+    <div class="box">
+      <h3>e</h3>
+      <p>编辑启动菜单中选中的条目。修改只对这一次启动有效。</p>
+    </div>
+
+    <div class="box">
+      <h3>init=/bin/bash</h3>
+      <p><code>init=/bin/bash</code></p>
+      <p>附加在以 linux 开头的那一行末尾，会让 Linux 直接启动到带管理员权限的命令行。这样可以例如重新设置忘记的密码。按 F10 或 Ctrl 加 X 启动。</p>
+    </div>
+
+    <div class="box">
+      <h3>search</h3>
+      <p><code>search --file --set=root /EFI/ubuntu/shimx64.efi</code></p>
+      <p>查找存放该文件的分区，并把它作为后续命令的起点。</p>
+    </div>
+
+    <div class="box">
+      <h3>chainloader</h3>
+      <p><code>chainloader /EFI/ubuntu/shimx64.efi</code></p>
+      <p>加载另一个引导程序，例如 shim 或 Windows 的引导程序。</p>
+    </div>
+
+    <div class="box">
+      <h3>boot</h3>
+      <p><code>boot</code></p>
+      <p>启动之前加载的内容。</p>
+    </div>
+
+    <div class="box">
+      <h3>fwsetup</h3>
+      <p><code>fwsetup</code></p>
+      <p>让电脑重启并直接进入固件设置。</p>
+    </div>
+
+    <div class="box">
+      <h3>ls</h3>
+      <p><code>ls</code></p>
+      <p>显示硬盘和分区。加上路径时显示文件夹内容。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapMeldungen">
+    <h2 id="kapMeldungen">词典：启动时的提示信息</h2>
+    <p>我们见到了这些信息，含义如下。</p>
+
+    <div class="box">
+      <h3>shim protocol not found</h3>
+      <p>Secure Boot 已开启，但 GRUB 是在没有 shim 的情况下启动的。解决办法：通过 chainloader 启动 shim、让启动项指向 shim，或暂时关闭 Secure Boot。</p>
+    </div>
+
+    <div class="box">
+      <h3>you need to load the kernel first</h3>
+      <p>一条后续信息：内核没有被加载，所以没有可启动的内容。真正的原因在前一条信息中。</p>
+    </div>
+
+    <div class="box">
+      <h3>Verifying shim SBAT data failed</h3>
+      <p>固件认为 shim 的版本已过时。解决办法：暂时关闭 Secure Boot，启动 Linux 并更新 shim。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapDauer">
+    <h2 id="kapDauer">长期预防</h2>
+    <p>Linux 恢复后，有三件事能让它保持正常。都需要管理员权限。</p>
+
+    <div class="box">
+      <h3>始终显示启动菜单</h3>
+      <p>在文件 /etc/default/grub 中设置两个值，然后重新写入 GRUB：</p>
+      <p><code>GRUB_TIMEOUT_STYLE=menu</code></p>
+      <p><code>GRUB_TIMEOUT=5</code></p>
+      <p><code>sudo update-grub</code></p>
+    </div>
+
+    <div class="box">
+      <h3>保持 shim 为最新</h3>
+      <p><code>sudo apt update &amp;&amp; sudo apt install --only-upgrade shim-signed grub-efi-amd64-signed</code></p>
+    </div>
+
+    <div class="box">
+      <h3>检查启动项</h3>
+      <p>显示固件的启动项。ubuntu 条目应指向 shimx64.efi。</p>
+      <p><code>sudo efibootmgr -v</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapLehre">
+    <h2 id="kapLehre">我们学到了什么</h2>
+    <p>最耗时的不是故障本身，而是沟通。</p>
+
+    <div class="box">
+      <h3>此后我们的规则</h3>
+      <ul>
+        <li>每条命令都写明该在哪里输入：GRUB 命令行、Linux 终端，还是 Windows 的 PowerShell。</li>
+        <li>密码只在设备上输入，绝不输入到聊天中。</li>
+        <li>每次重启后，我们都会检查服务器是否已回到私有网络。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

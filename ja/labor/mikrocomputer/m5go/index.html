@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M5GO IoT Kit · Caelum GmbH</title>
+<meta name="description" content="M5Stack の M5GO IoT Kit の概要です。キットの内容、本体の中身、ポートのピン割り当て、接続時に注意が必要な点をまとめています。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/mikrocomputer/m5go/">
+<meta property="og:title" content="M5GO IoT Kit · Caelum GmbH">
+<meta property="og:description" content="Ein ESP32 mit Bildschirm, Akku und sechs Sensoren: Anschlüsse, Belegung und Stolperfallen">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/mikrocomputer/m5go/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-mikrocomputer-m5go.jpg?v=98a9f0e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="M5GO IoT Kit">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-m5.css?v=3">
+</head>
+<body class="dev m5-seite">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 24.12.2026 – M5GO IoT Kit als Steckbrief (Kenny: „alles so in caelum.one“, „unter Caelum Flash gleich den M5 einbinden“); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/mikrocomputer/">マイコン</a>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/mikrocomputer/m5go</p>
+    <h1>M5GO IoT Kit</h1>
+    <p>M5Stack の小さなキューブで、画面、バッテリー、カラー LED 10 個、外付けセンサー 6 個を備えています。このページでは、キットの内容、本体の中身、接続時に注意が必要な点を説明します。</p>
+  </section>
+
+  <section aria-labelledby="kapQuelle">
+    <h2 id="kapQuelle">情報の出典</h2>
+    <p>このページの数値はすべて、2026年12月23日に確認したメーカーの製品ページによるものです。本体ではまだ何も実測していません。M5GO を当社の PC に接続したら、実測値を追記します。</p>
+    <p><a href="https://docs.m5stack.com/en/core/M5GO_IoT_Kit" rel="noopener noreferrer">M5Stack の製品ページへ</a></p>
+  </section>
+
+  <section aria-labelledby="kapKit">
+    <h2 id="kapKit">キットの内容</h2>
+    <div class="box">
+      <ul>
+        <li>M5GO 1 台: 画面とバッテリー付きの本体</li>
+        <li>外付けセンサー 6 個: 環境 (ENV-II)、人感 (PIR)、回転つまみ (Angle)、赤外線 (IR)、RGB LED、分岐ユニット (Hub)</li>
+        <li>センサー用ケーブル 4 本</li>
+        <li>LEGO ブロック 4 個と LEGO コネクター 12 個</li>
+        <li>USB-C ケーブル 1 本、長さ 20 cm</li>
+        <li>ねじ、六角レンチ 1 本、説明書</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZahlen">
+    <h2 id="kapZahlen">数字で見る本体</h2>
+    <div class="box">
+      <ul>
+        <li>チップ: ESP32-D0WDQ6-V3、240 MHz のデュアルコア</li>
+        <li>メモリ: 16 MB フラッシュと 520 KB RAM</li>
+        <li>無線: 2.4 GHz の Wi-Fi</li>
+        <li>画面: 2 インチ、320 × 240 ピクセル、IPS</li>
+        <li>バッテリー: 500 mAh、USB-C または背面のマグネット接点で充電</li>
+        <li>本体内蔵のセンサー: 回転と加速度 (MPU6886)、磁気 (BMM150)、マイク</li>
+        <li>出力: 1 W のスピーカーと RGB LED 10 個</li>
+        <li>操作: 画面の下にボタン 3 つ、電源のオンとオフ用の赤いボタン 1 つ</li>
+        <li>メモリカード: 最大 16 GB</li>
+        <li>サイズ: 54 × 54 × 21 mm、重さ: 56 g</li>
+        <li>プログラミング: UIFlow、Arduino、ESP-IDF、PlatformIO のいずれか</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapPins">
+    <h2 id="kapPins">ポート</h2>
+    <p class="m5-hinweis">メーカーの資料によるもので、ボードではまだ実測していません。接続する前に印字と照らし合わせてください。</p>
+    <div class="box">
+      <h3>センサー用のコネクター 3 つ</h3>
+      <ul>
+        <li>ポート A (赤): I²C、SDA は G21、SCL は G22</li>
+        <li>ポート B (黒): GPIO とアナログ、G26 と G36</li>
+        <li>ポート C (青): UART、TX は G17、RX は G16</li>
+        <li>各コネクターには線が 4 本あります。グランド、5 V、信号 2 本です。</li>
+        <li>すべてのピンは 3.3 V で動作します。入力に 5 V をかけるとチップが壊れることがあります。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>本体内で使用済み</h3>
+      <ul>
+        <li>ボタン A、B、C: G39、G38、G37</li>
+        <li>スピーカー: G25</li>
+        <li>RGB LED 10 個: G15</li>
+        <li>マイク: G34</li>
+        <li>画面とメモリカードは SPI バスを共有: G23、G19、G18</li>
+        <li>ポート A と同じ I²C には 3 つのチップがつながっています。電源チップ (アドレス 0x75)、モーションセンサー (0x68)、磁気センサー (0x10) です。自分で追加するセンサーには別のアドレスが必要です。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>M5-Bus の 30 本のピン</h3>
+      <p>底面のこのピンヘッダーにモジュールを差し込みます。左が奇数番号のピン、右が偶数番号のピンです。</p>
+      <div class="m5-tabelle">
+        <table>
+          <thead><tr><th scope="col">ピン</th><th scope="col">信号</th><th scope="col">ピン</th><th scope="col">信号</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>GND</td><td>2</td><td>G35 (ADC)</td></tr>
+            <tr><td>3</td><td>GND</td><td>4</td><td>G36 (ADC)</td></tr>
+            <tr><td>5</td><td>GND</td><td>6</td><td>RST</td></tr>
+            <tr><td>7</td><td>G23 (MOSI)</td><td>8</td><td>G25 (DAC)</td></tr>
+            <tr><td>9</td><td>G19 (MISO)</td><td>10</td><td>G26 (DAC)</td></tr>
+            <tr><td>11</td><td>G18 (SCK)</td><td>12</td><td>3V3</td></tr>
+            <tr><td>13</td><td>G3 (RXD0)</td><td>14</td><td>G1 (TXD0)</td></tr>
+            <tr><td>15</td><td>G16 (RXD2)</td><td>16</td><td>G17 (TXD2)</td></tr>
+            <tr><td>17</td><td>G21 (SDA)</td><td>18</td><td>G22 (SCL)</td></tr>
+            <tr><td>19</td><td>G2</td><td>20</td><td>G5</td></tr>
+            <tr><td>21</td><td>G12</td><td>22</td><td>G13</td></tr>
+            <tr><td>23</td><td>G15</td><td>24</td><td>G0</td></tr>
+            <tr><td>25</td><td>HPWR</td><td>26</td><td>G34</td></tr>
+            <tr><td>27</td><td>HPWR</td><td>28</td><td>5V</td></tr>
+            <tr><td>29</td><td>HPWR</td><td>30</td><td>BAT</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapAchtung">
+    <h2 id="kapAchtung">注意が必要な点</h2>
+    <div class="box">
+      <h3>G15 の LED</h3>
+      <p>メーカーは、このピンをオープンドレイン出力に設定するよう求めています。Arduino では次の 1 行です:</p>
+      <p><code>pinMode(15, OUTPUT_OPEN_DRAIN);</code></p>
+    </div>
+    <ul>
+      <li>磁石は磁気センサーを乱します。コンパスを使う場合は、磁石を本体に近づけないでください。</li>
+      <li>2018.2A と印字された古い基板は、USB-C から USB-C のケーブルでは動作しません。その場合は USB-A から USB-C のケーブルを使います。</li>
+      <li>画面の色が入れ替わって表示される場合は、M5Stack ライブラリが古すぎます。バージョン 0.2.8 以降では正しく表示されます。</li>
+      <li>USB ケーブルから給電されている間は、本体の電源を切れません。ケーブルなしの場合は、赤いボタンをすばやく 2 回押します。</li>
+      <li>G34 から G39 のピンは読み取り専用です。出力の切り替えには使えません。</li>
+      <li>Wi-Fi が動作している間は、G26 でアナログ値を読み取れません。</li>
+      <li>G0、G2、G5、G12、G15 は、電源投入時にチップの起動方法を決めます。ここに不適切なものがつながっていると、本体は起動しません。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapPc">
+    <h2 id="kapPc">Windows PC で</h2>
+    <p>CoreS3 と違い、M5GO のチップには USB が内蔵されていません。専用のチップが USB をシリアル通信に変換します。製造年によって CP2104 または CH9102 です。Windows では、そのチップのメーカーのドライバーが必要です。</p>
+    <div class="box">
+      <h3>本体に入っているチップはどれか</h3>
+      <p>このコマンドはすべてのデバイスを記録し、ボードが接続されるのを待ってから、新しく増えたものだけを表示します。</p>
+      <p><code>$vorher = Get-PnpDevice -PresentOnly | ForEach-Object InstanceId; Read-Host 'Board einstecken, dann Enter'; Get-PnpDevice -PresentOnly | Where-Object { $vorher -notcontains $_.InstanceId } | Format-Table Status, Class, FriendlyName, InstanceId -AutoSize</code></p>
+      <p>最後の列がベンダー ID です。10C4 は Silicon Labs の CP210x、1A86 は WCH の CH9102 です。</p>
+    </div>
+    <div class="box">
+      <h3>チップを読み出す</h3>
+      <p>読み取るだけで何も変更しません。チップ、リビジョン、メモリ容量が表示されます。</p>
+      <p><code>python -m esptool --port COM5 flash-id</code></p>
+      <p>COM5 は例です。実際には Windows がボードに割り当てた番号を使います。</p>
+    </div>
+    <p class="m5-hinweis">どちらのコマンドも CoreS3 では試しましたが、M5GO ではまだです。</p>
+    <p><a href="/ja/labor/mikrocomputer/m5stack/">M5Stack CoreS3 へ</a></p>
+  </section>
+
+  <section aria-labelledby="kapBau">
+    <h2 id="kapBau">メーカーによる変更点</h2>
+    <p>このキットは2018年からあります。製造年によって本体の中身が違います。</p>
+    <ul>
+      <li>2019年6月: 新しいモーションセンサー、MPU9250 に代えて MPU6886 と BMM150</li>
+      <li>2019年7月: TN 画面に代えて IPS 画面</li>
+      <li>2019年11月: 600 mAh に代えて 500 mAh のバッテリー</li>
+      <li>2020年6月: キットの環境センサーは ENV に代えて ENV-II</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">今後の予定</h2>
+    <ul>
+      <li>当社の書き込みソフトには、M5GO がすでにボードとして登録されています。30 本すべてのピンとその警告も含まれます。</li>
+      <li>本体を 1 台接続し、USB チップを特定して、チップを読み出す。</li>
+      <li>自前のものを書き込む前に、工場出荷時のファームウェアを 2 回バックアップして比較する。</li>
+      <li>ポートと 6 つのセンサーを 1 つずつ実測する。</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/labor-kopieren.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Setup and support · Caelum GmbH</title>
+<meta name="description" content="How we set up a new computer to the Caelum standard and support it afterwards: backup with rclone, Linux on every PC, security updates.">
+<link rel="canonical" href="https://www.caelum.one/en/aufbau/">
+<meta property="og:title" content="Setup and support · Caelum GmbH">
+<meta property="og:description" content="Einen Rechner nach Caelum-Standard einrichten und begleiten">
+<meta property="og:url" content="https://www.caelum.one/en/aufbau/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/aufbau.jpg?v=34cc2b0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Setup and support">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 16.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/en/partner/">Partners</a>
+      <a href="/en/community/">Community</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/aufbau</p>
+    <h1>Setup and support</h1>
+    <p>This is how we set up a new computer to the Caelum standard and support it afterwards. Startup.one builds the computer, CAELUM Pandora takes over everyday work. Sign-ins and passwords are always entered by a person; the program shows the step and checks it afterwards.</p>
+  </section>
+
+  <section aria-labelledby="kapCaelum">
+    <h2 id="kapCaelum">Chapter Caelum</h2>
+    <p>Caelum stands for the sky: everything that connects the computer to the cloud.</p>
+
+    <div class="box">
+      <h3>Backup to Google Drive with rclone</h3>
+      <p>rclone connects the computer to the company's Google Drive. Pandora stores the encrypted backup there.</p>
+      <p><strong>Path:</strong> The connection is stored in the file rclone.conf in the folder %APPDATA%\rclone, as the entry “caelum-drive”.</p>
+      <p><strong>Logic:</strong></p>
+      <ol>
+        <li>Startup.one installs rclone (winget, for the signed-in user).</li>
+        <li>If the entry “caelum-drive” is missing, a Pandora script creates it. The person enters the client ID and secret themselves, then signs in to Google in the browser.</li>
+        <li>The step only counts as done once rclone actually gets an answer from Google through the entry. An existing file alone is not enough.</li>
+        <li>Credentials never appear in the profile, in the report or on this page.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Linux on every computer</h3>
+      <p>Every computer gets its own Linux inside Windows (WSL), at most 30 GB, isolated from Windows. The desktop opens in the browser and can only be reached within the company's own network.</p>
+      <p><strong>Automatic updates:</strong> Every day, Linux installs the Ubuntu security updates by itself and never restarts on its own for them.</p>
+    </div>
+
+    <div class="box">
+      <h3>Workstation or agent</h3>
+      <p>With every installation you choose in Startup.one what the computer is for.</p>
+      <ul>
+        <li>Workstation: everything for design and game development – Unity with the modules for Windows, web and Android, Blender with the Caelum extensions, and the game project.</li>
+        <li>Agent: a computer for background tasks and AI – a sealed-off Linux for the agent, a local AI server and joining the network of computers.</li>
+      </ul>
+      <p>The workstation combines what grew on the company's first two computers. The agent is a copy of the computer that hands out the tasks in the network today.</p>
+    </div>
+
+    <div class="box">
+      <h3>Experience from four computers</h3>
+      <p>Four new computers (A to D) were set up with Startup.one. Every run is filed as a report, so each computer learns from the one before.</p>
+      <ol>
+        <li>Computer A was done in one night, except for the steps only a person can do.</li>
+        <li>Computers B and C ran in parallel. This showed: without a GitHub sign-in the projects cannot be fetched, and Startup.one deliberately stops at local changes instead of overwriting them.</li>
+        <li>With this experience, computer D took only one day.</li>
+      </ol>
+      <p>What a person always does: sign-ins, licences, drive encryption and the backup password. Startup.one shows these steps but never types a password.</p>
+    </div>
+
+    <div class="box">
+      <h3>Support</h3>
+      <p>After setup, Startup.one checks every step again and shows what is still open. Pandora makes a backup every evening and keeps the programs up to date.</p>
+      <p><a href="/en/pandora/">To the Pandora page</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Switzerland</span>
+    <span><a href="/en/uebersicht/">Overview</a> · <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Terms</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

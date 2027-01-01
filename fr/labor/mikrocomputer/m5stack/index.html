@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M5Stack CoreS3 sur un PC Windows · Caelum GmbH</title>
+<meta name="description" content="Comment nous trouvons, lisons et sauvegardons un M5Stack CoreS3 sur un PC Windows et parlons à GPIO, UART et I²C depuis la console – avec tout ce qui a raté.">
+<link rel="canonical" href="https://www.caelum.one/fr/labor/mikrocomputer/m5stack/">
+<meta property="og:title" content="M5Stack CoreS3 · Caelum GmbH">
+<meta property="og:description" content="Ein M5Stack CoreS3 am Windows-PC: finden, sichern, über die Konsole steuern">
+<meta property="og:url" content="https://www.caelum.one/fr/labor/mikrocomputer/m5stack/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-mikrocomputer-m5stack.jpg?v=2f1d30b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="M5Stack CoreS3 sur un PC Windows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-m5.css?v=3">
+</head>
+<body class="dev m5-seite">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 23.12.2026 – M5Stack CoreS3 am Windows-PC (Kenny: „Diese Befehle bitte für M5 in caelum.one nehmen“); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/fr/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/fr/labor/mikrocomputer/">Micro-ordinateurs</a>
+      <a href="/fr/labor/">Labo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/mikrocomputer/m5stack</p>
+    <h1>Un M5Stack CoreS3 sur un PC Windows</h1>
+    <p>Un petit cube avec écran, batterie et ESP32-S3. Cette page montre comment nous le trouvons, le lisons et le sauvegardons sur un PC Windows, et comment nous pilotons ses ports GPIO, UART et I²C depuis la console.</p>
+  </section>
+
+  <section aria-labelledby="kapGemessen">
+    <h2 id="kapGemessen">Ce qui a été mesuré sur l'appareil</h2>
+    <p>La carte a indiqué elle-même ces valeurs le 23.12.2026 ; elles ne viennent pas de la fiche technique.</p>
+    <div class="box">
+      <ul>
+        <li>Puce : ESP32-S3, révision 0.2, deux cœurs à 240 MHz</li>
+        <li>Radio : Wi-Fi et Bluetooth 5 (LE)</li>
+        <li>Mémoire : 16 Mo de flash</li>
+        <li>USB : intégré à la puce, identifiant fabricant 303A:1001 (Espressif)</li>
+        <li>Pilote : aucun, Windows annonce lui-même un port série</li>
+      </ul>
+      <p>Lu avec une seule commande :</p>
+      <p><code>python -m esptool --port COM7 flash-id</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchritte">
+    <h2 id="kapSchritte">Les étapes</h2>
+    <p>Les commandes s’exécutent dans PowerShell sur le PC Windows. COM7 est un exemple : chez toi, c’est le numéro que Windows attribue à la carte.</p>
+    <p>Sous les commandes figure ce qu’elles ont affiché chez nous. Le numéro de série et l’adresse MAC sont remplacés par ….</p>
+
+    <div class="box">
+      <h3>1. Les outils</h3>
+      <p>esptool lit et écrit la mémoire de la puce. mpremote envoie des commandes à MicroPython sur la carte.</p>
+      <p><code>pip install esptool mpremote</code></p>
+    </div>
+
+    <div class="box">
+      <h3>2. Trouver la carte</h3>
+      <p>La commande mémorise tous les appareils, attend que la carte soit branchée, puis n’affiche que ce qui est nouveau.</p>
+      <p><code>$vorher = Get-PnpDevice -PresentOnly | ForEach-Object InstanceId; Read-Host 'Board einstecken, dann Enter'; Get-PnpDevice -PresentOnly | Where-Object { $vorher -notcontains $_.InstanceId } | Format-Table Status, Class, FriendlyName, InstanceId -AutoSize</code></p>
+      <p class="m5-ergebnis-titel">Notre résultat</p>
+      <pre class="m5-ergebnis"><code>Status Class     FriendlyName               InstanceId
+------ -----     ------------               ----------
+OK     Ports     Serielles USB-Gerät (COM7) USB\VID_303A&amp;PID_1001&amp;MI_00\…
+OK     USB       USB-Verbundgerät           USB\VID_303A&amp;PID_1001\…
+OK     USBDevice USB JTAG/serial debug unit USB\VID_303A&amp;PID_1001&amp;MI_02\…</code></pre>
+      <p>L’identifiant fabricant indique quelle puce USB est dans la carte : 303A est l’USB intégré d’Espressif, 10C4 un CP210x de Silicon Labs, 1A86 un CH340 ou CH9102 de WCH. Seuls les deux derniers ont besoin de leur propre pilote.</p>
+      <p>Tous les ports série d’un coup d’œil :</p>
+      <p><code>mpremote connect list</code></p>
+      <p class="m5-ergebnis-titel">Notre résultat</p>
+      <pre class="m5-ergebnis"><code>COM7 … 303a:1001 Microsoft None</code></pre>
+    </div>
+
+    <div class="box">
+      <h3>3. Lire la puce</h3>
+      <p>Cela ne fait que lire et ne change rien. On voit la puce, sa révision et la taille de la mémoire.</p>
+      <p><code>python -m esptool --port COM7 flash-id</code></p>
+      <p class="m5-ergebnis-titel">Notre résultat</p>
+      <pre class="m5-ergebnis"><code>Connected to ESP32-S3 on COM7:
+Chip type:          ESP32-S3 (QFN56) (revision v0.2)
+Features:           Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz
+Crystal frequency:  40MHz
+USB mode:           USB-Serial/JTAG
+
+Detected flash size: 16MB
+Flash type set in eFuse: quad (4 data lines)
+Flash voltage set by a strapping pin: 3.3V</code></pre>
+    </div>
+
+    <div class="box">
+      <h3>4. Sauvegarder le firmware d’usine</h3>
+      <p>Un nouveau firmware écrase le programme d’usine. Avec cette copie, on peut le restaurer à tout moment. Le fichier doit ensuite faire exactement 16 Mo.</p>
+      <p><code>python -m esptool --port COM7 read-flash 0 0x1000000 C:\Users\beispiel\Downloads\m5_werk_sicherung.bin</code></p>
+    </div>
+
+    <div class="box">
+      <h3>5. Installer UIFlow2</h3>
+      <p>Avec le programme M5Burner du fabricant. Le bon appareil compte : CoreS3, pas Core. Le firmware de l’ancien Core ne fonctionne pas sur le S3. On indique aussi le port et le Wi-Fi par lequel la carte se connectera ensuite à l’interface du navigateur.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapPins">
+    <h2 id="kapPins">Les ports</h2>
+    <p class="m5-hinweis">Selon le fabricant, pas encore mesuré sur la carte. Comparer avec l’inscription avant de brancher quoi que ce soit.</p>
+    <div class="box">
+      <ul>
+        <li>Port A, rouge : I²C avec SDA sur G2 et SCL sur G1</li>
+        <li>Port B, noir : GPIO et analogique sur G9 et G8</li>
+        <li>Port C, bleu : UART avec RX sur G18 et TX sur G17</li>
+        <li>Interne : I²C sur G12 et G11 pour la puce d’alimentation, le capteur de mouvement et l’horloge</li>
+        <li>Toutes les broches fonctionnent en 3,3 V. 5 V sur une entrée peut détruire la puce.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">Commandes utiles</h2>
+    <p>Toutes s’exécutent dans PowerShell sur le PC Windows et passent par USB vers MicroPython sur la carte. UIFlow2 ou MicroPython doit être installé.</p>
+
+    <div class="box">
+      <h3>I²C</h3>
+      <p>Quels appareils sont branchés sur le port A. La réponse est une liste d’adresses en nombres décimaux.</p>
+      <p><code>mpremote connect COM7 exec "from machine import I2C, Pin; print(I2C(0, scl=Pin(1), sda=Pin(2)).scan())"</code></p>
+      <p>Les composants de la carte elle-même. Plusieurs adresses devraient apparaître ici.</p>
+      <p><code>mpremote connect COM7 exec "from machine import I2C, Pin; print(I2C(1, scl=Pin(11), sda=Pin(12)).scan())"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>GPIO</h3>
+      <p>Activer une broche du port B et lire l’autre.</p>
+      <p><code>mpremote connect COM7 exec "from machine import Pin; Pin(9, Pin.OUT).value(1); print(Pin(8, Pin.IN).value())"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>UART</h3>
+      <p>Un autotest sur le port C : relier RX et TX par un fil. Ce qui est envoyé revient aussitôt.</p>
+      <p><code>mpremote connect COM7 exec "from machine import UART; import time; u = UART(1, baudrate=115200, tx=17, rx=18); u.write(b'hallo'); time.sleep(0.1); print(u.read())"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Console</h3>
+      <p>Taper directement dans MicroPython. Quitter avec Ctrl et le crochet fermant.</p>
+      <p><code>mpremote connect COM7 repl</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Quand le port est occupé</h3>
+      <p>Un port ne peut être ouvert que par un seul programme à la fois. Cette liste montre quels programmes Python tournent et avec quoi.</p>
+      <p><code>Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Select-Object ProcessId, CommandLine | Format-Table -AutoSize -Wrap</code></p>
+      <p>Voici ce qui s’affiche quand un autre programme retient le port :</p>
+      <p class="m5-ergebnis-titel">Notre résultat</p>
+      <pre class="m5-ergebnis"><code>ERROR: A fatal error occurred: Could not open COM7, the port is busy or doesn't exist.
+(could not open port 'COM7': PermissionError(13, 'Zugriff verweigert', None, 5))</code></pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchief">
+    <h2 id="kapSchief">Ce qui a mal tourné</h2>
+    <ul>
+      <li>Nous avions d’abord installé un pilote pour la puce CP210x. Inutile : le S3 intègre son USB dans la puce, et Windows le connaît déjà.</li>
+      <li>Le pilote ne s’installait pas, car son fichier portait un autre nom que dans la notice et se trouvait un dossier plus bas. Depuis, nous cherchons d’abord le fichier.</li>
+      <li>Windows ne voyait pas du tout la carte, alors que l’écran était allumé. Le câble ne faisait que charger. Avec un câble de données, le port est apparu aussitôt.</li>
+      <li>Le brochage de l’ancien Core ne correspond pas au CoreS3. C’est pourquoi nous lisons d’abord la puce avant de commuter des broches.</li>
+      <li>« Accès refusé » sur le port, même après l’avoir rebranché : un autre programme le retenait. Nous cherchons encore lequel.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">La suite</h2>
+    <ul>
+      <li>Installer UIFlow2 et mesurer les ports sur la carte.</li>
+      <li>Le Raspberry Pi flashe la carte par USB, comme les autres cartes radio.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suisse</span>
+    <span><a href="/fr/uebersicht/">Plan du site</a> · <a href="/impressum.html">Mentions légales</a> · <a href="/datenschutz.html">Confidentialité</a> · <a href="/agb.html">CGV</a></span>
+  </div>
+</footer>
+<script src="/assets/labor-kopieren.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

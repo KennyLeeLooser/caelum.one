@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raspberry Pi as a small server · Caelum GmbH</title>
+<meta name="description" content="How we bring a Raspberry Pi 5 into service next to a work PC over SSH: write the card, find it on the network, log in, measure and set up – with everything that went wrong.">
+<link rel="canonical" href="https://www.caelum.one/en/labor/linux/raspberry-pi/">
+<meta property="og:title" content="Raspberry Pi · Caelum GmbH">
+<meta property="og:description" content="Ein Raspberry Pi als kleiner Server: in Betrieb nehmen per SSH">
+<meta property="og:url" content="https://www.caelum.one/en/labor/linux/raspberry-pi/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-raspberry-pi.jpg?v=2a5c859">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Raspberry Pi as a small server">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-pi-relais.css?v=3">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Raspberry Pi in Betrieb nehmen; Abschnitt „Nützliche Befehle“ 23.12.2026 (Kenny: „Bitte alle diese nützlichen Befehle auf caelum.one ergänzen“, allgemein mit erfundenen Namen) (Auftrag Kenny 22.12.2026: „diese schritte zeigen und in caelum.one unter raspberry pi nehmen“; 23.12.2026 Relais-Schaubild „diese funktionen … unter server und raspberry Pi schön einbinden“); Freigabe durch Kenny Looser (GB-8). Alle Namen und Adressen in den Befehlen sind erfundene Beispiele. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/en/labor/linux/">Linux</a>
+      <a href="/en/labor/">Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/raspberry-pi</p>
+    <h1>A Raspberry Pi as a small server next to the PC</h1>
+    <p>Since December 2026 a Raspberry Pi has been standing next to one of our work PCs. It will monitor services in the team, switch computers on via relays and later flash boards. Here is how we bring it into service from the Windows PC over SSH.</p>
+  </section>
+
+  <section aria-labelledby="kapGemessen">
+    <h2 id="kapGemessen">What was measured on the device</h2>
+    <p>We read these values from the Pi itself on 22.12.2026, not from the data sheet.</p>
+    <div class="box">
+      <ul>
+        <li>Model: Raspberry Pi 5 Model B, revision 1.1</li>
+        <li>Memory: 8 GB</li>
+        <li>Storage: microSD card with 64 GB</li>
+        <li>System: Raspberry Pi OS on Debian 13 “Trixie”, 64-bit</li>
+      </ul>
+      <p>Read with a single command from the PC:</p>
+      <p><code>ssh pi-nutzer@192.0.2.10 "hostname; cat /proc/device-tree/model; echo; free -h; lsblk; uname -a"</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchritte">
+    <h2 id="kapSchritte">The steps</h2>
+    <p>The commands run in PowerShell on the Windows PC. Host name, user and address here are made-up examples: use your real values, without angle brackets.</p>
+
+    <div class="box">
+      <h3>1. Write the card</h3>
+      <p>The Raspberry Pi Imager puts Raspberry Pi OS Lite (64-bit) on the microSD card. In the settings we set the host name, the user and SSH with key only. That includes the PC's public key.</p>
+      <p>This command shows the public key on the PC:</p>
+      <p><code>Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub</code></p>
+    </div>
+
+    <div class="box">
+      <h3>2. Find the Pi on the network</h3>
+      <p>The network name did not resolve on our PC. So we find the address by the manufacturer prefix in the Pi's hardware address:</p>
+      <p><code>arp -a | Select-String 88-a2-9e</code></p>
+      <p>If the card was rewritten, the Pi has a new host key. Then delete the old one on the PC:</p>
+      <p><code>ssh-keygen -R 192.0.2.10</code></p>
+    </div>
+
+    <div class="box">
+      <h3>3. Log in and measure</h3>
+      <p>With the user from the Imager and the PC's key. No password is needed.</p>
+      <p><code>ssh pi-nutzer@192.0.2.10</code></p>
+    </div>
+
+    <div class="box">
+      <h3>4. Admin rights without a password</h3>
+      <p>A server should not ask for the password on every command. A rule in the sudo settings allows this for this one user. It is only safe because SSH login works with a key only.</p>
+      <p><code>ssh -t pi-nutzer@192.0.2.10 "echo 'pi-nutzer ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/010_pi-nutzer-nopasswd &gt;/dev/null &amp;&amp; sudo chmod 440 /etc/sudoers.d/010_pi-nutzer-nopasswd &amp;&amp; sudo visudo -c"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>5. Bring the scripts to the Pi</h3>
+      <p>Only the folders that are needed, packed straight from Git. This keeps the scripts' line endings right for Linux, whatever is checked out on the PC.</p>
+      <p><code>git -C "C:\Projekte\beispiel" archive -o "$env:TEMP\pi.tar" HEAD skripte/pi</code></p>
+      <p><code>scp "$env:TEMP\pi.tar" pi-nutzer@192.0.2.10:</code></p>
+      <p><code>ssh pi-nutzer@192.0.2.10 "tar xf pi.tar"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>6. Set up</h3>
+      <p>A setup script that we read line by line beforehand fetches everything from the official sources: security updates, firewall, protection against login attempts, Docker and the private network Tailscale. For Tailscale a login link appears that a person confirms.</p>
+      <p>After that a small control station runs on the Pi as a service. Its status page can only be reached in the private network and only be used with a keyword.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">Useful commands</h2>
+    <p>Everything runs in PowerShell on the Windows PC and goes to the Pi or the other computers via SSH, so there is no need to log in anywhere separately. Names and addresses are made-up examples.</p>
+
+    <div class="box">
+      <h3>Check the current state</h3>
+      <p>Is the Pi on the private network, and is its service running?</p>
+      <p><code>ssh pi-nutzer@mein-pi "hostname; tailscale ip -4; systemctl is-active leitstand"</code></p>
+      <p>Why a service is not running: the latest messages.</p>
+      <p><code>ssh -t pi-nutzer@mein-pi "sudo journalctl -u leitstand -n 20 --no-pager"</code></p>
+      <p>Where a name really points on the PC. An old entry in the SSH settings can redirect it.</p>
+      <p><code>ssh -G mein-pi | Select-String "^hostname"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Names and addresses</h3>
+      <p>Which devices on the private network are online right now.</p>
+      <p><code>tailscale status</code></p>
+      <p>Does the Pi know a name by itself, and what does Tailscale say? If the first line stays empty, only Tailscale knows the name. Then connect via the Tailscale address.</p>
+      <p><code>ssh pi-nutzer@mein-pi "getent hosts pc-windows; tailscale ip -4 pc-windows"</code></p>
+      <p>Network cards and MAC address of a Linux PC, for waking it over the network.</p>
+      <p><code>ssh nutzer@pc-linux 'ip route show default; ip -br link'</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Distribute keys</h3>
+      <p>Create the Pi’s own key, only if none exists yet, and show the public part.</p>
+      <p><code>ssh pi-nutzer@mein-pi "test -f ~/.ssh/id_ed25519 || ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519; cat ~/.ssh/id_ed25519.pub"</code></p>
+      <p>Add the Pi’s key on a Linux PC, only if it is still missing there.</p>
+      <p><code>$k = ssh pi-nutzer@mein-pi "cat ~/.ssh/id_ed25519.pub"</code></p>
+      <p><code>ssh nutzer@pc-linux "grep -qxF '$k' ~/.ssh/authorized_keys 2&gt;/dev/null || echo '$k' &gt;&gt; ~/.ssh/authorized_keys"</code></p>
+      <p>On a Windows PC, in PowerShell as administrator. Then set the permissions the way OpenSSH requires.</p>
+      <p><code>Add-Content -Path C:\ProgramData\ssh\administrators_authorized_keys -Value $k</code></p>
+      <p><code>icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "*S-1-5-32-544:F" /grant "*S-1-5-18:F"</code></p>
+      <p>Check from the Pi whether it reaches a PC: never with a password, and on first contact it remembers the host key.</p>
+      <p><code>ssh pi-nutzer@mein-pi "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new nutzer@pc-linux hostname"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Several lines at once</h3>
+      <p>Run a whole piece of Bash on the Pi from the PC without logging in there. tr removes the Windows line endings.</p>
+      <p><code>"hostname; uptime; df -h /" | ssh pi-nutzer@mein-pi "tr -d '\r' | bash"</code></p>
+    </div>
+  </section>
+
+  <section class="pr-platz" data-pirelais aria-label="What the Pi switches"></section>
+
+  <section aria-labelledby="kapSchief">
+    <h2 id="kapSchief">What went wrong</h2>
+    <ul>
+      <li>“Permission denied” although the key was right: the user on the card had a different name than in the guide. Since then we change every place at once when a name changes, in every guide.</li>
+      <li>“hostname contains invalid characters”: the address was still in angle brackets like the placeholder. PowerShell does not accept them.</li>
+      <li>“No such file or directory”: the commands ran in the wrong folder. Since then we give the full path.</li>
+      <li>At first the Pi offered password login next to the key. The setup switches it off.</li>
+      <li>“Permission denied” again, a day later: one of our own scripts had bent the Pi's entry in the PC's SSH settings to point at the server, because its search pattern matched both names. Since then we compare computer names exactly, not just their beginning.</li>
+      <li>The status page stayed empty although the service was running: Windows computers answer over SSH in an old character table. A single “ü” crashed the refresh. Now the Pi reads both character tables.</li>
+      <li>The Pi could not reach a PC although the PC was online and reachable from the work PC: the Pi did not know the short name itself, only Tailscale did. Now the Pi looks up every target in Tailscale.</li>
+      <li>On the work PC the Pi’s name pointed into the local network, but its status page only listens on the private network. That is why we open the page via the Tailscale address.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">What comes next</h2>
+    <ul>
+      <li>Relays on the Pi's pins switch the power buttons of the PCs. The pins stay locked until everything is wired and measured.</li>
+      <li>The Pi flashes boards over USB, as a Linux on the PC does today.</li>
+      <li>We still have to measure the board's dimensions and part positions. Until then they count as estimated.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Switzerland</span>
+    <span><a href="/en/uebersicht/">Overview</a> · <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Terms</a></span>
+  </div>
+</footer>
+<script src="/assets/labor-pi-relais.js?v=3" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

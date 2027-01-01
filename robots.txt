@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.caelum.one/sitemap.xml
+Sitemap: https://www.caelum.one/sitemap-sprachen.xml

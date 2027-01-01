@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 24.12.2026 – Caelum Online im Browser (Handy und PC), gleiche Strecke und gleicher Server wie das Windows-Spiel. Freigabe Kenny (GB-8) offen. -->
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' wss://spiel.caelum.one; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d1117">
+<title>Caelum Online · Гонки в браузере · Caelum GmbH</title>
+<meta name="description" content="Caelum Online в браузере: RC-гонки против игроков на ПК и телефоне, на том же сервере, что и игра для Windows.">
+<link rel="canonical" href="https://www.caelum.one/ru/rennen/">
+<meta property="og:title" content="Caelum Online · Гонка в браузере">
+<meta property="og:description" content="RC-Rennen online – am Handy oder am PC, gegen Spieler im Windows-Spiel.">
+<meta property="og:url" content="https://www.caelum.one/ru/rennen/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/rennen.jpg?v=0d4e5e4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Гонка в браузере · Caelum Online">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/rennen.css?v=4">
+<link rel="stylesheet" href="/assets/serverstand.css?v=1">
+</head>
+<body class="rn">
+<canvas id="bahn" class="rn-bahn" aria-label="Трасса"></canvas>
+
+<header class="rn-kopf">
+  <span class="rn-punkt" id="punkt" aria-hidden="true"></span>
+  <b class="rn-titel">CAELUM ONLINE</b>
+  <span class="rn-zustand" id="zustand">не подключён</span>
+  <span class="rn-wert" id="kanal-anz" hidden><span>Канал</span> <b id="kanal-nr">1</b></span>
+  <span class="rn-wert" id="pad-anz" hidden>🎮</span>
+  <span class="rn-wert" id="ping-anz" hidden><b id="ping">–</b> <span>мс</span></span>
+</header>
+
+<div class="rn-mitte" id="mitte" hidden><b id="gross"></b><span id="klein"></span></div>
+
+<aside class="rn-liste" id="liste-box" hidden>
+  <div class="rn-runde" id="runde-box" hidden><span>Круг</span> <b id="runde">1</b> / <b id="runden">3</b></div>
+  <ol id="liste"></ol>
+</aside>
+
+<section class="rn-start" id="start">
+  <div class="rn-titelzeile"><h1>Caelum Online</h1><output class="serverstand"></output></div>
+  <p class="rn-unter">RC-гонки в браузере – против игроков на ПК и телефоне.</p>
+  <label><span>Имя</span> <input id="name" maxlength="24" autocomplete="nickname" spellcheck="false"></label>
+  <label><span>Канал</span> <select id="kanal"></select></label>
+  <label><span>Размер нового канала</span> <select id="groesse"><option value="4">4 игрока</option><option value="8" selected>8 игроков</option><option value="16">16 игроков</option><option value="32">32 игрока</option></select></label>
+  <button id="los" class="rn-knopf rn-haupt">Подключить</button>
+  <p class="rn-hinweis">Управление: стрелки или WASD, геймпад или поля внизу на телефоне. Канал 1 – главный зал.</p>
+  <p class="rn-hinweis rn-fehler" id="fehler" role="alert" hidden></p>
+  <p class="rn-hinweis" id="ohne" hidden><a href="/ru/developer/online/#lokal">Ехать без сервера: вдвоём или против автопилота</a></p>
+  <p class="rn-hinweis"><a href="/ru/developer/multiplayer/">Как работает сервер</a> · <a href="/ru/developer/#second">Все демо</a></p>
+</section>
+
+<nav class="rn-knoepfe" id="knoepfe" hidden>
+  <button id="bereit" class="rn-knopf rn-haupt" hidden>Готово к запуску</button>
+  <button id="neu" class="rn-knopf" hidden>Новая гонка</button>
+  <button id="strecke" class="rn-knopf" hidden>Выбрать малую трассу</button>
+  <button id="einladen" class="rn-knopf">Пригласить</button>
+  <button id="vollbild" class="rn-knopf">Во весь экран</button>
+  <button id="weg" class="rn-knopf">Выйти</button>
+</nav>
+
+<p class="rn-kurz" id="kurz" role="status" hidden></p>
+
+<div class="rn-steuer" id="steuer" hidden>
+  <div class="rn-seite">
+    <button class="rn-pad" data-taste="links" aria-label="Слева">◀</button>
+    <button class="rn-pad" data-taste="rechts" aria-label="Справа">▶</button>
+  </div>
+  <div class="rn-seite">
+    <button class="rn-pad rn-bremse" data-taste="bremse" aria-label="Тормоз">▼</button>
+    <button class="rn-pad rn-gas" data-taste="gas" aria-label="Газ">▲</button>
+  </div>
+</div>
+
+<script src="/assets/rennen.js?v=4" defer></script>
+<script src="/assets/serverstand.js?v=2" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

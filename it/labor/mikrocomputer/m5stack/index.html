@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M5Stack CoreS3 su un PC Windows · Caelum GmbH</title>
+<meta name="description" content="Come troviamo, leggiamo e salviamo un M5Stack CoreS3 su un PC Windows e usiamo GPIO, UART e I²C dalla console – con tutto ciò che è andato storto.">
+<link rel="canonical" href="https://www.caelum.one/it/labor/mikrocomputer/m5stack/">
+<meta property="og:title" content="M5Stack CoreS3 · Caelum GmbH">
+<meta property="og:description" content="Ein M5Stack CoreS3 am Windows-PC: finden, sichern, über die Konsole steuern">
+<meta property="og:url" content="https://www.caelum.one/it/labor/mikrocomputer/m5stack/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-mikrocomputer-m5stack.jpg?v=2f1d30b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="M5Stack CoreS3 su un PC Windows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-m5.css?v=3">
+</head>
+<body class="dev m5-seite">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 23.12.2026 – M5Stack CoreS3 am Windows-PC (Kenny: „Diese Befehle bitte für M5 in caelum.one nehmen“); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/it/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/it/labor/mikrocomputer/">Microcomputer</a>
+      <a href="/it/labor/">Laboratorio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/mikrocomputer/m5stack</p>
+    <h1>Un M5Stack CoreS3 su un PC Windows</h1>
+    <p>Un piccolo cubo con schermo, batteria e un ESP32-S3. Qui spieghiamo come lo troviamo, lo leggiamo e lo salviamo su un PC Windows e come usiamo la console per comandare le sue porte GPIO, UART e I²C.</p>
+  </section>
+
+  <section aria-labelledby="kapGemessen">
+    <h2 id="kapGemessen">Cosa è stato misurato sul dispositivo</h2>
+    <p>Questi valori li ha riportati la scheda stessa il 23.12.2026, non la scheda tecnica.</p>
+    <div class="box">
+      <ul>
+        <li>Chip: ESP32-S3, revisione 0.2, due core a 240 MHz</li>
+        <li>Radio: Wi-Fi e Bluetooth 5 (LE)</li>
+        <li>Memoria: 16 MB di flash</li>
+        <li>USB: integrato nel chip, ID produttore 303A:1001 (Espressif)</li>
+        <li>Driver: nessuno, Windows segnala da solo una porta seriale</li>
+      </ul>
+      <p>Letto con un solo comando:</p>
+      <p><code>python -m esptool --port COM7 flash-id</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchritte">
+    <h2 id="kapSchritte">I passaggi</h2>
+    <p>I comandi girano in PowerShell sul PC Windows. COM7 è un esempio: da te c’è il numero che Windows assegna alla scheda.</p>
+    <p>Sotto i comandi c’è ciò che hanno restituito da noi. Numero di serie e indirizzo MAC sono sostituiti da ….</p>
+
+    <div class="box">
+      <h3>1. Gli strumenti</h3>
+      <p>esptool legge e scrive la memoria del chip. mpremote invia comandi a MicroPython sulla scheda.</p>
+      <p><code>pip install esptool mpremote</code></p>
+    </div>
+
+    <div class="box">
+      <h3>2. Trovare la scheda</h3>
+      <p>Il comando memorizza tutti i dispositivi, aspetta che la scheda venga collegata e poi mostra solo ciò che è nuovo.</p>
+      <p><code>$vorher = Get-PnpDevice -PresentOnly | ForEach-Object InstanceId; Read-Host 'Board einstecken, dann Enter'; Get-PnpDevice -PresentOnly | Where-Object { $vorher -notcontains $_.InstanceId } | Format-Table Status, Class, FriendlyName, InstanceId -AutoSize</code></p>
+      <p class="m5-ergebnis-titel">Il nostro risultato</p>
+      <pre class="m5-ergebnis"><code>Status Class     FriendlyName               InstanceId
+------ -----     ------------               ----------
+OK     Ports     Serielles USB-Gerät (COM7) USB\VID_303A&amp;PID_1001&amp;MI_00\…
+OK     USB       USB-Verbundgerät           USB\VID_303A&amp;PID_1001\…
+OK     USBDevice USB JTAG/serial debug unit USB\VID_303A&amp;PID_1001&amp;MI_02\…</code></pre>
+      <p>L’ID produttore dice quale chip USB c’è nella scheda: 303A è l’USB integrato di Espressif, 10C4 un CP210x di Silicon Labs, 1A86 un CH340 o CH9102 di WCH. Solo gli ultimi due hanno bisogno di un driver proprio.</p>
+      <p>Tutte le porte seriali in un colpo d’occhio:</p>
+      <p><code>mpremote connect list</code></p>
+      <p class="m5-ergebnis-titel">Il nostro risultato</p>
+      <pre class="m5-ergebnis"><code>COM7 … 303a:1001 Microsoft None</code></pre>
+    </div>
+
+    <div class="box">
+      <h3>3. Leggere il chip</h3>
+      <p>Legge soltanto e non cambia nulla. Mostra il chip, la revisione e la dimensione della memoria.</p>
+      <p><code>python -m esptool --port COM7 flash-id</code></p>
+      <p class="m5-ergebnis-titel">Il nostro risultato</p>
+      <pre class="m5-ergebnis"><code>Connected to ESP32-S3 on COM7:
+Chip type:          ESP32-S3 (QFN56) (revision v0.2)
+Features:           Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz
+Crystal frequency:  40MHz
+USB mode:           USB-Serial/JTAG
+
+Detected flash size: 16MB
+Flash type set in eFuse: quad (4 data lines)
+Flash voltage set by a strapping pin: 3.3V</code></pre>
+    </div>
+
+    <div class="box">
+      <h3>4. Salvare il firmware di fabbrica</h3>
+      <p>Un nuovo firmware sovrascrive il programma di fabbrica. Con questa copia si può ripristinare in qualsiasi momento. Il file deve poi essere esattamente di 16 MB.</p>
+      <p><code>python -m esptool --port COM7 read-flash 0 0x1000000 C:\Users\beispiel\Downloads\m5_werk_sicherung.bin</code></p>
+    </div>
+
+    <div class="box">
+      <h3>5. Installare UIFlow2</h3>
+      <p>Con il programma M5Burner del produttore. Conta il dispositivo giusto: CoreS3, non Core. Il firmware del vecchio Core non funziona sul S3. Si indicano anche la porta e il Wi-Fi con cui la scheda si collegherà poi all’interfaccia nel browser.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapPins">
+    <h2 id="kapPins">Le porte</h2>
+    <p class="m5-hinweis">Secondo il produttore, non ancora misurato sulla scheda. Prima di collegare, confrontare con la stampa.</p>
+    <div class="box">
+      <ul>
+        <li>Porta A, rossa: I²C con SDA su G2 e SCL su G1</li>
+        <li>Porta B, nera: GPIO e analogico su G9 e G8</li>
+        <li>Porta C, blu: UART con RX su G18 e TX su G17</li>
+        <li>Interno: I²C su G12 e G11 per chip di alimentazione, sensore di movimento e orologio</li>
+        <li>Tutti i pin lavorano a 3,3 V. 5 V su un ingresso possono distruggere il chip.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">Comandi utili</h2>
+    <p>Tutti girano in PowerShell sul PC Windows e passano via USB a MicroPython sulla scheda. Serve UIFlow2 o MicroPython installato.</p>
+
+    <div class="box">
+      <h3>I²C</h3>
+      <p>Quali dispositivi sono collegati alla porta A. La risposta sono indirizzi in numeri decimali.</p>
+      <p><code>mpremote connect COM7 exec "from machine import I2C, Pin; print(I2C(0, scl=Pin(1), sda=Pin(2)).scan())"</code></p>
+      <p>I componenti della scheda stessa. Qui dovrebbero comparire diversi indirizzi.</p>
+      <p><code>mpremote connect COM7 exec "from machine import I2C, Pin; print(I2C(1, scl=Pin(11), sda=Pin(12)).scan())"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>GPIO</h3>
+      <p>Accendere un pin della porta B e leggere l’altro.</p>
+      <p><code>mpremote connect COM7 exec "from machine import Pin; Pin(9, Pin.OUT).value(1); print(Pin(8, Pin.IN).value())"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>UART</h3>
+      <p>Un autotest sulla porta C: collegare RX e TX con un filo. Ciò che viene inviato torna subito indietro.</p>
+      <p><code>mpremote connect COM7 exec "from machine import UART; import time; u = UART(1, baudrate=115200, tx=17, rx=18); u.write(b'hallo'); time.sleep(0.1); print(u.read())"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Console</h3>
+      <p>Scrivere direttamente in MicroPython. Uscire con Ctrl e la parentesi quadra chiusa.</p>
+      <p><code>mpremote connect COM7 repl</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Quando la porta è occupata</h3>
+      <p>Una porta può essere aperta da un solo programma alla volta. Questo elenco mostra quali programmi Python sono in esecuzione e con cosa.</p>
+      <p><code>Get-CimInstance Win32_Process -Filter "Name='python.exe'" | Select-Object ProcessId, CommandLine | Format-Table -AutoSize -Wrap</code></p>
+      <p>Ecco cosa appare quando un altro programma trattiene la porta:</p>
+      <p class="m5-ergebnis-titel">Il nostro risultato</p>
+      <pre class="m5-ergebnis"><code>ERROR: A fatal error occurred: Could not open COM7, the port is busy or doesn't exist.
+(could not open port 'COM7': PermissionError(13, 'Zugriff verweigert', None, 5))</code></pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchief">
+    <h2 id="kapSchief">Cosa è andato storto</h2>
+    <ul>
+      <li>All’inizio avevamo installato un driver per il chip CP210x. Inutile: il S3 ha l’USB integrato nel chip e Windows lo conosce già.</li>
+      <li>Il driver non si installava perché il suo file aveva un altro nome rispetto alle istruzioni e stava una cartella più in basso. Da allora cerchiamo prima il file.</li>
+      <li>Windows non vedeva affatto la scheda, anche se lo schermo era acceso. Il cavo serviva solo a caricare. Con un cavo dati la porta è comparsa subito.</li>
+      <li>La piedinatura del vecchio Core non corrisponde al CoreS3. Per questo leggiamo prima il chip, prima di commutare i pin.</li>
+      <li>«Accesso negato» sulla porta, anche dopo averla ricollegata: un altro programma la tratteneva. Stiamo ancora cercando quale.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">Come proseguire</h2>
+    <ul>
+      <li>Installare UIFlow2 e misurare le porte sulla scheda.</li>
+      <li>Il Raspberry Pi flasha la scheda via USB, come le altre schede radio.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Svizzera</span>
+    <span><a href="/it/uebersicht/">Panoramica</a> · <a href="/impressum.html">Note legali</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Condizioni generali</a></span>
+  </div>
+</footer>
+<script src="/assets/labor-kopieren.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

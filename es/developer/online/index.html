@@ -1,0 +1,188 @@
+<!doctype html>
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Startmenü Caelum Online wie im Spiel. Freigabe Kenny (GB-8) offen. -->
+<html lang="es">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' wss://spiel.caelum.one; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caelum Online · Menú de inicio · Caelum GmbH</title>
+<meta name="description" content="El menú de inicio de Caelum Online en el navegador – como en el juego: carrera en línea, local para dos, ajustes.">
+<link rel="canonical" href="https://www.caelum.one/es/developer/online/">
+<meta property="og:title" content="Caelum Online · Menú de inicio">
+<meta property="og:description" content="Das Startmenü von Caelum Online im Browser – so wie im Spiel.">
+<meta property="og:url" content="https://www.caelum.one/es/developer/online/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer-online.jpg?v=7fbb57d">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Caelum Online · Menú de inicio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/online-menue.css?v=6">
+<link rel="stylesheet" href="/assets/serverstand.css?v=1">
+</head>
+<body class="om">
+<div class="om-buehne">
+  <img class="om-strecke" src="/assets/online/strecke.svg" alt="" aria-hidden="true">
+  <img class="om-autos" src="/assets/online/autos.svg" alt="" aria-hidden="true">
+  <main class="om-bild" id="menue" data-format="handheld">
+    <header class="om-kopf">
+      <h1 class="om-titel" id="om-titel">CAELUM ONLINE</h1>
+      <p class="om-unter" data-fuer="start">Carrera RC · hasta 250 jugadores</p>
+      <p class="om-unter" data-fuer="online" hidden><output class="serverstand">Servidor del estudio</output></p>
+    </header>
+
+    <!-- Start: Kacheln -->
+    <section class="om-seite om-kacheln" data-seite="start" aria-label="Menú de inicio">
+      <button class="om-kachel" data-ziel="online"><span class="om-gross"><svg class="om-ikon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="7" ry="16"/><path d="M8 24h32M11 15h26M11 33h26"/><circle cx="40" cy="10" r="3.5" class="om-voll"/><circle cx="8" cy="40" r="3.5" class="om-voll"/></svg><span>ONLINE</span></span><span class="om-text"><b>Carrera en línea</b><br>Servidor del estudio · hasta 250 jugadores</span></button>
+      <button class="om-kachel" data-ziel="lokal"><span class="om-gross"><svg class="om-ikon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="14" width="16" height="22" rx="7"/><rect x="27" y="14" width="16" height="22" rx="7"/><circle cx="13" cy="21" r="2.5" class="om-voll"/><circle cx="35" cy="29" r="2.5" class="om-voll"/></svg><span>2J</span></span><span class="om-text"><b>Local · 2 jugadores</b><br>Joy-Con o teclado</span></button>
+      <button class="om-kachel" data-ziel="einstellungen"><span class="om-gross"><svg class="om-ikon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h32M8 24h32M8 34h32"/><circle cx="30" cy="14" r="4" class="om-voll"/><circle cx="16" cy="24" r="4" class="om-voll"/><circle cx="26" cy="34" r="4" class="om-voll"/></svg><span>AJU</span></span><span class="om-text"><b>Ajustes</b><br>Nombre, formato</span></button>
+      <a class="om-kachel" href="/es/developer/"><span class="om-gross"><svg class="om-ikon" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 8H10v32h10M22 24h18M33 17l7 7-7 7"/></svg><span>FIN</span></span><span class="om-text"><b>Salir</b><br>volver a Development</span></a>
+    </section>
+
+    <!-- Online-Rennen -->
+    <section class="om-seite om-zwei" data-seite="online" hidden>
+      <ol class="om-stufen" aria-label="Etapas">
+        <li class="fertig"><b>1</b><span>Red del estudio</span></li>
+        <li class="fertig"><b>2</b><span>Servidor propio</span></li>
+        <li class="fertig"><b>3</b><span>Navegador</span></li>
+        <li class="jetzt"><b>4</b><span>250 jugadores</span></li>
+      </ol>
+      <div class="om-liste">
+        <a class="om-zeile" data-tafel="browser" href="/es/rennen/"><span>Conducir en el navegador</span><span class="om-wert">Jugar ▶</span></a>
+        <a class="om-zeile" data-tafel="karte" href="https://oneunitedflower.ch/?rennen=1" target="_blank" rel="noopener"><span>Conducir en el mapa mundial</span><span class="om-wert">Referencia ▶</span></a>
+        <button class="om-zeile" data-tafel="windows"><span>Juego para Windows</span><span class="om-wert">Red del estudio</span></button>
+        <a class="om-zeile" data-tafel="server" href="/es/developer/multiplayer/"><span>Cómo llegar al servidor</span><span class="om-wert">▶</span></a>
+        <button class="om-zeile" data-ziel="start"><span>Volver</span><span class="om-wert"></span></button>
+      </div>
+      <div class="om-tafel" data-tafel-fuer="browser">
+        <div class="om-fenster" aria-hidden="true">
+          <div class="om-fensterleiste"><i></i><i></i><i></i><b translate="no">caelum.one/rennen</b></div>
+          <img class="om-einstieg" src="/assets/developer/rennen.webp" alt="" width="960" height="540">
+        </div>
+        <p class="om-zustand">En el navegador</p>
+        <p class="om-leise">Corre contra otros desde el móvil o el PC, también contra jugadores del juego para Windows. Elige un canal, conéctate y pulsa «Listo». Tus amigos entran directamente en tu canal con el enlace de invitación.</p>
+      </div>
+      <div class="om-tafel" data-tafel-fuer="karte" hidden>
+        <div class="om-fenster" aria-hidden="true">
+          <div class="om-fensterleiste"><i></i><i></i><i></i><b>oneunitedflower.ch</b></div>
+          <img class="om-einstieg" src="/assets/online/kugel-europa.svg" alt="" width="320" height="200">
+        </div>
+        <p class="om-zustand">En el navegador · referencia</p>
+        <p class="om-leise">La carrera RC se juega en el navegador sobre el mapa mundial oneunitedflower.ch, con la misma física de conducción que en el juego. Vuela a Berna u Oporto en el globo: «1» muestra la ciudad desde arriba, «Crear 3D» la levanta y empieza la carrera.</p>
+      </div>
+      <div class="om-tafel" data-tafel-fuer="windows" hidden>
+        <svg class="om-schema" viewBox="0 0 320 132" aria-hidden="true">
+          <g class="om-netz"><path d="M35 30C140 30 160 66 222 66M97 30C160 30 170 66 222 66M35 102C140 102 160 66 222 66M97 102C160 102 170 66 222 66"/></g>
+          <g class="om-karten">
+            <rect x="8" y="10" width="54" height="40" rx="5" class="om-p1"/><text x="35" y="35" text-anchor="middle">P1</text>
+            <rect x="70" y="10" width="54" height="40" rx="5" class="om-p2"/><text x="97" y="35" text-anchor="middle">P2</text>
+            <rect x="8" y="82" width="54" height="40" rx="5" class="om-p3"/><text x="35" y="107" text-anchor="middle">P3</text>
+            <rect x="70" y="82" width="54" height="40" rx="5" class="om-p4"/><text x="97" y="107" text-anchor="middle">P4</text>
+          </g>
+          <rect x="222" y="34" width="90" height="64" rx="6" class="om-server"/>
+          <path d="M234 52h66M234 66h66M234 80h66" class="om-linie"/><circle cx="296" cy="52" r="3" class="om-an"/><circle cx="296" cy="66" r="3" class="om-an"/>
+          <text x="267" y="118" text-anchor="middle" class="om-url">X99 · 30 Hz</text>
+        </svg>
+        <p class="om-zustand">Juego para Windows · red del estudio</p>
+        <p class="om-leise">Hasta cuatro jugadores corren en la red del estudio contra el servidor del estudio. El servidor calcula los choques, iguales para todos, y los guarda como pruebas de choque.</p>
+        <p class="om-leise">Inicio con el acceso directo «Caelum Online» del escritorio.</p>
+      </div>
+      <div class="om-tafel" data-tafel-fuer="server" hidden>
+        <p class="om-zustand">Servidor del estudio</p>
+        <p class="om-leise">En la red del estudio corremos con el juego para Windows. En el navegador puedes participar desde Europa y Suiza.</p>
+        <p class="om-leise om-klein">Medido</p>
+        <ul class="om-werte">
+          <li><span>Compás</span><span>30 por segundo</span></li>
+          <li><span>200 pilotos de prueba por la red</span><span>11 ms de 33 ms</span></li>
+          <li class="om-balken" aria-hidden="true"><span class="om-budget"><span></span></span></li>
+          <li><span>Paquetes perdidos</span><span>0</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Lokal -->
+    <section class="om-seite om-zwei" data-seite="lokal" hidden>
+      <div class="om-liste">
+        <button class="om-zeile" data-ziel="spiel" data-modus-start="2p" data-tafel="zwei"><span>Conducir a dos</span><span class="om-wert">Jugar ▶</span></button>
+        <button class="om-zeile" data-ziel="spiel" data-modus-start="bot" data-tafel="bot"><span>Contra el piloto automático</span><span class="om-wert">Jugar ▶</span></button>
+        <a class="om-zeile" data-tafel="lokal" href="/es/developer/#demos"><span>Ver demos</span><span class="om-wert">▶</span></a>
+        <button class="om-zeile" data-ziel="start"><span>Volver</span><span class="om-wert"></span></button>
+      </div>
+      <div class="om-tafel" data-tafel-fuer="zwei">
+        <svg class="om-schema" viewBox="0 0 320 132" aria-hidden="true">
+          <g class="om-tasten"><rect x="44" y="18" width="30" height="30" rx="5"/><rect x="10" y="52" width="30" height="30" rx="5"/><rect x="44" y="52" width="30" height="30" rx="5"/><rect x="78" y="52" width="30" height="30" rx="5"/></g>
+          <g class="om-tasten om-t1"><text x="59" y="38">W</text><text x="25" y="72">A</text><text x="59" y="72">S</text><text x="93" y="72">D</text></g>
+          <g class="om-tasten"><rect x="246" y="18" width="30" height="30" rx="5"/><rect x="212" y="52" width="30" height="30" rx="5"/><rect x="246" y="52" width="30" height="30" rx="5"/><rect x="280" y="52" width="30" height="30" rx="5"/></g>
+          <g class="om-tasten om-t2"><text x="261" y="38">↑</text><text x="227" y="72">←</text><text x="261" y="72">↓</text><text x="295" y="72">→</text></g>
+          <rect x="34" y="96" width="50" height="22" rx="11" class="om-p1"/><text x="59" y="111" class="om-chip">P1</text>
+          <rect x="236" y="96" width="50" height="22" rx="11" class="om-p2"/><text x="261" y="111" class="om-chip">P2</text>
+          <text x="160" y="66" class="om-url" text-anchor="middle">+ Gamepad 1 / 2</text>
+        </svg>
+        <p class="om-zustand">A dos · en este dispositivo</p>
+        <p class="om-leise">El jugador 1 conduce con W A S D, el jugador 2 con las flechas. También sirven mandos o Joy-Con: el stick gira, A o RT acelera, B o LT frena. Tres vueltas en el circuito del menú.</p>
+        <p class="om-leise">La misma física de conducción que en el juego y en el mapa del mundo. Los choques los calcula el mismo árbitro que el servidor.</p>
+      </div>
+      <div class="om-tafel" data-tafel-fuer="bot" hidden>
+        <p class="om-zustand">Contra el piloto automático</p>
+        <p class="om-leise">Corres contra el piloto automático que también revisa los circuitos de prueba: mantiene la línea central y frena antes de cada curva cerrada. Conduce con W A S D, las flechas o un mando.</p>
+      </div>
+      <div class="om-tafel" data-tafel-fuer="lokal" hidden>
+        <p class="om-zustand">Local · 2 jugadores</p>
+        <p class="om-leise">Dos jugadores en un ordenador, cada uno con un Joy-Con en horizontal o con el teclado. En el juego, el menú de la carrera RC está en Ajustes: país, cámara, vehículos, giroscopio, modo flip.</p>
+      </div>
+    </section>
+
+    <!-- Spiel: Lokal zu zweit oder gegen den Autopilot (assets/online/rc-lokal.js) -->
+    <section class="om-seite rc-spiel" data-seite="spiel" hidden>
+      <canvas id="rc-leinwand" class="rc-leinwand" aria-label="Carrera RC desde arriba"></canvas>
+      <div class="rc-hud rc-hud-1">
+        <p class="rc-name"><b>P1</b><span class="rc-nur-2p">W A S D</span><span class="rc-nur-bot">Tú</span></p>
+        <dl><dt>Vuelta</dt><dd data-feld="runde">1/3</dd><dt>Tiempo</dt><dd data-feld="zeit">0.00</dd><dt>Mejor</dt><dd data-feld="beste">–</dd><dt>km/h</dt><dd data-feld="tempo">0</dd></dl>
+      </div>
+      <div class="rc-hud rc-hud-2">
+        <p class="rc-name"><b class="rc-nur-2p">P2</b><b class="rc-nur-bot">AI</b><span class="rc-nur-2p">Flechas</span><span class="rc-nur-bot">Piloto auto</span></p>
+        <dl><dt>Vuelta</dt><dd data-feld="runde">1/3</dd><dt>Tiempo</dt><dd data-feld="zeit">0.00</dd><dt>Mejor</dt><dd data-feld="beste">–</dd><dt>km/h</dt><dd data-feld="tempo">0</dd></dl>
+      </div>
+      <p class="rc-stoesse"><span>Choques</span> <b data-feld="stoesse">0</b></p>
+      <div class="rc-mitte rc-countdown" hidden><span data-feld="countdown">3</span><span class="rc-los" hidden>¡Ya!</span></div>
+      <div class="rc-mitte rc-auslauf" hidden><span class="rc-klein">¡Meta! Los demás aún tienen</span> <b data-feld="auslauf">15</b> <span class="rc-klein">s</span></div>
+      <div class="rc-mitte rc-ziel" hidden>
+        <p class="rc-titel">Destino</p>
+        <ol class="rc-ergebnis">
+          <li><b class="rc-chip"><span class="rc-n1">P1</span><span class="rc-n2">P2</span><span class="rc-nb">AI</span></b><span data-feld="platz-zeit"></span><span class="rc-klein">Mejor</span><span data-feld="platz-beste"></span></li>
+          <li><b class="rc-chip"><span class="rc-n1">P1</span><span class="rc-n2">P2</span><span class="rc-nb">AI</span></b><span data-feld="platz-zeit"></span><span class="rc-klein">Mejor</span><span data-feld="platz-beste"></span></li>
+        </ol>
+        <p class="rc-klein">Intro / A otra vez · Esc / B menú</p>
+      </div>
+    </section>
+
+    <!-- Einstellungen -->
+    <section class="om-seite om-zwei" data-seite="einstellungen" hidden>
+      <div class="om-liste">
+        <label class="om-zeile om-eingabe"><span>Nombre</span><input id="om-name" maxlength="24" autocomplete="nickname" aria-label="Nombre"></label>
+        <button class="om-zeile" id="om-format"><span>Formato</span><span class="om-wert" data-format-text="handheld">Portátil 1280×720</span><span class="om-wert" data-format-text="tv" hidden>TV 1920×1080</span></button>
+        <button class="om-zeile" data-ziel="start"><span>Volver</span><span class="om-wert"></span></button>
+      </div>
+      <div class="om-tafel">
+        <p class="om-leise">Así te ven los demás en la clasificación. El nombre se queda en este navegador.</p>
+        <p class="om-leise">Portátil como la Switch fuera de casa, TV como en la base.</p>
+      </div>
+    </section>
+
+    <footer class="om-fuss">
+      <span class="om-fuss-menue">↑↓←→ Elegir · Intro / A OK · Esc / B Atrás</span>
+      <span class="om-fuss-spiel">Esc / B volver al menú</span>
+      <span data-format-text="handheld">Portátil · 1280×720</span><span data-format-text="tv" hidden>TV · 1920×1080</span>
+    </footer>
+  </main>
+</div>
+<script src="/assets/online-menue.js?v=5" defer></script>
+<script src="/assets/serverstand.js?v=2" defer></script>
+<script src="/assets/online/rc-kern.js?v=1" defer></script>
+<script src="/assets/online/rc-lokal.js?v=3" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devlog · Street world Bern · Caelum GmbH</title>
+<meta name="description" content="Developer diary: how we turn a real street in Bern into a game track from open geodata – railings, guard rails and the closure in the right place.">
+<link rel="canonical" href="https://www.caelum.one/en/developer/devlog/">
+<meta property="og:title" content="Devlog · Street world Bern · Caelum GmbH">
+<meta property="og:description" content="Eine echte Berner Strasse wird zur Spielstrecke.">
+<meta property="og:url" content="https://www.caelum.one/en/developer/devlog/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer-devlog.jpg?v=a4b7502">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devlog · Street world Bern">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/en/developer/">All demos</a>
+      <a class="dev-schalter an" href="/en/" aria-label="Leave developer area, back to the company site" title="Back to the company site"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/developer/devlog</p>
+    <p class="datum">Devlog · 21 December 2026</p>
+    <h1>A real street in Bern becomes a game track</h1>
+    <p>We are building a game world from real geodata: roads from OpenStreetMap, elevations from swisstopo. This week was about the details at the roadside: bridge railings, guardrails and a barrier at the end of the route, placed along the 7.5 km from the Bärengraben to Wabern.</p>
+  </section>
+
+  <figure class="held">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="Winding road in Wabern, with a red-and-white barrier across the carriageway at the end" width="1600" height="900">
+    <figcaption>Wabern, approaching the barrier at the end of the route.</figcaption>
+  </figure>
+  <p class="hinweis">These are test renders. Terrain and materials are still missing. The dark blue below the road is not water but empty space, where the terrain will go later. Rendered with Blender Cycles.</p>
+
+  <h2>The data decides what goes where</h2>
+  <div class="fakten">
+    <div><p class="gross">0</p><p>guardrails are known to OpenStreetMap along the 7.5 km of this route. That is why there is none on the Aargauerstalden.</p></div>
+    <div><p class="gross">60 m</p><p>of guardrail on the right after the Kornhaus Bridge come from a fallback rule: if the ground 12 m beside the road lies at least 3 m lower, a guardrail goes there.</p></div>
+    <div><p class="gross">372 m</p><p>of railing on both sides of the Kornhaus Bridge, made of 2 m modules, without a gap across the seam between two 400 m sections.</p></div>
+  </div>
+
+  <h2>Out on the route</h2>
+  <div class="galerie" id="galerie">
+    <figure><button type="button" class="zoom" aria-label="Enlarge Kornhaus Bridge · footpath"><img src="/developer/devlog/bilder/r2_gelaender.jpg" alt="Kornhaus Bridge · footpath" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Kornhaus Bridge · footpath</b> Railing of 2 m modules on the outer edge of the footpath, continuous on both sides.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Enlarge Kornhaus Bridge · driver's view"><img src="/developer/devlog/bilder/r2_fahrer.jpg" alt="Kornhaus Bridge · driver's view" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Kornhaus Bridge · driver's view</b> Driving onto the bridge. The railing runs without a gap across the seam between two sections.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Enlarge Aargauerstalden · uphill"><img src="/developer/devlog/bilder/r3_bergauf.jpg" alt="Aargauerstalden · uphill" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Aargauerstalden · uphill</b> No guardrail: OpenStreetMap knows of none here, and the ground does not drop away steeply enough.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Enlarge Slope after the bridge · close-up"><img src="/developer/devlog/bilder/r3b_naeher.jpg" alt="Slope after the bridge · close-up" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Slope after the bridge · close-up</b> Guardrail with posts from the fallback rule, between the kerb and the footpath.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Enlarge Slope after the bridge · driver's view"><img src="/developer/devlog/bilder/r3b_fahrer.jpg" alt="Slope after the bridge · driver's view" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Slope after the bridge · driver's view</b> The 60 m of guardrail on the right, with an end piece at the start.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Enlarge Wabern · end of the route"><img src="/developer/devlog/bilder/r4_sperrung.jpg" alt="Wabern · end of the route" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Wabern · end of the route</b> Red-and-white barrier across the whole carriageway, made of four separate panels.</figcaption></figure>
+  </div>
+
+  <h2>One image, three computers</h2>
+  <div class="zwei">
+    <figure class="verbund">
+      <img src="/developer/devlog/bilder/verbund.jpg" alt="Kornhaus Bridge with railing, assembled from three horizontal strips" loading="lazy" width="1280" height="720">
+      <span class="streifen s1">Computer 1 · top</span>
+      <span class="streifen s2">Computer 2 · middle</span>
+      <span class="streifen s3">Computer 3 · bottom</span>
+      <i class="naht n1"></i><i class="naht n2"></i>
+    </figure>
+    <div>
+      <p>The same image rendered in three strips on three computers and then put together. The seams are invisible: the difference from the image rendered in one piece is 0.05 out of 255.</p>
+      <div class="zeiten">
+        <div class="zeile"><span>One computer</span><i class="balken b100"></i><b>93 s</b></div>
+        <div class="zeile"><span>Three together</span><i class="balken akzent b86"></i><b>80 s</b></div>
+        <div class="zeile"><span>Computer 1</span><i class="balken b19"></i><b>17.8 s</b></div>
+        <div class="zeile"><span>Computer 2</span><i class="balken b86"></i><b>79.9 s</b></div>
+        <div class="zeile"><span>Computer 3</span><i class="balken b46"></i><b>42.9 s</b></div>
+      </div>
+      <p class="hinweis">The middle strip with the railing takes longest. So from now on we split the work into small tiles: whoever is free takes the next one.</p>
+    </div>
+  </div>
+
+  <h2>Roads from building blocks</h2>
+  <div class="zwei">
+    <img src="/developer/devlog/bilder/r5_kette.jpg" alt="Two chains of road pieces made of straights, curves and a junction, seen from above" loading="lazy" width="1600" height="900">
+    <p>Alongside the real route there are prefabricated 3D pieces: straights, curves, a junction. Linked together they make new routes that fit the same world.</p>
+  </div>
+
+  <h2>What is still missing</h2>
+  <div class="offen">
+    <div><b>Terrain</b><p>The road still floats in empty space. The terrain from the elevation data comes next.</p></div>
+    <div><b>Materials</b><p>Asphalt, concrete and metal are still plain colours. The materials from our library will follow.</p></div>
+    <div><b>Bridge deck</b><p>Under the Kornhaus Bridge there is still a solid base. A slim deck over the valley will go there.</p></div>
+  </div>
+
+  <h2>What comes next</h2>
+  <ol class="weiter">
+    <li><b>Terrain and materials</b> The next renders show the route in its landscape.</li>
+    <li><b>Into the game</b> The barrier is made of four separate panels. In Unity each panel can be sent flying on its own.</li>
+    <li><b>More parts</b> Refine railings, traffic cones and signs one by one, with several variants per part.</li>
+    <li><b>Distributed rendering</b> Idle computers fetch the next tile themselves. A game that is running takes priority.</li>
+  </ol>
+
+  <p class="quelle">Map data © OpenStreetMap contributors · Elevations © swisstopo</p>
+</main>
+
+<dialog class="gross" id="gross">
+  <button type="button" class="zu" id="zu" aria-label="Close">×</button>
+  <img id="gbild" alt="">
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Switzerland</span>
+    <span><a href="/en/uebersicht/">Overview</a> · <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Terms</a></span>
+  </div>
+</footer>
+<script src="/assets/devlog.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

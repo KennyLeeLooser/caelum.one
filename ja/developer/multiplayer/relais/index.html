@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caelum Relais · ゲームサーバーへの入口 · Caelum GmbH</title>
+<meta name="description" content="ゲームデザイン › マルチプレイ › Linux サーバー › リレー：Raspberry Pi「relais」が各プレイヤーを適切なゲームサーバーへ転送する仕組み――試してみてください。">
+<link rel="canonical" href="https://www.caelum.one/ja/developer/multiplayer/relais/">
+<meta property="og:title" content="Caelum Relais · Caelum GmbH">
+<meta property="og:description" content="Der Eingang zum Spielserver – zum Ausprobieren.">
+<meta property="og:url" content="https://www.caelum.one/ja/developer/multiplayer/relais/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer-multiplayer-relais.jpg?v=3a41fcd">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Caelum Relais · ゲームサーバーへの入口">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+<link rel="stylesheet" href="/assets/relais.css?v=2">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Auftrag Kenny („in caelum.one visuell zeigen was genau passiert inkl. relais applikation“), Freigabe (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/developer/">すべてのデモ</a>
+      <a class="dev-schalter an" href="/ja/" aria-label="開発者エリアを出て会社サイトに戻る" title="会社サイトに戻る"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">ゲームデザイン › マルチプレイ › Linux サーバー › リレー</p>
+    <p class="datum">構築中 · 2026年12月21日</p>
+    <h1>Caelum Relais：ゲームサーバーへの入口</h1>
+    <p>オンラインで走るプレイヤーは、ゲームサーバーと直接やり取りしません。すべてのパケットはまず「relais」という小さな Raspberry Pi に届きます。リレーがどのサーバーにプレイヤーを割り当てるかを決め、サーバーが落ちたときは代わりを手配します。</p>
+  </section>
+
+  <h2>試してみる</h2>
+  <p>点はそれぞれデータパケットです。大きなサーバーを止めたり、1 人のプレイヤーに送りすぎさせたり、プレイヤーを追加したりしてみてください。</p>
+  <p class="hinweis">空き枠をクリックするとプレイヤーが加わり、プレイヤーをクリックするとそのプレイヤーが止まります。操作しなければ流れが自動で再生されます。</p>
+
+  <div class="relais-buehne" id="relais-buehne">
+    <svg class="relais-bild" id="relais-bild" viewBox="0 0 960 440" role="img" aria-label="図：プレイヤーがパケットをリレーへ送り、リレーが X99 または Pi サーバーへ転送します。"></svg>
+    <div class="relais-knoepfe" role="group" aria-label="試験">
+      <button type="button" id="relais-ablauf">流れを再生</button>
+      <button type="button" id="relais-x99">X99 を止める</button>
+      <button type="button" id="relais-flut">1 人が送りすぎる</button>
+      <button type="button" id="relais-dazu">プレイヤーを追加</button>
+      <button type="button" id="relais-modus">モード：自動</button>
+    </div>
+    <p class="relais-lage" id="relais-lage" aria-live="polite">全員が X99 で走っています。</p>
+  </div>
+
+  <h2>何が起きているか</h2>
+  <ol class="weiter">
+    <li><b>到着</b>ゲームは毎秒 30 パケットをリレーへ送ります。リレーはパケットの中身を読まず、送り主だけを覚えます。</li>
+    <li><b>転送</b>リレーはプレイヤーごとに専用の出口を開きます。全員が同じ Pi を通っても、サーバーには各プレイヤーが別々に見えます。</li>
+    <li><b>障害</b>サーバーが 3 秒応答しないと、リレーはそのサーバーをブロックし、プレイヤーを次のサーバーへ送ります。レースの途中でも、再起動なしで。</li>
+    <li><b>復帰</b> 15 秒後、サーバーは再びプレイヤーを受け入れられます。再び落ちた場合、リレーは 2 倍の時間（最長 5 分）待ちます。</li>
+    <li><b>保護</b>毎秒 120 パケットを超えて送ると、超過分は失われます。最大 64 人、同じ回線からは 8 人まで。60 秒間無言のプレイヤーは外されます。</li>
+  </ol>
+
+  <h2>Pi 上のアプリケーション</h2>
+  <p>リレーは独立したプログラムで、Raspberry Pi 用の 1 つのファイルです。サービスとして動き、停電後も自動で起動します。Pi の画面ではモニターが今の様子を表示します。下のモニターは上の試験に連動しています。</p>
+  <figure class="relais-monitor">
+    <pre class="code-fassung" id="relais-monitor" aria-label="Monitor des Relais"></pre>
+    <figcaption><b>caelum-relais monitor</b>キー：m = モード切替、g = デスクトップのオン／オフ、w = X99 を起こす、q = 終了。</figcaption>
+  </figure>
+
+  <div class="offen">
+    <div><b>自動</b><p>新しいプレイヤーは最初に応答したサーバーへ入ります。まず X99、次に Pi サーバーです。</p></div>
+    <div><b>固定</b><p>新しいプレイヤーはすべて特定のサーバーへ。例えば X99 の作業中などに使います。</p></div>
+    <div><b>スタジオ内でのみ操作可能</b><p>状態は Pi 自身からしか届かないアドレスで読み取ります。外部から誰もモードを変更できません。</p></div>
+  </div>
+
+  <h2>確認済み</h2>
+  <div class="fakten">
+    <div><p class="gross">9</p><p>件の実ネットワーク接続による自動テスト：転送、障害、保護の上限、アイドル、状態、モニター。</p></div>
+    <div><p class="gross">3 s</p><p>で応答のないサーバーがブロックされ、プレイヤーが切り替わります。</p></div>
+    <div><p class="gross">1</p><p>つのファイルで Pi に入り、他のプログラムは不要です。</p></div>
+  </div>
+
+  <p class="quelle"><a href="/ja/developer/multiplayer/">マルチプレイ · Linux サーバーへ戻る</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/relais-schaubild.js?v=3" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

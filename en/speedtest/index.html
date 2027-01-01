@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speedtest · Caelum GmbH</title>
+<meta name="description" content="Measure download, upload, ping and jitter right on caelum.one – in the browser, against Cloudflare’s nearest data centre, without an account and without us storing anything.">
+<link rel="canonical" href="https://www.caelum.one/en/speedtest/">
+<meta property="og:title" content="Speedtest · Caelum GmbH">
+<meta property="og:description" content="Leitung messen: Download, Upload, Ping und Jitter">
+<meta property="og:url" content="https://www.caelum.one/en/speedtest/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/speedtest.jpg?v=a33c56f">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Speedtest">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/speedtest.css?v=2">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. Speedtest auf caelum.one (Konzept Netzwerk B.3 Variante b, Wunsch Kenny 09.12.2026 „Eigene Seite, Cloudflare“). KI-Beitrag (Claude, GB-7), 09.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/en/partner/">Partners</a>
+      <a href="/en/community/">Community</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap st">
+  <section class="kopf">
+    <p class="ueber">/speedtest</p>
+    <h1>Speedtest</h1>
+    <p>Measures how fast your connection is right now: download, upload, ping and jitter. The test runs directly in your browser against the nearest Cloudflare data centre.</p>
+  </section>
+
+  <section class="st-feld" aria-labelledby="stTitel">
+    <h2 class="st-unsichtbar" id="stTitel">Measurement</h2>
+    <div class="st-tacho">
+      <svg viewBox="0 0 240 170" role="img" aria-labelledby="stTachoText">
+        <title id="stTachoText">Gauge of the current test</title>
+        <path class="st-bahn" d="M 36 150 A 96 96 0 1 1 204 150"/>
+        <path class="st-wert" id="stBogen" d="M 36 150 A 96 96 0 1 1 204 150"/>
+        <g class="st-skala" id="stSkala"></g>
+      </svg>
+      <div class="st-anzeige">
+        <output class="st-zahl" id="stZahl" aria-live="off">–</output>
+        <span class="st-einheit" id="stEinheit">Mbit/s</span>
+        <span class="st-phase" id="stPhase" role="status" aria-live="polite">Ready</span>
+      </div>
+    </div>
+
+    <div class="st-knoepfe">
+      <button class="btn st-start" type="button" id="stStart">Start test</button>
+      <button class="btn st-zweit" type="button" id="stStopp" hidden>Cancel</button>
+    </div>
+
+    <dl class="st-werte">
+      <div class="st-w" id="stWDown"><dt>Download</dt><dd><b id="stDown">–</b> <span>Mbit/s</span></dd></div>
+      <div class="st-w" id="stWUp"><dt>Upload</dt><dd><b id="stUp">–</b> <span>Mbit/s</span></dd></div>
+      <div class="st-w" id="stWPing"><dt>Ping</dt><dd><b id="stPing">–</b> <span>ms</span></dd></div>
+      <div class="st-w" id="stWJitter"><dt>Jitter</dt><dd><b id="stJitter">–</b> <span>ms</span></dd></div>
+    </dl>
+    <p class="st-ort" id="stOrt" hidden><span>Measured via Cloudflare</span><span id="stColo"></span></p>
+    <p class="st-meldung" id="stMeldung" role="alert" hidden></p>
+  </section>
+
+  <section class="st-verlauf" id="stVerlauf" hidden aria-labelledby="stVerlaufTitel">
+    <div class="st-verlauf-kopf">
+      <h2 id="stVerlaufTitel">Your recent tests</h2>
+      <div>
+        <button class="btn st-zweit st-klein" type="button" id="stKopieren">Copy result</button>
+        <button class="btn st-zweit st-klein" type="button" id="stLeeren">Clear history</button>
+      </div>
+    </div>
+    <div class="st-tabelle">
+      <table>
+        <thead><tr><th>Time</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th></tr></thead>
+        <tbody id="stListe"></tbody>
+      </table>
+    </div>
+    <p class="st-klein">The history stays in your browser only and is never sent to us.</p>
+  </section>
+
+  <section class="st-info">
+    <div class="box">
+      <h3>How it measures</h3>
+      <p>Only when you click “Start test” does the page connect to speed.cloudflare.com. First 20 small requests for ping and jitter, then about 8 seconds of download and 6 seconds of upload over several connections at once. The first second is not counted, because a connection needs time to ramp up.</p>
+      <p>Depending on your connection, one test uses a few hundred megabytes. On mobile data with a limited allowance, better test over Wi-Fi.</p>
+    </div>
+    <div class="box">
+      <h3>What the numbers mean</h3>
+      <p><strong>Download and upload</strong> show how much your connection handles per second. <strong>Ping</strong> is the round-trip time, <strong>Jitter</strong> how much it varies – important for video calls and games.</p>
+      <p>The result applies to your device and your connection, not to this website. Wi-Fi, other devices on the network and the browser all affect the measurement.</p>
+    </div>
+    <div class="box">
+      <h3>Keep an eye on your line for days</h3>
+      <p>A speed test is a snapshot. Pandora checks the line per router every minute from the PC and writes a report you can send to your provider.</p>
+      <p><a href="/en/pandora/">To the Pandora page</a> · <a href="https://www.speedtest.net/" target="_blank" rel="noopener noreferrer">Second opinion at Speedtest.net ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Switzerland</span>
+    <span><a href="/en/uebersicht/">Overview</a> · <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html#speedtest">Privacy</a> · <a href="/agb.html">Terms</a></span>
+  </div>
+</footer>
+<script src="/assets/speedtest.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

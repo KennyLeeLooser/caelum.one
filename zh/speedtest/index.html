@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speedtest · Caelum GmbH</title>
+<meta name="description" content="直接在 caelum.one 测量下载、上传、延迟和抖动——在浏览器中连接最近的 Cloudflare 数据中心，无需账号，我们不保存任何数据。">
+<link rel="canonical" href="https://www.caelum.one/zh/speedtest/">
+<meta property="og:title" content="Speedtest · Caelum GmbH">
+<meta property="og:description" content="Leitung messen: Download, Upload, Ping und Jitter">
+<meta property="og:url" content="https://www.caelum.one/zh/speedtest/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/speedtest.jpg?v=a33c56f">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Speedtest">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/speedtest.css?v=2">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. Speedtest auf caelum.one (Konzept Netzwerk B.3 Variante b, Wunsch Kenny 09.12.2026 „Eigene Seite, Cloudflare“). KI-Beitrag (Claude, GB-7), 09.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/partner/">合作伙伴</a>
+      <a href="/zh/community/">社区</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap st">
+  <section class="kopf">
+    <p class="ueber">/speedtest</p>
+    <h1>Speedtest</h1>
+    <p>测量你当前的网速：下载、上传、延迟和抖动。测试直接在你的浏览器中进行，连接到最近的 Cloudflare 数据中心。</p>
+  </section>
+
+  <section class="st-feld" aria-labelledby="stTitel">
+    <h2 class="st-unsichtbar" id="stTitel">测量</h2>
+    <div class="st-tacho">
+      <svg viewBox="0 0 240 170" role="img" aria-labelledby="stTachoText">
+        <title id="stTachoText">当前测速的仪表盘</title>
+        <path class="st-bahn" d="M 36 150 A 96 96 0 1 1 204 150"/>
+        <path class="st-wert" id="stBogen" d="M 36 150 A 96 96 0 1 1 204 150"/>
+        <g class="st-skala" id="stSkala"></g>
+      </svg>
+      <div class="st-anzeige">
+        <output class="st-zahl" id="stZahl" aria-live="off">–</output>
+        <span class="st-einheit" id="stEinheit">Mbit/s</span>
+        <span class="st-phase" id="stPhase" role="status" aria-live="polite">就绪</span>
+      </div>
+    </div>
+
+    <div class="st-knoepfe">
+      <button class="btn st-start" type="button" id="stStart">开始测速</button>
+      <button class="btn st-zweit" type="button" id="stStopp" hidden>取消</button>
+    </div>
+
+    <dl class="st-werte">
+      <div class="st-w" id="stWDown"><dt>下载</dt><dd><b id="stDown">–</b> <span>Mbit/s</span></dd></div>
+      <div class="st-w" id="stWUp"><dt>上传</dt><dd><b id="stUp">–</b> <span>Mbit/s</span></dd></div>
+      <div class="st-w" id="stWPing"><dt>延迟</dt><dd><b id="stPing">–</b> <span>毫秒</span></dd></div>
+      <div class="st-w" id="stWJitter"><dt>抖动</dt><dd><b id="stJitter">–</b> <span>毫秒</span></dd></div>
+    </dl>
+    <p class="st-ort" id="stOrt" hidden><span>通过 Cloudflare 测量</span><span id="stColo"></span></p>
+    <p class="st-meldung" id="stMeldung" role="alert" hidden></p>
+  </section>
+
+  <section class="st-verlauf" id="stVerlauf" hidden aria-labelledby="stVerlaufTitel">
+    <div class="st-verlauf-kopf">
+      <h2 id="stVerlaufTitel">你最近的测速记录</h2>
+      <div>
+        <button class="btn st-zweit st-klein" type="button" id="stKopieren">复制结果</button>
+        <button class="btn st-zweit st-klein" type="button" id="stLeeren">清除记录</button>
+      </div>
+    </div>
+    <div class="st-tabelle">
+      <table>
+        <thead><tr><th>时间</th><th>下载</th><th>上传</th><th>延迟</th><th>抖动</th></tr></thead>
+        <tbody id="stListe"></tbody>
+      </table>
+    </div>
+    <p class="st-klein">记录只保存在你的浏览器中，绝不会发送给我们。</p>
+  </section>
+
+  <section class="st-info">
+    <div class="box">
+      <h3>测量方式</h3>
+      <p>只有点击“开始测速”后，页面才会连接 speed.cloudflare.com。先发出 20 个小请求测量延迟和抖动，然后通过多个并行连接进行约 8 秒下载和 6 秒上传。第一秒不计入结果，因为连接需要时间加速。</p>
+      <p>根据线路不同，一次测速会消耗数百兆字节。如果移动流量有限，最好在 Wi-Fi 下测速。</p>
+    </div>
+    <div class="box">
+      <h3>数字的含义</h3>
+      <p><strong>下载和上传</strong>表示你的线路每秒能传输多少数据。<strong>延迟</strong>是往返时间，<strong>抖动</strong>表示它的波动程度——对视频通话和游戏很重要。</p>
+      <p>结果反映的是你的设备和线路，而不是本网站。Wi-Fi、网络中的其他设备和浏览器都会影响测量。</p>
+    </div>
+    <div class="box">
+      <h3>连续多天关注线路</h3>
+      <p>测速只是某一时刻的快照。Pandora 每分钟从电脑检查每台路由器的线路，并生成可以发给运营商的报告。</p>
+      <p><a href="/zh/pandora/">前往 Pandora 页面</a> · <a href="https://www.speedtest.net/" target="_blank" rel="noopener noreferrer">在 Speedtest.net 上再测一次 ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html#speedtest">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/speedtest.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

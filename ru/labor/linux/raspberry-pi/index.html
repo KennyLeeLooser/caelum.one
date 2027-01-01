@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raspberry Pi как маленький сервер · Caelum GmbH</title>
+<meta name="description" content="Как мы запускаем Raspberry Pi 5 рядом с рабочим ПК по SSH: записать карту, найти в сети, войти, измерить и настроить – со всем, что пошло не так.">
+<link rel="canonical" href="https://www.caelum.one/ru/labor/linux/raspberry-pi/">
+<meta property="og:title" content="Raspberry Pi · Caelum GmbH">
+<meta property="og:description" content="Ein Raspberry Pi als kleiner Server: in Betrieb nehmen per SSH">
+<meta property="og:url" content="https://www.caelum.one/ru/labor/linux/raspberry-pi/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-raspberry-pi.jpg?v=2a5c859">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Raspberry Pi как маленький сервер">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-pi-relais.css?v=3">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Raspberry Pi in Betrieb nehmen; Abschnitt „Nützliche Befehle“ 23.12.2026 (Kenny: „Bitte alle diese nützlichen Befehle auf caelum.one ergänzen“, allgemein mit erfundenen Namen) (Auftrag Kenny 22.12.2026: „diese schritte zeigen und in caelum.one unter raspberry pi nehmen“; 23.12.2026 Relais-Schaubild „diese funktionen … unter server und raspberry Pi schön einbinden“); Freigabe durch Kenny Looser (GB-8). Alle Namen und Adressen in den Befehlen sind erfundene Beispiele. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ru/labor/linux/">Linux</a>
+      <a href="/ru/labor/">Лаборатория</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/raspberry-pi</p>
+    <h1>Raspberry Pi как маленький сервер рядом с ПК</h1>
+    <p>С декабря 2026 года рядом с одним из наших рабочих ПК стоит Raspberry Pi. Он будет следить за сервисами команды, включать компьютеры через реле, а позже прошивать платы. Здесь описано, как мы запускаем его с ПК под Windows по SSH.</p>
+  </section>
+
+  <section aria-labelledby="kapGemessen">
+    <h2 id="kapGemessen">Что измерено на устройстве</h2>
+    <p>Эти значения мы считали с самого Pi 22.12.2026, а не взяли из спецификации.</p>
+    <div class="box">
+      <ul>
+        <li>Модель: Raspberry Pi 5 Model B, ревизия 1.1</li>
+        <li>Оперативная память: 8 ГБ</li>
+        <li>Накопитель: карта microSD на 64 ГБ</li>
+        <li>Система: Raspberry Pi OS на Debian 13 «Trixie», 64 бита</li>
+      </ul>
+      <p>Считано одной командой с ПК:</p>
+      <p><code>ssh pi-nutzer@192.0.2.10 "hostname; cat /proc/device-tree/model; echo; free -h; lsblk; uname -a"</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchritte">
+    <h2 id="kapSchritte">Шаги</h2>
+    <p>Команды выполняются в PowerShell на ПК с Windows. Имя хоста, пользователь и адрес здесь – вымышленные примеры: у тебя будут твои настоящие значения, без угловых скобок.</p>
+
+    <div class="box">
+      <h3>1. Записать карту</h3>
+      <p>Raspberry Pi Imager записывает Raspberry Pi OS Lite (64 бита) на карту microSD. В настройках мы задаём имя хоста, пользователя и SSH только по ключу. Для этого нужен открытый ключ ПК.</p>
+      <p>Эта команда показывает открытый ключ на ПК:</p>
+      <p><code>Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub</code></p>
+    </div>
+
+    <div class="box">
+      <h3>2. Найти Pi в сети</h3>
+      <p>Сетевое имя на нашем ПК не разрешалось. Поэтому адрес находят по префиксу производителя в аппаратном адресе Pi:</p>
+      <p><code>arp -a | Select-String 88-a2-9e</code></p>
+      <p>Если карта перезаписана, у Pi новый ключ хоста. Тогда удали старый на ПК:</p>
+      <p><code>ssh-keygen -R 192.0.2.10</code></p>
+    </div>
+
+    <div class="box">
+      <h3>3. Войти и измерить</h3>
+      <p>С пользователем из Imager и ключом ПК. Пароль не нужен.</p>
+      <p><code>ssh pi-nutzer@192.0.2.10</code></p>
+    </div>
+
+    <div class="box">
+      <h3>4. Права администратора без пароля</h3>
+      <p>Сервер не должен спрашивать пароль при каждой команде. Правило в настройках sudo разрешает это для одного этого пользователя. Это безопасно только потому, что вход по SSH возможен исключительно по ключу.</p>
+      <p><code>ssh -t pi-nutzer@192.0.2.10 "echo 'pi-nutzer ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/010_pi-nutzer-nopasswd &gt;/dev/null &amp;&amp; sudo chmod 440 /etc/sudoers.d/010_pi-nutzer-nopasswd &amp;&amp; sudo visudo -c"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>5. Перенести скрипты на Pi</h3>
+      <p>Только нужные папки, упакованные прямо из Git. Так окончания строк в скриптах остаются правильными для Linux, какая бы ветка ни была на ПК.</p>
+      <p><code>git -C "C:\Projekte\beispiel" archive -o "$env:TEMP\pi.tar" HEAD skripte/pi</code></p>
+      <p><code>scp "$env:TEMP\pi.tar" pi-nutzer@192.0.2.10:</code></p>
+      <p><code>ssh pi-nutzer@192.0.2.10 "tar xf pi.tar"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>6. Настроить</h3>
+      <p>Скрипт настройки, который мы заранее прочитали строка за строкой, берёт всё из официальных источников: обновления безопасности, брандмауэр, защиту от попыток входа, Docker и частную сеть Tailscale. Для Tailscale появляется ссылка входа, которую подтверждает человек.</p>
+      <p>Затем на Pi работает небольшой пульт как служба. Его страница состояния доступна только в частной сети и работает только с кодовым словом.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">Полезные команды</h2>
+    <p>Всё выполняется в PowerShell на ПК с Windows и по SSH уходит на Pi или другие компьютеры, поэтому нигде не нужно входить отдельно. Имена и адреса — вымышленные примеры.</p>
+
+    <div class="box">
+      <h3>Проверить состояние</h3>
+      <p>Pi в частной сети и работает ли его служба?</p>
+      <p><code>ssh pi-nutzer@mein-pi "hostname; tailscale ip -4; systemctl is-active leitstand"</code></p>
+      <p>Почему служба не работает: последние сообщения.</p>
+      <p><code>ssh -t pi-nutzer@mein-pi "sudo journalctl -u leitstand -n 20 --no-pager"</code></p>
+      <p>Куда на самом деле указывает имя на ПК. Старая запись в настройках SSH может его перенаправить.</p>
+      <p><code>ssh -G mein-pi | Select-String "^hostname"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Имена и адреса</h3>
+      <p>Какие устройства частной сети сейчас в сети.</p>
+      <p><code>tailscale status</code></p>
+      <p>Знает ли Pi имя сам и что говорит Tailscale? Если первая строка пустая, имя знает только Tailscale. Тогда подключаться по адресу Tailscale.</p>
+      <p><code>ssh pi-nutzer@mein-pi "getent hosts pc-windows; tailscale ip -4 pc-windows"</code></p>
+      <p>Сетевые карты и MAC-адрес ПК с Linux, чтобы будить его по сети.</p>
+      <p><code>ssh nutzer@pc-linux 'ip route show default; ip -br link'</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Раздать ключи</h3>
+      <p>Создать собственный ключ на Pi, только если его ещё нет, и показать открытую часть.</p>
+      <p><code>ssh pi-nutzer@mein-pi "test -f ~/.ssh/id_ed25519 || ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519; cat ~/.ssh/id_ed25519.pub"</code></p>
+      <p>Добавить ключ Pi на ПК с Linux, только если его там ещё нет.</p>
+      <p><code>$k = ssh pi-nutzer@mein-pi "cat ~/.ssh/id_ed25519.pub"</code></p>
+      <p><code>ssh nutzer@pc-linux "grep -qxF '$k' ~/.ssh/authorized_keys 2&gt;/dev/null || echo '$k' &gt;&gt; ~/.ssh/authorized_keys"</code></p>
+      <p>На ПК с Windows, в PowerShell от имени администратора. Затем выставить права так, как требует OpenSSH.</p>
+      <p><code>Add-Content -Path C:\ProgramData\ssh\administrators_authorized_keys -Value $k</code></p>
+      <p><code>icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "*S-1-5-32-544:F" /grant "*S-1-5-18:F"</code></p>
+      <p>Проверить с Pi, доступен ли ПК: никогда с паролем, а при первом контакте он запоминает ключ хоста.</p>
+      <p><code>ssh pi-nutzer@mein-pi "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new nutzer@pc-linux hostname"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Несколько строк сразу</h3>
+      <p>Запустить целый фрагмент Bash на Pi с ПК, не входя туда. tr убирает окончания строк Windows.</p>
+      <p><code>"hostname; uptime; df -h /" | ssh pi-nutzer@mein-pi "tr -d '\r' | bash"</code></p>
+    </div>
+  </section>
+
+  <section class="pr-platz" data-pirelais aria-label="Что переключает Pi"></section>
+
+  <section aria-labelledby="kapSchief">
+    <h2 id="kapSchief">Что пошло не так</h2>
+    <ul>
+      <li>«Permission denied», хотя ключ был верный: пользователь на карте назывался иначе, чем в инструкции. С тех пор при смене имени мы сразу меняем все места во всех инструкциях.</li>
+      <li>«hostname contains invalid characters»: адрес всё ещё стоял в угловых скобках, как в заготовке. PowerShell их не принимает.</li>
+      <li>«No such file or directory»: команды выполнялись не в той папке. С тех пор мы указываем полный путь.</li>
+      <li>Сначала Pi кроме ключа предлагал ещё и вход по паролю. Настройка его отключает.</li>
+      <li>Снова «Permission denied», через день: один из наших собственных скриптов перенаправил запись Pi в настройках SSH компьютера на сервер, потому что его шаблон поиска совпадал с обоими именами. С тех пор мы сравниваем имена компьютеров точно, а не только их начало.</li>
+      <li>Страница состояния оставалась пустой, хотя служба работала: компьютеры с Windows отвечают по SSH в старой кодовой таблице. Одна-единственная «ü» обрушивала обновление. Теперь Pi читает обе кодовые таблицы.</li>
+      <li>Pi не мог достучаться до ПК, хотя тот был в сети и доступен с рабочего ПК: Pi сам не знал короткое имя, его знал только Tailscale. Теперь Pi ищет каждую цель через Tailscale.</li>
+      <li>На рабочем ПК имя Pi указывало в локальную сеть, а его страница состояния слушает только частную сеть. Поэтому мы открываем страницу по адресу Tailscale.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">Что дальше</h2>
+    <ul>
+      <li>Реле на контактах Pi нажимают кнопки включения ПК. Контакты остаются заблокированными, пока всё не подключено и не измерено.</li>
+      <li>Pi прошивает платы по USB, как сегодня это делает Linux на ПК.</li>
+      <li>Размеры платы и расположение деталей мы ещё измерим. До тех пор они считаются оценочными.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/labor-pi-relais.js?v=3" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

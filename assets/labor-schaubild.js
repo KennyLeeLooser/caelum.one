@@ -10,12 +10,13 @@
   'use strict';
   // 04.12.2026 L4 (Ja Kenny): Linux und Mikrocomputer haben eigene Seiten. Alte Sprungmarken auf /labor/ leiten dorthin weiter.
   (function () {
-    var pfad = location.pathname.replace(/index\.html$/, ''), h = location.hash.slice(1);
+    var pfad = location.pathname.replace(/index\.html$/, '').replace(/^\/(en|fr|it|es|pt|ru|zh|ja)(?=\/)/, ''), h = location.hash.slice(1);
     if (pfad !== '/labor/' || !h) return;
+    var vor = location.pathname.slice(0, location.pathname.indexOf('/labor/'));   // „/en“ auf Sprachseiten, sonst leer
     var LINUX = ['linux-projekte', 'linux-schaubilder', 'linux', 'begriffe', 'wsl', 'basics', 'handy-linux', 'handy-anleitung',
       'rdp-anleitung', 'linux-desktop-wsl', 'wsl-befehle', 'kasmvnc-browser', 'wsl-desktop-anleitung'];
-    if (LINUX.indexOf(h) >= 0) location.replace('/labor/linux/#' + h);
-    else if (h === 'mikrokontroller' || h.indexOf('bw15') === 0) location.replace('/labor/mikrocomputer/' + (h === 'mikrokontroller' ? '' : '#' + h));
+    if (LINUX.indexOf(h) >= 0) location.replace(vor + '/labor/linux/#' + h);
+    else if (h === 'mikrokontroller' || h.indexOf('bw15') === 0) location.replace(vor + '/labor/mikrocomputer/' + (h === 'mikrokontroller' ? '' : '#' + h));
   })();
   var NS = 'http://www.w3.org/2000/svg';
   var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

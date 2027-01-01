@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 24.12.2026 – Caelum Online im Browser (Handy und PC), gleiche Strecke und gleicher Server wie das Windows-Spiel. Freigabe Kenny (GB-8) offen. -->
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' wss://spiel.caelum.one; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d1117">
+<title>Caelum Online · ブラウザでレース · Caelum GmbH</title>
+<meta name="description" content="ブラウザで Caelum Online：Windows 版と同じサーバーで、PC やスマホのプレイヤーと RC レース。">
+<link rel="canonical" href="https://www.caelum.one/ja/rennen/">
+<meta property="og:title" content="Caelum Online · ブラウザでレース">
+<meta property="og:description" content="RC-Rennen online – am Handy oder am PC, gegen Spieler im Windows-Spiel.">
+<meta property="og:url" content="https://www.caelum.one/ja/rennen/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/rennen.jpg?v=0d4e5e4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ブラウザでレース · Caelum Online">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/rennen.css?v=4">
+<link rel="stylesheet" href="/assets/serverstand.css?v=1">
+</head>
+<body class="rn">
+<canvas id="bahn" class="rn-bahn" aria-label="コース"></canvas>
+
+<header class="rn-kopf">
+  <span class="rn-punkt" id="punkt" aria-hidden="true"></span>
+  <b class="rn-titel">CAELUM ONLINE</b>
+  <span class="rn-zustand" id="zustand">未接続</span>
+  <span class="rn-wert" id="kanal-anz" hidden><span>チャンネル</span> <b id="kanal-nr">1</b></span>
+  <span class="rn-wert" id="pad-anz" hidden>🎮</span>
+  <span class="rn-wert" id="ping-anz" hidden><b id="ping">–</b> <span>ms</span></span>
+</header>
+
+<div class="rn-mitte" id="mitte" hidden><b id="gross"></b><span id="klein"></span></div>
+
+<aside class="rn-liste" id="liste-box" hidden>
+  <div class="rn-runde" id="runde-box" hidden><span>ラップ</span> <b id="runde">1</b> / <b id="runden">3</b></div>
+  <ol id="liste"></ol>
+</aside>
+
+<section class="rn-start" id="start">
+  <div class="rn-titelzeile"><h1>Caelum Online</h1><output class="serverstand"></output></div>
+  <p class="rn-unter">ブラウザで RC レース – PC やスマホのプレイヤーと対戦。</p>
+  <label><span>名前</span> <input id="name" maxlength="24" autocomplete="nickname" spellcheck="false"></label>
+  <label><span>チャンネル</span> <select id="kanal"></select></label>
+  <label><span>新しいチャンネルの人数</span> <select id="groesse"><option value="4">4 人</option><option value="8" selected>8 人</option><option value="16">16 人</option><option value="32">32 人</option></select></label>
+  <button id="los" class="rn-knopf rn-haupt">接続</button>
+  <p class="rn-hinweis">操作：矢印キーまたは WASD、コントローラー、スマホでは下のボタン。チャンネル 1 はメインルームです。</p>
+  <p class="rn-hinweis rn-fehler" id="fehler" role="alert" hidden></p>
+  <p class="rn-hinweis" id="ohne" hidden><a href="/ja/developer/online/#lokal">サーバーなしで走る：2人で、またはオートパイロットと対戦</a></p>
+  <p class="rn-hinweis"><a href="/ja/developer/multiplayer/">サーバーのしくみ</a> · <a href="/ja/developer/#second">すべてのデモ</a></p>
+</section>
+
+<nav class="rn-knoepfe" id="knoepfe" hidden>
+  <button id="bereit" class="rn-knopf rn-haupt" hidden>準備完了</button>
+  <button id="neu" class="rn-knopf" hidden>新しいレース</button>
+  <button id="strecke" class="rn-knopf" hidden>小さいコースを選ぶ</button>
+  <button id="einladen" class="rn-knopf">招待</button>
+  <button id="vollbild" class="rn-knopf">全画面</button>
+  <button id="weg" class="rn-knopf">退出</button>
+</nav>
+
+<p class="rn-kurz" id="kurz" role="status" hidden></p>
+
+<div class="rn-steuer" id="steuer" hidden>
+  <div class="rn-seite">
+    <button class="rn-pad" data-taste="links" aria-label="左側面">◀</button>
+    <button class="rn-pad" data-taste="rechts" aria-label="右側面">▶</button>
+  </div>
+  <div class="rn-seite">
+    <button class="rn-pad rn-bremse" data-taste="bremse" aria-label="ブレーキ">▼</button>
+    <button class="rn-pad rn-gas" data-taste="gas" aria-label="アクセル">▲</button>
+  </div>
+</div>
+
+<script src="/assets/rennen.js?v=4" defer></script>
+<script src="/assets/serverstand.js?v=2" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

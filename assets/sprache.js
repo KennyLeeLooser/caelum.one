@@ -50,6 +50,33 @@
   var root = document.documentElement, aktuell = 'de', woerter = null, original = new WeakMap(), attrOriginal = new WeakMap();
   var ATTR = ['aria-label', 'title', 'placeholder', 'alt'];
   function merk(v) { try { if (v === undefined) return localStorage.getItem('caelum-sprache'); localStorage.setItem('caelum-sprache', v); } catch (e) {} return null; }
+  // --- Eigene Adressen je Sprache (01.01.2027, KI-Beitrag Claude, GB-7): /en/labor/ ist die englische Fassung von /labor/ ---
+  // Die Seiten erzeugt WEBSEITE-APP/sprachseiten.mjs aus den deutschen. Hier steht, was im Browser dazugehört: Die Adresse bestimmt die Sprache,
+  // die Sprachwahl führt zur passenden Adresse, und Links führen auf die Fassung in derselben Sprache (sprachen/seiten.json: welche Seiten es gibt).
+  var PFADE = { en: 'en', fr: 'fr', it: 'it', es: 'es', pt: 'pt-PT', ru: 'ru', zh: 'zh', ja: 'ja' };
+  var hierCaelum = /(^|\.)caelum\.one$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+  var ausPfad = hierCaelum && /^\/(en|fr|it|es|pt|ru|zh|ja)(\/.*)$/.exec(location.pathname), fest = ausPfad ? PFADE[ausPfad[1]] : null;
+  var heimPfad = (ausPfad ? ausPfad[2] : location.pathname).replace(/index\.html$/, ''), seiten = null, seitenHolen = null;
+  function seitenLaden() {
+    if (!hierCaelum) return Promise.resolve(null);
+    if (!seitenHolen) seitenHolen = fetch(BASIS_ASSETS + 'sprachen/seiten.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return (seiten = j && j.seiten || null); }).catch(function () { seitenHolen = null; return null; });
+    return seitenHolen;
+  }
+  function adresse(pfad, code) {   // Adresse derselben Seite in einer Sprache; null = gibt es dort nicht
+    if (code === 'de') return pfad;
+    var k = Object.keys(PFADE).filter(function (x) { return PFADE[x] === code; })[0];
+    return k && seiten && seiten.indexOf(pfad) >= 0 ? '/' + k + pfad : null;
+  }
+  function verweis(a) {
+    var m = /^(\/[^?#]*)([?#].*)?$/.exec(a.getAttribute('href') || ''), z = m && m[1].charAt(1) !== '/' ? adresse(m[1].replace(/\/?$/, '/'), fest) : null;
+    if (z) a.setAttribute('href', z + (m[2] || ''));
+  }
+  function verweise(w) {
+    if (!fest || !seiten || w.nodeType !== 1) return;
+    if (w.matches('a[href^="/"]')) verweis(w);
+    w.querySelectorAll('a[href^="/"]').forEach(verweis);
+  }
+  function sitzung(v) { try { if (v === undefined) return sessionStorage.getItem('caelum-sprache'); sessionStorage.setItem('caelum-sprache', v); } catch (e) {} return null; }
   function eintrag(code) { return SPRACHEN.filter(function (s) { return s[0] === code; })[0]; }
 
   // --- Zusammengesetzte Texte (25.12.2026, KI-Beitrag Claude, GB-7) ---
@@ -102,7 +129,7 @@
   // --- Übersetzen: jeder Textknoten / jedes Attribut, dessen deutscher Text im Wörterbuch steht ---
   function uebersetzeKnoten(n) {
     var o = original.has(n) ? original.get(n) : n.nodeValue, t = o.replace(/\s+/g, ' ').trim();
-    if (!t) return;
+    if (!t || fest && n.parentElement && n.parentElement.hasAttribute('data-fertig')) return;   // Sprachseite: schon übersetzt, das Ergebnis ist selbst ein Schlüssel
     if (aktuell === 'de' || !woerter) { if (original.has(n)) n.nodeValue = o; return; }
     var u = finde(t); if (u === null) return;
     if (!original.has(n)) original.set(n, o);
@@ -114,6 +141,7 @@
     n.nodeValue = vorne + u + hinten;
   }
   function uebersetzeAttr(el) {
+    if (fest && el.hasAttribute('data-fertig')) return;
     var gemerkt = attrOriginal.get(el) || {};
     ATTR.forEach(function (a) {
       if (!el.hasAttribute(a)) return;
@@ -155,17 +183,26 @@
   }
   var beobachter = new MutationObserver(function (liste) {
     if (aktuell === 'de') return;
-    liste.forEach(function (m) { m.addedNodes.forEach(function (n) { durch(n); }); });
+    liste.forEach(function (m) { m.addedNodes.forEach(function (n) { verweise(n); durch(n); }); });
   });
   beobachter.observe(document.body, { childList: true, subtree: true });
 
+  // Wahl durch den Besucher: merken und zur Adresse in dieser Sprache gehen. Gibt es keine, übersetzt die Seite sich an Ort und Stelle.
   function waehle(code) {
     var e = eintrag(code); if (!e || !e[4]) return;
-    aktuell = code; merk(code);
+    merk(code); sitzung(code);
+    if (!hierCaelum) { lade(code); return; }
+    seitenLaden().then(function () {
+      var z = adresse(heimPfad, code);
+      if (z && z !== location.pathname.replace(/index\.html$/, '') && (fest || code !== 'de')) location.assign(z + location.search + location.hash); else lade(code);
+    });
+  }
+  function lade(code) {
+    aktuell = code;
     if (code === 'de') { woerter = null; anwenden(); return; }
     fetch(BASIS_ASSETS + 'sprachen/' + code + '.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
       .then(function (j) { woerter = j; gefunden.clear(); anwenden(); })
-      .catch(function () { aktuell = 'de'; woerter = null; anwenden(); });
+      .catch(function () { if (fest) return; aktuell = 'de'; woerter = null; anwenden(); });
   }
 
   // --- Auswahl im Kopf ---
@@ -334,16 +371,23 @@
   addEventListener('scroll', zu, { passive: true });
 
   // --- Start: gemerkte Wahl, sonst (wenn Haken gesetzt) Browser-Sprache, sonst Deutsch ---
-  var start = merk();
+  // Die Adresse geht vor (/en/…). Von dort auf eine Seite ohne eigene Fassung (Recht): Die Sprache gilt für diesen Besuch weiter.
+  var start = fest || merk() || sitzung();
   if (!start) { try { if (localStorage.getItem('caelum-sprache-auto') === '1') { var b = (navigator.languages || [navigator.language || 'de'])[0]; start = (eintrag(b) || eintrag(b.slice(0, 2)) || ['de'])[0]; } } catch (e) {} }
+  if (fest) {
+    aktuell = fest; sitzung(fest);
+    seitenLaden().then(function () { verweise(document.body); });
+    // Links, die ein Skript erst nachträglich setzt: beim Klick nachziehen
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="/"]'); if (a && seiten) verweis(a); }, true);
+  }
   knopfText();
-  if (start && start !== 'de') waehle(start);
+  if (start && start !== 'de') lade(start);
   // Sätze mit Platzhalter für Skripte: CaelumSprache.t('Der Bereich {name} ist offen …', { name: 'Studio' }) – Schlüssel = deutscher Satz im Wörterbuch
   function t(de, werte) {
     var s = aktuell !== 'de' && woerter ? finde(de) : de; if (s === null) s = de;
     return s.replace(/\{(\w+)\}/g, function (m, k) { return werte && k in werte ? werte[k] : m; });
   }
-  window.CaelumSprache = { waehle: waehle, aktuell: function () { return aktuell; }, t: t, liste: SPRACHEN, auf: auf, zu: zu, suchen: suchen, kugel: function () { return kugelJetzt; }, code: waehleCode,
+  window.CaelumSprache = { waehle: waehle, aktuell: function () { return aktuell; }, t: t, liste: SPRACHEN, fest: fest, heimPfad: heimPfad, auf: auf, zu: zu, suchen: suchen, kugel: function () { return kugelJetzt; }, code: waehleCode,
     neutral: neutral, uebersetzt: function (n, attr) { return attr ? attr in (attrOriginal.get(n) || {}) : original.has(n); } };   // für den Browser-Prüfer: hat die Sprachwahl diesen Text angefasst?
 
   // Zugang: Kästen, die seitlich scrollen (Tabellen, Code), sind auch mit der Tastatur erreichbar (WCAG 2.1.1; Safari macht das nicht von selbst)

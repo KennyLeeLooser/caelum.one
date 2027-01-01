@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>すべての PC から Linux サーバーへ安全に SSH · Caelum GmbH</title>
+<meta name="description" content="ステップごとに：すべての Windows PC から SSH 鍵で 1 台の Linux サーバーへ。鍵は Raspberry Pi が集めます。各コマンドに入力場所のマーク付き。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/linux/ssh-netz/">
+<meta property="og:title" content="すべての PC から Linux サーバーへ安全に SSH · Caelum GmbH">
+<meta property="og:description" content="SSH-Schlüssel für jeden PC, gesammelt über den Pi">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/linux/ssh-netz/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-ssh-netz.jpg?v=2208ae1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="すべての PC から Linux サーバーへ安全に SSH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-ssh-netz.css?v=2">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – SSH-Netz Schritt für Schritt (Auftrag Kenny 22.12.2026: „diese Befehle auch auf caelum.one als letzten Schritt zeigen, visuell“); Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/linux/">Linux</a>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap ssh-netz">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/ssh-netz</p>
+    <h1>すべての PC から Linux サーバーへ安全に SSH</h1>
+    <p>チームのすべての Windows PC が SSH で Linux サーバーに接続します。鍵だけを使い、パスワードは使いません。Raspberry Pi が鍵を集めてサーバーに届けます。各コマンドには入力場所を示す色付きのマークがあります。</p>
+  </section>
+
+  <section aria-labelledby="kapBild">
+    <h2 id="kapBild">図解</h2>
+    <p>鍵は左から右へ流れます。すべての機器はオープンなインターネットではなく、プライベートネットワークでつながっています。</p>
+    <div class="ssh-fluss">
+      <div class="ssh-knoten ps"><strong>Windows PC</strong><span>各 PC は自分専用の鍵ペアを持ちます。公開部分は渡しても構いません。</span></div>
+      <div class="ssh-pfeil" aria-hidden="true">→</div>
+      <div class="ssh-knoten pi"><strong>Raspberry Pi</strong><span>各 PC に SSH で接続し、公開鍵を集めます。</span></div>
+      <div class="ssh-pfeil" aria-hidden="true">→</div>
+      <div class="ssh-knoten lx"><strong>Linux サーバー</strong><span>Pi から鍵を取得し、その後は鍵による接続だけを受け付けます。</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapOrt">
+    <h2 id="kapOrt">コマンドはどこに入力する？</h2>
+    <p>最も多いミス：Windows の PowerShell に Linux のコマンドを入力すること。プロンプトを見れば場所はすぐ分かります。</p>
+    <div class="box">
+      <p><span class="ssh-ort ps">Windows PC の PowerShell</span></p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>dir</code></p>
+      </div>
+      <p><span class="ssh-ort pi">Pi のターミナル</span></p>
+      <div class="ssh-term pi">
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>ls</code></p>
+      </div>
+      <p><span class="ssh-ort lx">Linux サーバーのターミナル</span></p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>ls</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchritte">
+    <h2 id="kapSchritte">手順</h2>
+    <p>pi、linux-server、pc-1、nutzer という名前は例です。どのステップも、害なく繰り返せます。</p>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">0</span>
+      <p><span class="ssh-ort ps">Windows PC の PowerShell</span><span class="ssh-ort lx">Linux サーバーのターミナル</span></p>
+      <h3>ステップ 0：サーバーはプライベートネットワークにいる？</h3>
+      <p>PC で確認します。行に「active」とあれば、サーバーに接続できます。</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>tailscale status | Select-String linux-server</code></p>
+      </div>
+      <p>「offline」とあれば、サーバーで直接ログインしてプライベートネットワークを起動します：</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>sudo tailscale up</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">1</span>
+      <p><span class="ssh-ort ps">Windows PC の PowerShell</span></p>
+      <h3>ステップ 1：名前は正しい機器を指している？</h3>
+      <p>SSH 設定の誤ったエントリは、名前を別の機器に向けてしまいます。SSH が実際にどこへ接続するかはこう確認します：</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>ssh -G pi | Select-String "^hostname|^user "</code></p>
+      </div>
+      <p>hostname には pi と表示される必要があります。別の機器が表示されたら、ファイル .ssh\config のエントリを修正します。</p>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">2</span>
+      <p><span class="ssh-ort ps">Windows PC の PowerShell</span><span class="ssh-ort pi">Pi のターミナル</span></p>
+      <h3>ステップ 2：鍵を作成して集める</h3>
+      <p>各 PC で 1 回：鍵ペアを作成します。秘密部分は PC に残ります。</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>ssh-keygen -t ed25519</code></p>
+      </div>
+      <p>次に Pi が各 PC から公開部分を取得します：</p>
+      <div class="ssh-term pi">
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>mkdir -p schluessel</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>for h in pc-1 pc-2 pc-3; do ssh nutzer@$h 'Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub' | tr -d '\r' &gt; schluessel/$h.pub; done</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>ls schluessel</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">3</span>
+      <p><span class="ssh-ort ps">Windows PC の PowerShell</span><span class="ssh-ort lx">Linux サーバーのターミナル</span></p>
+      <h3>ステップ 3：鍵をサーバーへ届ける</h3>
+      <p>サーバーがすでに鍵しか受け付けない場合は、すでにアクセスできる PC がフォルダーを運びます：</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>scp -r schluessel nutzer@linux-server:</code></p>
+      </div>
+      <p>まだどの PC もアクセスできない場合は、サーバー自身が Pi からフォルダーを取得します。Pi のパスワードはサーバー上でだけ入力します。</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>scp -r nutzer@pi:schluessel ~/</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">4</span>
+      <p><span class="ssh-ort lx">Linux サーバーのターミナル</span></p>
+      <h3>ステップ 4：登録して守りを固める</h3>
+      <p>鍵を許可された鍵の一覧に加えます。その後、SSH でのパスワードと root ログインを無効にします。</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>cat ~/schluessel/*.pub &gt;&gt; ~/.ssh/authorized_keys</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>chmod 600 ~/.ssh/authorized_keys</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>printf "PasswordAuthentication no\nPermitRootLogin no\n" | sudo tee /etc/ssh/sshd_config.d/10-schluessel.conf</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>sudo sshd -t &amp;&amp; sudo systemctl reload ssh</code></p>
+      </div>
+      <p>sshd -t が先に設定を検査します。開いているセッションはそのまま残ります。機器の前でのパスワードログインは引き続き使えます。</p>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">5</span>
+      <p><span class="ssh-ort ps">Windows PC の PowerShell</span></p>
+      <h3>ステップ 5：各 PC からテストする</h3>
+      <p>1 台の PC がほかのすべての PC に順に尋ねます：サーバーに入れる？サーバーの名前が返ってくれば、その PC はアクセスできます。</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>foreach ($h in 'pc-1','pc-2','pc-3','pc-4','pc-5') { "== $h"; ssh nutzer@$h 'ssh -o BatchMode=yes nutzer@linux-server hostname' }</code></p>
+      </div>
+      <p>「Permission denied (publickey)」と出たら、その PC の鍵がまだサーバーにありません。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapErgebnis">
+    <h2 id="kapErgebnis">結果</h2>
+    <p>最後のテストはこうなりました：どの PC も自分の鍵で Linux サーバーに入れ、もう誰もパスワードを必要としません。</p>
+    <div class="ssh-term ps ssh-ausgabe">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>foreach ($h in 'pc-1','pc-2','pc-3','pc-4','pc-5') { … }</code></p>
+        <p>== pc-1</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-2</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-3</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-4</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-5</p>
+        <p class="ok">linux-server</p>
+    </div>
+    <ul class="ssh-raster" aria-label="機器ごとのアクセス">
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-1</strong><span>鍵</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-2</strong><span>鍵</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-3</strong><span>鍵</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-4</strong><span>鍵</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-5</strong><span>鍵</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-6</strong><span>鍵</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pi</strong><span>鍵</span></li>
+    </ul>
+    <div class="ssh-fluss">
+      <div class="ssh-knoten pi"><strong>7 台の機器</strong><span>6 台の Windows PC と Pi が鍵でサーバーに入れます。</span></div>
+      <div class="ssh-knoten lx"><strong>鍵のみ</strong><span>SSH ではパスワードと root ログインを無効にしています。</span></div>
+      <div class="ssh-knoten ps"><strong>プライベートネットワーク</strong><span>SSH はオープンなインターネットではなく、プライベートネットワーク経由で動きます。</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapStolper">
+    <h2 id="kapStolper">実際につまずいた点</h2>
+    <p>どれも時間がかかりました。</p>
+    <div class="box">
+      <ul>
+        <li>PowerShell には head も grep もありません。代わりに Select-String を使います。</li>
+        <li>自作スクリプトが Pi の名前とサーバーの名前を取り違えました。片方の名前がもう片方に含まれていたためです。それ以来、名前は完全一致で比較し、ssh -G で確認しています。</li>
+        <li>機器に初めて接続するとき「Are you sure you want to continue connecting」と聞かれます。yes と答えると記憶されます。</li>
+        <li>PS C:\…&gt; のようなプロンプトはコピーせず、コマンドだけをコピーします。</li>
+        <li>Windows PC への scp によるコピーは「Connection closed」で中断しました。そのため公開鍵はコピーせずに取得します：ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub'。</li>
+        <li>あるウィンドウが、思っていたのとは別の PC で動いていました。hostname コマンドで、今どこにいるかがすぐ分かります。</li>
+        <li>サーバーでの最初の sudo パスワードを打ち間違えました。2 回目で成功しました。sudo は 3 回まで尋ねます。</li>
+        <li>パスワードは機器の上でだけ入力し、チャットには決して書きません。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

@@ -7,7 +7,7 @@
   rueckweg.hidden = false;
 
   function laborLinks() {
-    document.querySelectorAll('a[href^="/labor/"], a[data-development-weiter]').forEach(link => {
+    document.querySelectorAll('a[href^="/labor/"], a[href^="/"][href*="/labor/"], a[data-development-weiter]').forEach(link => {
       const ziel = new URL(link.href);
       if (ziel.origin !== location.origin || ziel.searchParams.get('von') === 'developer') return;
       ziel.searchParams.set('von', 'developer');
@@ -16,7 +16,7 @@
   }
 
   laborLinks();
-  if (location.pathname.startsWith('/labor/')) {
+  if (/^\/(?:[a-z]{2}\/)?labor\//.test(location.pathname)) {
     new MutationObserver(laborLinks).observe(document.querySelector('main'), { childList: true, subtree: true });
   }
 })();

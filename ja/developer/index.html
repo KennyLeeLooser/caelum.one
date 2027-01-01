@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- KI-Beitrag (Codex, GB-7), 10.12.2026. Freigabe Kenny (GB-8) offen. -->
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' wss://spiel.caelum.one; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Development · Caelum GmbH</title>
+<meta name="description" content="Caelum GmbH のデモ、ラボ、Good Goose、3D ビューアー、ハードウェアストア。">
+<link rel="canonical" href="https://www.caelum.one/ja/developer/">
+<meta property="og:title" content="Development · Caelum GmbH">
+<meta property="og:description" content="Caelum GmbH のデモ、ラボ、Good Goose、3D ビューアー、ハードウェアストア。">
+<meta property="og:url" content="https://www.caelum.one/ja/developer/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer.jpg?v=83df73a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Development">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/entwicklung.css?v=3">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+<link rel="stylesheet" href="/assets/spielauswahl.css?v=1">
+<link rel="stylesheet" href="/assets/serverstand.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 20.11.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a class="dev-schalter an" href="/ja/" aria-label="Development を離れて企業サイトに戻る" title="会社サイトに戻る"><span class="spur"><i></i></span><b>Development</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/developer</p>
+    <h1>Development</h1>
+  </section>
+
+  <section class="demos" aria-label="Development">
+    <article class="demo"><div class="inhalt"><h2><a href="#demo-titel">デモ</a></h2><p>私たちのスタジオのゲームとデモ</p>
+      <ul class="entwicklung-links">
+        <li><a href="#second">Second：家、レース、スケートボード</a></li>
+        <li><a href="#first">First：物理ラボ</a></li>
+        <li><a href="#atlas">Atlas：地図としての世界</a></li>
+      </ul>
+    </div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/ja/labor/?von=developer">ラボ</a></h2>
+      <ul class="entwicklung-links">
+        <li><a href="/ja/labor/linux/?von=developer">Linux</a></li>
+        <li><a href="/ja/labor/mikrocomputer/?von=developer">マイコン</a></li>
+        <li><a href="/ja/labor/python/?von=developer">Python</a></li>
+        <li><a href="/ja/labor/vision/?von=developer">Caelum Vision</a></li>
+        <li><a href="/ja/labor/vermessung/?von=developer">計測</a></li>
+        <li><a href="/ja/labor/busse/?von=developer">バスシステム</a></li>
+      </ul>
+    </div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/ja/produkte/goose/">Good Goose</a></h2></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/ja/produkte/viewer/">Caelum 3D-Viewer</a></h2><p><a href="/ja/#p-viewer">ブラウザで試す</a></p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="#version-control">Unity Version Control</a></h2><p>Unity プロジェクトの履歴の守り方</p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/ja/developer/switch/">コンソール · Nintendo Switch</a></h2><p>まず携帯モード向けのゲーム</p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/store/?von=developer">ハードウェアストア</a></h2><p>販売はまだ開始されていません</p></div></article>
+  </section>
+
+  <section class="wie" aria-labelledby="demo-titel">
+    <h2 id="demo-titel">デモ</h2>
+    <!-- Spielauswahl: Titel, Rubriken und Karten füllt developer.js aus demos.json. Die Reiter stehen schon hier, damit /developer/#first eine echte Sprungmarke ist -->
+    <div class="spiele" id="spiele">
+      <button type="button" id="second">Second</button>
+      <button type="button" id="first">First</button>
+      <button type="button" id="atlas">Atlas</button>
+    </div>
+    <div id="spiel">
+      <p class="spiel-text" id="spiel-text" hidden></p>
+      <div class="rubriken" id="rubriken" hidden></div>
+      <div class="demos" id="demos"><p class="leer">デモを読み込み中 …</p></div>
+    </div>
+  </section>
+
+  <section class="devlog-hinweis" aria-label="開発ログ">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="ヴァーベルンの曲がった道路。先に車道をふさぐ赤白のバリケード" loading="lazy" width="1600" height="900">
+    <div>
+      <p class="ueber">開発ログ・2026 年 12 月 21 日</p>
+      <h2>ベルンの実在の道路がゲームのコースになる</h2>
+      <p>オープンな地理データをもとに、手すり、ガードレール、バリケードを正しい場所に。</p>
+      <a class="btn" href="/ja/developer/devlog/">開発ログを読む</a>
+    </div>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 21.12.2026 – Online-Spiel und Skalierung. Freigabe Kenny (GB-8) offen. -->
+  <section class="wie online" aria-labelledby="online-titel">
+    <h2 id="online-titel">オンラインゲーム：4人のレースからMMOへ</h2>
+    <p>最初のオンラインゲームは、ゲームプロジェクトのRCレースです。グラフィックを持たない共通コアが、接続、レース、ランキングを扱います。スタジオのどのグラフィックエンジンからも使えます。</p>
+    <ol>
+      <li><b>ステージ1 – 4人：</b>スタジオの4台のコンピューターで対戦します。各自が自分の車を運転し、サーバーは走行が妥当かを確認します。</li>
+      <li><b>ステージ2 – 自前のサーバー：</b>サーバーはコンテナ内の小さなプログラムとして動き、プロセッサーとメモリーには固定の上限があります。</li>
+      <li><b>ステージ3 – ブラウザー：</b>同じレースをこのページのブラウザーで。<a href="/ja/rennen/">ブラウザで走る</a></li>
+      <li><b>ステージ4 – 250人：</b>ゲームワールドのコースで、多くのプレイヤーが同時に走ります。</li>
+    </ol>
+    <p><a href="/ja/developer/online/">スタートメニューを開く</a></p>
+    <h3>測定結果</h3>
+    <ul>
+      <li>ネットワーク経由のテストドライバー200人：パケット損失なし、サーバーの1ティックは平均で33ミリ秒中11ミリ秒。</li>
+      <li>1台のサーバーでテストドライバー250人：1ティックあたり平均10ミリ秒。</li>
+    </ul>
+    <h3>できるだけ多くのプレイヤーへゲームを広げる方法</h3>
+    <ul>
+      <li><b>近くのものだけを見る：</b>各プレイヤーが受け取るのは、自分の区間と隣接区間の車だけで、最大32台です。そのためデータ量は参加人数に関係なく約14 kB/sに保たれます。</li>
+      <li><b>世界を区間に分ける：</b>コースは400 mごとの区間に分かれています。1つのサーバープロセスが複数の区間を担当し、満杯になると区間を別のプロセスに渡します。</li>
+      <li><b>大きなコンピューターではなく、より多くのコンピューター：</b>振り分け役が、各プレイヤーの区間をどのサーバーが担当しているかを伝えます。境界を越えてもプレイヤーは自分の枠を保ち、再起動なしで走り続けます。</li>
+      <li><b>混雑した場所を二重にする：</b> 1つの区間にプレイヤーが集まりすぎると、同じ区間の2つ目のレイヤーが開きます。</li>
+      <li><b>公平に保つ：</b>プレイヤーが多い場合、サーバーは走行を確認するだけでなく自ら計算し直します。</li>
+      <li><b>試算：</b>測定によると、1つのプロセスで毎秒30ティックのまま数百人を扱えます。区間を使えば、コンピューターを足すごとに人数が増えます。そのときの上限はゲームではなく、ネットワークとコストです。</li>
+    </ul>
+    <p><a class="btn" href="/ja/developer/multiplayer/">Linux サーバー：ヨーロッパとスイスから一緒にプレイ</a></p>
+  </section>
+
+  <section class="wie">
+    <h2>デモがここに届くまで</h2>
+    <ol>
+      <li><b>作る:</b>ゲームは自社モジュール（Caelum Physics、Caelum Master）を使って Unity で作ります。</li>
+      <li><b>Web 版:</b>同じプロジェクトからブラウザ用の WebGL ビルドを作ります。</li>
+      <li><b>見せる:</b>ビルドはこのページに載ります。スマホでは Caelum RE-PLAY でゲームをテストします。</li>
+    </ol>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 20.12.2026 – Freigabe Kenny (GB-8) offen. Auftrag Kenny: Version Control „auf caelum.one unter unity beschreiben“. -->
+  <section class="wie" id="version-control" aria-labelledby="uvcs-titel">
+    <h2 id="uvcs-titel">Unity Version Control</h2>
+    <p>私たちの Unity プロジェクトは Unity Version Control で管理しています。チェックインのたびに、何が変わったか、誰が変えたか、なぜ変えたかが記録されます。すべての状態が残り、すべてのコンピューターが同じプロジェクトで作業します。</p>
+    <ol>
+      <li><b>作業：</b> AI エージェントがチェックインし、試作用のブランチを作り、作業中のシーンをロックします。</li>
+      <li><b>見守り：</b> CAELUM Pandora は 15 分ごとに確認し、Unity のキャッシュがプロジェクトに入ったとき、ロックが残ったままのとき、コンピューターが遅れているときに知らせます。Pandora は読むだけで、チェックインも削除もしません。</li>
+      <li><b>元に戻す：</b>何かが壊れたら、昨日の状態を取り戻します。</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/developer.js?v=4" defer></script>
+<script src="/assets/serverstand.js?v=2" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function mb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
   function date(d) { if (!d) return ''; var p = d.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
-  fetch('downloads.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+  fetch('/downloads.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
     if (!data || !data.downloads || !data.downloads.length) return;
     list.innerHTML = data.downloads.map(function (d) {
       var files = (d.files || []).map(function (f) {
@@ -36,7 +36,7 @@
       + '<span class="prod">' + esc(u.product) + '<span class="ver">' + esc(u.version) + '</span></span>'
       + '<span class="titel">' + titel + '</span>' + badge + '</li>';
   }
-  fetch('updates.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+  fetch('/updates.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
     var items = ((data && data.updates) || []).filter(function (u) { return u.status !== 'intern'; });
     if (!items.length) return fail();
     list.innerHTML = items.slice(0, 4).map(zeile).join('');

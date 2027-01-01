@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>開発ログ · ベルンのストリートワールド · Caelum GmbH</title>
+<meta name="description" content="開発日誌：オープンな地理データから本物のベルンの通りをゲームのコースに。手すり、ガードレール、通行止めも正しい場所に。">
+<link rel="canonical" href="https://www.caelum.one/ja/developer/devlog/">
+<meta property="og:title" content="開発ログ · ベルンのストリートワールド · Caelum GmbH">
+<meta property="og:description" content="Eine echte Berner Strasse wird zur Spielstrecke.">
+<meta property="og:url" content="https://www.caelum.one/ja/developer/devlog/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer-devlog.jpg?v=a4b7502">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="開発ログ · ベルンのストリートワールド">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/developer/">すべてのデモ</a>
+      <a class="dev-schalter an" href="/ja/" aria-label="開発者エリアを出て会社サイトに戻る" title="会社サイトに戻る"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/developer/devlog</p>
+    <p class="datum">開発ログ・2026 年 12 月 21 日</p>
+    <h1>ベルンの実在の道路がゲームのコースになる</h1>
+    <p>私たちは実在の地理データからゲームの世界を作っています。道路は OpenStreetMap、標高は swisstopo から。今週は道路脇の細部、つまり橋の手すり、ガードレール、コース終点のバリケードを、熊公園からヴァーベルンまでの 7.5 km に配置しました。</p>
+  </section>
+
+  <figure class="held">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="ヴァーベルンの曲がった道路。先に車道をふさぐ赤白のバリケード" width="1600" height="900">
+    <figcaption>ヴァーベルン、コース終点のバリケードへ向かう。</figcaption>
+  </figure>
+  <p class="hinweis">これはテストレンダーです。地形とマテリアルはまだありません。道路の下の濃い青は水ではなく、後で地形が入る空の空間です。Blender Cycles でレンダリング。</p>
+
+  <h2>何をどこに置くかはデータが決める</h2>
+  <div class="fakten">
+    <div><p class="gross">0</p><p>本——この 7.5 km のコースで OpenStreetMap が把握しているガードレールの数。だからアールガウアーシュタルデンにはありません。</p></div>
+    <div><p class="gross">60 m</p><p>——コルンハウス橋の先、右側のガードレールは代替ルールで置かれます。道路から 12 m 横の地面が 3 m 以上低ければ設置します。</p></div>
+    <div><p class="gross">372 m</p><p>——コルンハウス橋の両側の手すり。2 m のモジュールで、400 m 区間 2 つの継ぎ目でも途切れません。</p></div>
+  </div>
+
+  <h2>コースを行く</h2>
+  <div class="galerie" id="galerie">
+    <figure><button type="button" class="zoom" aria-label="拡大：コルンハウス橋・歩道"><img src="/developer/devlog/bilder/r2_gelaender.jpg" alt="コルンハウス橋・歩道" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>コルンハウス橋・歩道</b>歩道の外側に 2 m モジュールの手すり、両側とも途切れません。</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="拡大：コルンハウス橋・運転席視点"><img src="/developer/devlog/bilder/r2_fahrer.jpg" alt="コルンハウス橋・運転席視点" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>コルンハウス橋・運転席視点</b>橋へのアプローチ。手すりは 2 区間の継ぎ目でも途切れずに続きます。</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="拡大：アールガウアーシュタルデン・上り坂"><img src="/developer/devlog/bilder/r3_bergauf.jpg" alt="アールガウアーシュタルデン・上り坂" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>アールガウアーシュタルデン・上り坂</b>ガードレールなし：OpenStreetMap にここの記録がなく、地面の落ち込みも急ではありません。</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="拡大：橋の先の斜面・近景"><img src="/developer/devlog/bilder/r3b_naeher.jpg" alt="橋の先の斜面・近景" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>橋の先の斜面・近景</b>代替ルールによる支柱付きガードレール。縁石と歩道の間にあります。</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="拡大：橋の先の斜面・運転席視点"><img src="/developer/devlog/bilder/r3b_fahrer.jpg" alt="橋の先の斜面・運転席視点" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>橋の先の斜面・運転席視点</b>右側の 60 m のガードレール、始まりに端部材。</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="拡大：ヴァーベルン・コース終点"><img src="/developer/devlog/bilder/r4_sperrung.jpg" alt="ヴァーベルン・コース終点" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>ヴァーベルン・コース終点</b>車道全体をふさぐ赤白のバリケード、4 枚の独立したパネルでできています。</figcaption></figure>
+  </div>
+
+  <h2>1 枚の画像、3 台のコンピューター</h2>
+  <div class="zwei">
+    <figure class="verbund">
+      <img src="/developer/devlog/bilder/verbund.jpg" alt="手すり付きのコルンハウス橋。3 本の横帯をつなぎ合わせた画像" loading="lazy" width="1280" height="720">
+      <span class="streifen s1">コンピューター 1・上</span>
+      <span class="streifen s2">コンピューター 2・中央</span>
+      <span class="streifen s3">コンピューター 3・下</span>
+      <i class="naht n1"></i><i class="naht n2"></i>
+    </figure>
+    <div>
+      <p>同じ画像を 3 本の帯に分けて 3 台で描画し、つなぎ合わせました。継ぎ目は見えません。一度に描画した画像との差は 255 段階中 0.05 です。</p>
+      <div class="zeiten">
+        <div class="zeile"><span>1 台</span><i class="balken b100"></i><b>93 秒</b></div>
+        <div class="zeile"><span>3 台合同</span><i class="balken akzent b86"></i><b>80 秒</b></div>
+        <div class="zeile"><span>コンピューター1</span><i class="balken b19"></i><b>17.8 秒</b></div>
+        <div class="zeile"><span>コンピューター2</span><i class="balken b86"></i><b>79.9 秒</b></div>
+        <div class="zeile"><span>コンピューター3</span><i class="balken b46"></i><b>42.9 秒</b></div>
+      </div>
+      <p class="hinweis">手すりのある中央の帯がいちばん時間がかかります。そこで今後は作業を小さなタイルに分け、空いた機が次を取ります。</p>
+    </div>
+  </div>
+
+  <h2>ブロックで作る道路</h2>
+  <div class="zwei">
+    <img src="/developer/devlog/bilder/r5_kette.jpg" alt="直線・カーブ・交差点をつないだ 2 本の道路、上から見た図" loading="lazy" width="1600" height="900">
+    <p>実在のコースのほかに、直線・カーブ・交差点といった既製の 3D パーツもあります。つなげれば同じ世界に合う独自のコースになります。</p>
+  </div>
+
+  <h2>まだ足りないもの</h2>
+  <div class="offen">
+    <div><b>地形</b><p>道路はまだ何もない空間に浮いています。次に標高データから地形を加えます。</p></div>
+    <div><b>マテリアル</b><p>アスファルト、コンクリート、金属はまだ単色です。ライブラリのマテリアルを後で適用します。</p></div>
+    <div><b>橋床</b><p>コルンハウス橋の下にはまだ詰まった土台があります。そこには谷をまたぐ細い橋床が入ります。</p></div>
+  </div>
+
+  <h2>今後の予定</h2>
+  <ol class="weiter">
+    <li><b>地形とマテリアル</b>次のレンダーでは、コースを周囲の景観とともに見せます。</li>
+    <li><b>ゲームへ</b>バリケードは 4 枚の独立したパネルでできています。Unity では 1 枚ずつ弾き飛ばせます。</li>
+    <li><b>パーツを増やす</b>手すり、コーン、標識を個別に仕上げ、パーツごとに複数のバリエーションを用意します。</li>
+    <li><b>分散レンダリング</b>空いているコンピューターが自分で次のタイルを取ります。実行中のゲームが優先です。</li>
+  </ol>
+
+  <p class="quelle">地図データ © OpenStreetMap 協力者・標高 © swisstopo</p>
+</main>
+
+<dialog class="gross" id="gross">
+  <button type="button" class="zu" id="zu" aria-label="閉じる">×</button>
+  <img id="gbild" alt="">
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/devlog.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

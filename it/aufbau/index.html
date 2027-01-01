@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Configurazione e assistenza · Caelum GmbH</title>
+<meta name="description" content="Come configuriamo un nuovo computer secondo lo standard Caelum e lo seguiamo poi: backup con rclone, Linux su ogni PC, aggiornamenti di sicurezza.">
+<link rel="canonical" href="https://www.caelum.one/it/aufbau/">
+<meta property="og:title" content="Configurazione e assistenza · Caelum GmbH">
+<meta property="og:description" content="Einen Rechner nach Caelum-Standard einrichten und begleiten">
+<meta property="og:url" content="https://www.caelum.one/it/aufbau/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/aufbau.jpg?v=34cc2b0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Configurazione e assistenza">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 16.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/it/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/it/partner/">Partner</a>
+      <a href="/it/community/">Community</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/aufbau</p>
+    <h1>Configurazione e assistenza</h1>
+    <p>Ecco come configuriamo un nuovo computer secondo lo standard Caelum e come lo seguiamo in seguito. Startup.one prepara il computer, CAELUM Pandora si occupa del lavoro quotidiano. Accessi e password li inserisce sempre una persona; il programma mostra il passo e poi lo verifica.</p>
+  </section>
+
+  <section aria-labelledby="kapCaelum">
+    <h2 id="kapCaelum">Capitolo Caelum</h2>
+    <p>Caelum significa cielo: tutto ciò che collega il computer al cloud.</p>
+
+    <div class="box">
+      <h3>Backup su Google Drive con rclone</h3>
+      <p>rclone collega il computer al Google Drive dell’azienda. Pandora vi salva il backup cifrato.</p>
+      <p><strong>Percorso:</strong> Il collegamento si trova nel file rclone.conf nella cartella %APPDATA%\rclone, come voce «caelum-drive».</p>
+      <p><strong>Logica:</strong></p>
+      <ol>
+        <li>Startup.one installa rclone (winget, per l’utente connesso).</li>
+        <li>Se manca la voce «caelum-drive», uno script di Pandora la crea. La persona inserisce da sé l’ID client e il secret, poi accede a Google nel browser.</li>
+        <li>Il passo vale come completato solo quando rclone riceve davvero una risposta da Google tramite la voce. Un file presente da solo non basta.</li>
+        <li>Le credenziali non compaiono mai nel profilo, nel rapporto o in questa pagina.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Linux su ogni computer</h3>
+      <p>Ogni computer riceve un proprio Linux dentro Windows (WSL), al massimo 30 GB, isolato da Windows. Il desktop si apre nel browser ed è raggiungibile solo nella rete propria dell’azienda.</p>
+      <p><strong>Aggiornamenti automatici:</strong> Ogni giorno Linux installa da solo gli aggiornamenti di sicurezza di Ubuntu e per questo non si riavvia mai da solo.</p>
+    </div>
+
+    <div class="box">
+      <h3>Postazione di lavoro o agente</h3>
+      <p>A ogni installazione si sceglie in Startup.one a cosa serve il computer.</p>
+      <ul>
+        <li>Postazione di lavoro: tutto per la grafica e lo sviluppo di giochi – Unity con i moduli per Windows, web e Android, Blender con le estensioni Caelum e il progetto di gioco.</li>
+        <li>Agente: un computer per i compiti in background e l'IA – un Linux isolato per l'agente, un server di IA locale e l'adesione alla rete di computer.</li>
+      </ul>
+      <p>La postazione di lavoro unisce ciò che è cresciuto sui primi due computer dell'azienda. L'agente è la copia del computer che oggi distribuisce i compiti nella rete.</p>
+    </div>
+
+    <div class="box">
+      <h3>Esperienza su quattro computer</h3>
+      <p>Quattro nuovi computer (da A a D) sono stati configurati con Startup.one. Ogni esecuzione viene archiviata come rapporto, così ogni computer impara dal precedente.</p>
+      <ol>
+        <li>Il computer A era pronto in una notte, tranne i passi che solo una persona può fare.</li>
+        <li>I computer B e C sono andati in parallelo. Si è visto: senza accesso a GitHub i progetti non si possono scaricare, e Startup.one si ferma di proposito davanti alle modifiche locali invece di sovrascriverle.</li>
+        <li>Con questa esperienza, il computer D ha impiegato un solo giorno.</li>
+      </ol>
+      <p>Ciò che fa sempre una persona: accessi, licenze, la cifratura del disco e la password del backup. Startup.one mostra questi passi, ma non digita mai una password.</p>
+    </div>
+
+    <div class="box">
+      <h3>Assistenza</h3>
+      <p>Dopo la configurazione, Startup.one ricontrolla ogni passo e mostra cosa resta da fare. Pandora fa il backup ogni sera e mantiene aggiornati i programmi.</p>
+      <p><a href="/it/pandora/">Alla pagina Pandora</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Svizzera</span>
+    <span><a href="/it/uebersicht/">Panoramica</a> · <a href="/impressum.html">Note legali</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Condizioni generali</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

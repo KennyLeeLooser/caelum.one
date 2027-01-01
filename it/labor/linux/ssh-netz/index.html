@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ogni PC in SSH sicuro verso il server Linux · Caelum GmbH</title>
+<meta name="description" content="Passo per passo: tutti i PC Windows verso un server Linux con chiavi SSH, raccolte da un Raspberry Pi. Con un’etichetta di posizione per ogni comando.">
+<link rel="canonical" href="https://www.caelum.one/it/labor/linux/ssh-netz/">
+<meta property="og:title" content="Ogni PC in SSH sicuro verso il server Linux · Caelum GmbH">
+<meta property="og:description" content="SSH-Schlüssel für jeden PC, gesammelt über den Pi">
+<meta property="og:url" content="https://www.caelum.one/it/labor/linux/ssh-netz/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-ssh-netz.jpg?v=2208ae1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ogni PC in SSH sicuro verso il server Linux">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-ssh-netz.css?v=2">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – SSH-Netz Schritt für Schritt (Auftrag Kenny 22.12.2026: „diese Befehle auch auf caelum.one als letzten Schritt zeigen, visuell“); Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/it/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/it/labor/linux/">Linux</a>
+      <a href="/it/labor/">Laboratorio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap ssh-netz">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/ssh-netz</p>
+    <h1>Ogni PC in SSH sicuro verso il server Linux</h1>
+    <p>Tutti i PC Windows del team devono raggiungere il server Linux via SSH, solo con chiave e mai con password. Un Raspberry Pi raccoglie le chiavi e le porta al server. Per ogni comando un’etichetta colorata indica dove va digitato.</p>
+  </section>
+
+  <section aria-labelledby="kapBild">
+    <h2 id="kapBild">Lo schema</h2>
+    <p>Le chiavi viaggiano da sinistra a destra. Tutti i dispositivi sono collegati tramite una rete privata, non tramite internet aperto.</p>
+    <div class="ssh-fluss">
+      <div class="ssh-knoten ps"><strong>PC Windows</strong><span>Ogni PC ha la propria coppia di chiavi. La parte pubblica può essere condivisa.</span></div>
+      <div class="ssh-pfeil" aria-hidden="true">→</div>
+      <div class="ssh-knoten pi"><strong>Raspberry Pi</strong><span>Raggiunge ogni PC via SSH e raccoglie le chiavi pubbliche.</span></div>
+      <div class="ssh-pfeil" aria-hidden="true">→</div>
+      <div class="ssh-knoten lx"><strong>Server Linux</strong><span>Prende le chiavi dal Pi e poi accetta solo chiavi.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapOrt">
+    <h2 id="kapOrt">Dove va il comando?</h2>
+    <p>L’errore più frequente: un comando Linux in PowerShell di Windows. Il prompt mostra subito il posto.</p>
+    <div class="box">
+      <p><span class="ssh-ort ps">PowerShell sul PC Windows</span></p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>dir</code></p>
+      </div>
+      <p><span class="ssh-ort pi">Terminale sul Pi</span></p>
+      <div class="ssh-term pi">
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>ls</code></p>
+      </div>
+      <p><span class="ssh-ort lx">Terminale sul server Linux</span></p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>ls</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchritte">
+    <h2 id="kapSchritte">I passaggi</h2>
+    <p>I nomi pi, linux-server, pc-1 e nutzer sono esempi. Ogni passo si può ripetere senza fare danni.</p>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">0</span>
+      <p><span class="ssh-ort ps">PowerShell sul PC Windows</span><span class="ssh-ort lx">Terminale sul server Linux</span></p>
+      <h3>Passo 0: il server è nella rete privata?</h3>
+      <p>Controllare sul PC. Se la riga indica «active», il server è raggiungibile.</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>tailscale status | Select-String linux-server</code></p>
+      </div>
+      <p>Se indica «offline», accedere direttamente al server e avviare la rete privata:</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>sudo tailscale up</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">1</span>
+      <p><span class="ssh-ort ps">PowerShell sul PC Windows</span></p>
+      <h3>Passo 1: il nome punta al dispositivo giusto?</h3>
+      <p>Una voce sbagliata nella configurazione SSH manda un nome al dispositivo sbagliato. Ecco come verificare dove va davvero SSH:</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>ssh -G pi | Select-String "^hostname|^user "</code></p>
+      </div>
+      <p>hostname deve indicare pi. Se compare un altro dispositivo, correggere la voce nel file .ssh\config.</p>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">2</span>
+      <p><span class="ssh-ort ps">PowerShell sul PC Windows</span><span class="ssh-ort pi">Terminale sul Pi</span></p>
+      <h3>Passo 2: creare e raccogliere le chiavi</h3>
+      <p>Una volta su ogni PC: creare una coppia di chiavi. La parte privata resta sul PC.</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>ssh-keygen -t ed25519</code></p>
+      </div>
+      <p>Poi il Pi prende la parte pubblica da ogni PC:</p>
+      <div class="ssh-term pi">
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>mkdir -p schluessel</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>for h in pc-1 pc-2 pc-3; do ssh nutzer@$h 'Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub' | tr -d '\r' &gt; schluessel/$h.pub; done</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>ls schluessel</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">3</span>
+      <p><span class="ssh-ort ps">PowerShell sul PC Windows</span><span class="ssh-ort lx">Terminale sul server Linux</span></p>
+      <h3>Passo 3: portare le chiavi al server</h3>
+      <p>Se il server accetta già solo chiavi, un PC che ha già accesso porta la cartella:</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>scp -r schluessel nutzer@linux-server:</code></p>
+      </div>
+      <p>Se nessun PC ha ancora accesso, il server prende da sé la cartella dal Pi. La password del Pi si digita solo sul server.</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>scp -r nutzer@pi:schluessel ~/</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">4</span>
+      <p><span class="ssh-ort lx">Terminale sul server Linux</span></p>
+      <h3>Passo 4: registrare e mettere in sicurezza</h3>
+      <p>Le chiavi entrano nell’elenco delle chiavi consentite. Poi password e accesso come root vengono disattivati per SSH.</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>cat ~/schluessel/*.pub &gt;&gt; ~/.ssh/authorized_keys</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>chmod 600 ~/.ssh/authorized_keys</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>printf "PasswordAuthentication no\nPermitRootLogin no\n" | sudo tee /etc/ssh/sshd_config.d/10-schluessel.conf</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>sudo sshd -t &amp;&amp; sudo systemctl reload ssh</code></p>
+      </div>
+      <p>sshd -t controlla prima le impostazioni. Le sessioni in corso restano aperte. L’accesso con password direttamente sul dispositivo continua a funzionare.</p>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">5</span>
+      <p><span class="ssh-ort ps">PowerShell sul PC Windows</span></p>
+      <h3>Passo 5: provare da ogni PC</h3>
+      <p>Un PC chiede a tutti gli altri a turno: raggiungi il server? Se torna il nome del server, quel PC ha accesso.</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>foreach ($h in 'pc-1','pc-2','pc-3','pc-4','pc-5') { "== $h"; ssh nutzer@$h 'ssh -o BatchMode=yes nutzer@linux-server hostname' }</code></p>
+      </div>
+      <p>Se compare «Permission denied (publickey)», la chiave di questo PC manca ancora sul server.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapErgebnis">
+    <h2 id="kapErgebnis">Il risultato</h2>
+    <p>Ecco com’era il nostro test alla fine: ogni PC raggiunge il server Linux con la propria chiave e nessuno ha più bisogno di una password.</p>
+    <div class="ssh-term ps ssh-ausgabe">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>foreach ($h in 'pc-1','pc-2','pc-3','pc-4','pc-5') { … }</code></p>
+        <p>== pc-1</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-2</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-3</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-4</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-5</p>
+        <p class="ok">linux-server</p>
+    </div>
+    <ul class="ssh-raster" aria-label="Accesso per dispositivo">
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-1</strong><span>Chiave</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-2</strong><span>Chiave</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-3</strong><span>Chiave</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-4</strong><span>Chiave</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-5</strong><span>Chiave</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-6</strong><span>Chiave</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pi</strong><span>Chiave</span></li>
+    </ul>
+    <div class="ssh-fluss">
+      <div class="ssh-knoten pi"><strong>7 dispositivi</strong><span>6 PC Windows e il Pi raggiungono il server con chiavi.</span></div>
+      <div class="ssh-knoten lx"><strong>Solo chiavi</strong><span>Password e accesso come root sono disattivati per SSH.</span></div>
+      <div class="ssh-knoten ps"><strong>Rete privata</strong><span>SSH passa dalla rete privata, non da internet aperto.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapStolper">
+    <h2 id="kapStolper">Gli ostacoli che abbiamo incontrato</h2>
+    <p>Ognuno ci è costato tempo.</p>
+    <div class="box">
+      <ul>
+        <li>head e grep non esistono in PowerShell. Lì l’equivalente si chiama Select-String.</li>
+        <li>Un nostro script ha confuso il nome del Pi con quello del server, perché l’uno è contenuto nell’altro. Da allora confrontiamo i nomi in modo esatto e verifichiamo con ssh -G.</li>
+        <li>La domanda «Are you sure you want to continue connecting» compare al primo contatto con un dispositivo. Con yes viene memorizzato.</li>
+        <li>Non copiare il prompt come PS C:\…&gt;, solo il comando stesso.</li>
+        <li>La copia con scp verso un PC Windows si è interrotta con «Connection closed». Perciò la chiave pubblica si prende senza copiare: ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub'.</li>
+        <li>Una finestra girava su un PC diverso da quello previsto. Il comando hostname mostra subito dove ci si trova.</li>
+        <li>La prima password sudo sul server era sbagliata. Al secondo tentativo ha funzionato; sudo chiede tre volte.</li>
+        <li>Le password si digitano solo sul dispositivo, mai in una chat.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Svizzera</span>
+    <span><a href="/it/uebersicht/">Panoramica</a> · <a href="/impressum.html">Note legali</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Condizioni generali</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

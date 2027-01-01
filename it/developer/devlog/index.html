@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devlog · Mondo stradale Berna · Caelum GmbH</title>
+<meta name="description" content="Diario di sviluppo: come una vera strada di Berna diventa un tracciato di gioco da geodati aperti – ringhiere, guardrail e sbarramento al posto giusto.">
+<link rel="canonical" href="https://www.caelum.one/it/developer/devlog/">
+<meta property="og:title" content="Devlog · Mondo stradale Berna · Caelum GmbH">
+<meta property="og:description" content="Eine echte Berner Strasse wird zur Spielstrecke.">
+<meta property="og:url" content="https://www.caelum.one/it/developer/devlog/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer-devlog.jpg?v=a4b7502">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devlog · Mondo stradale Berna">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/it/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/it/developer/">Tutte le demo</a>
+      <a class="dev-schalter an" href="/it/" aria-label="Esci dall’area sviluppatori, torna al sito aziendale" title="Torna al sito aziendale"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/developer/devlog</p>
+    <p class="datum">Devlog · 21 dicembre 2026</p>
+    <h1>Una vera strada di Berna diventa un percorso di gioco</h1>
+    <p>Costruiamo un mondo di gioco da veri dati geografici: strade da OpenStreetMap, quote da swisstopo. Questa settimana ci siamo occupati dei dettagli a bordo strada: parapetti dei ponti, guardrail e una barriera a fine percorso, distribuiti lungo i 7,5 km dal Bärengraben a Wabern.</p>
+  </section>
+
+  <figure class="held">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="Strada tortuosa a Wabern, alla fine una barriera bianca e rossa di traverso sulla carreggiata" width="1600" height="900">
+    <figcaption>Wabern, in arrivo alla barriera a fine percorso.</figcaption>
+  </figure>
+  <p class="hinweis">Sono render di prova. Mancano ancora terreno e materiali. Il blu scuro sotto la strada non è acqua, ma spazio vuoto dove in seguito ci sarà il terreno. Renderizzato con Blender Cycles.</p>
+
+  <h2>Sono i dati a decidere cosa va dove</h2>
+  <div class="fakten">
+    <div><p class="gross">0</p><p>guardrail noti a OpenStreetMap sui 7,5 km di questo percorso. Per questo all'Aargauerstalden non ce n'è nessuno.</p></div>
+    <div><p class="gross">60 m</p><p>di guardrail a destra dopo il Ponte Kornhaus derivano da una regola sostitutiva: se il terreno a 12 m dalla strada è almeno 3 m più in basso, se ne mette uno.</p></div>
+    <div><p class="gross">372 m</p><p>di parapetto su entrambi i lati del Ponte Kornhaus, in moduli da 2 m, senza interruzioni sulla giunzione di due tratti da 400 m.</p></div>
+  </div>
+
+  <h2>Lungo il percorso</h2>
+  <div class="galerie" id="galerie">
+    <figure><button type="button" class="zoom" aria-label="Ingrandisci Ponte Kornhaus · marciapiede"><img src="/developer/devlog/bilder/r2_gelaender.jpg" alt="Ponte Kornhaus · marciapiede" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Ponte Kornhaus · marciapiede</b> Parapetto in moduli da 2 m sul bordo esterno del marciapiede, continuo su entrambi i lati.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Ingrandisci Ponte Kornhaus · vista del conducente"><img src="/developer/devlog/bilder/r2_fahrer.jpg" alt="Ponte Kornhaus · vista del conducente" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Ponte Kornhaus · vista del conducente</b> Salita sul ponte. Il parapetto prosegue senza interruzioni sulla giunzione tra due tratti.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Ingrandisci Aargauerstalden · in salita"><img src="/developer/devlog/bilder/r3_bergauf.jpg" alt="Aargauerstalden · in salita" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Aargauerstalden · in salita</b> Nessun guardrail: OpenStreetMap qui non ne conosce, e il terreno non scende abbastanza ripido.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Ingrandisci Pendio dopo il ponte · da vicino"><img src="/developer/devlog/bilder/r3b_naeher.jpg" alt="Pendio dopo il ponte · da vicino" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Pendio dopo il ponte · da vicino</b> Guardrail con montanti dalla regola sostitutiva, tra cordolo e marciapiede.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Ingrandisci Pendio dopo il ponte · vista del conducente"><img src="/developer/devlog/bilder/r3b_fahrer.jpg" alt="Pendio dopo il ponte · vista del conducente" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Pendio dopo il ponte · vista del conducente</b> I 60 m di guardrail a destra, con terminale all'inizio.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Ingrandisci Wabern · fine del percorso"><img src="/developer/devlog/bilder/r4_sperrung.jpg" alt="Wabern · fine del percorso" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Wabern · fine del percorso</b> Barriera bianca e rossa su tutta la carreggiata, composta da quattro elementi separati.</figcaption></figure>
+  </div>
+
+  <h2>Un'immagine, tre computer</h2>
+  <div class="zwei">
+    <figure class="verbund">
+      <img src="/developer/devlog/bilder/verbund.jpg" alt="Ponte Kornhaus con parapetto, composto da tre strisce orizzontali" loading="lazy" width="1280" height="720">
+      <span class="streifen s1">Computer 1 · in alto</span>
+      <span class="streifen s2">Computer 2 · al centro</span>
+      <span class="streifen s3">Computer 3 · in basso</span>
+      <i class="naht n1"></i><i class="naht n2"></i>
+    </figure>
+    <div>
+      <p>La stessa immagine renderizzata in tre strisce su tre computer e poi ricomposta. Le giunzioni non si vedono: la differenza rispetto all'immagine renderizzata intera è di 0,05 su 255.</p>
+      <div class="zeiten">
+        <div class="zeile"><span>Un computer</span><i class="balken b100"></i><b>93 s</b></div>
+        <div class="zeile"><span>Tre insieme</span><i class="balken akzent b86"></i><b>80 s</b></div>
+        <div class="zeile"><span>Computer 1</span><i class="balken b19"></i><b>17,8 s</b></div>
+        <div class="zeile"><span>Computer 2</span><i class="balken b86"></i><b>79,9 s</b></div>
+        <div class="zeile"><span>Computer 3</span><i class="balken b46"></i><b>42,9 s</b></div>
+      </div>
+      <p class="hinweis">La striscia centrale con il parapetto richiede più tempo. Per questo in futuro divideremo il lavoro in piccoli riquadri: chi è libero prende il successivo.</p>
+    </div>
+  </div>
+
+  <h2>Strade a moduli</h2>
+  <div class="zwei">
+    <img src="/developer/devlog/bilder/r5_kette.jpg" alt="Due catene di tratti stradali con rettilinei, curve e incrocio, viste dall'alto" loading="lazy" width="1600" height="900">
+    <p>Accanto al percorso reale ci sono pezzi 3D prefabbricati: rettilinei, curve, incrocio. Messi in fila formano nuovi percorsi adatti allo stesso mondo.</p>
+  </div>
+
+  <h2>Cosa manca ancora</h2>
+  <div class="offen">
+    <div><b>Terreno</b><p>La strada fluttua ancora nel vuoto. Il terreno dai dati altimetrici arriva come prossimo passo.</p></div>
+    <div><b>Materiali</b><p>Asfalto, cemento e metallo sono ancora a tinta unita. Seguiranno i materiali della nostra libreria.</p></div>
+    <div><b>Impalcato del ponte</b><p>Sotto il Ponte Kornhaus c'è ancora un basamento pieno. Lì arriverà un impalcato sottile sopra la valle.</p></div>
+  </div>
+
+  <h2>Come proseguire</h2>
+  <ol class="weiter">
+    <li><b>Terreno e materiali</b> I prossimi render mostreranno il percorso nel suo paesaggio.</li>
+    <li><b>Nel gioco</b> La barriera è composta da quattro elementi separati. In Unity ogni elemento può essere scaraventato via singolarmente.</li>
+    <li><b>Più elementi</b> Perfezionare uno per uno parapetti, coni e cartelli, con più varianti per elemento.</li>
+    <li><b>Rendering distribuito</b> I computer liberi prendono da soli il riquadro successivo. Un gioco in corso ha la precedenza.</li>
+  </ol>
+
+  <p class="quelle">Dati cartografici © contributori di OpenStreetMap · Quote © swisstopo</p>
+</main>
+
+<dialog class="gross" id="gross">
+  <button type="button" class="zu" id="zu" aria-label="Chiudi">×</button>
+  <img id="gbild" alt="">
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Svizzera</span>
+    <span><a href="/it/uebersicht/">Panoramica</a> · <a href="/impressum.html">Note legali</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Condizioni generali</a></span>
+  </div>
+</footer>
+<script src="/assets/devlog.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

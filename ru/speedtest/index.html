@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speedtest · Caelum GmbH</title>
+<meta name="description" content="Измерить загрузку, отдачу, пинг и джиттер прямо на caelum.one – в браузере, до ближайшего дата-центра Cloudflare, без аккаунта и без хранения у нас.">
+<link rel="canonical" href="https://www.caelum.one/ru/speedtest/">
+<meta property="og:title" content="Speedtest · Caelum GmbH">
+<meta property="og:description" content="Leitung messen: Download, Upload, Ping und Jitter">
+<meta property="og:url" content="https://www.caelum.one/ru/speedtest/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/speedtest.jpg?v=a33c56f">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Speedtest">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/speedtest.css?v=2">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. Speedtest auf caelum.one (Konzept Netzwerk B.3 Variante b, Wunsch Kenny 09.12.2026 „Eigene Seite, Cloudflare“). KI-Beitrag (Claude, GB-7), 09.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ru/partner/">Партнёры</a>
+      <a href="/ru/community/">Сообщество</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap st">
+  <section class="kopf">
+    <p class="ueber">/speedtest</p>
+    <h1>Speedtest</h1>
+    <p>Измеряет, насколько быстро сейчас ваше соединение: загрузка, отдача, пинг и джиттер. Измерение идёт прямо в браузере до ближайшего дата-центра Cloudflare.</p>
+  </section>
+
+  <section class="st-feld" aria-labelledby="stTitel">
+    <h2 class="st-unsichtbar" id="stTitel">Измерение</h2>
+    <div class="st-tacho">
+      <svg viewBox="0 0 240 170" role="img" aria-labelledby="stTachoText">
+        <title id="stTachoText">Спидометр текущего измерения</title>
+        <path class="st-bahn" d="M 36 150 A 96 96 0 1 1 204 150"/>
+        <path class="st-wert" id="stBogen" d="M 36 150 A 96 96 0 1 1 204 150"/>
+        <g class="st-skala" id="stSkala"></g>
+      </svg>
+      <div class="st-anzeige">
+        <output class="st-zahl" id="stZahl" aria-live="off">–</output>
+        <span class="st-einheit" id="stEinheit">Мбит/с</span>
+        <span class="st-phase" id="stPhase" role="status" aria-live="polite">Готово к запуску</span>
+      </div>
+    </div>
+
+    <div class="st-knoepfe">
+      <button class="btn st-start" type="button" id="stStart">Начать измерение</button>
+      <button class="btn st-zweit" type="button" id="stStopp" hidden>Отмена</button>
+    </div>
+
+    <dl class="st-werte">
+      <div class="st-w" id="stWDown"><dt>Скачать</dt><dd><b id="stDown">–</b> <span>Мбит/с</span></dd></div>
+      <div class="st-w" id="stWUp"><dt>Отдача</dt><dd><b id="stUp">–</b> <span>Мбит/с</span></dd></div>
+      <div class="st-w" id="stWPing"><dt>Пинг</dt><dd><b id="stPing">–</b> <span>мс</span></dd></div>
+      <div class="st-w" id="stWJitter"><dt>Джиттер</dt><dd><b id="stJitter">–</b> <span>мс</span></dd></div>
+    </dl>
+    <p class="st-ort" id="stOrt" hidden><span>Измерено через Cloudflare</span><span id="stColo"></span></p>
+    <p class="st-meldung" id="stMeldung" role="alert" hidden></p>
+  </section>
+
+  <section class="st-verlauf" id="stVerlauf" hidden aria-labelledby="stVerlaufTitel">
+    <div class="st-verlauf-kopf">
+      <h2 id="stVerlaufTitel">Ваши последние измерения</h2>
+      <div>
+        <button class="btn st-zweit st-klein" type="button" id="stKopieren">Скопировать результат</button>
+        <button class="btn st-zweit st-klein" type="button" id="stLeeren">Очистить историю</button>
+      </div>
+    </div>
+    <div class="st-tabelle">
+      <table>
+        <thead><tr><th>Время</th><th>Скачать</th><th>Отдача</th><th>Пинг</th><th>Джиттер</th></tr></thead>
+        <tbody id="stListe"></tbody>
+      </table>
+    </div>
+    <p class="st-klein">История хранится только в вашем браузере и никогда не отправляется нам.</p>
+  </section>
+
+  <section class="st-info">
+    <div class="box">
+      <h3>Как идёт измерение</h3>
+      <p>Страница подключается к speed.cloudflare.com только после нажатия «Начать измерение». Сначала 20 небольших запросов для пинга и джиттера, затем около 8 секунд загрузки и 6 секунд отдачи через несколько соединений одновременно. Первая секунда не учитывается, потому что соединению нужно время на разгон.</p>
+      <p>В зависимости от линии одно измерение расходует несколько сотен мегабайт. При ограниченном мобильном трафике лучше измерять через Wi-Fi.</p>
+    </div>
+    <div class="box">
+      <h3>Что означают цифры</h3>
+      <p><strong>Загрузка и отдача</strong> показывают, сколько данных ваше соединение передаёт в секунду. <strong>Пинг</strong> — это время туда и обратно, <strong>Джиттер</strong> — насколько оно колеблется; важно для видеозвонков и игр.</p>
+      <p>Результат относится к вашему устройству и вашей линии, а не к этому сайту. На измерение влияют Wi-Fi, другие устройства в сети и браузер.</p>
+    </div>
+    <div class="box">
+      <h3>Линия под контролем днями</h3>
+      <p>Тест скорости — это снимок момента. Pandora каждую минуту проверяет линию каждого роутера с ПК и составляет отчёт, который можно отправить провайдеру.</p>
+      <p><a href="/ru/pandora/">На страницу Pandora</a> · <a href="https://www.speedtest.net/" target="_blank" rel="noopener noreferrer">Второе мнение на Speedtest.net ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html#speedtest">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/speedtest.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

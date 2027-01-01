@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Windows PC becomes a Linux server · Caelum GmbH</title>
+<meta name="description" content="Our first managed server project: an X99 workstation switches from Windows to Linux and works as a server for the other computers.">
+<link rel="canonical" href="https://www.caelum.one/en/labor/linux/server/">
+<meta property="og:title" content="Linux server · Caelum GmbH">
+<meta property="og:description" content="A Windows PC becomes a Linux server">
+<meta property="og:url" content="https://www.caelum.one/en/labor/linux/server/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-server.jpg?v=3fac237">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Windows PC becomes a Linux server">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Server und Smartphone: Termux in beide Richtungen“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Praxistest: Lernt die KI unsere Befehle?“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Praxistest zweite Runde (Plan Server A/B/C, Auftrag Kenny 18.12.2026); 21.12.2026 – Praxistest dritte Runde: Befehle für Unity (Auftrag Kenny 21.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/en/labor/linux/">Linux</a>
+      <a href="/en/labor/">Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/server</p>
+    <h1>A Windows PC becomes a Linux server</h1>
+    <p>Our first managed server project: an X99 workstation switches from Windows to Linux and from then on works as a server for the other Caelum computers.</p>
+  </section>
+
+  <section aria-labelledby="kapAusgang">
+    <h2 id="kapAusgang">Starting point</h2>
+    <p>Several Windows PCs work together at Caelum. One of them, a computer with an X99 mainboard and a Xeon processor, was no longer needed as a workstation. Instead of retiring it, we rebuilt it: Windows out, Linux in, new job as a server.</p>
+
+    <div class="box">
+      <h3>The computer</h3>
+      <ul>
+        <li>Mainboard ASUS X99-S</li>
+        <li>Intel Xeon E5-2630 v3 with 8 cores and 16 threads</li>
+        <li>30 GB of memory, NVMe SSD as system drive</li>
+        <li>Operating system: Ubuntu 26.04 LTS, set up in December 2026</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapGesteuert">
+    <h2 id="kapGesteuert">What “managed” means</h2>
+    <p>We control the conversion and the operation from our Windows control center, together with the AI assistants Claude and Codex.</p>
+    <ul>
+      <li>The human decides and approves, the AI executes and checks.</li>
+      <li>Commands with administrator rights and all logins are typed by the human.</li>
+      <li>Every step is documented: what has been checked and what is still open.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapZusammen">
+    <h2 id="kapZusammen">How Linux and Windows work together</h2>
+    <p>All computers are connected through an encrypted private network. The Linux server cannot be reached from outside, and even inside our own network only selected devices may access its services.</p>
+
+    <div class="box">
+      <h3>Terminal</h3>
+      <p>The Windows PCs and the smartphone open a console on the server. Login works with a key only, never with a password.</p>
+    </div>
+
+    <div class="box">
+      <h3>Screen</h3>
+      <p>The server's desktop can be controlled remotely from the control center and from the smartphone. In the other direction, the server sees the screens of the Windows PCs.</p>
+    </div>
+
+    <div class="box">
+      <h3>Artificial intelligence</h3>
+      <p>The server runs local language models, including Qwen and Mistral. Its graphics card is too old for this, so it computes on the processor. It takes on large models that need a lot of memory; fast answers come from a Windows PC with a modern graphics card. Everything runs locally, without the cloud.</p>
+    </div>
+
+    <div class="box">
+      <h3>Rendering and building come first</h3>
+      <p>The server accepts jobs from the control center: rendering images with Blender and building Unity projects. These jobs take priority. A language model is only loaded when the server is free. If an AI request is running, the job waits until it is finished.</p>
+      <p>Afterwards the control center checks every result itself: Is the file there, is the log free of errors? Only then does it bring the result back.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZentrale">
+    <h2 id="kapZentrale">The control centre: how one PC runs the server</h2>
+    <p>The server is controlled from a Windows PC, our control centre. It talks to the server over an encrypted connection, and sign-in works only with a key.</p>
+
+    <div class="box">
+      <h3>Two parts, one language</h3>
+      <p>A small program on the server accepts commands and returns every answer in a fixed, machine-readable format. Its counterpart on the control centre sends the commands, reads the answers and displays them. The AI assistant uses the same commands as we do.</p>
+    </div>
+
+    <div class="box">
+      <h3>What the control centre can do</h3>
+      <ul>
+        <li>Check the status: load on every core, memory, loaded models and whether the server is free right now.</li>
+        <li>Load and unload language models, but only when the server is free.</li>
+        <li>Submit rendering and build jobs for Blender and Unity, and fetch preview images.</li>
+        <li>Check the results and only then fetch them back.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Recorded as a skill for the AI</h3>
+      <p>How the control centre works with the server is stored as a fixed guide for the AI assistant: which commands exist, what the human types personally and what never happens without a yes. That way every new chat works the same, without us having to explain it again.</p>
+    </div>
+
+    <div class="box">
+      <h3>On the road: more PCs as control centre</h3>
+      <p>Today a desktop PC is the control centre. Next, our other Windows PCs should be able to take on this role too, for example when we work on the road without the control centre. Each one gets its own key and the same guide. The server keeps processing jobs one after another, no matter which PC they come from.</p>
+    </div>
+
+    <div class="box">
+      <h3>Company servers stay independent</h3>
+      <p>This does not apply to the servers we build for companies: the control program is not part of their image, and our control centre does not control them. Remote maintenance only happens with the company’s consent.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapAnmelden">
+    <h2 id="kapAnmelden">Signing in and changing the password</h2>
+    <p>This is how we sign in to our servers, including the test machines for the company servers. The values in the examples are made up.</p>
+
+    <div class="box">
+      <h3>Two ways in</h3>
+      <ul>
+        <li>Console on the screen: user name and password. For a test machine, this is its window on the desktop.</li>
+        <li>Terminal over an encrypted connection: sign-in uses a key, no password is needed for it.</li>
+      </ul>
+      <p>In the terminal it looks like this:</p>
+      <p><code>ssh benutzer@server.beispiel</code></p>
+    </div>
+
+    <div class="box">
+      <h3>The password prompt</h3>
+      <ul>
+        <li>No characters appear while typing, not even asterisks. That is normal on Linux: just keep typing and confirm with Enter.</li>
+        <li>Pasting usually does not work in the window of a virtual machine. Type the password instead and watch out for characters that look alike, such as a lowercase L and an uppercase I.</li>
+        <li>In the terminal you can paste the password, on Windows with a right-click or Ctrl+Shift+V.</li>
+        <li>Commands with administrator rights start with sudo and ask for your own password. With us, a human always types these commands personally.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Changing the password</h3>
+      <p>Signed in as your own user:</p>
+      <p><code>passwd</code></p>
+      <p>First the server asks for the current password, then twice for the new one. At the end it reports that the password has been changed.</p>
+    </div>
+
+    <div class="box">
+      <h3>Test machine on Windows: signing in via WSL</h3>
+      <p>Our test machines run on Windows in WSL, the Linux part of Windows. There, the test key belongs to the administrator root. The values in angle brackets are placeholders.</p>
+      <p>From a Linux console in WSL, with sudo, because the key belongs to root:</p>
+      <p><code>sudo ssh -i &lt;schluesseldatei&gt; -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p &lt;port&gt; benutzer@127.0.0.1</code></p>
+      <p>From Windows PowerShell, without sudo, because WSL starts directly as root here:</p>
+      <p><code>wsl.exe -d &lt;distribution&gt; -u root -- ssh -t -i &lt;schluesseldatei&gt; -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p &lt;port&gt; benutzer@127.0.0.1</code></p>
+      <p>The two options StrictHostKeyChecking and UserKnownHostsFile apply to test machines only: they are set up from scratch for every run and get a new host key each time. On real servers, host key checking stays switched on.</p>
+      <p>In Windows Terminal we create a separate profile for each test machine. Then one click in the menu is enough.</p>
+    </div>
+
+    <div class="box">
+      <h3>Following the build of a test machine live</h3>
+      <p>The build runs in three steps: install, set up the server, check. Between the steps the test machine restarts. An open login is cut off when this happens, which is normal. The values in angle brackets are placeholders.</p>
+      <p>Inside the test machine, signed in as your own user. The build log belongs to root, so sudo asks for the password:</p>
+      <p><code>sudo tail -f /var/log/caelum/bau-*.log</code></p>
+      <p>From Windows PowerShell, without signing in and without a password. The test machine writes its output through a serial port into a file in WSL, and we read that file with:</p>
+      <p><code>wsl.exe -d &lt;distribution&gt; -u root -- tail -f &lt;ergebnisordner&gt;/2-bau.log</code></p>
+      <p>tail -f shows the end of a file and then every new line as it arrives. Ctrl+C stops the reading; the build keeps running. We change nothing in the test machine while it is being built.</p>
+      <p>At the end of the build it says CAELUM-BAU-EXIT=0 if everything worked. Any other number means a step failed. Which one is shown in the log above it.</p>
+    </div>
+
+    <div class="box">
+      <h3>Test machines and real servers</h3>
+      <p>A test machine is set up from scratch for every test run. A password changed there is gone afterwards, and the test password applies again. Every real server is to get its own password at first start, which must be changed at the first sign-in. We are working on this right now.</p>
+    </div>
+
+    <div class="box">
+      <h3>Troubleshooting: Remote Desktop rejects the sign-in</h3>
+      <p>If the server signs in automatically after it starts, its keyring stays locked. Desktop remote control then cannot find its credentials, and Windows reports that the credentials did not work. That is why we set up remote access as a remote login through the system. Its credentials do not depend on the keyring.</p>
+      <p>Set new credentials for remote access. sudo first asks for your own password, then the server asks for the new remote access password. It asks only once, so type slowly:</p>
+      <p><code>sudo grdctl --system rdp set-credentials benutzer</code></p>
+      <p>Then restart the service so it picks up the new credentials:</p>
+      <p><code>sudo systemctl restart gnome-remote-desktop.service</code></p>
+      <p>If the same user is already signed in at the server's screen, remote login will not let them in a second time. That is why on our server we also share the running session. The keyring gets an empty password and is open after the automatic login. Remote Desktop then lands directly on the desktop, and remote login with a sign-in screen stays as a fallback on a port of its own.</p>
+      <p>A keyring without a password is stored unencrypted on the disk. We accept that only because the server signs in automatically anyway and can only be reached through our private network.</p>
+      <p>If an older xrdp occupies the Remote Desktop port, we turn it off:</p>
+      <p><code>sudo systemctl disable --now xrdp-sesman xrdp &amp;&amp; sudo systemctl mask xrdp</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapArbeiten">
+    <h2 id="kapArbeiten">How we work with the server</h2>
+    <p>The server works through jobs on its own. We write down what needs to be done. The AI assistant Claude does it on the server and files a report.</p>
+
+    <div class="box">
+      <h3>Submitting a job</h3>
+      <p>A job is a short text. It comes from the console, from one of the Windows PCs, or as a text file from the smartphone via a shared folder. The server checks every 15 minutes and handles the jobs one after another.</p>
+    </div>
+
+    <div class="box">
+      <h3>Three levels</h3>
+      <ul>
+        <li>Level 1, read only: the server checks and reports its findings. It changes nothing. This is the default.</li>
+        <li>Level 2, separate branch: changes are made in a separate working copy of the project. They are merged only after a person has reviewed them.</li>
+        <li>Level 3, plan and yes: the server first presents a plan with a yes-or-no question. Only after the yes does it change the project, and every file is backed up beforehand.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Checking before accepting a result</h3>
+      <p>Each project has a fixed check command, for example its tests. It runs in an isolated environment without network access, where only the working folder is writable. At the end, the server itself checks again. The result is in the report.</p>
+    </div>
+
+    <div class="box">
+      <h3>Report and question on the smartphone</h3>
+      <p>When a job is finished, a notification arrives on the smartphone. The report states the result first, then what was checked or changed and what is still open. We answer a question directly on the smartphone with yes or no.</p>
+    </div>
+
+    <div class="box">
+      <h3>Limits</h3>
+      <ul>
+        <li>The server writes only in projects we have registered beforehand.</li>
+        <li>It accesses the other computers in read-only mode using a fixed set of checks.</li>
+        <li>It never publishes, merges, restarts or deletes on its own.</li>
+        <li>Jobs from the shared folder may do more than read only if they come from a selected device. A yes also counts only from there.</li>
+        <li>It does not read credentials or keys.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapTermux">
+    <h2 id="kapTermux">Server and smartphone: Termux in both directions</h2>
+    <p>The smartphone runs Termux, a Linux console for Android. This makes the smartphone a small Linux computer in our network: it reaches the server, and the server reaches it.</p>
+
+    <div class="box">
+      <h3>From the smartphone to the server</h3>
+      <ul>
+        <li>Console: from Termux we open a console on the server, signed in with a key.</li>
+        <li>Jobs: a text file in the shared folder is enough. Termux itself syncs the folder with the server.</li>
+        <li>Yes or no: the server's question is a file in the same folder. We write the answer into it.</li>
+        <li>Sign of life: every minute, Termux reports that the smartphone can be reached.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>From the server to the smartphone</h3>
+      <ul>
+        <li>Notifications: the server leaves a message for the smartphone only. About a minute later, Termux shows it as an Android notification.</li>
+        <li>Console: the server opens a console in Termux, again with a key only.</li>
+        <li>Setup and maintenance: when the smartphone is connected to one of our PCs, the server sets up Termux through that PC, installs packages and brings the scripts to the same version as its own.</li>
+        <li>Screen: a Windows PC mirrors the smartphone's screen. That is how we check what arrives there.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>What protects the smartphone</h3>
+      <ul>
+        <li>A notification only says that a report is ready, never what it contains.</li>
+        <li>We do not bypass Android's protections. A person confirms a new app on the device.</li>
+        <li>For every file from the shared folder, the server checks which device changed it last.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapPraxis">
+    <h2 id="kapPraxis">Field test: does the AI learn our commands?</h2>
+    <p>Our assistant GOOSE should understand short messages: with typos, in several languages and in our own words. We do not retrain a model for this. The AI learns from a list of examples that a person has confirmed. On 18 December 2026 we measured this on the server and on a Windows PC with a graphics card: 20 test sentences, 9 commands, 13 confirmed examples.</p>
+
+    <div class="box">
+      <h3>Load and hardware</h3>
+      <ul>
+        <li>The server's 16-thread processor ran at about 70 percent load during the test. The AI does not use its graphics card.</li>
+        <li>Model with 1.5 billion parameters: 1.2 GB of memory, 0.7 seconds per sentence.</li>
+        <li>Model with 3 billion parameters: 2.2 GB of memory, 1.3 seconds per sentence.</li>
+        <li>Model with 7 billion parameters: 5.1 GB of memory, 2.3 seconds per sentence.</li>
+        <li>The same 7-billion model on the Windows PC: 4.9 GB of graphics memory, 0.3 seconds per sentence, almost nine times faster.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Learning progress</h3>
+      <ul>
+        <li>1.5 billion parameters: 10 of 20 sentences without examples, 11 of 20 with examples.</li>
+        <li>3 billion parameters: 13 of 20 without examples, 15 of 20 with examples.</li>
+        <li>7 billion parameters: 16 of 20 without examples, 19 of 20 with examples, the same on the server and on the Windows PC.</li>
+        <li>With no language model at all, only by comparing with the list of examples: 7 of 20 in 0.3 milliseconds. No sentence was carried out wrongly; for the rest, the system asks back.</li>
+      </ul>
+      <p>Only with the list of examples were, for instance, “los gehts” understood as an approval and “was macht trio grad”, because “trio” is our name for a terminal session.</p>
+    </div>
+
+    <div class="box">
+      <h3>What we take away</h3>
+      <ul>
+        <li>Learning without new training works: with the list of examples, the same model understands up to three more sentences.</li>
+        <li>Very small models run fast on the processor but understand too little. For everyday use, a model with 7 billion parameters is enough.</li>
+        <li>Even the best model interpreted an unclear sentence as a command. That is why the AI asks for a yes before anything that changes something.</li>
+        <li>We removed a very large model again: it took up 18 GB and answered too slowly for this purpose.</li>
+        <li>The next server will get 64 to 128 GB of memory and, if needed, a powerful graphics card.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Second round: newer and different models</h3>
+      <p>For our server offerings for companies we tested four more models the same day: the same 20 sentences, the same server, processor only.</p>
+      <ul>
+        <li>Newer generation, 1.7 billion parameters: 13 of 20 with examples, 1.9 GB of memory, 0.9 seconds per sentence.</li>
+        <li>Newer generation, 4 billion parameters: 19 of 20 with examples, 3.2 GB of memory, 2.4 seconds per sentence.</li>
+        <li>Newer generation, 8 billion parameters: 20 of 20 with examples, 6.0 GB of memory, 3.4 seconds per sentence.</li>
+        <li>Model from another vendor, 7 billion parameters: 17 of 20 with examples, 5.1 GB of memory, 2.0 seconds per sentence.</li>
+        <li>Without examples, every model of the newer generation understood only 13 of 20 sentences. The example list helps them the most.</li>
+        <li>The 4-billion model understands as much as the earlier 7-billion model and needs about a third less memory. It is our candidate for the smallest server.</li>
+        <li>For servers for companies we check every licence: the 3-billion model from the first round is licensed for research only, so it does not go on customer servers.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Third round: commands for Unity</h3>
+      <p>On 19 December 2026 we tested whether GOOSE also understands commands for Unity. The target is our workbench, a practice project on the server. Again 20 test sentences, this time in German, English, French and Spanish, 10 commands and 13 confirmed examples, processor only.</p>
+      <ul>
+        <li>Newer generation, 4 billion parameters: 18 of 20, 3.2 GB of memory, 2.4 seconds per sentence.</li>
+        <li>Newer generation, 8 billion parameters: 20 of 20, 6.0 GB of memory, 3.4 seconds per sentence.</li>
+        <li>The 4-billion model missed only the two sentences that want to change something: deleting a scene and starting a build.</li>
+        <li>The example list added nothing here, because the words around Unity are less ambiguous than our own terms.</li>
+        <li>That is why interpretation never decides on its own: anything that changes something in the project stops and waits for a human’s yes.</li>
+      </ul>
+      <p>On 21 December 2026 the first real switching action ran: GOOSE wanted to start the workbench tests, stopped and asked. Only after the yes did they run, exactly once, and all three tests passed.</p>
+      <p>Deleting, changing packages or running its own code is something GOOSE cannot do in Unity at all, not even with a yes.</p>
+    </div>
+    <p>The test can be repeated: same sentences, same settings, no randomness. After each new round of confirmed examples we measure again and so see what the AI has learned.</p>
+  </section>
+
+  <section aria-labelledby="kapGelernt">
+    <h2 id="kapGelernt">What we learned</h2>
+    <ul>
+      <li>Older workstation hardware is well suited as a Linux server, even for local AI, if the tasks are distributed sensibly.</li>
+      <li>Security first: key-only access and a private network first, then the services.</li>
+      <li>Working autonomously needs clear levels: reading is the default, writing happens only with a check, and the server touches the project only after a yes.</li>
+      <li>A smartphone with Termux is a full member of the network: it submits jobs, answers questions and receives notifications, without an app of its own.</li>
+      <li>A fixed procedure makes the next conversion easier: install Linux, set up secure access, join the private network, restrict access, set up AI tools, start services, add the server to management.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">What comes next</h2>
+    <ul>
+      <li>The server appears in Pandora, our management interface, next to all the other computers – with live status, screen and terminal.</li>
+      <li>A live view shows the load of every core, the memory and the running models.</li>
+      <li>Our Windows programs get Linux versions, Pandora and GOOSE first.</li>
+      <li>If more servers are added, the control center distributes the jobs to whichever computer is free.</li>
+    </ul>
+    <p><a href="/en/labor/linux/">To the Linux page</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Switzerland</span>
+    <span><a href="/en/uebersicht/">Overview</a> · <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Terms</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>セットアップとサポート · Caelum GmbH</title>
+<meta name="description" content="新しいコンピューターを Caelum 標準でセットアップし、その後もサポートする方法:rclone によるバックアップ、すべての PC に Linux、セキュリティ更新。">
+<link rel="canonical" href="https://www.caelum.one/ja/aufbau/">
+<meta property="og:title" content="セットアップとサポート · Caelum GmbH">
+<meta property="og:description" content="Einen Rechner nach Caelum-Standard einrichten und begleiten">
+<meta property="og:url" content="https://www.caelum.one/ja/aufbau/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/aufbau.jpg?v=34cc2b0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="セットアップとサポート">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 16.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/partner/">パートナー</a>
+      <a href="/ja/community/">コミュニティ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/aufbau</p>
+    <h1>セットアップとサポート</h1>
+    <p>新しいコンピューターを Caelum 標準に合わせてセットアップし、その後もサポートする方法です。Startup.one がコンピューターを構築し、CAELUM Pandora が日々の作業を引き継ぎます。サインインとパスワードは必ず人が入力し、プログラムは手順を表示して、その後に確認します。</p>
+  </section>
+
+  <section aria-labelledby="kapCaelum">
+    <h2 id="kapCaelum">Caelum の章</h2>
+    <p>Caelum は空を意味します。コンピューターをクラウドにつなぐすべてのものです。</p>
+
+    <div class="box">
+      <h3>rclone による Google ドライブへのバックアップ</h3>
+      <p>rclone はコンピューターを会社の Google ドライブにつなぎます。Pandora はそこに暗号化したバックアップを保存します。</p>
+      <p><strong>パス:</strong>接続は %APPDATA%\rclone フォルダーの rclone.conf ファイルに、エントリ「caelum-drive」として保存されます。</p>
+      <p><strong>ロジック:</strong></p>
+      <ol>
+        <li>Startup.one が rclone をインストールします(winget、サインイン中のユーザー向け)。</li>
+        <li>エントリ「caelum-drive」がない場合は Pandora のスクリプトが作成します。クライアント ID とシークレットは本人が入力し、その後ブラウザーで Google にサインインします。</li>
+        <li>rclone がこのエントリを通じて実際に Google から応答を受け取って初めて、この手順は完了とみなされます。ファイルがあるだけでは不十分です。</li>
+        <li>認証情報がプロファイル、レポート、このページに載ることはありません。</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>すべてのコンピューターに Linux</h3>
+      <p>各コンピューターには Windows 内に専用の Linux(WSL、最大 30 GB、Windows から隔離)が入ります。デスクトップはブラウザーで開き、会社のネットワーク内からのみアクセスできます。</p>
+      <p><strong>自動更新:</strong> Linux は毎日 Ubuntu のセキュリティ更新を自動でインストールし、そのために勝手に再起動することはありません。</p>
+    </div>
+
+    <div class="box">
+      <h3>ワークステーションかエージェントか</h3>
+      <p>インストールのたびに、Startup.one でコンピューターの用途を選びます。</p>
+      <ul>
+        <li>ワークステーション：デザインとゲーム開発のためのすべて――Windows、Web、Android 用モジュール付きの Unity、Caelum 拡張機能付きの Blender、そしてゲームプロジェクト。</li>
+        <li>エージェント：バックグラウンド作業と AI のためのコンピューター――エージェント専用の隔離された Linux、ローカル AI サーバー、コンピューターネットワークへの参加。</li>
+      </ul>
+      <p>ワークステーションは、会社の最初の 2 台で育ったものをひとつにまとめたものです。エージェントは、現在ネットワークで作業を振り分けているコンピューターの写しです。</p>
+    </div>
+
+    <div class="box">
+      <h3>4 台のコンピューターでの経験</h3>
+      <p>4 台の新しいコンピューター（A～D）を Startup.one でセットアップしました。各実行はレポートとして保存され、次のコンピューターは前のコンピューターから学びます。</p>
+      <ol>
+        <li>コンピューター A は、人にしかできない手順を除いて一晩で完了しました。</li>
+        <li>コンピューター B と C は並行して動きました。分かったこと：GitHub にサインインしていないとプロジェクトを取得できず、Startup.one はローカルの変更を上書きせず、意図的にそこで止まります。</li>
+        <li>この経験により、コンピューター D はわずか 1 日で済みました。</li>
+      </ol>
+      <p>いつも人が行うこと：サインイン、ライセンス、ドライブの暗号化、バックアップのパスワード。Startup.one はこれらの手順を示しますが、パスワードを入力することはありません。</p>
+    </div>
+
+    <div class="box">
+      <h3>サポート</h3>
+      <p>セットアップ後、Startup.one はすべての手順をもう一度確認し、残っている作業を表示します。Pandora は毎晩バックアップを取り、プログラムを最新に保ちます。</p>
+      <p><a href="/ja/pandora/">Pandora のページへ</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M5GO IoT Kit · Caelum GmbH</title>
+<meta name="description" content="A ficha técnica do M5GO IoT Kit da M5Stack: o que vem no kit, o que está dentro do dispositivo, como estão atribuídas as portas e onde é preciso ter cuidado ao ligar algo.">
+<link rel="canonical" href="https://www.caelum.one/pt/labor/mikrocomputer/m5go/">
+<meta property="og:title" content="M5GO IoT Kit · Caelum GmbH">
+<meta property="og:description" content="Ein ESP32 mit Bildschirm, Akku und sechs Sensoren: Anschlüsse, Belegung und Stolperfallen">
+<meta property="og:url" content="https://www.caelum.one/pt/labor/mikrocomputer/m5go/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-mikrocomputer-m5go.jpg?v=98a9f0e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="M5GO IoT Kit">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-m5.css?v=3">
+</head>
+<body class="dev m5-seite">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 24.12.2026 – M5GO IoT Kit als Steckbrief (Kenny: „alles so in caelum.one“, „unter Caelum Flash gleich den M5 einbinden“); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/pt/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/pt/labor/mikrocomputer/">Microcomputadores</a>
+      <a href="/pt/labor/">Laboratório</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/mikrocomputer/m5go</p>
+    <h1>O M5GO IoT Kit</h1>
+    <p>Um pequeno cubo da M5Stack com ecrã, bateria, dez LEDs coloridos e seis sensores para ligar. Aqui está o que vem no kit, o que está dentro do dispositivo e onde é preciso ter cuidado ao ligar algo.</p>
+  </section>
+
+  <section aria-labelledby="kapQuelle">
+    <h2 id="kapQuelle">De onde vêm os dados</h2>
+    <p>Todos os valores desta página vêm da página do produto do fabricante, lida a 23/12/2026. Ainda não medimos nada no dispositivo. Assim que tivermos um M5GO ligado ao PC, acrescentamos os valores medidos.</p>
+    <p><a href="https://docs.m5stack.com/en/core/M5GO_IoT_Kit" rel="noopener noreferrer">Ir para a página do produto da M5Stack</a></p>
+  </section>
+
+  <section aria-labelledby="kapKit">
+    <h2 id="kapKit">O que vem no kit</h2>
+    <div class="box">
+      <ul>
+        <li>1 M5GO: o dispositivo com ecrã e bateria</li>
+        <li>6 sensores para ligar: ambiente (ENV-II), detetor de movimento (PIR), botão rotativo (Angle), infravermelhos (IR), LEDs RGB e um distribuidor (Hub)</li>
+        <li>4 cabos para os sensores</li>
+        <li>4 blocos LEGO e 12 peças de ligação LEGO</li>
+        <li>1 cabo USB-C, com 20 cm de comprimento</li>
+        <li>Parafusos, uma chave sextavada e as instruções</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZahlen">
+    <h2 id="kapZahlen">O dispositivo em números</h2>
+    <div class="box">
+      <ul>
+        <li>Chip: ESP32-D0WDQ6-V3, dois núcleos a 240 MHz</li>
+        <li>Memória: 16 MB de flash e 520 KB de RAM</li>
+        <li>Sem fios: Wi-Fi a 2,4 GHz</li>
+        <li>Ecrã: 2 polegadas, 320 × 240 píxeis, IPS</li>
+        <li>Bateria: 500 mAh, carrega por USB-C ou pelos contactos magnéticos na parte de trás</li>
+        <li>Sensores no dispositivo: rotação e aceleração (MPU6886), campo magnético (BMM150) e um microfone</li>
+        <li>Saída: altifalante de 1 W e 10 LEDs RGB</li>
+        <li>Comandos: três botões por baixo do ecrã e um botão vermelho para ligar e desligar</li>
+        <li>Cartão de memória: até 16 GB</li>
+        <li>Tamanho: 54 × 54 × 21 mm, peso: 56 g</li>
+        <li>Programação: com UIFlow, Arduino, ESP-IDF ou PlatformIO</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapPins">
+    <h2 id="kapPins">As portas</h2>
+    <p class="m5-hinweis">Segundo o fabricante, ainda não medido na placa. Comparar com a serigrafia antes de ligar algo.</p>
+    <div class="box">
+      <h3>Três conectores para sensores</h3>
+      <ul>
+        <li>Porta A, vermelha: I²C com SDA em G21 e SCL em G22</li>
+        <li>Porta B, preta: GPIO e analógico em G26 e G36</li>
+        <li>Porta C, azul: UART com TX em G17 e RX em G16</li>
+        <li>Cada conector tem quatro fios: massa, 5 V e dois sinais.</li>
+        <li>Todos os pinos trabalham a 3,3 V. 5 V numa entrada pode destruir o chip.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Já ocupado no dispositivo</h3>
+      <ul>
+        <li>Botões A, B e C: G39, G38 e G37</li>
+        <li>Altifalante: G25</li>
+        <li>10 LEDs RGB: G15</li>
+        <li>Microfone: G34</li>
+        <li>O ecrã e o cartão de memória partilham o barramento SPI: G23, G19 e G18</li>
+        <li>No mesmo I²C da porta A estão três componentes: o chip de energia (endereço 0x75), o sensor de movimento (0x68) e o sensor de campo magnético (0x10). Os teus próprios sensores precisam de outro endereço.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Os 30 pinos do M5-Bus</h3>
+      <p>Os módulos encaixam nesta barra de pinos, na parte de baixo. À esquerda estão os pinos ímpares, à direita os pares.</p>
+      <div class="m5-tabelle">
+        <table>
+          <thead><tr><th scope="col">Pino</th><th scope="col">Sinal</th><th scope="col">Pino</th><th scope="col">Sinal</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>GND</td><td>2</td><td>G35 (ADC)</td></tr>
+            <tr><td>3</td><td>GND</td><td>4</td><td>G36 (ADC)</td></tr>
+            <tr><td>5</td><td>GND</td><td>6</td><td>RST</td></tr>
+            <tr><td>7</td><td>G23 (MOSI)</td><td>8</td><td>G25 (DAC)</td></tr>
+            <tr><td>9</td><td>G19 (MISO)</td><td>10</td><td>G26 (DAC)</td></tr>
+            <tr><td>11</td><td>G18 (SCK)</td><td>12</td><td>3V3</td></tr>
+            <tr><td>13</td><td>G3 (RXD0)</td><td>14</td><td>G1 (TXD0)</td></tr>
+            <tr><td>15</td><td>G16 (RXD2)</td><td>16</td><td>G17 (TXD2)</td></tr>
+            <tr><td>17</td><td>G21 (SDA)</td><td>18</td><td>G22 (SCL)</td></tr>
+            <tr><td>19</td><td>G2</td><td>20</td><td>G5</td></tr>
+            <tr><td>21</td><td>G12</td><td>22</td><td>G13</td></tr>
+            <tr><td>23</td><td>G15</td><td>24</td><td>G0</td></tr>
+            <tr><td>25</td><td>HPWR</td><td>26</td><td>G34</td></tr>
+            <tr><td>27</td><td>HPWR</td><td>28</td><td>5V</td></tr>
+            <tr><td>29</td><td>HPWR</td><td>30</td><td>BAT</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapAchtung">
+    <h2 id="kapAchtung">Onde é preciso ter cuidado</h2>
+    <div class="box">
+      <h3>Os LEDs em G15</h3>
+      <p>O fabricante exige que o pino seja configurado como saída open-drain. No Arduino é uma linha:</p>
+      <p><code>pinMode(15, OUTPUT_OPEN_DRAIN);</code></p>
+    </div>
+    <ul>
+      <li>Os ímanes perturbam o sensor de campo magnético. Quem precisa da bússola mantém os ímanes longe do dispositivo.</li>
+      <li>As placas mais antigas com a serigrafia 2018.2A não funcionam com um cabo de USB-C para USB-C. Nesse caso, ajuda um cabo de USB-A para USB-C.</li>
+      <li>Se o ecrã mostrar as cores trocadas, a biblioteca M5Stack é demasiado antiga. A partir da versão 0.2.8 ficam certas.</li>
+      <li>Enquanto o cabo USB fornecer energia, não é possível desligar o dispositivo. Sem cabo: premir o botão vermelho duas vezes seguidas, depressa.</li>
+      <li>Os pinos G34 a G39 só podem ler. Não é possível comutar com eles.</li>
+      <li>A leitura analógica em G26 não funciona enquanto o Wi-Fi estiver ligado.</li>
+      <li>G0, G2, G5, G12 e G15 determinam, ao ligar, como o chip arranca. Se lá estiver ligado algo errado, o dispositivo não arranca.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapPc">
+    <h2 id="kapPc">No PC com Windows</h2>
+    <p>Ao contrário do CoreS3, o M5GO não tem USB no chip. Um componente próprio converte o USB numa ligação série: consoante o ano de fabrico, um CP2104 ou um CH9102. Para isso, o Windows precisa do controlador do fabricante do componente.</p>
+    <div class="box">
+      <h3>Que componente está no dispositivo?</h3>
+      <p>O comando memoriza todos os dispositivos, espera até a placa ser ligada e depois mostra só o que é novo.</p>
+      <p><code>$vorher = Get-PnpDevice -PresentOnly | ForEach-Object InstanceId; Read-Host 'Board einstecken, dann Enter'; Get-PnpDevice -PresentOnly | Where-Object { $vorher -notcontains $_.InstanceId } | Format-Table Status, Class, FriendlyName, InstanceId -AutoSize</code></p>
+      <p>Na última coluna está o ID do fabricante: 10C4 é um CP210x da Silicon Labs, 1A86 um CH9102 da WCH.</p>
+    </div>
+    <div class="box">
+      <h3>Ler o chip</h3>
+      <p>Só lê e não altera nada. Mostra o chip, a revisão e o tamanho da memória.</p>
+      <p><code>python -m esptool --port COM5 flash-id</code></p>
+      <p>COM5 é um exemplo: no teu caso é o número que o Windows dá à placa.</p>
+    </div>
+    <p class="m5-hinweis">Testámos os dois comandos no CoreS3, mas ainda não no M5GO.</p>
+    <p><a href="/pt/labor/mikrocomputer/m5stack/">Ir para o M5Stack CoreS3</a></p>
+  </section>
+
+  <section aria-labelledby="kapBau">
+    <h2 id="kapBau">O que o fabricante alterou</h2>
+    <p>O kit existe desde 2018. Consoante o ano de fabrico, o que está dentro do dispositivo é diferente.</p>
+    <ul>
+      <li>Junho de 2019: novo sensor de movimento, MPU6886 e BMM150 em vez do MPU9250</li>
+      <li>Julho de 2019: ecrã IPS em vez de ecrã TN</li>
+      <li>Novembro de 2019: bateria de 500 mAh em vez de 600 mAh</li>
+      <li>Junho de 2020: sensor de ambiente ENV-II em vez do ENV no kit</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">O que se segue</h2>
+    <ul>
+      <li>No nosso software de flash, o M5GO já está criado como placa, com todos os 30 pinos e os respetivos avisos.</li>
+      <li>Ligar um dispositivo, identificar o componente USB e ler o chip.</li>
+      <li>Guardar o firmware de fábrica duas vezes e comparar, antes de instalarmos algo nosso.</li>
+      <li>Medir uma a uma as portas e os seis sensores.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suíça</span>
+    <span><a href="/pt/uebersicht/">Mapa do site</a> · <a href="/impressum.html">Ficha técnica</a> · <a href="/datenschutz.html">Privacidade</a> · <a href="/agb.html">Termos e condições</a></span>
+  </div>
+</footer>
+<script src="/assets/labor-kopieren.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- KI-Beitrag (Codex, GB-7), 10.12.2026. Freigabe Kenny (GB-8) offen. -->
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' wss://spiel.caelum.one; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Development · Caelum GmbH</title>
+<meta name="description" content="Демо, лаборатория, Good Goose, 3D-просмотр и магазин оборудования Caelum GmbH.">
+<link rel="canonical" href="https://www.caelum.one/ru/developer/">
+<meta property="og:title" content="Development · Caelum GmbH">
+<meta property="og:description" content="Демо, лаборатория, Good Goose, 3D-просмотр и магазин оборудования Caelum GmbH.">
+<meta property="og:url" content="https://www.caelum.one/ru/developer/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer.jpg?v=83df73a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Development">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/entwicklung.css?v=3">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+<link rel="stylesheet" href="/assets/spielauswahl.css?v=1">
+<link rel="stylesheet" href="/assets/serverstand.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 20.11.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a class="dev-schalter an" href="/ru/" aria-label="Выйти из Development и вернуться на сайт компании" title="Назад на сайт компании"><span class="spur"><i></i></span><b>Development</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/developer</p>
+    <h1>Development</h1>
+  </section>
+
+  <section class="demos" aria-label="Development">
+    <article class="demo"><div class="inhalt"><h2><a href="#demo-titel">Демо</a></h2><p>Игры и демо нашей студии</p>
+      <ul class="entwicklung-links">
+        <li><a href="#second">Second: дом, гонки, скейтборд</a></li>
+        <li><a href="#first">First: физическая лаборатория</a></li>
+        <li><a href="#atlas">Atlas: мир как карта</a></li>
+      </ul>
+    </div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/ru/labor/?von=developer">Лаборатория</a></h2>
+      <ul class="entwicklung-links">
+        <li><a href="/ru/labor/linux/?von=developer">Linux</a></li>
+        <li><a href="/ru/labor/mikrocomputer/?von=developer">Микрокомпьютеры</a></li>
+        <li><a href="/ru/labor/python/?von=developer">Python</a></li>
+        <li><a href="/ru/labor/vision/?von=developer">Caelum Vision</a></li>
+        <li><a href="/ru/labor/vermessung/?von=developer">Измерение</a></li>
+        <li><a href="/ru/labor/busse/?von=developer">Шинные системы</a></li>
+      </ul>
+    </div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/ru/produkte/goose/">Good Goose</a></h2></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/ru/produkte/viewer/">Caelum 3D-Viewer</a></h2><p><a href="/ru/#p-viewer">Попробовать в браузере</a></p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="#version-control">Unity Version Control</a></h2><p>Как наши проекты Unity хранят свою историю</p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/ru/developer/switch/">Консоль · Nintendo Switch</a></h2><p>Игры в первую очередь для портативного режима</p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/store/?von=developer">Магазин оборудования</a></h2><p>Продажи пока закрыты</p></div></article>
+  </section>
+
+  <section class="wie" aria-labelledby="demo-titel">
+    <h2 id="demo-titel">Демо</h2>
+    <!-- Spielauswahl: Titel, Rubriken und Karten füllt developer.js aus demos.json. Die Reiter stehen schon hier, damit /developer/#first eine echte Sprungmarke ist -->
+    <div class="spiele" id="spiele">
+      <button type="button" id="second">Second</button>
+      <button type="button" id="first">First</button>
+      <button type="button" id="atlas">Atlas</button>
+    </div>
+    <div id="spiel">
+      <p class="spiel-text" id="spiel-text" hidden></p>
+      <div class="rubriken" id="rubriken" hidden></div>
+      <div class="demos" id="demos"><p class="leer">Загрузка демо …</p></div>
+    </div>
+  </section>
+
+  <section class="devlog-hinweis" aria-label="Devlog">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="Извилистая дорога в Ваберне, в конце красно-белое ограждение поперёк проезжей части" loading="lazy" width="1600" height="900">
+    <div>
+      <p class="ueber">Devlog · 21 декабря 2026</p>
+      <h2>Настоящая улица Берна становится игровой трассой</h2>
+      <p>Перила, отбойники и ограждение на своих местах — по открытым геоданным.</p>
+      <a class="btn" href="/ru/developer/devlog/">Читать devlog</a>
+    </div>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 21.12.2026 – Online-Spiel und Skalierung. Freigabe Kenny (GB-8) offen. -->
+  <section class="wie online" aria-labelledby="online-titel">
+    <h2 id="online-titel">Онлайн-игра: от гонки на четверых до MMO</h2>
+    <p>Наша первая онлайн-игра — RC-гонка из игрового проекта. Общее ядро без графики отвечает за соединение, гонку и рейтинг. Его может использовать любой графический движок студии.</p>
+    <ol>
+      <li><b>Этап 1 – четыре игрока:</b> Четыре компьютера в студии соревнуются друг с другом. Каждый ведёт свою машину сам, сервер проверяет, правдоподобна ли езда.</li>
+      <li><b>Этап 2 – собственный сервер:</b> Сервер работает как небольшая программа в контейнере с фиксированным ограничением процессора и памяти.</li>
+      <li><b>Этап 3 – браузер:</b> Та же гонка в браузере на этой странице. <a href="/ru/rennen/">Ехать в браузере</a></li>
+      <li><b>Этап 4 – 250 игроков:</b> Много игроков одновременно на трассах из нашего игрового мира.</li>
+    </ol>
+    <p><a href="/ru/developer/online/">Открыть стартовое меню</a></p>
+    <h3>Измерено</h3>
+    <ul>
+      <li>200 тестовых гонщиков по сети: ни одного потерянного пакета, такт сервера длится в среднем 11 мс из 33 мс.</li>
+      <li>250 тестовых гонщиков на одном сервере: в среднем 10 мс на такт.</li>
+    </ul>
+    <h3>Как игра растёт до максимального числа игроков</h3>
+    <ul>
+      <li><b>Видеть только то, что рядом:</b> Каждый игрок получает только машины в своём участке и в соседних участках, не более 32. Его поток данных остаётся около 14 кБ/с, сколько бы людей ни играло.</li>
+      <li><b>Разделить мир на участки:</b> Трассы разделены на участки по 400 м. Один серверный процесс обслуживает несколько участков. Когда он заполнен, он передаёт участки другому процессу.</li>
+      <li><b>Больше компьютеров вместо более мощных:</b> Распределитель сообщает каждому игроку, какой сервер ведёт его участок. На границе игрок сохраняет своё место и едет дальше без перезапуска.</li>
+      <li><b>Удваивать переполненные места:</b> Если в одном участке собирается слишком много игроков, открывается второй слой того же участка.</li>
+      <li><b>Оставаться честными:</b> При большом числе игроков сервер сам пересчитывает езду, а не только проверяет её.</li>
+      <li><b>Расчёт:</b> По нашим измерениям один процесс справляется с несколькими сотнями игроков при 30 тактах в секунду. С участками число растёт с каждым компьютером. Пределом тогда становятся сеть и затраты, а не игра.</li>
+    </ul>
+    <p><a class="btn" href="/ru/developer/multiplayer/">Linux-сервер: играйте из Европы и Швейцарии</a></p>
+  </section>
+
+  <section class="wie">
+    <h2>Как демо попадает сюда</h2>
+    <ol>
+      <li><b>Сборка:</b> Игра создаётся в Unity с нашими модулями (Caelum Physics, Caelum Master).</li>
+      <li><b>Веб-версия:</b> Из того же проекта собирается WebGL-версия для браузера.</li>
+      <li><b>Показ:</b> Сборка попадает на эту страницу. На телефоне мы тестируем игры через Caelum RE-PLAY.</li>
+    </ol>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 20.12.2026 – Freigabe Kenny (GB-8) offen. Auftrag Kenny: Version Control „auf caelum.one unter unity beschreiben“. -->
+  <section class="wie" id="version-control" aria-labelledby="uvcs-titel">
+    <h2 id="uvcs-titel">Unity Version Control</h2>
+    <p>Наши проекты Unity хранятся в Unity Version Control. Каждая фиксация записывает, что изменилось, кто это сделал и зачем. Так сохраняется каждое состояние, и все компьютеры работают с одним проектом.</p>
+    <ol>
+      <li><b>Работа:</b> ИИ-агент фиксирует изменения, создаёт ветки для экспериментов и блокирует сцены, пока работает с ними.</li>
+      <li><b>Контроль:</b> CAELUM Pandora проверяет каждые 15 минут и сообщает, если в проект попал кэш Unity, осталась забытая блокировка или компьютер отстаёт. Pandora только читает: она никогда ничего не фиксирует и не удаляет.</li>
+      <li><b>Откат:</b> Если что-то сломалось, мы возвращаем вчерашнее состояние.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/developer.js?v=4" defer></script>
+<script src="/assets/serverstand.js?v=2" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

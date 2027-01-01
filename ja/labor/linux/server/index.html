@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows パソコンが Linux サーバーになる · Caelum GmbH</title>
+<meta name="description" content="Caelum 初の管理型サーバープロジェクトです。X99 のワークステーションを Windows から Linux に切り替え、ほかのパソコン向けのサーバーとして稼働します。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/linux/server/">
+<meta property="og:title" content="Linux サーバー · Caelum GmbH">
+<meta property="og:description" content="Windows パソコンが Linux サーバーになる">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/linux/server/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-server.jpg?v=3fac237">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Windows パソコンが Linux サーバーになる">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Server und Smartphone: Termux in beide Richtungen“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Praxistest: Lernt die KI unsere Befehle?“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Praxistest zweite Runde (Plan Server A/B/C, Auftrag Kenny 18.12.2026); 21.12.2026 – Praxistest dritte Runde: Befehle für Unity (Auftrag Kenny 21.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/linux/">Linux</a>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/server</p>
+    <h1>Windows パソコンが Linux サーバーになる</h1>
+    <p>Caelum 初の管理型サーバープロジェクトです。X99 のワークステーションを Windows から Linux に切り替え、以後は Caelum のほかのパソコン向けのサーバーとして稼働します。</p>
+  </section>
+
+  <section aria-labelledby="kapAusgang">
+    <h2 id="kapAusgang">出発点</h2>
+    <p>Caelum では複数の Windows パソコンが連携して動いています。そのうちの 1 台、X99 マザーボードと Xeon プロセッサーを搭載したパソコンは、作業用として不要になりました。廃棄せずに作り替えました。Windows を外して Linux を入れ、サーバーという新しい役割を与えました。</p>
+
+    <div class="box">
+      <h3>このパソコン</h3>
+      <ul>
+        <li>マザーボード ASUS X99-S</li>
+        <li>Intel Xeon E5-2630 v3（8 コア、16 スレッド）</li>
+        <li>メモリ 30 GB、システムディスクは NVMe SSD</li>
+        <li>OS：Ubuntu 26.04 LTS（2026 年 12 月に設定）</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapGesteuert">
+    <h2 id="kapGesteuert">「管理型」とは</h2>
+    <p>改造と運用は、Windows の中枢パソコンから、AI アシスタントの Claude と Codex とともに管理します。</p>
+    <ul>
+      <li>人が判断して承認し、AI が実行して確認します。</li>
+      <li>管理者権限のコマンドとすべてのログインは、人が自分で入力します。</li>
+      <li>すべての手順を記録します。確認済みのことと、未了のことを残します。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapZusammen">
+    <h2 id="kapZusammen">Linux と Windows の連携</h2>
+    <p>すべてのパソコンは暗号化された専用ネットワークでつながっています。Linux サーバーは外部からは到達できません。社内ネットワークでも、サービスにアクセスできるのは選ばれた機器だけです。</p>
+
+    <div class="box">
+      <h3>ターミナル</h3>
+      <p>Windows パソコンとスマートフォンから、サーバーのコンソールを開きます。ログインは鍵のみで、パスワードは使いません。</p>
+    </div>
+
+    <div class="box">
+      <h3>画面</h3>
+      <p>サーバーのデスクトップは、中枢パソコンやスマートフォンから遠隔操作できます。逆に、サーバーから Windows パソコンの画面も見られます。</p>
+    </div>
+
+    <div class="box">
+      <h3>人工知能</h3>
+      <p>サーバーでは、Qwen や Mistral などのローカル言語モデルを動かします。グラフィックスカードは古すぎるため、プロセッサーで計算します。大量のメモリを必要とする大きなモデルを担当し、素早い応答は新しいグラフィックスカードを積んだ Windows パソコンが返します。すべてローカルで動き、クラウドは使いません。</p>
+    </div>
+
+    <div class="box">
+      <h3>レンダリングとビルドを優先</h3>
+      <p>サーバーは中枢パソコンからの依頼を受け付けます。Blender での画像レンダリングと、Unity プロジェクトのビルドです。これらの依頼が優先されます。言語モデルは、サーバーが空いているときだけ読み込みます。AI の処理が動いている間は、依頼はその終了まで待ちます。</p>
+      <p>その後、中枢パソコンがすべての結果を自分で確認します。ファイルはあるか、ログにエラーはないか。確認できて初めて、結果を取り込みます。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZentrale">
+    <h2 id="kapZentrale">中央管理PC：1台のPCがサーバーを操作する仕組み</h2>
+    <p>サーバーは、中央管理PCである1台のWindows PCから操作します。暗号化された接続で通信し、ログインは鍵でのみ行います。</p>
+
+    <div class="box">
+      <h3>2つの部分、共通の言葉</h3>
+      <p>サーバー上では小さなプログラムが動いており、命令を受け取って、すべての応答を決まった機械可読の形式で返します。中央管理PC側の対になるプログラムが命令を送り、応答を読み取って表示します。AIアシスタントも私たちと同じ命令を使います。</p>
+    </div>
+
+    <div class="box">
+      <h3>中央管理PCでできること</h3>
+      <ul>
+        <li>状態の確認：各コアの負荷、メモリ、読み込み済みのモデル、そしてサーバーが今空いているかどうか。</li>
+        <li>言語モデルの読み込みと解放。ただしサーバーが空いているときだけです。</li>
+        <li>BlenderとUnityのレンダリングやビルドの作業を依頼し、プレビュー画像を取得する。</li>
+        <li>結果を確認し、それから取り戻す。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>AIのスキルとして記録</h3>
+      <p>中央管理PCがサーバーとどう連携するかは、AIアシスタント向けの決まった手順書として保存されています。どんな命令があるか、人が自分で入力するのは何か、「はい」なしでは決して行わないことは何か。これにより、新しいチャットでも毎回説明し直さずに同じように作業できます。</p>
+    </div>
+
+    <div class="box">
+      <h3>外出先でも：ほかのPCを中央管理PCに</h3>
+      <p>現在、中央管理PCは1台のデスクトップPCです。次の段階では、ほかのWindows PCもこの役割を担えるようにします。たとえば、中央管理PCがない外出先で作業するときです。各PCには専用の鍵と同じ手順書を用意します。どのPCから依頼されても、サーバーは作業を引き続き1件ずつ順番に処理します。</p>
+    </div>
+
+    <div class="box">
+      <h3>企業向けサーバーは独立したまま</h3>
+      <p>企業向けに構築するサーバーには当てはまりません。操作用プログラムはそのイメージに含めず、私たちの中央管理PCが操作することもありません。リモート保守は企業の同意がある場合にのみ行います。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapAnmelden">
+    <h2 id="kapAnmelden">ログインとパスワードの変更</h2>
+    <p>私たちのサーバーへのログイン方法です。企業向けサーバーのテスト用マシンも同じです。例の値は架空のものです。</p>
+
+    <div class="box">
+      <h3>2つのログイン方法</h3>
+      <ul>
+        <li>画面上のコンソール：ユーザー名とパスワードで入ります。テスト用マシンの場合は、デスクトップ上のそのウィンドウです。</li>
+        <li>暗号化接続でのターミナル：鍵でログインするので、パスワードは不要です。</li>
+      </ul>
+      <p>ターミナルでは次のようになります：</p>
+      <p><code>ssh benutzer@server.beispiel</code></p>
+    </div>
+
+    <div class="box">
+      <h3>パスワードの入力</h3>
+      <ul>
+        <li>入力中は文字が表示されず、アスタリスクも出ません。Linuxではこれが普通です。そのまま入力を続け、Enterキーで確定します。</li>
+        <li>仮想マシンのウィンドウでは、たいてい貼り付けができません。その場合はパスワードを手で入力し、小文字のLと大文字のIのように似た文字に注意してください。</li>
+        <li>ターミナルではパスワードを貼り付けられます。Windowsでは右クリックまたはCtrl+Shift+Vです。</li>
+        <li>管理者権限のコマンドは sudo で始まり、自分のパスワードを求められます。私たちの環境では、これらのコマンドは必ず人が自分で入力します。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>パスワードの変更</h3>
+      <p>自分のユーザーでログインした状態で：</p>
+      <p><code>passwd</code></p>
+      <p>サーバーはまず現在のパスワードを、次に新しいパスワードを2回尋ねます。最後に、パスワードが変更されたことを知らせます。</p>
+    </div>
+
+    <div class="box">
+      <h3>Windows上のテスト用マシン：WSL経由でログイン</h3>
+      <p>私たちのテスト用マシンは、WindowsのLinux部分であるWSLの中で動いています。そこではテスト用の鍵は管理者 root のものです。山括弧内の値はプレースホルダーです。</p>
+      <p>WSL内のLinuxコンソールから。鍵が root のものなので sudo を付けます：</p>
+      <p><code>sudo ssh -i &lt;schluesseldatei&gt; -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p &lt;port&gt; benutzer@127.0.0.1</code></p>
+      <p>WindowsのPowerShellから。ここではWSLが最初から root として起動するので、sudo は不要です：</p>
+      <p><code>wsl.exe -d &lt;distribution&gt; -u root -- ssh -t -i &lt;schluesseldatei&gt; -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p &lt;port&gt; benutzer@127.0.0.1</code></p>
+      <p>StrictHostKeyChecking と UserKnownHostsFile の2つのオプションはテスト用マシン専用です。テスト用マシンは毎回新しく構築され、そのたびに新しいホスト鍵を持つためです。本番サーバーではホスト鍵の確認を有効にしたままにします。</p>
+      <p>Windows Terminal では、テスト用マシンごとに専用のプロファイルを作ります。そうすればメニューから1クリックで入れます。</p>
+    </div>
+
+    <div class="box">
+      <h3>テストマシンの構築をライブで見る</h3>
+      <p>構築は3つの段階で進みます。インストール、サーバーの設定、確認です。段階の間にテストマシンは再起動します。そのとき開いているログインは切れますが、これは正常です。山かっこ内の値はプレースホルダーです。</p>
+      <p>テストマシンの中で、自分のユーザーでログインして。構築ログは root のものなので、sudo がパスワードを尋ねます。</p>
+      <p><code>sudo tail -f /var/log/caelum/bau-*.log</code></p>
+      <p>Windows PowerShell から、ログインもパスワードも不要です。テストマシンはシリアルポート経由で出力を WSL 内のファイルに書き込み、そのファイルを次のコマンドで読みます。</p>
+      <p><code>wsl.exe -d &lt;distribution&gt; -u root -- tail -f &lt;ergebnisordner&gt;/2-bau.log</code></p>
+      <p>tail -f はファイルの末尾を表示し、その後は新しい行が届くたびに表示します。Ctrl+C で読むのをやめても、構築は続きます。構築中はテストマシンの中を何も変更しません。</p>
+      <p>すべてうまくいけば、構築の最後に CAELUM-BAU-EXIT=0 と表示されます。それ以外の数字は、どこかの段階が失敗したことを意味します。どの段階かは、その上のログに出ています。</p>
+    </div>
+
+    <div class="box">
+      <h3>テスト用マシンと本番サーバー</h3>
+      <p>テスト用マシンはテストのたびに新しく構築されます。そこで変更したパスワードはその後消え、再びテスト用パスワードが有効になります。本番サーバーには、初回起動時にそれぞれ専用のパスワードを設定し、最初のログイン時に変更してもらう予定です。現在、その仕組みを作っています。</p>
+    </div>
+
+    <div class="box">
+      <h3>トラブルシューティング：リモートデスクトップがサインインを拒否する</h3>
+      <p>サーバーが起動後に自動でサインインすると、キーリングはロックされたままになります。するとデスクトップのリモート操作は認証情報を見つけられず、Windows は資格情報が機能しなかったと表示します。そのため、リモートアクセスはシステム経由のリモートログインとして設定しています。その認証情報はキーリングに依存しません。</p>
+      <p>リモートアクセスの認証情報を設定し直します。sudo がまず自分のパスワードを尋ね、その後サーバーがリモートアクセス用の新しいパスワードを尋ねます。尋ねるのは一度だけなので、ゆっくり入力してください：</p>
+      <p><code>sudo grdctl --system rdp set-credentials benutzer</code></p>
+      <p>その後、新しい認証情報を反映させるためにサービスを再起動します：</p>
+      <p><code>sudo systemctl restart gnome-remote-desktop.service</code></p>
+      <p>同じユーザーがサーバーの画面ですでにサインインしている場合、リモートログインでは二重にサインインできません。そのため私たちのサーバーでは、実行中のセッションも共有しています。キーリングのパスワードを空にし、自動ログインの後に開いた状態にします。するとリモートデスクトップはそのままデスクトップにつながり、サインイン画面付きのリモートログインは専用のポートで予備として残ります。</p>
+      <p>パスワードのないキーリングは暗号化されずにディスクに保存されます。サーバーがもともと自動でサインインし、私たちのプライベートネットワークからしか接続できないため、これを許容しています。</p>
+      <p>古い xrdp がリモートデスクトップのポートを使っている場合は、無効にします：</p>
+      <p><code>sudo systemctl disable --now xrdp-sesman xrdp &amp;&amp; sudo systemctl mask xrdp</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapArbeiten">
+    <h2 id="kapArbeiten">サーバーとの仕事の進め方</h2>
+    <p>サーバーは依頼を自律的に処理します。私たちはやるべきことを書き出します。AIアシスタントのClaudeがサーバー上でそれを実行し、報告書を残します。</p>
+
+    <div class="box">
+      <h3>依頼を出す</h3>
+      <p>依頼は短い文章です。コンソールから、Windows PCのいずれかから、またはスマートフォンから共有フォルダー経由でテキストファイルとして届きます。サーバーは15分ごとに確認し、依頼を順番に処理します。</p>
+    </div>
+
+    <div class="box">
+      <h3>3つの段階</h3>
+      <ul>
+        <li>段階1、読み取りのみ：サーバーは確認して報告します。何も変更しません。これが既定です。</li>
+        <li>段階2、専用ブランチ：変更はプロジェクトの別の作業コピーで行われます。人が確認してから初めて統合されます。</li>
+        <li>段階3、計画と承認：サーバーはまず、はい・いいえで答えられる質問を添えた計画を提示します。「はい」の後に初めてプロジェクトを変更し、各ファイルは事前にバックアップされます。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>確定する前に検証する</h3>
+      <p>各プロジェクトには、テストなどの決まった検証コマンドが登録されています。ネットワークに接続できない隔離された環境で実行され、書き込めるのは作業フォルダーだけです。最後にサーバー自身がもう一度検証します。結果は報告書に記載されます。</p>
+    </div>
+
+    <div class="box">
+      <h3>報告と確認の質問をスマートフォンへ</h3>
+      <p>依頼が終わると、スマートフォンに通知が届きます。報告書はまず結果を述べ、次に何を検証または変更したか、何が未解決かを記します。確認の質問には、スマートフォンから直接「はい」か「いいえ」で答えます。</p>
+    </div>
+
+    <div class="box">
+      <h3>限界</h3>
+      <ul>
+        <li>サーバーが書き込むのは、事前に登録したプロジェクトだけです。</li>
+        <li>他のコンピューターには読み取り専用でアクセスし、あらかじめ決められた項目だけを確認します。</li>
+        <li>公開、統合、再起動、削除を自ら行うことは決してありません。</li>
+        <li>共有フォルダーからの依頼で読み取り以外の操作が許可されるのは、選ばれた端末から届いた場合だけです。「はい」の返事も、その端末からのものだけが有効です。</li>
+        <li>認証情報や鍵は読みません。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapTermux">
+    <h2 id="kapTermux">サーバーとスマートフォン：Termux で双方向に</h2>
+    <p>スマートフォンでは Android 用の Linux コンソール Termux が動いています。これによりスマートフォンは私たちのネットワークの中の小さな Linux マシンになり、サーバーに接続でき、サーバーからも接続できます。</p>
+
+    <div class="box">
+      <h3>スマートフォンからサーバーへ</h3>
+      <ul>
+        <li>コンソール：Termux からサーバーのコンソールを開きます。ログインは鍵で行います。</li>
+        <li>依頼：共有フォルダーにテキストファイルを置くだけです。フォルダーは Termux 自身がサーバーと同期します。</li>
+        <li>はい・いいえ：サーバーからの確認の質問は同じフォルダー内のファイルです。そこに答えを書き込みます。</li>
+        <li>生存通知：Termux は 1 分ごとに、スマートフォンに到達できることを知らせます。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>サーバーからスマートフォンへ</h3>
+      <ul>
+        <li>通知：サーバーはスマートフォンだけに宛てたメッセージを置きます。約 1 分後、Termux がそれを Android の通知として表示します。</li>
+        <li>コンソール：サーバーは Termux のコンソールを開きます。こちらも鍵のみです。</li>
+        <li>設定と保守：スマートフォンが私たちの PC のいずれかにつながっているとき、サーバーはその PC を経由して Termux を設定し、パッケージを入れ、スクリプトを自分のものと同じ版にそろえます。</li>
+        <li>画面：Windows PC がスマートフォンの画面をミラーリングします。届いた内容はこうして確かめます。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>スマートフォンを守るもの</h3>
+      <ul>
+        <li>通知が伝えるのは報告書が用意できたことだけで、内容は含みません。</li>
+        <li>Android の保護機能は回避しません。新しいアプリは人が端末で確認します。</li>
+        <li>サーバーは共有フォルダーのファイルごとに、最後に変更した端末を確認します。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapPraxis">
+    <h2 id="kapPraxis">実地テスト：AIは私たちのコマンドを覚えるか？</h2>
+    <p>アシスタントGOOSEには短いメッセージを理解してほしいと考えています。打ち間違いがあっても、複数の言語でも、私たち独自の言い回しでもです。そのためにモデルを再学習させることはしません。AIは、人が確認した例のリストから学びます。2026年12月18日、サーバーとグラフィックカード搭載のWindows PCで測定しました。テスト文20、コマンド9、確認済みの例13です。</p>
+
+    <div class="box">
+      <h3>負荷とハードウェア</h3>
+      <ul>
+        <li>テスト中、16スレッドのサーバーのプロセッサーは約70パーセントの負荷でした。AIはサーバーのグラフィックカードを使いません。</li>
+        <li>15億パラメーターのモデル：メモリ1.2 GB、1文あたり0.7秒。</li>
+        <li>30億パラメーターのモデル：メモリ2.2 GB、1文あたり1.3秒。</li>
+        <li>70億パラメーターのモデル：メモリ5.1 GB、1文あたり2.3秒。</li>
+        <li>同じ70億モデルをWindows PCで動かすと、グラフィックメモリ4.9 GB、1文あたり0.3秒で、約9倍速くなりました。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>学習の成果</h3>
+      <ul>
+        <li>15億パラメーター：例なしで20文中10文、例ありで20文中11文。</li>
+        <li>30億パラメーター：例なしで20文中13文、例ありで20文中15文。</li>
+        <li>70億パラメーター：例なしで20文中16文、例ありで20文中19文。サーバーでもWindows PCでも同じ結果でした。</li>
+        <li>言語モデルをまったく使わず、例のリストと照らし合わせるだけの場合：0.3ミリ秒で20文中7文。誤って実行された文はなく、残りはシステムが聞き返します。</li>
+      </ul>
+      <p>例のリストがあって初めて理解できた文の例：承認の意味の「los gehts」と、「was macht trio grad」。「trio」は私たちのターミナルセッションの名前です。</p>
+    </div>
+
+    <div class="box">
+      <h3>ここから得たこと</h3>
+      <ul>
+        <li>再学習なしでも学習は効果があります。例のリストがあると、同じモデルが最大3文多く理解しました。</li>
+        <li>非常に小さなモデルはプロセッサーで速く動きますが、理解が足りません。日常の用途には70億パラメーターのモデルで十分です。</li>
+        <li>最も良いモデルでも、あいまいな文を1つコマンドと解釈しました。そのためAIは、何かを変更する操作の前には必ず「はい」を求めます。</li>
+        <li>非常に大きなモデルは削除しました。18 GBを占め、この用途には応答が遅すぎたためです。</li>
+        <li>次のサーバーには64〜128 GBのメモリと、必要に応じて高性能なグラフィックカードを載せます。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>第2ラウンド：より新しいモデルと別のモデル</h3>
+      <p>企業向けサーバーの提供に向けて、同じ日にさらに4つのモデルを試しました。同じ20文、同じサーバー、プロセッサーのみです。</p>
+      <ul>
+        <li>新世代、17億パラメーター：例ありで20文中13文、メモリ1.9 GB、1文あたり0.9秒。</li>
+        <li>新世代、40億パラメーター：例ありで20文中19文、メモリ3.2 GB、1文あたり2.4秒。</li>
+        <li>新世代、80億パラメーター：例ありで20文中20文、メモリ6.0 GB、1文あたり3.4秒。</li>
+        <li>別メーカーのモデル、70億パラメーター：例ありで20文中17文、メモリ5.1 GB、1文あたり2.0秒。</li>
+        <li>例なしでは、新世代のどのモデルも20文中13文しか理解できませんでした。例のリストが最もよく効くのはこれらのモデルです。</li>
+        <li>40億パラメーターのモデルは、これまでの70億パラメーターのモデルと同じだけ理解し、メモリは約3分の1少なくて済みます。最小のサーバーの候補です。</li>
+        <li>企業向けサーバーではすべてのライセンスを確認します。第1ラウンドの30億パラメーターのモデルは研究用途に限られるため、お客様のサーバーには入れません。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>第3ラウンド：Unity 向けのコマンド</h3>
+      <p>2026 年 12 月 19 日、GOOSE が Unity 向けのコマンドも理解できるかを確かめました。対象はサーバー上の練習用プロジェクトであるワークベンチです。今回も 20 のテスト文で、ドイツ語・英語・フランス語・スペイン語、10 のコマンドと 13 の確認済みの例を使い、プロセッサーだけで実行しました。</p>
+      <ul>
+        <li>新しい世代、40 億パラメーター：20 文中 18 文、メモリ 3.2 GB、1 文あたり 2.4 秒。</li>
+        <li>新しい世代、80 億パラメーター：20 文中 20 文、メモリ 6.0 GB、1 文あたり 3.4 秒。</li>
+        <li>40 億モデルが外したのは、何かを変更しようとする 2 文だけでした：シーンの削除とビルドの開始です。</li>
+        <li>ここでは例のリストは効果がありませんでした。Unity まわりの言葉は、私たち独自の用語よりも意味がはっきりしているからです。</li>
+        <li>だから解釈だけで決めることはありません。プロジェクトを変更する操作はすべて止まり、人の「はい」を待ちます。</li>
+      </ul>
+      <p>2026 年 12 月 21 日、初めて実際の操作を行いました。GOOSE はワークベンチのテストを始めようとして止まり、確認を求めました。「はい」の後にだけ、ちょうど 1 回実行され、3 つのテストはすべて合格しました。</p>
+      <p>削除、パッケージの変更、独自コードの実行は、GOOSE には Unity でまったくできません。「はい」があってもです。</p>
+    </div>
+    <p>このテストは繰り返せます。同じ文、同じ設定で、偶然の要素はありません。確認済みの例が増えるたびに測り直し、AIが何を新たに覚えたかを確かめます。</p>
+  </section>
+
+  <section aria-labelledby="kapGelernt">
+    <h2 id="kapGelernt">得られた知見</h2>
+    <ul>
+      <li>古いワークステーションのハードウェアも、作業を適切に振り分ければ、ローカル AI を含め Linux サーバーとして十分に使えます。</li>
+      <li>安全が最優先です。まず鍵のみのアクセスと専用ネットワークを整え、そのあとでサービスを始めます。</li>
+      <li>自律的な作業には明確な段階が必要です。読み取りが既定で、書き込みは検証付きでのみ行い、サーバーがプロジェクトに手を加えるのは「はい」の後だけです。</li>
+      <li>Termux を入れたスマートフォンは、ネットワークの正式な一員です。専用アプリなしで、依頼を出し、確認の質問に答え、通知を受け取ります。</li>
+      <li>手順を固定しておけば、次の改造が楽になります。Linux のインストール、安全なアクセスの設定、専用ネットワークへの参加、アクセスの制限、AI ツールの設定、サービスの起動、サーバーの管理への組み込みの順です。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">今後の予定</h2>
+    <ul>
+      <li>サーバーは、管理画面の Pandora に、ほかのパソコンと並んで表示されます。ライブの状態、画面、ターミナルも確認できます。</li>
+      <li>ライブ表示では、各コアの負荷、メモリ、実行中のモデルを確認できます。</li>
+      <li>Windows 用のプログラムに Linux 版を用意します。最初は Pandora と GOOSE です。</li>
+      <li>サーバーが増えた場合は、中枢パソコンが空いているパソコンに依頼を振り分けます。</li>
+    </ul>
+    <p><a href="/ja/labor/linux/">Linux のページへ</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

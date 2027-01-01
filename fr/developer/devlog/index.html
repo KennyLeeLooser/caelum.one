@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devlog · Monde de rues Berne · Caelum GmbH</title>
+<meta name="description" content="Journal de développement : comment une vraie rue bernoise devient une piste de jeu à partir de géodonnées ouvertes – garde-corps, glissières et barrage au bon endroit.">
+<link rel="canonical" href="https://www.caelum.one/fr/developer/devlog/">
+<meta property="og:title" content="Devlog · Monde de rues Berne · Caelum GmbH">
+<meta property="og:description" content="Eine echte Berner Strasse wird zur Spielstrecke.">
+<meta property="og:url" content="https://www.caelum.one/fr/developer/devlog/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer-devlog.jpg?v=a4b7502">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Devlog · Monde de rues Berne">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+</head>
+<body class="dev devlog">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 21.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/fr/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/fr/developer/">Toutes les démos</a>
+      <a class="dev-schalter an" href="/fr/" aria-label="Quitter l’espace développeur, retour au site de l’entreprise" title="Retour au site de l’entreprise"><span class="spur"><i></i></span><b>Developer</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/developer/devlog</p>
+    <p class="datum">Devlog · 21 décembre 2026</p>
+    <h1>Une vraie rue de Berne devient un circuit de jeu</h1>
+    <p>Nous construisons un monde de jeu à partir de vraies géodonnées : les routes d'OpenStreetMap, les altitudes de swisstopo. Cette semaine, place aux détails du bord de route : garde-corps de pont, glissières et une barrière en fin de parcours, répartis sur les 7,5 km entre le Bärengraben et Wabern.</p>
+  </section>
+
+  <figure class="held">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="Route sinueuse à Wabern, avec au bout une barrière rouge et blanche en travers de la chaussée" width="1600" height="900">
+    <figcaption>Wabern, à l'approche de la barrière en fin de parcours.</figcaption>
+  </figure>
+  <p class="hinweis">Ce sont des rendus de test. Le terrain et les matériaux manquent encore. Le bleu foncé sous la route n'est pas de l'eau, mais du vide, là où viendra plus tard le terrain. Rendu avec Blender Cycles.</p>
+
+  <h2>Les données décident de ce qui va où</h2>
+  <div class="fakten">
+    <div><p class="gross">0</p><p>glissière connue d'OpenStreetMap sur les 7,5 km de ce parcours. C'est pourquoi il n'y en a aucune à l'Aargauerstalden.</p></div>
+    <div><p class="gross">60 m</p><p>de glissière à droite après le pont du Kornhaus viennent d'une règle de remplacement : si le terrain à 12 m de la route est au moins 3 m plus bas, on en pose une.</p></div>
+    <div><p class="gross">372 m</p><p>de garde-corps des deux côtés du pont du Kornhaus, en modules de 2 m, sans interruption à la jonction de deux tronçons de 400 m.</p></div>
+  </div>
+
+  <h2>Sur le parcours</h2>
+  <div class="galerie" id="galerie">
+    <figure><button type="button" class="zoom" aria-label="Agrandir Pont du Kornhaus · trottoir"><img src="/developer/devlog/bilder/r2_gelaender.jpg" alt="Pont du Kornhaus · trottoir" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Pont du Kornhaus · trottoir</b> Garde-corps en modules de 2 m sur le bord extérieur du trottoir, continu des deux côtés.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Agrandir Pont du Kornhaus · vue conducteur"><img src="/developer/devlog/bilder/r2_fahrer.jpg" alt="Pont du Kornhaus · vue conducteur" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Pont du Kornhaus · vue conducteur</b> Montée sur le pont. Le garde-corps passe sans interruption sur la jonction entre deux tronçons.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Agrandir Aargauerstalden · en montée"><img src="/developer/devlog/bilder/r3_bergauf.jpg" alt="Aargauerstalden · en montée" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Aargauerstalden · en montée</b> Pas de glissière : OpenStreetMap n'en connaît aucune ici, et le terrain ne descend pas assez fortement.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Agrandir Talus après le pont · de près"><img src="/developer/devlog/bilder/r3b_naeher.jpg" alt="Talus après le pont · de près" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Talus après le pont · de près</b> Glissière avec poteaux issue de la règle de remplacement, entre la bordure et le trottoir.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Agrandir Talus après le pont · vue conducteur"><img src="/developer/devlog/bilder/r3b_fahrer.jpg" alt="Talus après le pont · vue conducteur" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Talus après le pont · vue conducteur</b> Les 60 m de glissière à droite, avec un élément d'extrémité au début.</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Agrandir Wabern · fin du parcours"><img src="/developer/devlog/bilder/r4_sperrung.jpg" alt="Wabern · fin du parcours" loading="lazy" width="1600" height="900"></button>
+      <figcaption><b>Wabern · fin du parcours</b> Barrière rouge et blanche sur toute la chaussée, composée de quatre éléments distincts.</figcaption></figure>
+  </div>
+
+  <h2>Une image, trois ordinateurs</h2>
+  <div class="zwei">
+    <figure class="verbund">
+      <img src="/developer/devlog/bilder/verbund.jpg" alt="Pont du Kornhaus avec garde-corps, assemblé à partir de trois bandes horizontales" loading="lazy" width="1280" height="720">
+      <span class="streifen s1">Ordinateur 1 · haut</span>
+      <span class="streifen s2">Ordinateur 2 · milieu</span>
+      <span class="streifen s3">Ordinateur 3 · bas</span>
+      <i class="naht n1"></i><i class="naht n2"></i>
+    </figure>
+    <div>
+      <p>La même image rendue en trois bandes sur trois ordinateurs, puis assemblée. Les jonctions sont invisibles : l'écart avec l'image rendue d'un seul tenant est de 0,05 sur 255.</p>
+      <div class="zeiten">
+        <div class="zeile"><span>Un ordinateur</span><i class="balken b100"></i><b>93 s</b></div>
+        <div class="zeile"><span>Les trois ensemble</span><i class="balken akzent b86"></i><b>80 s</b></div>
+        <div class="zeile"><span>Ordinateur 1</span><i class="balken b19"></i><b>17,8 s</b></div>
+        <div class="zeile"><span>Ordinateur 2</span><i class="balken b86"></i><b>79,9 s</b></div>
+        <div class="zeile"><span>Ordinateur 3</span><i class="balken b46"></i><b>42,9 s</b></div>
+      </div>
+      <p class="hinweis">La bande du milieu, avec le garde-corps, est la plus longue. Nous découperons donc désormais le travail en petites tuiles : qui est libre prend la suivante.</p>
+    </div>
+  </div>
+
+  <h2>Des routes en pièces détachées</h2>
+  <div class="zwei">
+    <img src="/developer/devlog/bilder/r5_kette.jpg" alt="Deux chaînes de tronçons de route – lignes droites, virages et carrefour – vues d'en haut" loading="lazy" width="1600" height="900">
+    <p>À côté du vrai parcours, il existe des pièces 3D toutes faites : lignes droites, virages, carrefour. Mises bout à bout, elles forment de nouveaux parcours qui s'intègrent au même monde.</p>
+  </div>
+
+  <h2>Ce qui manque encore</h2>
+  <div class="offen">
+    <div><b>Terrain</b><p>La route flotte encore dans le vide. Le terrain issu des données d'altitude arrive ensuite.</p></div>
+    <div><b>Matériaux</b><p>L'asphalte, le béton et le métal sont encore unis. Les matériaux de notre bibliothèque suivront.</p></div>
+    <div><b>Tablier du pont</b><p>Sous le pont du Kornhaus, il y a encore un socle plein. Un tablier fin au-dessus de la vallée le remplacera.</p></div>
+  </div>
+
+  <h2>La suite</h2>
+  <ol class="weiter">
+    <li><b>Terrain et matériaux</b> Les prochains rendus montreront le parcours dans son paysage.</li>
+    <li><b>Dans le jeu</b> La barrière se compose de quatre éléments distincts. Dans Unity, chacun peut être projeté séparément.</li>
+    <li><b>Plus de pièces</b> Affiner un à un garde-corps, cônes et panneaux, avec plusieurs variantes par pièce.</li>
+    <li><b>Rendu distribué</b> Les ordinateurs libres prennent d'eux-mêmes la tuile suivante. Un jeu en cours reste prioritaire.</li>
+  </ol>
+
+  <p class="quelle">Données cartographiques © contributeurs OpenStreetMap · Altitudes © swisstopo</p>
+</main>
+
+<dialog class="gross" id="gross">
+  <button type="button" class="zu" id="zu" aria-label="Fermer">×</button>
+  <img id="gbild" alt="">
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suisse</span>
+    <span><a href="/fr/uebersicht/">Plan du site</a> · <a href="/impressum.html">Mentions légales</a> · <a href="/datenschutz.html">Confidentialité</a> · <a href="/agb.html">CGV</a></span>
+  </div>
+</footer>
+<script src="/assets/devlog.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

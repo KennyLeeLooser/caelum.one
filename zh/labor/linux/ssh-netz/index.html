@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>每台电脑通过安全的 SSH 连接 Linux 服务器 · Caelum GmbH</title>
+<meta name="description" content="分步说明：所有 Windows 电脑通过 SSH 密钥连接同一台 Linux 服务器，密钥由 Raspberry Pi 收集。每条命令都标有输入位置。">
+<link rel="canonical" href="https://www.caelum.one/zh/labor/linux/ssh-netz/">
+<meta property="og:title" content="每台电脑通过安全的 SSH 连接 Linux 服务器 · Caelum GmbH">
+<meta property="og:description" content="SSH-Schlüssel für jeden PC, gesammelt über den Pi">
+<meta property="og:url" content="https://www.caelum.one/zh/labor/linux/ssh-netz/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-ssh-netz.jpg?v=2208ae1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="每台电脑通过安全的 SSH 连接 Linux 服务器">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-ssh-netz.css?v=2">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – SSH-Netz Schritt für Schritt (Auftrag Kenny 22.12.2026: „diese Befehle auch auf caelum.one als letzten Schritt zeigen, visuell“); Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/labor/linux/">Linux</a>
+      <a href="/zh/labor/">实验室</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap ssh-netz">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/ssh-netz</p>
+    <h1>每台电脑通过安全的 SSH 连接 Linux 服务器</h1>
+    <p>团队中所有 Windows 电脑都应通过 SSH 连接 Linux 服务器，只用密钥，绝不用密码。Raspberry Pi 收集密钥并送到服务器。每条命令都有彩色标记，说明应在哪里输入。</p>
+  </section>
+
+  <section aria-labelledby="kapBild">
+    <h2 id="kapBild">示意图</h2>
+    <p>密钥从左向右传递。所有设备通过私有网络连接，而不是开放的互联网。</p>
+    <div class="ssh-fluss">
+      <div class="ssh-knoten ps"><strong>Windows 电脑</strong><span>每台电脑都有自己的密钥对。公钥部分可以对外提供。</span></div>
+      <div class="ssh-pfeil" aria-hidden="true">→</div>
+      <div class="ssh-knoten pi"><strong>Raspberry Pi</strong><span>通过 SSH 连接每台电脑并收集公钥。</span></div>
+      <div class="ssh-pfeil" aria-hidden="true">→</div>
+      <div class="ssh-knoten lx"><strong>Linux 服务器</strong><span>从 Pi 取回密钥，之后只接受密钥登录。</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapOrt">
+    <h2 id="kapOrt">命令该在哪里输入？</h2>
+    <p>最常见的失误：在 Windows 的 PowerShell 中输入 Linux 命令。看提示符就能立刻知道位置。</p>
+    <div class="box">
+      <p><span class="ssh-ort ps">Windows 电脑上的 PowerShell</span></p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>dir</code></p>
+      </div>
+      <p><span class="ssh-ort pi">Pi 上的终端</span></p>
+      <div class="ssh-term pi">
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>ls</code></p>
+      </div>
+      <p><span class="ssh-ort lx">Linux 服务器上的终端</span></p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>ls</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchritte">
+    <h2 id="kapSchritte">步骤</h2>
+    <p>pi、linux-server、pc-1 和 nutzer 这些名称只是示例。每一步都可以重复执行，不会造成损害。</p>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">0</span>
+      <p><span class="ssh-ort ps">Windows 电脑上的 PowerShell</span><span class="ssh-ort lx">Linux 服务器上的终端</span></p>
+      <h3>第 0 步：服务器在私有网络中吗？</h3>
+      <p>在电脑上查看。如果该行显示“active”，服务器就可以访问。</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>tailscale status | Select-String linux-server</code></p>
+      </div>
+      <p>如果显示“offline”，请直接在服务器上登录并启动私有网络：</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>sudo tailscale up</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">1</span>
+      <p><span class="ssh-ort ps">Windows 电脑上的 PowerShell</span></p>
+      <h3>第 1 步：名称指向正确的设备吗？</h3>
+      <p>SSH 配置中的错误条目会把名称指向错误的设备。用下面的方法检查 SSH 实际连接到哪里：</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>ssh -G pi | Select-String "^hostname|^user "</code></p>
+      </div>
+      <p>hostname 一项必须显示 pi。如果显示的是其他设备，请修改文件 .ssh\config 中的条目。</p>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">2</span>
+      <p><span class="ssh-ort ps">Windows 电脑上的 PowerShell</span><span class="ssh-ort pi">Pi 上的终端</span></p>
+      <h3>第 2 步：生成并收集密钥</h3>
+      <p>在每台电脑上执行一次：生成密钥对。私钥部分留在电脑上。</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>ssh-keygen -t ed25519</code></p>
+      </div>
+      <p>然后由 Pi 从每台电脑取回公钥部分：</p>
+      <div class="ssh-term pi">
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>mkdir -p schluessel</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>for h in pc-1 pc-2 pc-3; do ssh nutzer@$h 'Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub' | tr -d '\r' &gt; schluessel/$h.pub; done</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@pi:~ $ </span><code>ls schluessel</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">3</span>
+      <p><span class="ssh-ort ps">Windows 电脑上的 PowerShell</span><span class="ssh-ort lx">Linux 服务器上的终端</span></p>
+      <h3>第 3 步：把密钥送到服务器</h3>
+      <p>如果服务器已经只接受密钥，就由一台已有访问权限的电脑把文件夹送过去：</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>scp -r schluessel nutzer@linux-server:</code></p>
+      </div>
+      <p>如果还没有任何电脑有访问权限，服务器就自己从 Pi 取回文件夹。Pi 的密码只在服务器上输入。</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>scp -r nutzer@pi:schluessel ~/</code></p>
+      </div>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">4</span>
+      <p><span class="ssh-ort lx">Linux 服务器上的终端</span></p>
+      <h3>第 4 步：登记并加固</h3>
+      <p>密钥被加入允许的密钥列表。随后为 SSH 关闭密码登录和 root 登录。</p>
+      <div class="ssh-term lx">
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>cat ~/schluessel/*.pub &gt;&gt; ~/.ssh/authorized_keys</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>chmod 600 ~/.ssh/authorized_keys</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>printf "PasswordAuthentication no\nPermitRootLogin no\n" | sudo tee /etc/ssh/sshd_config.d/10-schluessel.conf</code></p>
+        <p><span class="pr" aria-hidden="true">nutzer@linux-server:~$ </span><code>sudo sshd -t &amp;&amp; sudo systemctl reload ssh</code></p>
+      </div>
+      <p>sshd -t 会先检查配置。已打开的会话保持不变。在设备本机上仍可用密码登录。</p>
+    </div>
+
+    <div class="box ssh-schritt">
+      <span class="ssh-nr" aria-hidden="true">5</span>
+      <p><span class="ssh-ort ps">Windows 电脑上的 PowerShell</span></p>
+      <h3>第 5 步：从每台电脑测试</h3>
+      <p>一台电脑依次询问其他所有电脑：你能连上服务器吗？如果返回了服务器的名称，那台电脑就有访问权限。</p>
+      <div class="ssh-term ps">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>foreach ($h in 'pc-1','pc-2','pc-3','pc-4','pc-5') { "== $h"; ssh nutzer@$h 'ssh -o BatchMode=yes nutzer@linux-server hostname' }</code></p>
+      </div>
+      <p>如果出现“Permission denied (publickey)”，说明服务器上还缺少这台电脑的密钥。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapErgebnis">
+    <h2 id="kapErgebnis">结果</h2>
+    <p>这是我们最后的测试结果：每台电脑都用自己的密钥连上 Linux 服务器，再也不需要密码。</p>
+    <div class="ssh-term ps ssh-ausgabe">
+        <p><span class="pr" aria-hidden="true">PS C:\Users\nutzer&gt; </span><code>foreach ($h in 'pc-1','pc-2','pc-3','pc-4','pc-5') { … }</code></p>
+        <p>== pc-1</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-2</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-3</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-4</p>
+        <p class="ok">linux-server</p>
+        <p>== pc-5</p>
+        <p class="ok">linux-server</p>
+    </div>
+    <ul class="ssh-raster" aria-label="各设备的访问情况">
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-1</strong><span>钥匙</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-2</strong><span>钥匙</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-3</strong><span>钥匙</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-4</strong><span>钥匙</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-5</strong><span>钥匙</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pc-6</strong><span>钥匙</span></li>
+      <li class="ssh-zelle"><span class="ssh-haken" aria-hidden="true">✓</span><strong>pi</strong><span>钥匙</span></li>
+    </ul>
+    <div class="ssh-fluss">
+      <div class="ssh-knoten pi"><strong>7 台设备</strong><span>6 台 Windows 电脑和 Pi 都通过密钥连接服务器。</span></div>
+      <div class="ssh-knoten lx"><strong>只用密钥</strong><span>SSH 的密码登录和 root 登录都已关闭。</span></div>
+      <div class="ssh-knoten ps"><strong>私有网络</strong><span>SSH 通过私有网络运行，而不是开放的互联网。</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapStolper">
+    <h2 id="kapStolper">我们遇到过的坑</h2>
+    <p>每一个都耗费了我们的时间。</p>
+    <div class="box">
+      <ul>
+        <li>PowerShell 中没有 head 和 grep。对应的命令是 Select-String。</li>
+        <li>我们自己的一个脚本把 Pi 的名称和服务器的名称弄混了，因为一个名称包含在另一个之中。从那以后，我们精确比较名称，并用 ssh -G 检查。</li>
+        <li>首次连接某台设备时会出现“Are you sure you want to continue connecting”的提问。回答 yes 后就会记住它。</li>
+        <li>不要把 PS C:\…&gt; 这样的提示符一起复制，只复制命令本身。</li>
+        <li>用 scp 向 Windows 电脑复制文件时出现“Connection closed”而中断。因此不复制，直接取回公钥：ssh nutzer@pc-1 'Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub'。</li>
+        <li>有一个窗口运行在另一台电脑上，而不是我们以为的那台。命令 hostname 能立刻显示当前所在位置。</li>
+        <li>第一次在服务器上输入 sudo 密码时打错了。第二次就成功了；sudo 最多询问三次。</li>
+        <li>密码只在设备上输入，绝不输入到聊天中。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

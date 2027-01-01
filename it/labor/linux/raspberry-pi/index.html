@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raspberry Pi come piccolo server · Caelum GmbH</title>
+<meta name="description" content="Come mettiamo in funzione un Raspberry Pi 5 accanto a un PC di lavoro via SSH: scrivere la scheda, trovarlo in rete, accedere, misurare e configurare – con tutto ciò che è andato storto.">
+<link rel="canonical" href="https://www.caelum.one/it/labor/linux/raspberry-pi/">
+<meta property="og:title" content="Raspberry Pi · Caelum GmbH">
+<meta property="og:description" content="Ein Raspberry Pi als kleiner Server: in Betrieb nehmen per SSH">
+<meta property="og:url" content="https://www.caelum.one/it/labor/linux/raspberry-pi/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-raspberry-pi.jpg?v=2a5c859">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Raspberry Pi come piccolo server">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-pi-relais.css?v=3">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Raspberry Pi in Betrieb nehmen; Abschnitt „Nützliche Befehle“ 23.12.2026 (Kenny: „Bitte alle diese nützlichen Befehle auf caelum.one ergänzen“, allgemein mit erfundenen Namen) (Auftrag Kenny 22.12.2026: „diese schritte zeigen und in caelum.one unter raspberry pi nehmen“; 23.12.2026 Relais-Schaubild „diese funktionen … unter server und raspberry Pi schön einbinden“); Freigabe durch Kenny Looser (GB-8). Alle Namen und Adressen in den Befehlen sind erfundene Beispiele. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/it/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/it/labor/linux/">Linux</a>
+      <a href="/it/labor/">Laboratorio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/raspberry-pi</p>
+    <h1>Un Raspberry Pi come piccolo server accanto al PC</h1>
+    <p>Da dicembre 2026 accanto a uno dei nostri PC di lavoro c'è un Raspberry Pi. Sorveglierà servizi del team, accenderà computer tramite relè e più avanti programmerà schede. Qui spieghiamo come lo mettiamo in funzione dal PC Windows via SSH.</p>
+  </section>
+
+  <section aria-labelledby="kapGemessen">
+    <h2 id="kapGemessen">Cosa è stato misurato sul dispositivo</h2>
+    <p>Abbiamo letto questi valori direttamente sul Pi il 22.12.2026, non dalla scheda tecnica.</p>
+    <div class="box">
+      <ul>
+        <li>Modello: Raspberry Pi 5 Model B, revisione 1.1</li>
+        <li>Memoria: 8 GB</li>
+        <li>Archiviazione: scheda microSD da 64 GB</li>
+        <li>Sistema: Raspberry Pi OS su Debian 13 «Trixie», 64 bit</li>
+      </ul>
+      <p>Letto con un solo comando dal PC:</p>
+      <p><code>ssh pi-nutzer@192.0.2.10 "hostname; cat /proc/device-tree/model; echo; free -h; lsblk; uname -a"</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchritte">
+    <h2 id="kapSchritte">I passaggi</h2>
+    <p>I comandi vengono eseguiti in PowerShell sul PC Windows. Nome host, utente e indirizzo sono esempi inventati: da te ci sono i tuoi valori reali, senza parentesi angolari.</p>
+
+    <div class="box">
+      <h3>1. Scrivere la scheda</h3>
+      <p>Con Raspberry Pi Imager Raspberry Pi OS Lite (64 bit) va sulla scheda microSD. Nelle impostazioni definiamo nome host, utente e SSH solo con chiave. Serve la chiave pubblica del PC.</p>
+      <p>Questo comando mostra la chiave pubblica sul PC:</p>
+      <p><code>Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub</code></p>
+    </div>
+
+    <div class="box">
+      <h3>2. Trovare il Pi in rete</h3>
+      <p>Il nome di rete non veniva risolto sul nostro PC. Per questo l'indirizzo si trova tramite il prefisso del produttore nell'indirizzo hardware del Pi:</p>
+      <p><code>arp -a | Select-String 88-a2-9e</code></p>
+      <p>Se la scheda è stata riscritta, il Pi ha una nuova chiave host. Allora elimina quella vecchia sul PC:</p>
+      <p><code>ssh-keygen -R 192.0.2.10</code></p>
+    </div>
+
+    <div class="box">
+      <h3>3. Accedere e misurare</h3>
+      <p>Con l'utente dell'Imager e la chiave del PC. Non serve una password.</p>
+      <p><code>ssh pi-nutzer@192.0.2.10</code></p>
+    </div>
+
+    <div class="box">
+      <h3>4. Diritti di amministratore senza password</h3>
+      <p>Un server non deve chiedere la password a ogni comando. Una regola nelle impostazioni di sudo lo consente per questo solo utente. È sicuro solo perché l'accesso SSH funziona esclusivamente con chiave.</p>
+      <p><code>ssh -t pi-nutzer@192.0.2.10 "echo 'pi-nutzer ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/010_pi-nutzer-nopasswd &gt;/dev/null &amp;&amp; sudo chmod 440 /etc/sudoers.d/010_pi-nutzer-nopasswd &amp;&amp; sudo visudo -c"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>5. Portare gli script sul Pi</h3>
+      <p>Solo le cartelle necessarie, impacchettate direttamente da Git. Così i fine riga degli script restano corretti per Linux, qualunque ramo sia attivo sul PC.</p>
+      <p><code>git -C "C:\Projekte\beispiel" archive -o "$env:TEMP\pi.tar" HEAD skripte/pi</code></p>
+      <p><code>scp "$env:TEMP\pi.tar" pi-nutzer@192.0.2.10:</code></p>
+      <p><code>ssh pi-nutzer@192.0.2.10 "tar xf pi.tar"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>6. Configurare</h3>
+      <p>Uno script di configurazione, letto prima riga per riga, prende tutto dalle fonti ufficiali: aggiornamenti di sicurezza, firewall, protezione contro i tentativi di accesso, Docker e la rete privata Tailscale. Per Tailscale compare un link di accesso che una persona conferma.</p>
+      <p>Poi sul Pi gira come servizio una piccola postazione di controllo. La sua pagina di stato è raggiungibile solo nella rete privata e utilizzabile solo con una parola chiave.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">Comandi utili</h2>
+    <p>Tutto gira in PowerShell sul PC Windows e arriva via SSH al Pi o agli altri computer, quindi non serve accedere altrove. Nomi e indirizzi sono esempi inventati.</p>
+
+    <div class="box">
+      <h3>Controllare lo stato</h3>
+      <p>Il Pi è nella rete privata e il suo servizio è attivo?</p>
+      <p><code>ssh pi-nutzer@mein-pi "hostname; tailscale ip -4; systemctl is-active leitstand"</code></p>
+      <p>Perché un servizio non funziona: gli ultimi messaggi.</p>
+      <p><code>ssh -t pi-nutzer@mein-pi "sudo journalctl -u leitstand -n 20 --no-pager"</code></p>
+      <p>Dove punta davvero un nome sul PC. Una vecchia voce nella configurazione SSH può deviarlo.</p>
+      <p><code>ssh -G mein-pi | Select-String "^hostname"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Nomi e indirizzi</h3>
+      <p>Quali dispositivi della rete privata sono online in questo momento.</p>
+      <p><code>tailscale status</code></p>
+      <p>Il Pi conosce un nome da solo, e cosa dice Tailscale? Se la prima riga resta vuota, solo Tailscale conosce il nome. Allora collegarsi tramite l’indirizzo Tailscale.</p>
+      <p><code>ssh pi-nutzer@mein-pi "getent hosts pc-windows; tailscale ip -4 pc-windows"</code></p>
+      <p>Schede di rete e indirizzo MAC di un PC Linux, per accenderlo dalla rete.</p>
+      <p><code>ssh nutzer@pc-linux 'ip route show default; ip -br link'</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Distribuire le chiavi</h3>
+      <p>Creare una chiave propria sul Pi, solo se non ce n’è ancora una, e mostrare la parte pubblica.</p>
+      <p><code>ssh pi-nutzer@mein-pi "test -f ~/.ssh/id_ed25519 || ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519; cat ~/.ssh/id_ed25519.pub"</code></p>
+      <p>Aggiungere la chiave del Pi su un PC Linux, solo se lì manca ancora.</p>
+      <p><code>$k = ssh pi-nutzer@mein-pi "cat ~/.ssh/id_ed25519.pub"</code></p>
+      <p><code>ssh nutzer@pc-linux "grep -qxF '$k' ~/.ssh/authorized_keys 2&gt;/dev/null || echo '$k' &gt;&gt; ~/.ssh/authorized_keys"</code></p>
+      <p>Su un PC Windows, in PowerShell come amministratore. Poi impostare i permessi come richiede OpenSSH.</p>
+      <p><code>Add-Content -Path C:\ProgramData\ssh\administrators_authorized_keys -Value $k</code></p>
+      <p><code>icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "*S-1-5-32-544:F" /grant "*S-1-5-18:F"</code></p>
+      <p>Verificare dal Pi se raggiunge un PC: mai con password, e al primo contatto memorizza la chiave dell’host.</p>
+      <p><code>ssh pi-nutzer@mein-pi "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new nutzer@pc-linux hostname"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Più righe alla volta</h3>
+      <p>Eseguire un intero blocco Bash sul Pi dal PC, senza accedervi. tr toglie i fine riga di Windows.</p>
+      <p><code>"hostname; uptime; df -h /" | ssh pi-nutzer@mein-pi "tr -d '\r' | bash"</code></p>
+    </div>
+  </section>
+
+  <section class="pr-platz" data-pirelais aria-label="Che cosa comanda il Pi"></section>
+
+  <section aria-labelledby="kapSchief">
+    <h2 id="kapSchief">Cosa è andato storto</h2>
+    <ul>
+      <li>«Permission denied» anche se la chiave era giusta: l'utente sulla scheda si chiamava diversamente che nella guida. Da allora, quando un nome cambia, modifichiamo subito tutti i punti, in ogni guida.</li>
+      <li>«hostname contains invalid characters»: l'indirizzo era ancora tra parentesi angolari come nel segnaposto. PowerShell non le accetta.</li>
+      <li>«No such file or directory»: i comandi venivano eseguiti nella cartella sbagliata. Da allora indichiamo il percorso completo.</li>
+      <li>All'inizio il Pi offriva, oltre alla chiave, anche l'accesso con password. La configurazione lo disattiva.</li>
+      <li>Di nuovo «Permission denied», un giorno dopo: uno dei nostri script aveva deviato verso il server la voce del Pi nelle impostazioni SSH del PC, perché il suo criterio di ricerca corrispondeva a entrambi i nomi. Da allora confrontiamo i nomi dei computer esattamente, non solo il loro inizio.</li>
+      <li>La pagina di stato restava vuota anche se il servizio girava: i computer Windows rispondono via SSH in una vecchia tabella di caratteri. Una sola «ü» faceva bloccare l’aggiornamento. Ora il Pi legge entrambe le tabelle di caratteri.</li>
+      <li>Il Pi non raggiungeva un PC, anche se il PC era online e raggiungibile dal PC di lavoro: il Pi non conosceva da solo il nome breve, lo conosceva solo Tailscale. Ora il Pi cerca ogni destinazione in Tailscale.</li>
+      <li>Sul PC di lavoro il nome del Pi puntava alla rete locale, ma la sua pagina di stato ascolta solo sulla rete privata. Per questo apriamo la pagina tramite l’indirizzo Tailscale.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">Come proseguire</h2>
+    <ul>
+      <li>Relè sui pin del Pi premono i pulsanti di accensione dei PC. I pin restano bloccati finché tutto non è cablato e misurato.</li>
+      <li>Il Pi programma le schede via USB, come oggi fa un Linux sul PC.</li>
+      <li>Dimensioni e posizione dei componenti della scheda vanno ancora misurate. Fino ad allora sono considerate stimate.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Svizzera</span>
+    <span><a href="/it/uebersicht/">Panoramica</a> · <a href="/impressum.html">Note legali</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Condizioni generali</a></span>
+  </div>
+</footer>
+<script src="/assets/labor-pi-relais.js?v=3" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

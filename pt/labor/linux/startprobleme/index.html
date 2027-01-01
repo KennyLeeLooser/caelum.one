@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quando o Linux deixa de arrancar · Caelum GmbH</title>
+<meta name="description" content="Windows e Linux no mesmo PC: compreender o Secure Boot, o shim e o GRUB, voltar a arrancar o Linux e um glossário de comandos do GRUB.">
+<link rel="canonical" href="https://www.caelum.one/pt/labor/linux/startprobleme/">
+<meta property="og:title" content="Quando o Linux deixa de arrancar · Caelum GmbH">
+<meta property="og:description" content="Secure Boot, shim e GRUB">
+<meta property="og:url" content="https://www.caelum.one/pt/labor/linux/startprobleme/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-startprobleme.jpg?v=c33e29a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quando o Linux deixa de arrancar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Startprobleme Windows/Linux, Lexikon GRUB (Auftrag Kenny 22.12.2026); Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/pt/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/pt/labor/linux/">Linux</a>
+      <a href="/pt/labor/">Laboratório</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/startprobleme</p>
+    <h1>Windows e Linux no mesmo PC: quando o Linux deixa de arrancar</h1>
+    <p>O nosso servidor Linux partilha o disco com o Windows. Depois de um reinício, o Linux deixou de arrancar e o servidor esteve ausente da rede durante meio dia. Aqui explicamos o que estava por trás, como o recuperámos e que definições o evitam no futuro.</p>
+  </section>
+
+  <section aria-labelledby="kapBegriffe">
+    <h2 id="kapBegriffe">O que acontece ao ligar</h2>
+    <p>Entre ligar o PC e o ambiente de trabalho do Linux sucedem-se quatro etapas. Cada uma verifica a seguinte.</p>
+
+    <div class="box">
+      <h3>As quatro etapas</h3>
+      <ul>
+        <li>UEFI: o firmware da placa-mãe, antes chamado BIOS. Escolhe qual o carregador de arranque que corre primeiro.</li>
+        <li>Secure Boot: o firmware só inicia carregadores de arranque com assinatura válida.</li>
+        <li>shim: um pequeno carregador de arranque assinado pela Microsoft. Torna o Linux arrancável com o Secure Boot e, por sua vez, verifica o GRUB e o kernel.</li>
+        <li>GRUB: o menu de arranque do Linux. Carrega o kernel, o núcleo do sistema operativo, e inicia-o.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapFall">
+    <h2 id="kapFall">O que correu mal</h2>
+    <p>A entrada de arranque do firmware já não apontava para o shim, mas diretamente para o GRUB. Este tipo de entradas pode ser alterado, por exemplo, por uma atualização do Windows.</p>
+
+    <div class="box">
+      <h3>As consequências</h3>
+      <ul>
+        <li>O GRUB não encontrava a verificação do shim e indicava «shim protocol not found».</li>
+        <li>Sem verificação, o GRUB não pode carregar nenhum kernel com o Secure Boot. Seguiu-se «you need to load the kernel first».</li>
+        <li>O PC arrancava umas vezes o Windows, outras só a linha de comandos do GRUB, mas nunca o Linux.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>O que não ajuda</h3>
+      <p>Carregar o kernel à mão no GRUB falha na mesma verificação. A causa está no caminho de arranque, não no kernel.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZurueck">
+    <h2 id="kapZurueck">Como o Linux voltou</h2>
+    <p>Na linha de comandos do GRUB iniciámos o shim à mão. O shim volta então a carregar o GRUB, desta vez com verificação, e o Linux arranca.</p>
+
+    <div class="box">
+      <h3>Três comandos em grub&gt;</h3>
+      <p><code>search --file --set=root /EFI/ubuntu/shimx64.efi</code></p>
+      <p><code>chainloader /EFI/ubuntu/shimx64.efi</code></p>
+      <p><code>boot</code></p>
+      <p>Se o primeiro comando indicar que o ficheiro falta, ls mostra o conteúdo da pasta EFI.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBios">
+    <h2 id="kapBios">As definições do firmware</h2>
+    <p>Para que o Linux arranque de forma permanente, configuramos o firmware assim. Cada ponto pode ser revertido e nenhum dado é alterado.</p>
+
+    <div class="box">
+      <h3>Como entrar</h3>
+      <ul>
+        <li>Premir Del ou F2 ao ligar.</li>
+        <li>Sem acertar no momento: escrever o comando fwsetup em grub&gt;.</li>
+        <li>A partir do Windows: Definições, Recuperação, Arranque avançado, depois Resolução de problemas e Definições de firmware UEFI.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>O que configuramos</h3>
+      <ul>
+        <li>Boot Option 1: ubuntu, Boot Option 2: Windows Boot Manager.</li>
+        <li>Secure Boot: ativo se a entrada de arranque apontar para o shim. Caso contrário, desativado temporariamente.</li>
+        <li>Fast Boot: desativado. Caso contrário, o firmware muitas vezes não deteta o teclado USB antes do arranque.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>O teclado não funciona</h3>
+      <p>Ligar um teclado com fio na parte de trás da placa-mãe a uma porta USB 2.0, não através de um hub. Os teclados sem fios muitas vezes não são detetados antes do arranque.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapLexikon">
+    <h2 id="kapLexikon">Glossário: comandos no GRUB</h2>
+    <p>Precisámos destes comandos. No menu escolhe-se com as setas e confirma-se com Enter; o rato não funciona aí.</p>
+
+    <div class="box">
+      <h3>normal</h3>
+      <p><code>normal</code></p>
+      <p>Volta a carregar o menu de arranque normal a partir da linha de comandos grub&gt;.</p>
+    </div>
+
+    <div class="box">
+      <h3>e</h3>
+      <p>Edita a entrada selecionada no menu de arranque. A alteração só vale para este arranque.</p>
+    </div>
+
+    <div class="box">
+      <h3>init=/bin/bash</h3>
+      <p><code>init=/bin/bash</code></p>
+      <p>Acrescentado no fim da linha que começa por linux, arranca o Linux diretamente numa linha de comandos com direitos de administrador. Assim pode, por exemplo, redefinir uma palavra-passe esquecida. Arranca-se com F10 ou Ctrl e X.</p>
+    </div>
+
+    <div class="box">
+      <h3>search</h3>
+      <p><code>search --file --set=root /EFI/ubuntu/shimx64.efi</code></p>
+      <p>Procura a partição que contém o ficheiro e torna-a o ponto de partida para os comandos seguintes.</p>
+    </div>
+
+    <div class="box">
+      <h3>chainloader</h3>
+      <p><code>chainloader /EFI/ubuntu/shimx64.efi</code></p>
+      <p>Carrega outro carregador de arranque, por exemplo o shim ou o do Windows.</p>
+    </div>
+
+    <div class="box">
+      <h3>boot</h3>
+      <p><code>boot</code></p>
+      <p>Inicia o que foi carregado antes.</p>
+    </div>
+
+    <div class="box">
+      <h3>fwsetup</h3>
+      <p><code>fwsetup</code></p>
+      <p>Reinicia o PC diretamente nas definições do firmware.</p>
+    </div>
+
+    <div class="box">
+      <h3>ls</h3>
+      <p><code>ls</code></p>
+      <p>Mostra discos e partições. Com um caminho, mostra o conteúdo de uma pasta.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapMeldungen">
+    <h2 id="kapMeldungen">Glossário: mensagens no arranque</h2>
+    <p>Vimos estas mensagens, e é isto que significam.</p>
+
+    <div class="box">
+      <h3>shim protocol not found</h3>
+      <p>O Secure Boot está ativo, mas o GRUB foi iniciado sem o shim. Solução: iniciar o shim com chainloader, fazer a entrada de arranque apontar para o shim ou desativar temporariamente o Secure Boot.</p>
+    </div>
+
+    <div class="box">
+      <h3>you need to load the kernel first</h3>
+      <p>Uma mensagem de consequência: o kernel não foi carregado, por isso não há nada para iniciar. A causa real está na mensagem anterior.</p>
+    </div>
+
+    <div class="box">
+      <h3>Verifying shim SBAT data failed</h3>
+      <p>O firmware considera a versão do shim desatualizada. Solução: desativar temporariamente o Secure Boot, arrancar o Linux e atualizar o shim.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapDauer">
+    <h2 id="kapDauer">Prevenir de forma duradoura</h2>
+    <p>Quando o Linux volta, três coisas garantem que assim continua. Todas exigem direitos de administrador.</p>
+
+    <div class="box">
+      <h3>Mostrar sempre o menu de arranque</h3>
+      <p>Definir dois valores no ficheiro /etc/default/grub e depois reescrever o GRUB:</p>
+      <p><code>GRUB_TIMEOUT_STYLE=menu</code></p>
+      <p><code>GRUB_TIMEOUT=5</code></p>
+      <p><code>sudo update-grub</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Manter o shim atualizado</h3>
+      <p><code>sudo apt update &amp;&amp; sudo apt install --only-upgrade shim-signed grub-efi-amd64-signed</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Verificar a entrada de arranque</h3>
+      <p>Mostra as entradas de arranque do firmware. A entrada ubuntu deve apontar para shimx64.efi.</p>
+      <p><code>sudo efibootmgr -v</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapLehre">
+    <h2 id="kapLehre">O que aprendemos</h2>
+    <p>A maior parte do tempo não se perdeu na avaria, mas na comunicação.</p>
+
+    <div class="box">
+      <h3>As nossas regras desde então</h3>
+      <ul>
+        <li>Cada comando indica onde pertence: na linha de comandos do GRUB, no terminal Linux ou no PowerShell do Windows.</li>
+        <li>As palavras-passe só se escrevem no dispositivo, nunca num chat.</li>
+        <li>Após cada reinício verificamos se o servidor voltou à rede privada.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suíça</span>
+    <span><a href="/pt/uebersicht/">Mapa do site</a> · <a href="/impressum.html">Ficha técnica</a> · <a href="/datenschutz.html">Privacidade</a> · <a href="/agb.html">Termos e condições</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

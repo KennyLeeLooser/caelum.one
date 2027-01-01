@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>When Linux no longer starts · Caelum GmbH</title>
+<meta name="description" content="Windows and Linux on one PC: understanding Secure Boot, shim and GRUB, getting Linux to start again, and a glossary of GRUB commands.">
+<link rel="canonical" href="https://www.caelum.one/en/labor/linux/startprobleme/">
+<meta property="og:title" content="When Linux no longer starts · Caelum GmbH">
+<meta property="og:description" content="Secure Boot, shim and GRUB">
+<meta property="og:url" content="https://www.caelum.one/en/labor/linux/startprobleme/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-startprobleme.jpg?v=c33e29a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="When Linux no longer starts">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Startprobleme Windows/Linux, Lexikon GRUB (Auftrag Kenny 22.12.2026); Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/en/labor/linux/">Linux</a>
+      <a href="/en/labor/">Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/startprobleme</p>
+    <h1>Windows and Linux on one PC: when Linux no longer starts</h1>
+    <p>Our Linux server shares its hard drive with Windows. After a restart, Linux no longer started and the server was missing from the network for half a day. Here is what was behind it, how we brought it back and which settings prevent it in future.</p>
+  </section>
+
+  <section aria-labelledby="kapBegriffe">
+    <h2 id="kapBegriffe">What happens when you switch on</h2>
+    <p>Between switching on and the Linux desktop, four stages run one after another. Each one checks the next.</p>
+
+    <div class="box">
+      <h3>The four stages</h3>
+      <ul>
+        <li>UEFI: the mainboard firmware, formerly called BIOS. It chooses which boot loader runs first.</li>
+        <li>Secure Boot: the firmware only starts boot loaders with a valid signature.</li>
+        <li>shim: a small boot loader signed by Microsoft. It makes Linux bootable under Secure Boot and in turn checks GRUB and the kernel.</li>
+        <li>GRUB: the Linux boot menu. It loads the kernel, the core of the operating system, and starts it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapFall">
+    <h2 id="kapFall">What went wrong</h2>
+    <p>The firmware boot entry no longer pointed to shim but directly to GRUB. Entries like this can be bent by a Windows update, for example.</p>
+
+    <div class="box">
+      <h3>The consequences</h3>
+      <ul>
+        <li>GRUB could not find shim's verification and reported “shim protocol not found”.</li>
+        <li>Without verification, GRUB may not load a kernel under Secure Boot. Then came “you need to load the kernel first”.</li>
+        <li>The PC started Windows sometimes, sometimes only the GRUB command line, but never Linux.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>What does not help</h3>
+      <p>Loading the kernel by hand in GRUB fails at the same check. The cause lies in the boot path, not in the kernel.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZurueck">
+    <h2 id="kapZurueck">How Linux came back</h2>
+    <p>At the GRUB command line we started shim by hand. shim then reloads GRUB, this time with verification, and Linux starts.</p>
+
+    <div class="box">
+      <h3>Three commands at grub&gt;</h3>
+      <p><code>search --file --set=root /EFI/ubuntu/shimx64.efi</code></p>
+      <p><code>chainloader /EFI/ubuntu/shimx64.efi</code></p>
+      <p><code>boot</code></p>
+      <p>If the first command reports that the file is missing, ls shows the contents of the EFI folder.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBios">
+    <h2 id="kapBios">The settings in the firmware</h2>
+    <p>For Linux to start permanently, we set the firmware up like this. Every item can be reset, and no data is changed.</p>
+
+    <div class="box">
+      <h3>Getting in</h3>
+      <ul>
+        <li>Press Del or F2 when switching on.</li>
+        <li>Without key timing: enter the command fwsetup at grub&gt;.</li>
+        <li>From Windows: Settings, Recovery, Advanced startup, then Troubleshoot and UEFI Firmware Settings.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>What we set</h3>
+      <ul>
+        <li>Boot Option 1: ubuntu, Boot Option 2: Windows Boot Manager.</li>
+        <li>Secure Boot: on if the boot entry points to shim. Otherwise temporarily off.</li>
+        <li>Fast Boot: off. Otherwise the firmware often does not detect the USB keyboard before startup.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Keyboard does not work</h3>
+      <p>Plug a wired keyboard into a USB 2.0 port at the back of the mainboard, not through a hub. Wireless keyboards are often not detected before startup.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapLexikon">
+    <h2 id="kapLexikon">Glossary: commands in GRUB</h2>
+    <p>We needed these commands. In the menu you choose with the arrow keys and confirm with Enter; the mouse does not work there.</p>
+
+    <div class="box">
+      <h3>normal</h3>
+      <p><code>normal</code></p>
+      <p>Loads the normal boot menu again from the grub&gt; command line.</p>
+    </div>
+
+    <div class="box">
+      <h3>e</h3>
+      <p>Edits the selected entry in the boot menu. The change only applies to this one start.</p>
+    </div>
+
+    <div class="box">
+      <h3>init=/bin/bash</h3>
+      <p><code>init=/bin/bash</code></p>
+      <p>Appended to the end of the line starting with linux, it starts Linux directly in a command line with administrator rights. This lets you reset a forgotten password, for example. Start with F10 or Ctrl and X.</p>
+    </div>
+
+    <div class="box">
+      <h3>search</h3>
+      <p><code>search --file --set=root /EFI/ubuntu/shimx64.efi</code></p>
+      <p>Finds the partition holding the file and makes it the starting point for the next commands.</p>
+    </div>
+
+    <div class="box">
+      <h3>chainloader</h3>
+      <p><code>chainloader /EFI/ubuntu/shimx64.efi</code></p>
+      <p>Loads another boot loader, such as shim or the Windows boot loader.</p>
+    </div>
+
+    <div class="box">
+      <h3>boot</h3>
+      <p><code>boot</code></p>
+      <p>Starts what was loaded before.</p>
+    </div>
+
+    <div class="box">
+      <h3>fwsetup</h3>
+      <p><code>fwsetup</code></p>
+      <p>Restarts the PC directly into the firmware settings.</p>
+    </div>
+
+    <div class="box">
+      <h3>ls</h3>
+      <p><code>ls</code></p>
+      <p>Shows hard drives and partitions. With a path it shows the contents of a folder.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapMeldungen">
+    <h2 id="kapMeldungen">Glossary: messages at startup</h2>
+    <p>We saw these messages, and this is what they mean.</p>
+
+    <div class="box">
+      <h3>shim protocol not found</h3>
+      <p>Secure Boot is on, but GRUB was started without shim. Remedy: start shim via chainloader, point the boot entry to shim, or temporarily switch off Secure Boot.</p>
+    </div>
+
+    <div class="box">
+      <h3>you need to load the kernel first</h3>
+      <p>A follow-up message: the kernel was not loaded, so there is nothing to start. The real cause is in the message before it.</p>
+    </div>
+
+    <div class="box">
+      <h3>Verifying shim SBAT data failed</h3>
+      <p>The firmware considers the shim version outdated. Remedy: temporarily switch off Secure Boot, start Linux and update shim.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapDauer">
+    <h2 id="kapDauer">Preventing it for good</h2>
+    <p>Once Linux is back, three things make sure it stays that way. All need administrator rights.</p>
+
+    <div class="box">
+      <h3>Always show the boot menu</h3>
+      <p>Set two values in the file /etc/default/grub, then rewrite GRUB:</p>
+      <p><code>GRUB_TIMEOUT_STYLE=menu</code></p>
+      <p><code>GRUB_TIMEOUT=5</code></p>
+      <p><code>sudo update-grub</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Keep shim up to date</h3>
+      <p><code>sudo apt update &amp;&amp; sudo apt install --only-upgrade shim-signed grub-efi-amd64-signed</code></p>
+    </div>
+
+    <div class="box">
+      <h3>Check the boot entry</h3>
+      <p>Shows the firmware boot entries. The ubuntu entry should point to shimx64.efi.</p>
+      <p><code>sudo efibootmgr -v</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapLehre">
+    <h2 id="kapLehre">What we learned</h2>
+    <p>Most of the time was lost not on the fault but on communication.</p>
+
+    <div class="box">
+      <h3>Our rules since then</h3>
+      <ul>
+        <li>Every command says where it belongs: in the GRUB command line, in the Linux terminal or in Windows PowerShell.</li>
+        <li>Passwords are typed only on the device, never into a chat.</li>
+        <li>After every restart we check whether the server is back on the private network.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Switzerland</span>
+    <span><a href="/en/uebersicht/">Overview</a> · <a href="/impressum.html">Legal notice</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Terms</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

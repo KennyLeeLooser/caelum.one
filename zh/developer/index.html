@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- KI-Beitrag (Codex, GB-7), 10.12.2026. Freigabe Kenny (GB-8) offen. -->
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' wss://spiel.caelum.one; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Development · Caelum GmbH</title>
+<meta name="description" content="Caelum GmbH 的演示、实验室、Good Goose、3D 查看器和硬件商店。">
+<link rel="canonical" href="https://www.caelum.one/zh/developer/">
+<meta property="og:title" content="Development · Caelum GmbH">
+<meta property="og:description" content="Caelum GmbH 的演示、实验室、Good Goose、3D 查看器和硬件商店。">
+<meta property="og:url" content="https://www.caelum.one/zh/developer/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/developer.jpg?v=83df73a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Development">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/entwicklung.css?v=3">
+<link rel="stylesheet" href="/assets/devlog.css?v=2">
+<link rel="stylesheet" href="/assets/spielauswahl.css?v=1">
+<link rel="stylesheet" href="/assets/serverstand.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 20.11.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a class="dev-schalter an" href="/zh/" aria-label="离开 Development 并返回公司网站" title="返回公司网站"><span class="spur"><i></i></span><b>Development</b></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/developer</p>
+    <h1>Development</h1>
+  </section>
+
+  <section class="demos" aria-label="Development">
+    <article class="demo"><div class="inhalt"><h2><a href="#demo-titel">演示</a></h2><p>来自我们工作室的游戏和演示</p>
+      <ul class="entwicklung-links">
+        <li><a href="#second">Second：房屋、赛车、滑板</a></li>
+        <li><a href="#first">First：物理实验室</a></li>
+        <li><a href="#atlas">Atlas：以地图呈现的世界</a></li>
+      </ul>
+    </div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/zh/labor/?von=developer">实验室</a></h2>
+      <ul class="entwicklung-links">
+        <li><a href="/zh/labor/linux/?von=developer">Linux</a></li>
+        <li><a href="/zh/labor/mikrocomputer/?von=developer">微型计算机</a></li>
+        <li><a href="/zh/labor/python/?von=developer">Python</a></li>
+        <li><a href="/zh/labor/vision/?von=developer">Caelum Vision</a></li>
+        <li><a href="/zh/labor/vermessung/?von=developer">测量</a></li>
+        <li><a href="/zh/labor/busse/?von=developer">总线系统</a></li>
+      </ul>
+    </div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/zh/produkte/goose/">Good Goose</a></h2></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/zh/produkte/viewer/">Caelum 3D-Viewer</a></h2><p><a href="/zh/#p-viewer">在浏览器中试用</a></p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="#version-control">Unity Version Control</a></h2><p>我们的 Unity 项目如何保存历史</p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/zh/developer/switch/">主机 · Nintendo Switch</a></h2><p>首先为掌机打造的游戏</p></div></article>
+    <article class="demo"><div class="inhalt"><h2><a href="/store/?von=developer">硬件商店</a></h2><p>尚未开放销售</p></div></article>
+  </section>
+
+  <section class="wie" aria-labelledby="demo-titel">
+    <h2 id="demo-titel">演示</h2>
+    <!-- Spielauswahl: Titel, Rubriken und Karten füllt developer.js aus demos.json. Die Reiter stehen schon hier, damit /developer/#first eine echte Sprungmarke ist -->
+    <div class="spiele" id="spiele">
+      <button type="button" id="second">Second</button>
+      <button type="button" id="first">First</button>
+      <button type="button" id="atlas">Atlas</button>
+    </div>
+    <div id="spiel">
+      <p class="spiel-text" id="spiel-text" hidden></p>
+      <div class="rubriken" id="rubriken" hidden></div>
+      <div class="demos" id="demos"><p class="leer">正在加载演示 …</p></div>
+    </div>
+  </section>
+
+  <section class="devlog-hinweis" aria-label="开发日志">
+    <img src="/developer/devlog/bilder/r4_fahrer.jpg" alt="瓦伯恩的弯道，尽头是一道横跨车道的红白路障" loading="lazy" width="1600" height="900">
+    <div>
+      <p class="ueber">开发日志 · 2026 年 12 月 21 日</p>
+      <h2>伯尔尼的一条真实街道变成游戏赛道</h2>
+      <p>依据开放地理数据，把栏杆、护栏和路障放在正确位置。</p>
+      <a class="btn" href="/zh/developer/devlog/">阅读开发日志</a>
+    </div>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 21.12.2026 – Online-Spiel und Skalierung. Freigabe Kenny (GB-8) offen. -->
+  <section class="wie online" aria-labelledby="online-titel">
+    <h2 id="online-titel">在线游戏：从四人赛车到 MMO</h2>
+    <p>我们的第一款在线游戏是游戏项目中的 RC 赛车。一个不含图形的公共核心负责连接、比赛和排名。工作室的每个图形引擎都可以使用它。</p>
+    <ol>
+      <li><b>第 1 阶段 – 四名玩家：</b>工作室的四台电脑互相比赛。每人自己驾驶自己的车，服务器检查驾驶是否合理。</li>
+      <li><b>第 2 阶段 – 自有服务器：</b>服务器作为一个小程序运行在容器中，处理器和内存有固定上限。</li>
+      <li><b>第 3 阶段 – 浏览器：</b>同样的比赛，在本页面的浏览器中进行。<a href="/zh/rennen/">在浏览器中驾驶</a></li>
+      <li><b>第 4 阶段 – 250 名玩家：</b>众多玩家同时在我们游戏世界的赛道上比赛。</li>
+    </ol>
+    <p><a href="/zh/developer/online/">打开开始菜单</a></p>
+    <h3>实测</h3>
+    <ul>
+      <li>通过网络的 200 名测试车手：没有丢包，服务器每个节拍平均耗时 11 毫秒（上限 33 毫秒）。</li>
+      <li>一台服务器上 250 名测试车手：每个节拍平均 10 毫秒。</li>
+    </ul>
+    <h3>游戏如何扩展到尽可能多的玩家</h3>
+    <ul>
+      <li><b>只看附近的：</b>每位玩家只接收自己路段及相邻路段中的车辆，最多 32 辆。因此无论多少人参与，他的数据流都保持在约 14 kB/s。</li>
+      <li><b>把世界分成路段：</b>赛道被分成每段 400 米的路段。一个服务器进程负责多个路段。满载时，它把路段交给另一个进程。</li>
+      <li><b>更多电脑，而不是更大的电脑：</b>分配器告诉每位玩家哪台服务器负责他的路段。越过边界时，玩家保留自己的位置，无需重启继续行驶。</li>
+      <li><b>拥挤的地方加倍：</b>如果一个路段里挤了太多玩家，就会开启同一路段的第二层。</li>
+      <li><b>保持公平：</b>玩家很多时，服务器会自己重新计算驾驶，而不只是检查。</li>
+      <li><b>估算：</b>根据我们的测量，一个进程能以每秒 30 个节拍支持几百名玩家。有了路段划分，人数随每台电脑增加而增长。那时的上限是网络和成本，而不是游戏。</li>
+    </ul>
+    <p><a class="btn" href="/zh/developer/multiplayer/">Linux 服务器：在欧洲和瑞士一起玩</a></p>
+  </section>
+
+  <section class="wie">
+    <h2>演示如何来到这里</h2>
+    <ol>
+      <li><b>构建：</b>游戏在 Unity 中用我们的模块（Caelum Physics、Caelum Master）制作。</li>
+      <li><b>网页版：</b>同一项目会生成用于浏览器的 WebGL 版本。</li>
+      <li><b>展示：</b>构建会发布到此页面。在手机上我们通过 Caelum RE-PLAY 测试游戏。</li>
+    </ol>
+  </section>
+
+  <!-- KI-Beitrag (Claude, GB-7), 20.12.2026 – Freigabe Kenny (GB-8) offen. Auftrag Kenny: Version Control „auf caelum.one unter unity beschreiben“. -->
+  <section class="wie" id="version-control" aria-labelledby="uvcs-titel">
+    <h2 id="uvcs-titel">Unity Version Control</h2>
+    <p>我们的 Unity 项目存放在 Unity Version Control 中。每次签入都会记录改了什么、谁改的以及为什么改。这样每个状态都会保留，所有电脑都使用同一个项目。</p>
+    <ol>
+      <li><b>工作：</b> AI 代理负责签入、为试验创建分支，并在处理场景时将其锁定。</li>
+      <li><b>看护：</b> CAELUM Pandora 每 15 分钟检查一次，当 Unity 缓存进入项目、锁被遗留或某台电脑落后时发出提醒。Pandora 只读取——从不签入，也从不删除任何内容。</li>
+      <li><b>回退：</b>如果出了问题，我们就恢复到昨天的状态。</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/developer.js?v=4" defer></script>
+<script src="/assets/serverstand.js?v=2" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

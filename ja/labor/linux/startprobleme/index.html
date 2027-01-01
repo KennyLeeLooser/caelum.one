@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linux が起動しなくなったとき · Caelum GmbH</title>
+<meta name="description" content="1 台の PC で Windows と Linux：Secure Boot、shim、GRUB を理解し、Linux を再び起動させる方法と GRUB コマンド用語集。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/linux/startprobleme/">
+<meta property="og:title" content="Linux が起動しなくなったとき · Caelum GmbH">
+<meta property="og:description" content="Secure Boot、shim、GRUB">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/linux/startprobleme/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-startprobleme.jpg?v=c33e29a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linux が起動しなくなったとき">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Startprobleme Windows/Linux, Lexikon GRUB (Auftrag Kenny 22.12.2026); Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/linux/">Linux</a>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/startprobleme</p>
+    <h1>1 台の PC で Windows と Linux：Linux が起動しなくなったとき</h1>
+    <p>私たちの Linux サーバーは Windows とハードディスクを共有しています。再起動後に Linux が起動しなくなり、サーバーは半日ネットワークから消えていました。原因、復旧の方法、そして今後それを防ぐ設定をここにまとめます。</p>
+  </section>
+
+  <section aria-labelledby="kapBegriffe">
+    <h2 id="kapBegriffe">電源を入れたときに起きること</h2>
+    <p>電源を入れてから Linux のデスクトップが表示されるまで、4 つの段階が順に進みます。各段階が次の段階を検証します。</p>
+
+    <div class="box">
+      <h3>4 つの段階</h3>
+      <ul>
+        <li>UEFI：マザーボードのファームウェアで、以前は BIOS と呼ばれていました。最初に動かすブートローダーを選びます。</li>
+        <li>Secure Boot：ファームウェアは有効な署名を持つブートローダーだけを起動します。</li>
+        <li>shim：Microsoft が署名した小さなブートローダー。Secure Boot 下で Linux を起動可能にし、さらに GRUB とカーネルを検証します。</li>
+        <li>GRUB：Linux の起動メニュー。オペレーティングシステムの中核であるカーネルを読み込み、起動します。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapFall">
+    <h2 id="kapFall">何が問題だったか</h2>
+    <p>ファームウェアの起動エントリが shim ではなく、直接 GRUB を指すようになっていました。こうしたエントリは、たとえば Windows のアップデートで書き換えられることがあります。</p>
+
+    <div class="box">
+      <h3>その結果</h3>
+      <ul>
+        <li>GRUB は shim の検証機能を見つけられず、「shim protocol not found」と表示しました。</li>
+        <li>検証がないと、Secure Boot 下の GRUB はカーネルを読み込めません。続いて「you need to load the kernel first」が出ました。</li>
+        <li>PC はあるときは Windows を、あるときは GRUB のコマンドラインだけを起動し、Linux は一度も起動しませんでした。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>役に立たないこと</h3>
+      <p>GRUB でカーネルを手動で読み込んでも、同じ検証で失敗します。原因はカーネルではなく起動経路にあります。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZurueck">
+    <h2 id="kapZurueck">Linux はこうして戻った</h2>
+    <p>GRUB のコマンドラインで shim を手動で起動しました。shim が GRUB を今度は検証付きで読み込み直し、Linux が起動します。</p>
+
+    <div class="box">
+      <h3>grub&gt; での 3 つのコマンド</h3>
+      <p><code>search --file --set=root /EFI/ubuntu/shimx64.efi</code></p>
+      <p><code>chainloader /EFI/ubuntu/shimx64.efi</code></p>
+      <p><code>boot</code></p>
+      <p>最初のコマンドでファイルが見つからないと表示されたら、ls で EFI フォルダーの中身を確認します。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBios">
+    <h2 id="kapBios">ファームウェアの設定</h2>
+    <p>Linux が確実に起動するよう、ファームウェアを次のように設定します。どの項目も元に戻せ、データは変更されません。</p>
+
+    <div class="box">
+      <h3>入り方</h3>
+      <ul>
+        <li>電源投入時に Del または F2 を押します。</li>
+        <li>タイミングを気にせずに：grub&gt; でコマンド fwsetup を入力します。</li>
+        <li>Windows から：設定、回復、PC の起動をカスタマイズする、続いてトラブルシューティングと UEFI ファームウェアの設定。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>設定する内容</h3>
+      <ul>
+        <li>Boot Option 1：ubuntu、Boot Option 2：Windows Boot Manager。</li>
+        <li>Secure Boot：起動エントリが shim を指していればオン。そうでなければ一時的にオフ。</li>
+        <li>Fast Boot：オフ。そうしないと、起動前に USB キーボードが認識されないことがよくあります。</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>キーボードが動かない</h3>
+      <p>有線キーボードをマザーボード背面の USB 2.0 ポートに直接挿し、ハブは使いません。ワイヤレスキーボードは起動前に認識されないことがよくあります。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapLexikon">
+    <h2 id="kapLexikon">用語集：GRUB のコマンド</h2>
+    <p>私たちが使ったコマンドです。メニューでは矢印キーで選び、Enter で確定します。マウスは使えません。</p>
+
+    <div class="box">
+      <h3>normal</h3>
+      <p><code>normal</code></p>
+      <p>grub&gt; のコマンドラインから通常の起動メニューを読み込み直します。</p>
+    </div>
+
+    <div class="box">
+      <h3>e</h3>
+      <p>起動メニューで選んだエントリを編集します。変更はこの 1 回の起動にだけ有効です。</p>
+    </div>
+
+    <div class="box">
+      <h3>init=/bin/bash</h3>
+      <p><code>init=/bin/bash</code></p>
+      <p>linux で始まる行の末尾に追加すると、Linux が管理者権限のコマンドラインで直接起動します。たとえば忘れたパスワードを再設定できます。F10 または Ctrl と X で起動します。</p>
+    </div>
+
+    <div class="box">
+      <h3>search</h3>
+      <p><code>search --file --set=root /EFI/ubuntu/shimx64.efi</code></p>
+      <p>ファイルがあるパーティションを探し、以降のコマンドの起点にします。</p>
+    </div>
+
+    <div class="box">
+      <h3>chainloader</h3>
+      <p><code>chainloader /EFI/ubuntu/shimx64.efi</code></p>
+      <p>別のブートローダー、たとえば shim や Windows のブートローダーを読み込みます。</p>
+    </div>
+
+    <div class="box">
+      <h3>boot</h3>
+      <p><code>boot</code></p>
+      <p>直前に読み込んだものを起動します。</p>
+    </div>
+
+    <div class="box">
+      <h3>fwsetup</h3>
+      <p><code>fwsetup</code></p>
+      <p>PC を再起動し、直接ファームウェアの設定画面に入ります。</p>
+    </div>
+
+    <div class="box">
+      <h3>ls</h3>
+      <p><code>ls</code></p>
+      <p>ハードディスクとパーティションを表示します。パスを付けるとフォルダーの中身を表示します。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapMeldungen">
+    <h2 id="kapMeldungen">用語集：起動時のメッセージ</h2>
+    <p>私たちが見たメッセージとその意味です。</p>
+
+    <div class="box">
+      <h3>shim protocol not found</h3>
+      <p>Secure Boot がオンなのに、GRUB が shim なしで起動されました。対処：chainloader で shim を起動する、起動エントリを shim に向ける、または Secure Boot を一時的にオフにする。</p>
+    </div>
+
+    <div class="box">
+      <h3>you need to load the kernel first</h3>
+      <p>後続のメッセージ：カーネルが読み込まれていないため、起動するものがありません。本当の原因はその前のメッセージにあります。</p>
+    </div>
+
+    <div class="box">
+      <h3>Verifying shim SBAT data failed</h3>
+      <p>ファームウェアが shim のバージョンを古いと判断しています。対処：Secure Boot を一時的にオフにし、Linux を起動して shim を更新する。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapDauer">
+    <h2 id="kapDauer">長期的な予防</h2>
+    <p>Linux が戻ったら、次の 3 つでその状態を保ちます。いずれも管理者権限が必要です。</p>
+
+    <div class="box">
+      <h3>起動メニューを常に表示する</h3>
+      <p>ファイル /etc/default/grub で 2 つの値を設定し、GRUB を書き直します：</p>
+      <p><code>GRUB_TIMEOUT_STYLE=menu</code></p>
+      <p><code>GRUB_TIMEOUT=5</code></p>
+      <p><code>sudo update-grub</code></p>
+    </div>
+
+    <div class="box">
+      <h3>shim を最新に保つ</h3>
+      <p><code>sudo apt update &amp;&amp; sudo apt install --only-upgrade shim-signed grub-efi-amd64-signed</code></p>
+    </div>
+
+    <div class="box">
+      <h3>起動エントリを確認する</h3>
+      <p>ファームウェアの起動エントリを表示します。ubuntu のエントリは shimx64.efi を指している必要があります。</p>
+      <p><code>sudo efibootmgr -v</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapLehre">
+    <h2 id="kapLehre">学んだこと</h2>
+    <p>時間を最も取られたのは障害そのものではなく、意思疎通でした。</p>
+
+    <div class="box">
+      <h3>それ以来のルール</h3>
+      <ul>
+        <li>各コマンドには入力場所を明記します：GRUB のコマンドライン、Linux のターミナル、または Windows の PowerShell。</li>
+        <li>パスワードは機器の上でだけ入力し、チャットには決して書きません。</li>
+        <li>再起動のたびに、サーバーがプライベートネットワークに戻ったかを確認します。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

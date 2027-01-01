@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小さなサーバーとしてのRaspberry Pi · Caelum GmbH</title>
+<meta name="description" content="作業用PCの隣でRaspberry Pi 5をSSHで稼働させる方法：カードの書き込み、ネットワークでの検出、ログイン、測定、セットアップ――うまくいかなかったことも含めて。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/linux/raspberry-pi/">
+<meta property="og:title" content="Raspberry Pi · Caelum GmbH">
+<meta property="og:description" content="Ein Raspberry Pi als kleiner Server: in Betrieb nehmen per SSH">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/linux/raspberry-pi/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-raspberry-pi.jpg?v=2a5c859">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Raspberry Pi を小さなサーバーに">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/labor-pi-relais.css?v=3">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 22.12.2026 – Raspberry Pi in Betrieb nehmen; Abschnitt „Nützliche Befehle“ 23.12.2026 (Kenny: „Bitte alle diese nützlichen Befehle auf caelum.one ergänzen“, allgemein mit erfundenen Namen) (Auftrag Kenny 22.12.2026: „diese schritte zeigen und in caelum.one unter raspberry pi nehmen“; 23.12.2026 Relais-Schaubild „diese funktionen … unter server und raspberry Pi schön einbinden“); Freigabe durch Kenny Looser (GB-8). Alle Namen und Adressen in den Befehlen sind erfundene Beispiele. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/linux/">Linux</a>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/raspberry-pi</p>
+    <h1>PCの隣の小さなサーバーとしてのRaspberry Pi</h1>
+    <p>2026年12月から、作業用PCの1台の隣にRaspberry Piが置かれています。チームのサービスを監視し、リレーでコンピューターの電源を入れ、後にはボードを書き込みます。ここではWindows PCからSSHで稼働させる方法を説明します。</p>
+  </section>
+
+  <section aria-labelledby="kapGemessen">
+    <h2 id="kapGemessen">実機で測定した内容</h2>
+    <p>これらの値は2026年12月22日にPi本体から読み取ったもので、データシートからではありません。</p>
+    <div class="box">
+      <ul>
+        <li>モデル：Raspberry Pi 5 Model B、リビジョン1.1</li>
+        <li>メモリ：8 GB</li>
+        <li>ストレージ：64 GBのmicroSDカード</li>
+        <li>システム：Debian 13「Trixie」ベースのRaspberry Pi OS、64ビット</li>
+      </ul>
+      <p>PCから1つのコマンドで読み取りました：</p>
+      <p><code>ssh pi-nutzer@192.0.2.10 "hostname; cat /proc/device-tree/model; echo; free -h; lsblk; uname -a"</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapSchritte">
+    <h2 id="kapSchritte">手順</h2>
+    <p>コマンドはWindows PCのPowerShellで実行します。ホスト名、ユーザー、アドレスはここでは架空の例です。実際には山括弧なしで自分の値を使います。</p>
+
+    <div class="box">
+      <h3>1. カードに書き込む</h3>
+      <p>Raspberry Pi ImagerでRaspberry Pi OS Lite（64ビット）をmicroSDカードに書き込みます。設定ではホスト名、ユーザー、鍵のみのSSHを指定します。そのためにPCの公開鍵を使います。</p>
+      <p>PCの公開鍵はこのコマンドで表示します：</p>
+      <p><code>Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub</code></p>
+    </div>
+
+    <div class="box">
+      <h3>2. ネットワークでPiを見つける</h3>
+      <p>私たちのPCではネットワーク名が解決されませんでした。そこでPiのハードウェアアドレスに含まれるメーカー識別子からアドレスを探します：</p>
+      <p><code>arp -a | Select-String 88-a2-9e</code></p>
+      <p>カードを書き直した場合、Piのホスト鍵は新しくなります。その場合はPC側の古い鍵を削除します：</p>
+      <p><code>ssh-keygen -R 192.0.2.10</code></p>
+    </div>
+
+    <div class="box">
+      <h3>3. ログインして測定する</h3>
+      <p>Imagerで設定したユーザーとPCの鍵を使います。パスワードは不要です。</p>
+      <p><code>ssh pi-nutzer@192.0.2.10</code></p>
+    </div>
+
+    <div class="box">
+      <h3>4. パスワードなしの管理者権限</h3>
+      <p>サーバーはコマンドのたびにパスワードを尋ねるべきではありません。sudoの設定にルールを1つ加え、このユーザーだけに許可します。SSHのログインが鍵のみの場合に限り安全です。</p>
+      <p><code>ssh -t pi-nutzer@192.0.2.10 "echo 'pi-nutzer ALL=(ALL) NOPASSWD: ALL' | sudo tee /etc/sudoers.d/010_pi-nutzer-nopasswd &gt;/dev/null &amp;&amp; sudo chmod 440 /etc/sudoers.d/010_pi-nutzer-nopasswd &amp;&amp; sudo visudo -c"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>5. スクリプトをPiに送る</h3>
+      <p>必要なフォルダーだけをGitから直接まとめます。こうすればPCでどのブランチを使っていても、スクリプトの改行はLinux向けのままです。</p>
+      <p><code>git -C "C:\Projekte\beispiel" archive -o "$env:TEMP\pi.tar" HEAD skripte/pi</code></p>
+      <p><code>scp "$env:TEMP\pi.tar" pi-nutzer@192.0.2.10:</code></p>
+      <p><code>ssh pi-nutzer@192.0.2.10 "tar xf pi.tar"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>6. セットアップする</h3>
+      <p>事前に1行ずつ読んだセットアップスクリプトが、すべてを公式の提供元から取得します：セキュリティ更新、ファイアウォール、ログイン試行への対策、Docker、プライベートネットワークTailscale。Tailscaleではログインリンクが表示され、人が承認します。</p>
+      <p>その後、Piでは小さな管理ステーションがサービスとして動きます。そのステータスページはプライベートネットワーク内でのみ開け、キーワードがなければ操作できません。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapBefehle">
+    <h2 id="kapBefehle">便利なコマンド</h2>
+    <p>すべて Windows PC の PowerShell で実行し、SSH で Pi やほかのコンピューターに送ります。どこにも別にログインする必要はありません。名前とアドレスは架空の例です。</p>
+
+    <div class="box">
+      <h3>現在の状態を確認</h3>
+      <p>Pi はプライベートネットワークにあり、サービスは動いていますか？</p>
+      <p><code>ssh pi-nutzer@mein-pi "hostname; tailscale ip -4; systemctl is-active leitstand"</code></p>
+      <p>サービスが動かない理由：最新のメッセージ。</p>
+      <p><code>ssh -t pi-nutzer@mein-pi "sudo journalctl -u leitstand -n 20 --no-pager"</code></p>
+      <p>PC で名前が実際にどこを指しているか。SSH 設定の古いエントリーが向きを変えていることがあります。</p>
+      <p><code>ssh -G mein-pi | Select-String "^hostname"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>名前とアドレス</h3>
+      <p>プライベートネットワークで今オンラインの機器。</p>
+      <p><code>tailscale status</code></p>
+      <p>Pi は名前を自分で解決できますか？ Tailscale はどう答えますか？ 1 行目が空なら、その名前を知っているのは Tailscale だけです。その場合は Tailscale のアドレスで接続します。</p>
+      <p><code>ssh pi-nutzer@mein-pi "getent hosts pc-windows; tailscale ip -4 pc-windows"</code></p>
+      <p>Linux PC のネットワークカードと MAC アドレス（ネットワーク経由で起動するため）。</p>
+      <p><code>ssh nutzer@pc-linux 'ip route show default; ip -br link'</code></p>
+    </div>
+
+    <div class="box">
+      <h3>鍵を配る</h3>
+      <p>Pi に専用の鍵を作り（まだない場合のみ）、公開部分を表示します。</p>
+      <p><code>ssh pi-nutzer@mein-pi "test -f ~/.ssh/id_ed25519 || ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_ed25519; cat ~/.ssh/id_ed25519.pub"</code></p>
+      <p>Pi の鍵を Linux PC に登録します（まだない場合のみ）。</p>
+      <p><code>$k = ssh pi-nutzer@mein-pi "cat ~/.ssh/id_ed25519.pub"</code></p>
+      <p><code>ssh nutzer@pc-linux "grep -qxF '$k' ~/.ssh/authorized_keys 2&gt;/dev/null || echo '$k' &gt;&gt; ~/.ssh/authorized_keys"</code></p>
+      <p>Windows PC では管理者として PowerShell を開きます。その後、OpenSSH が求めるとおりに権限を設定します。</p>
+      <p><code>Add-Content -Path C:\ProgramData\ssh\administrators_authorized_keys -Value $k</code></p>
+      <p><code>icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "*S-1-5-32-544:F" /grant "*S-1-5-18:F"</code></p>
+      <p>Pi から PC に届くか確認します。パスワードは使わず、初回接続時にホスト鍵を記憶します。</p>
+      <p><code>ssh pi-nutzer@mein-pi "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new nutzer@pc-linux hostname"</code></p>
+    </div>
+
+    <div class="box">
+      <h3>複数行をまとめて</h3>
+      <p>PC から Pi 上で Bash のまとまりを実行します。ログインは不要です。tr が Windows の改行コードを取り除きます。</p>
+      <p><code>"hostname; uptime; df -h /" | ssh pi-nutzer@mein-pi "tr -d '\r' | bash"</code></p>
+    </div>
+  </section>
+
+  <section class="pr-platz" data-pirelais aria-label="Pi が切り替えるもの"></section>
+
+  <section aria-labelledby="kapSchief">
+    <h2 id="kapSchief">うまくいかなかったこと</h2>
+    <ul>
+      <li>鍵は正しいのに「Permission denied」：カード上のユーザー名が手順書と違っていました。それ以来、名前が変わったらすべての手順書の該当箇所をすぐに直しています。</li>
+      <li>「hostname contains invalid characters」：アドレスがプレースホルダーのように山括弧に入ったままでした。PowerShellはこれを受け付けません。</li>
+      <li>「No such file or directory」：コマンドを間違ったフォルダーで実行していました。それ以来、フルパスを示しています。</li>
+      <li>最初、Piは鍵に加えてパスワードでのログインも受け付けていました。セットアップでこれを無効にします。</li>
+      <li>1 日後にまた「Permission denied」：自作スクリプトの検索パターンが両方の名前に当てはまり、PC の SSH 設定にある Pi の項目をサーバーに向け直していました。それ以来、コンピューター名は先頭だけでなく正確に比べています。</li>
+      <li>サービスは動いているのに状態ページが空のままでした：Windows のコンピューターは SSH で古い文字コード表を使って応答します。たった 1 文字の「ü」で更新が止まっていました。今は Pi が両方の文字コード表を読みます。</li>
+      <li>PC はオンラインで作業用 PC からは届くのに、Pi からは届きませんでした。Pi 自身は短い名前を知らず、知っていたのは Tailscale だけでした。今は Pi がすべての接続先を Tailscale で調べます。</li>
+      <li>作業用 PC では Pi の名前がローカルネットワークを指していましたが、ステータスページはプライベートネットワークでしか待ち受けていません。そのため Tailscale のアドレスでページを開きます。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">今後の予定</h2>
+    <ul>
+      <li>Piのピンにつないだリレーで各PCの電源ボタンを押します。配線と測定が終わるまで、ピンはロックしたままです。</li>
+      <li>Piは、今日PC上のLinuxが行っているように、USBでボードを書き込みます。</li>
+      <li>基板の寸法と部品の位置はまだ測定していません。それまでは推定値として扱います。</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/labor-pi-relais.js?v=3" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

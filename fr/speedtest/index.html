@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speedtest · Caelum GmbH</title>
+<meta name="description" content="Mesurer download, upload, ping et gigue directement sur caelum.one – dans le navigateur, avec le centre de données Cloudflare le plus proche, sans compte ni stockage chez nous.">
+<link rel="canonical" href="https://www.caelum.one/fr/speedtest/">
+<meta property="og:title" content="Speedtest · Caelum GmbH">
+<meta property="og:description" content="Leitung messen: Download, Upload, Ping und Jitter">
+<meta property="og:url" content="https://www.caelum.one/fr/speedtest/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/speedtest.jpg?v=a33c56f">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Speedtest">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/speedtest.css?v=2">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. Speedtest auf caelum.one (Konzept Netzwerk B.3 Variante b, Wunsch Kenny 09.12.2026 „Eigene Seite, Cloudflare“). KI-Beitrag (Claude, GB-7), 09.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/fr/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/fr/partner/">Partenaires</a>
+      <a href="/fr/community/">Communauté</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap st">
+  <section class="kopf">
+    <p class="ueber">/speedtest</p>
+    <h1>Speedtest</h1>
+    <p>Mesure la vitesse actuelle de ta connexion : téléchargement, envoi, ping et gigue. La mesure se fait directement dans ton navigateur, vers le centre de données Cloudflare le plus proche.</p>
+  </section>
+
+  <section class="st-feld" aria-labelledby="stTitel">
+    <h2 class="st-unsichtbar" id="stTitel">Mesure</h2>
+    <div class="st-tacho">
+      <svg viewBox="0 0 240 170" role="img" aria-labelledby="stTachoText">
+        <title id="stTachoText">Compteur de la mesure en cours</title>
+        <path class="st-bahn" d="M 36 150 A 96 96 0 1 1 204 150"/>
+        <path class="st-wert" id="stBogen" d="M 36 150 A 96 96 0 1 1 204 150"/>
+        <g class="st-skala" id="stSkala"></g>
+      </svg>
+      <div class="st-anzeige">
+        <output class="st-zahl" id="stZahl" aria-live="off">–</output>
+        <span class="st-einheit" id="stEinheit">Mbit/s</span>
+        <span class="st-phase" id="stPhase" role="status" aria-live="polite">Prêt</span>
+      </div>
+    </div>
+
+    <div class="st-knoepfe">
+      <button class="btn st-start" type="button" id="stStart">Lancer la mesure</button>
+      <button class="btn st-zweit" type="button" id="stStopp" hidden>Annuler</button>
+    </div>
+
+    <dl class="st-werte">
+      <div class="st-w" id="stWDown"><dt>Télécharger</dt><dd><b id="stDown">–</b> <span>Mbit/s</span></dd></div>
+      <div class="st-w" id="stWUp"><dt>Envoi</dt><dd><b id="stUp">–</b> <span>Mbit/s</span></dd></div>
+      <div class="st-w" id="stWPing"><dt>Ping</dt><dd><b id="stPing">–</b> <span>ms</span></dd></div>
+      <div class="st-w" id="stWJitter"><dt>Gigue</dt><dd><b id="stJitter">–</b> <span>ms</span></dd></div>
+    </dl>
+    <p class="st-ort" id="stOrt" hidden><span>Mesuré via Cloudflare</span><span id="stColo"></span></p>
+    <p class="st-meldung" id="stMeldung" role="alert" hidden></p>
+  </section>
+
+  <section class="st-verlauf" id="stVerlauf" hidden aria-labelledby="stVerlaufTitel">
+    <div class="st-verlauf-kopf">
+      <h2 id="stVerlaufTitel">Tes dernières mesures</h2>
+      <div>
+        <button class="btn st-zweit st-klein" type="button" id="stKopieren">Copier le résultat</button>
+        <button class="btn st-zweit st-klein" type="button" id="stLeeren">Effacer l’historique</button>
+      </div>
+    </div>
+    <div class="st-tabelle">
+      <table>
+        <thead><tr><th>Temps</th><th>Télécharger</th><th>Envoi</th><th>Ping</th><th>Gigue</th></tr></thead>
+        <tbody id="stListe"></tbody>
+      </table>
+    </div>
+    <p class="st-klein">L’historique reste uniquement dans ton navigateur et ne nous est jamais envoyé.</p>
+  </section>
+
+  <section class="st-info">
+    <div class="box">
+      <h3>Comment on mesure</h3>
+      <p>La page ne se connecte à speed.cloudflare.com qu’après un clic sur « Lancer la mesure ». D’abord 20 petites requêtes pour le ping et la gigue, puis environ 8 secondes de téléchargement et 6 secondes d’envoi sur plusieurs connexions à la fois. La première seconde ne compte pas, car une connexion doit d’abord monter en régime.</p>
+      <p>Selon la connexion, une mesure consomme quelques centaines de mégaoctets. Avec un forfait mobile limité, mieux vaut mesurer en Wi-Fi.</p>
+    </div>
+    <div class="box">
+      <h3>Ce que signifient les chiffres</h3>
+      <p><strong>Le téléchargement et l’envoi</strong> indiquent ce que ta connexion transporte par seconde. <strong>Ping</strong> est le temps d’aller-retour, <strong>Gigue</strong> sa variation – importante pour les appels vidéo et les jeux.</p>
+      <p>Le résultat vaut pour ton appareil et ta connexion, pas pour ce site. Le Wi-Fi, les autres appareils du réseau et le navigateur influencent la mesure.</p>
+    </div>
+    <div class="box">
+      <h3>Ta ligne sous surveillance pendant des jours</h3>
+      <p>Un test de débit est un instantané. Pandora vérifie la ligne de chaque routeur toutes les minutes depuis le PC et rédige un rapport à joindre pour ton fournisseur.</p>
+      <p><a href="/fr/pandora/">Vers la page Pandora</a> · <a href="https://www.speedtest.net/" target="_blank" rel="noopener noreferrer">Deuxième avis sur Speedtest.net ↗</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suisse</span>
+    <span><a href="/fr/uebersicht/">Plan du site</a> · <a href="/impressum.html">Mentions légales</a> · <a href="/datenschutz.html#speedtest">Confidentialité</a> · <a href="/agb.html">CGV</a></span>
+  </div>
+</footer>
+<script src="/assets/speedtest.js?v=1" defer></script>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Настройка и сопровождение · Caelum GmbH</title>
+<meta name="description" content="Как мы настраиваем новый компьютер по стандарту Caelum и сопровождаем его дальше: резервная копия с rclone, Linux на каждом ПК, обновления безопасности.">
+<link rel="canonical" href="https://www.caelum.one/ru/aufbau/">
+<meta property="og:title" content="Настройка и сопровождение · Caelum GmbH">
+<meta property="og:description" content="Einen Rechner nach Caelum-Standard einrichten und begleiten">
+<meta property="og:url" content="https://www.caelum.one/ru/aufbau/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/aufbau.jpg?v=34cc2b0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Настройка и сопровождение">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 16.12.2026 – Freigabe durch Kenny Looser ausstehend (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ru/partner/">Партнёры</a>
+      <a href="/ru/community/">Сообщество</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/aufbau</p>
+    <h1>Настройка и сопровождение</h1>
+    <p>Так мы настраиваем новый компьютер по стандарту Caelum и сопровождаем его дальше. Startup.one настраивает компьютер, CAELUM Pandora берёт на себя повседневную работу. Входы в учётные записи и пароли всегда вводит человек; программа показывает шаг и потом проверяет его.</p>
+  </section>
+
+  <section aria-labelledby="kapCaelum">
+    <h2 id="kapCaelum">Глава Caelum</h2>
+    <p>Caelum означает небо: всё, что связывает компьютер с облаком.</p>
+
+    <div class="box">
+      <h3>Резервная копия в Google Drive с rclone</h3>
+      <p>rclone подключает компьютер к Google Drive компании. Pandora хранит там зашифрованную резервную копию.</p>
+      <p><strong>Путь:</strong> Подключение хранится в файле rclone.conf в папке %APPDATA%\rclone, в записи «caelum-drive».</p>
+      <p><strong>Логика:</strong></p>
+      <ol>
+        <li>Startup.one устанавливает rclone (winget, для вошедшего пользователя).</li>
+        <li>Если записи «caelum-drive» нет, её создаёт скрипт Pandora. Client ID и секрет человек вводит сам, затем входит в Google в браузере.</li>
+        <li>Шаг считается выполненным, только когда rclone действительно получает ответ от Google через эту запись. Одного наличия файла недостаточно.</li>
+        <li>Учётные данные никогда не попадают в профиль, в отчёт или на эту страницу.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Linux на каждом компьютере</h3>
+      <p>Каждый компьютер получает собственный Linux внутри Windows (WSL), не более 30 ГБ, изолированный от Windows. Рабочий стол открывается в браузере и доступен только во внутренней сети компании.</p>
+      <p><strong>Автоматические обновления:</strong> Каждый день Linux сам устанавливает обновления безопасности Ubuntu и никогда не перезагружается из-за них самостоятельно.</p>
+    </div>
+
+    <div class="box">
+      <h3>Рабочее место или агент</h3>
+      <p>При каждой установке в Startup.one выбирают, для чего нужен компьютер.</p>
+      <ul>
+        <li>Рабочее место: всё для дизайна и разработки игр – Unity с модулями для Windows, веба и Android, Blender с расширениями Caelum и игровой проект.</li>
+        <li>Агент: компьютер для фоновых задач и ИИ – изолированный Linux для агента, локальный ИИ-сервер и вступление в сеть компьютеров.</li>
+      </ul>
+      <p>Рабочее место объединяет то, что выросло на первых двух компьютерах компании. Агент – копия компьютера, который сегодня распределяет задачи в сети.</p>
+    </div>
+
+    <div class="box">
+      <h3>Опыт на четырёх компьютерах</h3>
+      <p>Четыре новых компьютера (от A до D) были настроены с помощью Startup.one. Каждый запуск сохраняется как отчёт, поэтому каждый компьютер учится на предыдущем.</p>
+      <ol>
+        <li>Компьютер A был готов за одну ночь, кроме шагов, которые может сделать только человек.</li>
+        <li>Компьютеры B и C работали параллельно. Выяснилось: без входа в GitHub проекты нельзя загрузить, а Startup.one намеренно останавливается перед локальными изменениями, а не перезаписывает их.</li>
+        <li>С этим опытом компьютеру D понадобился всего один день.</li>
+      </ol>
+      <p>Что всегда делает человек: входы в учётные записи, лицензии, шифрование диска и пароль резервной копии. Startup.one показывает эти шаги, но никогда не вводит пароль.</p>
+    </div>
+
+    <div class="box">
+      <h3>Сопровождение</h3>
+      <p>После настройки Startup.one заново проверяет каждый шаг и показывает, что ещё не сделано. Pandora каждый вечер делает резервную копию и обновляет программы.</p>
+      <p><a href="/ru/pandora/">На страницу Pandora</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

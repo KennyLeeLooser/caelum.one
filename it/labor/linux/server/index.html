@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un PC Windows diventa un server Linux · Caelum GmbH</title>
+<meta name="description" content="Il nostro primo progetto di server gestito: una postazione X99 passa da Windows a Linux e lavora come server per gli altri computer.">
+<link rel="canonical" href="https://www.caelum.one/it/labor/linux/server/">
+<meta property="og:title" content="Server Linux · Caelum GmbH">
+<meta property="og:description" content="Un PC Windows diventa un server Linux">
+<meta property="og:url" content="https://www.caelum.one/it/labor/linux/server/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-linux-server.jpg?v=3fac237">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un PC Windows diventa un server Linux">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=4">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+</head>
+<body class="dev">
+<!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 17.12.2026 – Serverprojekt (Auftrag Kenny 17.12.2026); 18.12.2026 – Abschnitt „So arbeiten wir mit dem Server“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Server und Smartphone: Termux in beide Richtungen“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Abschnitt „Praxistest: Lernt die KI unsere Befehle?“ (Auftrag Kenny 18.12.2026); 18.12.2026 – Praxistest zweite Runde (Plan Server A/B/C, Auftrag Kenny 18.12.2026); 21.12.2026 – Praxistest dritte Runde: Befehle für Unity (Auftrag Kenny 21.12.2026); Freigabe durch Kenny Looser (GB-8). -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/it/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/it/labor/linux/">Linux</a>
+      <a href="/it/labor/">Laboratorio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/linux/server</p>
+    <h1>Un PC Windows diventa un server Linux</h1>
+    <p>Il nostro primo progetto di server gestito: una postazione X99 passa da Windows a Linux e da quel momento lavora come server per gli altri computer di Caelum.</p>
+  </section>
+
+  <section aria-labelledby="kapAusgang">
+    <h2 id="kapAusgang">Situazione iniziale</h2>
+    <p>In Caelum lavorano insieme più PC Windows. Uno di essi, un computer con scheda madre X99 e processore Xeon, non serviva più come postazione di lavoro. Invece di dismetterlo, lo abbiamo trasformato: via Windows, dentro Linux, nuovo compito come server.</p>
+
+    <div class="box">
+      <h3>Il computer</h3>
+      <ul>
+        <li>Scheda madre ASUS X99-S</li>
+        <li>Intel Xeon E5-2630 v3 con 8 core e 16 thread</li>
+        <li>30 GB di memoria, SSD NVMe come disco di sistema</li>
+        <li>Sistema operativo: Ubuntu 26.04 LTS, installato a dicembre 2026</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapGesteuert">
+    <h2 id="kapGesteuert">Che cosa significa «gestito»</h2>
+    <p>Gestiamo la trasformazione e il funzionamento dalla nostra centrale Windows, insieme agli assistenti AI Claude e Codex.</p>
+    <ul>
+      <li>L’uomo decide e autorizza, l’AI esegue e verifica.</li>
+      <li>I comandi con diritti di amministratore e tutti gli accessi li digita l’uomo.</li>
+      <li>Ogni passaggio è documentato: che cosa è verificato e che cosa è ancora aperto.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapZusammen">
+    <h2 id="kapZusammen">Come collaborano Linux e Windows</h2>
+    <p>Tutti i computer sono collegati tramite una rete privata cifrata. Il server Linux non è raggiungibile dall’esterno e, anche all’interno della rete, solo dispositivi selezionati possono accedere ai suoi servizi.</p>
+
+    <div class="box">
+      <h3>Terminale</h3>
+      <p>I PC Windows e lo smartphone aprono una console sul server. L’accesso avviene solo con chiave, mai con password.</p>
+    </div>
+
+    <div class="box">
+      <h3>Schermo</h3>
+      <p>Il desktop del server può essere controllato da remoto dalla centrale e dallo smartphone. Al contrario, il server vede gli schermi dei PC Windows.</p>
+    </div>
+
+    <div class="box">
+      <h3>Intelligenza artificiale</h3>
+      <p>Il server esegue modelli linguistici locali, tra cui Qwen e Mistral. La sua scheda grafica è troppo vecchia, quindi calcola con il processore. Si occupa dei modelli grandi che richiedono molta memoria; le risposte rapide arrivano da un PC Windows con una scheda grafica moderna. Tutto funziona in locale, senza cloud.</p>
+    </div>
+
+    <div class="box">
+      <h3>Rendering e build hanno la precedenza</h3>
+      <p>Il server accetta incarichi dalla centrale: rendering di immagini con Blender e build di progetti Unity. Questi incarichi hanno la precedenza. Un modello linguistico viene caricato solo quando il server è libero. Se è in corso una richiesta AI, l’incarico attende che sia terminata.</p>
+      <p>Poi la centrale controlla ogni risultato da sé: il file c’è, il log è privo di errori? Solo allora lo recupera.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapZentrale">
+    <h2 id="kapZentrale">La centrale: come un PC controlla il server</h2>
+    <p>Il server viene controllato da un PC Windows, la nostra centrale. Comunica con il server tramite una connessione cifrata e l’accesso avviene solo con chiave.</p>
+
+    <div class="box">
+      <h3>Due parti, un’unica lingua</h3>
+      <p>Sul server gira un piccolo programma che riceve i comandi e restituisce ogni risposta in un formato fisso e leggibile dalle macchine. La sua controparte sulla centrale invia i comandi, legge le risposte e le mostra. L’assistente IA usa gli stessi comandi che usiamo noi.</p>
+    </div>
+
+    <div class="box">
+      <h3>Cosa può fare la centrale</h3>
+      <ul>
+        <li>Consultare lo stato: carico di ogni core, memoria, modelli caricati e se il server è libero in quel momento.</li>
+        <li>Caricare e scaricare modelli linguistici, ma solo quando il server è libero.</li>
+        <li>Inviare lavori di rendering e di build per Blender e Unity e recuperare immagini di anteprima.</li>
+        <li>Verificare i risultati e solo dopo riprenderli.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Registrato come abilità per l’IA</h3>
+      <p>Il modo in cui la centrale lavora con il server è salvato come guida fissa per l’assistente IA: quali comandi esistono, cosa digita la persona di persona e cosa non accade mai senza un sì. Così ogni nuova chat lavora allo stesso modo, senza che dobbiamo spiegarlo di nuovo.</p>
+    </div>
+
+    <div class="box">
+      <h3>In viaggio: altri PC come centrale</h3>
+      <p>Oggi la centrale è un PC desktop. Come passo successivo, anche gli altri nostri PC Windows dovranno poter assumere questo ruolo, per esempio quando lavoriamo in viaggio senza la centrale. Ognuno riceve la propria chiave e la stessa guida. Il server continua a elaborare i lavori uno dopo l’altro, da qualunque PC provengano.</p>
+    </div>
+
+    <div class="box">
+      <h3>I server aziendali restano indipendenti</h3>
+      <p>Questo non vale per i server che allestiamo per le aziende: il programma di controllo non fa parte della loro immagine e la nostra centrale non li controlla. La manutenzione remota avviene solo con il consenso dell’azienda.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapAnmelden">
+    <h2 id="kapAnmelden">Accedere e cambiare la password</h2>
+    <p>Ecco come accediamo ai nostri server, anche alle macchine di prova dei server aziendali. I valori negli esempi sono inventati.</p>
+
+    <div class="box">
+      <h3>Due modi per entrare</h3>
+      <ul>
+        <li>Console sullo schermo: nome utente e password. Per una macchina di prova è la sua finestra sul desktop.</li>
+        <li>Terminale tramite una connessione cifrata: si accede con la chiave, non serve una password.</li>
+      </ul>
+      <p>Nel terminale appare così:</p>
+      <p><code>ssh benutzer@server.beispiel</code></p>
+    </div>
+
+    <div class="box">
+      <h3>La richiesta della password</h3>
+      <ul>
+        <li>Durante la digitazione non compare alcun carattere, nemmeno gli asterischi. Su Linux è normale: continuate a digitare e confermate con Invio.</li>
+        <li>Nella finestra di una macchina virtuale incollare di solito non funziona. In quel caso digitate la password a mano e fate attenzione ai caratteri simili, come una L minuscola e una I maiuscola.</li>
+        <li>Nel terminale la password si può incollare; su Windows con il tasto destro o Ctrl+Maiusc+V.</li>
+        <li>I comandi con diritti di amministratore iniziano con sudo e chiedono la propria password. Da noi questi comandi li digita sempre una persona.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Cambiare la password</h3>
+      <p>Dopo aver effettuato l’accesso con il proprio utente:</p>
+      <p><code>passwd</code></p>
+      <p>Prima il server chiede la password attuale, poi due volte quella nuova. Alla fine segnala che la password è stata cambiata.</p>
+    </div>
+
+    <div class="box">
+      <h3>Macchina di prova su Windows: accedere tramite WSL</h3>
+      <p>Le nostre macchine di prova girano su Windows in WSL, la parte Linux di Windows. Lì la chiave di prova appartiene all’amministratore root. I valori tra parentesi angolari sono segnaposto.</p>
+      <p>Da una console Linux in WSL, con sudo, perché la chiave appartiene a root:</p>
+      <p><code>sudo ssh -i &lt;schluesseldatei&gt; -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p &lt;port&gt; benutzer@127.0.0.1</code></p>
+      <p>Da PowerShell di Windows, senza sudo, perché qui WSL si avvia direttamente come root:</p>
+      <p><code>wsl.exe -d &lt;distribution&gt; -u root -- ssh -t -i &lt;schluesseldatei&gt; -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p &lt;port&gt; benutzer@127.0.0.1</code></p>
+      <p>Le due opzioni StrictHostKeyChecking e UserKnownHostsFile valgono solo per le macchine di prova: vengono reinstallate a ogni prova e ricevono ogni volta una nuova chiave host. Sui server veri il controllo della chiave host resta attivo.</p>
+      <p>In Windows Terminal creiamo un profilo per ogni macchina di prova. Così basta un clic nel menu.</p>
+    </div>
+
+    <div class="box">
+      <h3>Seguire in diretta la costruzione di una macchina di prova</h3>
+      <p>La costruzione avviene in tre fasi: installare, configurare il server, verificare. Tra una fase e l’altra la macchina di prova si riavvia. Un accesso aperto si interrompe in quel momento, ed è normale. I valori tra parentesi angolari sono segnaposto.</p>
+      <p>Nella macchina di prova, con accesso con il proprio utente. Il registro della costruzione appartiene a root, per questo sudo chiede la password:</p>
+      <p><code>sudo tail -f /var/log/caelum/bau-*.log</code></p>
+      <p>Da Windows PowerShell, senza accesso e senza password. La macchina di prova scrive il suo output tramite una porta seriale in un file in WSL, e quel file lo leggiamo con:</p>
+      <p><code>wsl.exe -d &lt;distribution&gt; -u root -- tail -f &lt;ergebnisordner&gt;/2-bau.log</code></p>
+      <p>tail -f mostra la fine di un file e poi ogni nuova riga man mano che arriva. Con Ctrl+C la lettura si ferma; la costruzione continua. Durante la costruzione non modifichiamo nulla nella macchina di prova.</p>
+      <p>Alla fine della costruzione compare CAELUM-BAU-EXIT=0 se tutto è andato bene. Qualsiasi altro numero indica che una fase non è riuscita. Quale, lo dice il registro sopra.</p>
+    </div>
+
+    <div class="box">
+      <h3>Macchine di prova e server veri</h3>
+      <p>Una macchina di prova viene reinstallata a ogni prova. Una password cambiata lì poi sparisce e torna a valere la password di prova. Ogni server vero dovrà ricevere al primo avvio una propria password, da cambiare al primo accesso. Ci stiamo lavorando proprio ora.</p>
+    </div>
+
+    <div class="box">
+      <h3>Risoluzione dei problemi: Desktop remoto rifiuta l'accesso</h3>
+      <p>Se il server accede automaticamente all'avvio, il suo portachiavi resta bloccato. Il controllo remoto del desktop non trova allora le sue credenziali, e Windows segnala che le credenziali non hanno funzionato. Per questo configuriamo l'accesso remoto come accesso remoto tramite il sistema. Le sue credenziali non dipendono dal portachiavi.</p>
+      <p>Reimpostare le credenziali per l'accesso remoto. sudo chiede prima la tua password, poi il server chiede la nuova password per l'accesso remoto. La chiede una sola volta, quindi digita lentamente:</p>
+      <p><code>sudo grdctl --system rdp set-credentials benutzer</code></p>
+      <p>Poi riavvia il servizio, così adotta le nuove credenziali:</p>
+      <p><code>sudo systemctl restart gnome-remote-desktop.service</code></p>
+      <p>Se lo stesso utente ha già effettuato l'accesso sullo schermo del server, l'accesso remoto non lo fa entrare una seconda volta. Per questo sul nostro server condividiamo anche la sessione in corso. Il portachiavi riceve una password vuota e resta aperto dopo l'accesso automatico. Desktop remoto arriva così direttamente sul desktop, e l'accesso remoto con schermata di accesso resta come riserva su una porta propria.</p>
+      <p>Un portachiavi senza password è salvato non cifrato sul disco. Lo accettiamo solo perché il server accede comunque in automatico ed è raggiungibile solo tramite la nostra rete privata.</p>
+      <p>Se un vecchio xrdp occupa la porta di Desktop remoto, lo disattiviamo:</p>
+      <p><code>sudo systemctl disable --now xrdp-sesman xrdp &amp;&amp; sudo systemctl mask xrdp</code></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapArbeiten">
+    <h2 id="kapArbeiten">Come lavoriamo con il server</h2>
+    <p>Il server elabora gli incarichi in autonomia. Scriviamo che cosa va fatto. L'assistente IA Claude lo esegue sul server e deposita un rapporto.</p>
+
+    <div class="box">
+      <h3>Inviare un incarico</h3>
+      <p>Un incarico è un breve testo. Arriva dalla console, da uno dei PC Windows oppure come file di testo dallo smartphone tramite una cartella condivisa. Il server controlla ogni 15 minuti ed elabora gli incarichi uno dopo l'altro.</p>
+    </div>
+
+    <div class="box">
+      <h3>Tre livelli</h3>
+      <ul>
+        <li>Livello 1, sola lettura: il server controlla e riferisce. Non modifica nulla. È l'impostazione predefinita.</li>
+        <li>Livello 2, ramo separato: le modifiche nascono in una copia di lavoro separata del progetto. Vengono unite solo dopo che una persona le ha riviste.</li>
+        <li>Livello 3, piano e sì: il server presenta prima un piano con una domanda a cui rispondere sì o no. Solo dopo il sì modifica il progetto, e prima viene creata una copia di sicurezza di ogni file.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Verificare prima di considerare valido un risultato</h3>
+      <p>Per ogni progetto è definito un comando di verifica fisso, per esempio i test. Viene eseguito in un ambiente isolato senza accesso alla rete, in cui è scrivibile solo la cartella di lavoro. Alla fine il server verifica di nuovo da sé. Il risultato è nel rapporto.</p>
+    </div>
+
+    <div class="box">
+      <h3>Rapporto e domanda sullo smartphone</h3>
+      <p>Quando un incarico è concluso, arriva una notifica sullo smartphone. Il rapporto indica prima il risultato, poi che cosa è stato verificato o modificato e che cosa resta aperto. A una domanda rispondiamo direttamente dallo smartphone con sì o no.</p>
+    </div>
+
+    <div class="box">
+      <h3>Limiti</h3>
+      <ul>
+        <li>Il server scrive solo nei progetti che abbiamo registrato in precedenza.</li>
+        <li>Accede agli altri computer in modalità di sola lettura, tramite un elenco fisso di verifiche.</li>
+        <li>Non pubblica, non unisce, non riavvia e non cancella mai di propria iniziativa.</li>
+        <li>Gli incarichi della cartella condivisa possono fare più che leggere solo se provengono da un dispositivo selezionato. Anche un sì vale solo da lì.</li>
+        <li>Non legge credenziali né chiavi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapTermux">
+    <h2 id="kapTermux">Server e smartphone: Termux in entrambe le direzioni</h2>
+    <p>Sullo smartphone gira Termux, una console Linux per Android. Così lo smartphone è un piccolo computer Linux nella nostra rete: raggiunge il server e il server lo raggiunge.</p>
+
+    <div class="box">
+      <h3>Dallo smartphone al server</h3>
+      <ul>
+        <li>Console: da Termux apriamo una console sul server, con accesso tramite chiave.</li>
+        <li>Incarichi: basta un file di testo nella cartella condivisa. Termux sincronizza da solo la cartella con il server.</li>
+        <li>Sì o no: la domanda del server è un file nella stessa cartella. Vi scriviamo la risposta.</li>
+        <li>Segno di vita: ogni minuto Termux comunica che lo smartphone è raggiungibile.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Dal server allo smartphone</h3>
+      <ul>
+        <li>Notifiche: il server deposita un messaggio destinato solo allo smartphone. Circa un minuto dopo, Termux lo mostra come notifica Android.</li>
+        <li>Console: il server apre una console in Termux, anche qui solo con chiave.</li>
+        <li>Configurazione e manutenzione: quando lo smartphone è collegato a uno dei nostri PC, il server configura Termux tramite quel PC, installa pacchetti e porta gli script alla stessa versione dei propri.</li>
+        <li>Schermo: un PC Windows rispecchia lo schermo dello smartphone. Così controlliamo che cosa arriva lì.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Che cosa protegge lo smartphone</h3>
+      <ul>
+        <li>Una notifica dice solo che un rapporto è pronto, mai il suo contenuto.</li>
+        <li>Non aggiriamo le protezioni di Android. Una persona conferma ogni nuova app sul dispositivo.</li>
+        <li>Per ogni file della cartella condivisa, il server verifica quale dispositivo lo ha modificato per ultimo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapPraxis">
+    <h2 id="kapPraxis">Test pratico: l’IA impara i nostri comandi?</h2>
+    <p>Il nostro assistente GOOSE deve capire messaggi brevi: con errori di battitura, in più lingue e con parole nostre. Per questo non riaddestriamo alcun modello. L’IA impara da un elenco di esempi confermati da una persona. Il 18 dicembre 2026 lo abbiamo misurato sul server e su un PC Windows con scheda grafica: 20 frasi di prova, 9 comandi, 13 esempi confermati.</p>
+
+    <div class="box">
+      <h3>Carico e hardware</h3>
+      <ul>
+        <li>Durante il test il processore del server, con 16 thread, era carico al 70 per cento circa. L’IA non usa la sua scheda grafica.</li>
+        <li>Modello da 1,5 miliardi di parametri: 1,2 GB di memoria, 0,7 secondi per frase.</li>
+        <li>Modello da 3 miliardi di parametri: 2,2 GB di memoria, 1,3 secondi per frase.</li>
+        <li>Modello da 7 miliardi di parametri: 5,1 GB di memoria, 2,3 secondi per frase.</li>
+        <li>Lo stesso modello da 7 miliardi sul PC Windows: 4,9 GB di memoria grafica, 0,3 secondi per frase, quasi nove volte più veloce.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Progressi nell’apprendimento</h3>
+      <ul>
+        <li>1,5 miliardi di parametri: 10 frasi su 20 senza esempi, 11 su 20 con esempi.</li>
+        <li>3 miliardi di parametri: 13 su 20 senza esempi, 15 su 20 con esempi.</li>
+        <li>7 miliardi di parametri: 16 su 20 senza esempi, 19 su 20 con esempi, uguale sul server e sul PC Windows.</li>
+        <li>Senza alcun modello linguistico, solo confrontando con l’elenco di esempi: 7 su 20 in 0,3 millisecondi. Nessuna frase è stata eseguita in modo sbagliato; per le altre il sistema chiede conferma.</li>
+      </ul>
+      <p>Solo con l’elenco di esempi sono stati capiti, per esempio, «los gehts» come approvazione e «was macht trio grad», perché da noi «trio» è il nome di una sessione di terminale.</p>
+    </div>
+
+    <div class="box">
+      <h3>Cosa ne ricaviamo</h3>
+      <ul>
+        <li>Imparare senza un nuovo addestramento funziona: con l’elenco di esempi lo stesso modello capisce fino a tre frasi in più.</li>
+        <li>I modelli molto piccoli girano veloci sul processore, ma capiscono troppo poco. Per l’uso quotidiano basta un modello da 7 miliardi di parametri.</li>
+        <li>Anche il modello migliore ha interpretato una frase poco chiara come un comando. Per questo l’IA chiede un sì prima di tutto ciò che cambia qualcosa.</li>
+        <li>Abbiamo rimosso un modello molto grande: occupava 18 GB e per questo scopo rispondeva troppo lentamente.</li>
+        <li>Il prossimo server avrà da 64 a 128 GB di memoria e, se serve, una scheda grafica potente.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Secondo giro: modelli più recenti e diversi</h3>
+      <p>Per le nostre offerte di server per le aziende abbiamo provato lo stesso giorno altri quattro modelli: le stesse 20 frasi, lo stesso server, solo il processore.</p>
+      <ul>
+        <li>Nuova generazione, 1,7 miliardi di parametri: 13 su 20 con esempi, 1,9 GB di memoria, 0,9 secondi per frase.</li>
+        <li>Nuova generazione, 4 miliardi di parametri: 19 su 20 con esempi, 3,2 GB di memoria, 2,4 secondi per frase.</li>
+        <li>Nuova generazione, 8 miliardi di parametri: 20 su 20 con esempi, 6,0 GB di memoria, 3,4 secondi per frase.</li>
+        <li>Modello di un altro produttore, 7 miliardi di parametri: 17 su 20 con esempi, 5,1 GB di memoria, 2,0 secondi per frase.</li>
+        <li>Senza esempi ogni modello della nuova generazione ha capito solo 13 frasi su 20. Su di loro l’elenco di esempi ha l’effetto maggiore.</li>
+        <li>Il modello da 4 miliardi capisce quanto il precedente modello da 7 miliardi e usa circa un terzo di memoria in meno. È il nostro candidato per il server più piccolo.</li>
+        <li>Per i server destinati alle aziende verifichiamo ogni licenza: il modello da 3 miliardi del primo giro è autorizzato solo per la ricerca e quindi non va sui server dei clienti.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Terzo turno: comandi per Unity</h3>
+      <p>Il 19 dicembre 2026 abbiamo verificato se GOOSE capisce anche i comandi per Unity. L’obiettivo è il nostro banco di lavoro, un progetto di prova sul server. Di nuovo 20 frasi di test, questa volta in tedesco, inglese, francese e spagnolo, 10 comandi e 13 esempi confermati, solo processore.</p>
+      <ul>
+        <li>Generazione più recente, 4 miliardi di parametri: 18 su 20, 3,2 GB di memoria, 2,4 secondi per frase.</li>
+        <li>Generazione più recente, 8 miliardi di parametri: 20 su 20, 6,0 GB di memoria, 3,4 secondi per frase.</li>
+        <li>Il modello da 4 miliardi ha sbagliato solo le due frasi che vogliono cambiare qualcosa: eliminare una scena e avviare una build.</li>
+        <li>L’elenco di esempi qui non ha aggiunto nulla, perché le parole legate a Unity sono più univoche dei nostri termini.</li>
+        <li>Per questo l’interpretazione non decide mai da sola: tutto ciò che modifica il progetto si ferma e attende il sì di una persona.</li>
+      </ul>
+      <p>Il 21 dicembre 2026 è avvenuta la prima vera azione: GOOSE voleva avviare i test del banco di lavoro, si è fermato e ha chiesto. Solo dopo il sì sono partiti, una sola volta, e tutti e tre i test sono passati.</p>
+      <p>Eliminare, modificare pacchetti o eseguire codice proprio: GOOSE in Unity non può farlo affatto, nemmeno con un sì.</p>
+    </div>
+    <p>Il test è ripetibile: stesse frasi, stesse impostazioni, senza casualità. Dopo ogni nuova serie di esempi confermati misuriamo di nuovo e vediamo così cosa ha imparato l’IA.</p>
+  </section>
+
+  <section aria-labelledby="kapGelernt">
+    <h2 id="kapGelernt">Che cosa abbiamo imparato</h2>
+    <ul>
+      <li>Un hardware da workstation più vecchio è ben utilizzabile come server Linux, anche per l’AI locale, se i compiti sono distribuiti in modo adeguato.</li>
+      <li>Prima la sicurezza: prima accesso solo con chiave e rete privata, poi i servizi.</li>
+      <li>Il lavoro autonomo richiede livelli chiari: leggere è l'impostazione predefinita, si scrive solo con verifica e il server interviene nel progetto solo dopo un sì.</li>
+      <li>Uno smartphone con Termux è un membro a pieno titolo della rete: invia incarichi, risponde alle domande e riceve notifiche, senza un'app propria.</li>
+      <li>Una procedura fissa semplifica la trasformazione successiva: installare Linux, configurare un accesso sicuro, inserire nella rete privata, limitare gli accessi, configurare gli strumenti AI, avviare i servizi, inserire il server nella gestione.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapWeiter">
+    <h2 id="kapWeiter">Come proseguire</h2>
+    <ul>
+      <li>Il server compare in Pandora, la nostra interfaccia di gestione, accanto a tutti gli altri computer – con stato in tempo reale, schermo e terminale.</li>
+      <li>Una vista in tempo reale mostra il carico di ogni core, la memoria e i modelli in esecuzione.</li>
+      <li>I nostri programmi Windows avranno versioni per Linux, prima Pandora e GOOSE.</li>
+      <li>Se si aggiungono altri server, la centrale distribuisce gli incarichi al computer libero in quel momento.</li>
+    </ul>
+    <p><a href="/it/labor/linux/">Alla pagina Linux</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Svizzera</span>
+    <span><a href="/it/uebersicht/">Panoramica</a> · <a href="/impressum.html">Note legali</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Condizioni generali</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

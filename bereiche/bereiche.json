@@ -94,7 +94,7 @@
         { "pikto": "pixel", "titel": "360°-Ansicht", "untertitel": "Ein Auto von allen Seiten", "text": "Ein Cabrio aus Blender, von allen Seiten gerendert: mit dem Finger drehen, zum Zoomen kneifen – auch am Handy. Bild und 3D-Modell liegen deckungsgleich übereinander.", "status": "Vorschau", "tags": ["Browser", "Handy"], "link": "/labor/360/cabrio/betrachter.html?bg=dunkel", "knopf": "360° ansehen" },
       { "pikto":"usb","titel":"Tresor","untertitel":"Daten sicher verwahren","text":"Ein Koffer aus Stick und Code, eine verschlüsselte Kopie offline und ein Schlüsselbund, der sich ohne Konflikte abgleicht – zum Anklicken erklärt.","status":"Vorschau","tags":["Sicherheit","Schlüssel-App"],"link":"/labor/tresor/","knopf":"Zum Tresor" }
       ],
-      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"],
+      "module": ["verbindungen"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=20"],
       "wieTitel": "Wie ein Versuch zum Produkt wird",
       "wie": [
         ["Ausprobieren", "Ein kleiner Versuch im Browser, schnell gebaut."],
@@ -209,7 +209,7 @@
         { "pikto": "fern", "titel": "SSH für jeden PC", "untertitel": "Schlüssel statt Passwort", "text": "Alle Windows-PCs erreichen den Linux-Server per SSH-Schlüssel. Ein Raspberry Pi sammelt die Schlüssel, eine farbige Marke zeigt bei jedem Befehl den Ort.", "status": "Vorschau", "tags": ["Linux", "Windows"], "link": "/labor/linux/ssh-netz/", "knopf": "Zum Ablauf" },
         { "pikto": "chip", "titel": "Mikrocomputer", "untertitel": "Raspberry Pi und eigene Platinen", "text": "Ein Raspberry Pi neben dem PC, eigene Platinen aus KiCad und Funk-Boards als Fallstudien.", "status": "Vorschau", "tags": ["Raspberry Pi", "Linux"], "link": "/labor/mikrocomputer/", "knopf": "Zu den Mikrocomputern" }
       ],
-      "module": ["linux"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=19"]
+      "module": ["linux"], "stile": ["/assets/schaubild.css?v=11", "/assets/labor-seiten.css?v=8"], "skripte": ["/assets/linux-zugaenge.js?v=3", "/assets/labor-schaubild.js?v=20"]
     },
     {
       "id": "labor/mikrocomputer",
