@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>報酬による学習 · シオンで練習する車 · Caelum GmbH</title>
+<meta name="description" content="この車は最初、地図も規則も何も知りません。試して点をもらい、上達します。その世界は、シオンにある実際の家々です。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/lernen/">
+<meta property="og:title" content="報酬による学習 · Caelum GmbH">
+<meta property="og:description" content="シオンで練習する車">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/lernen/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-lernen.jpg?v=2a8a73e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="報酬による学習 · シオンで練習する車">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/lernen</p>
+    <h1>報酬による学習：道は誰も教えない</h1>
+    <p>この車は最初、地図も規則も何も知りません。試して点をもらい、上達します。その世界は、シオンにある実際の家々です。</p>
+  </section>
+
+  <section class="flug" data-lernen aria-labelledby="zusehen">
+    <h2 id="zusehen">自分で見てみよう</h2>
+    <p>「学習を始める」を押してください。矢印は各地点から車が進む方向です。地図をクリックすると目的地を自分で決められます。</p>
+    <canvas class="welt" width="1280" height="800" role="img" aria-label="目的地、試験用の出発点、学習した矢印を示すシオンの俯瞰図"></canvas>
+    <p class="flug-fehler" hidden>デモを読み込めませんでした。ページを再読み込みしてください。</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>学習を始める</button>
+      <button type="button" data-tun="halt" hidden disabled>一時停止</button>
+      <button type="button" data-tun="ziel" disabled>目的地を移す</button>
+      <button type="button" data-tun="neu" disabled>すべて忘れる</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-ziel"></i><span>目的地（ひし形）</span></li>
+      <li><i class="z-gut"></i><span>試験用出発点クリア</span></li>
+      <li><i class="z-offen"></i><span>試験用出発点未クリア</span></li>
+      <li><i class="z-wert"></i><span>学習した価値</span></li>
+      <li><i class="z-spur"></i><span>直近の走行</span></li>
+    </ul>
+    <ul class="flug-summe drei">
+      <li><b data-wert="fahrten">0</b> <span>回の練習走行</span></li>
+      <li><b><span data-wert="geloest">0</span>/<span data-wert="von">20</span></b> <span>試験用出発点をクリア</span></li>
+      <li><b data-wert="umweg">–</b> <span>最短経路に対する遠回り</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="学習曲線：練習走行の回数に対する、解けた試験用出発点の割合"></canvas>
+    <p>計算はすべてブラウザー内で行われ、保存も送信もしません。</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>学び方：いつも同じ繰り返し</figcaption>
+    <div class="weg">
+      <h2>試す</h2>
+      <ol><li>今どこ？</li><li>四方向のうち一つ</li><li>一マス進むか壁</li></ol>
+    </div>
+    <div class="weg">
+      <h2>報酬</h2>
+      <ol><li>目的地に到着：+1</li><li>一歩ごと：−0.01</li><li>壁に衝突：−0.05</li></ol>
+    </div>
+    <div class="weg">
+      <h2>保存</h2>
+      <ol><li>方向の価値を更新</li><li>良い価値が一マスずつ広がる</li><li>当て推量を減らし、知識を使う</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="gemessen">
+    <h2 id="gemessen">主張ではなく測定</h2>
+    <p>20 の出発点は試験用に取ってあり、練習ではそこから出発しません。試験はこれらだけで行い、当て推量も学習もしません。数値は乱数を変えた 30 回の中央値です。</p>
+  </section>
+  <ul class="zahlen">
+    <li><b>15 %</b><span>100 回後</span></li>
+    <li><b>75 %</b><span>500 回後</span></li>
+    <li><b>95 %</b><span>1000 回後</span></li>
+    <li><b>100 %</b><span>2000 回後</span></li>
+  </ul>
+
+  <section aria-labelledby="forschung">
+    <h2 id="forschung">研究から学ぶこと</h2>
+    <p>ドキュメンタリー「The Thinking Game」は、ビデオゲームからタンパク質の形の予測に至る DeepMind の歩みを追います。そのうち五つの考えは、私たちの小さな世界にも当てはまります：</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">考え</th><th scope="col">映画では</th><th scope="col">私たちの場合</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ゲームで練習</th><td>ゲームは練習の場であり、目的ではありません。</td><td>再現した街が練習場です。ここでの失敗は点を失うだけです。</td></tr>
+          <tr><th scope="row">指図せず報酬を与える</th><td>プログラムは画面と得点だけを見て Pong を覚えました。</td><td>目的地、一歩、壁の三つの数で足ります。</td></tr>
+          <tr><th scope="row">外部の試験を受ける</th><td>競技会 CASP では正解は分かっていますが、まだ秘密です。</td><td>取り置いた出発点と、物差しとしての最短経路。車がそれを見ることはありません。</td></tr>
+          <tr><th scope="row">失敗もその一部</th><td>最初の AlphaFold は最良のチームでしたが、生物学にはまだ不十分でした。成功したのは二度目です。</td><td>100 回の時点では大半がまだ間違いです。その数字も示します。</td></tr>
+          <tr><th scope="row">まず安全な場所で</th><td>新しい技術は、まず管理された条件で理解します。</td><td>学習はシミュレーションの中だけです。実際の道路には使いません。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="grenzen">
+    <h2 id="grenzen">まだできないこと</h2>
+    <ul>
+      <li>目的地を移すと、成績はほぼゼロに落ちます。覚えたのはこの道だけで、運転そのものではありません。さらに 2000 回走ると、たいてい再びすべて解けます。</li>
+      <li>学習に使うのは表で、ニューラルネットワークではありません。その分、すべての値を確かめられます。</li>
+      <li>一マスは 12.5 メートル。ハンドル操作、ブレーキ、他の車はありません。</li>
+      <li>Unity 用のゲームコアでは、機器がどれだけ背景を処理できるかを小さな調整器がすでに学習します。学習する運転手はまだいません。</li>
+    </ul>
+    <p><a href="https://www.youtube.com/watch?v=d95J8yzvjbQ" rel="noopener">映画「The Thinking Game」、Google DeepMind（YouTube、英語）</a></p>
+    <p>データ：建物・標高 © swisstopo · 樹木 © FOEN 国家森林調査 · 道路・土地利用 © OpenStreetMap 貢献者 (ODbL)。当社は DeepMind とは関係ありません。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-lernen-kern.js?v=1" defer></script>
+<script src="/assets/labor-lernen.js?v=1" defer></script>
+</body>
+</html>

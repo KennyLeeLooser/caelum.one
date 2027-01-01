@@ -1,0 +1,21 @@
+/* Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   /labor/lernen/: Karte, Knöpfe und Lernkurve. Ergänzt erklaerseite.css und labor-kacheln.css.
+   KI-Beitrag (Claude, GB-7), 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. */
+.flug canvas.welt { cursor: crosshair; }
+.flug canvas.kurve { aspect-ratio: 16 / 3; margin: 8px 0 12px; }
+.lern-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.lern-knoepfe button { min-height: 44px; padding: 8px 18px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: 10px; cursor: pointer; }
+.lern-knoepfe button[data-tun="los"], .lern-knoepfe button[data-tun="halt"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.lern-knoepfe button:disabled { opacity: .55; cursor: default; }
+.lern-knoepfe button[hidden] { display: none; }
+.lern-knoepfe button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.flug-summe.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lern-zeichen { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; }
+.lern-zeichen li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.lern-zeichen i { flex: none; width: 16px; height: 16px; border: 2px solid #FFFFFF; }
+.lern-zeichen .z-ziel { background: #D97757; transform: rotate(45deg) scale(.8); }
+.lern-zeichen .z-gut, .lern-zeichen .z-offen { border-radius: 50%; background: #3E9B5F; }
+.lern-zeichen .z-offen { background: #1F1E1D; }
+.lern-zeichen .z-wert { border: 0; background: rgba(143, 184, 240, .6); }
+.lern-zeichen .z-spur { height: 0; border: 0; border-top: 4px solid #F0A184; }
+@media (max-width: 720px) { .flug-summe.drei { grid-template-columns: minmax(0, 1fr); gap: 2px; } .flug canvas.kurve { aspect-ratio: 3 / 1; } }

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lernen durch Belohnung · Ein Fahrzeug übt in Sitten · Caelum GmbH</title>
+<meta name="description" content="Dieses Fahrzeug kennt am Anfang nichts, weder Karte noch Regeln. Es probiert, bekommt Punkte und wird besser. Die Welt dafür sind unsere echten Häuser in Sitten.">
+<link rel="canonical" href="https://www.caelum.one/labor/lernen/">
+<meta property="og:title" content="Lernen durch Belohnung · Caelum GmbH">
+<meta property="og:description" content="Ein Fahrzeug übt in Sitten">
+<meta property="og:url" content="https://www.caelum.one/labor/lernen/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-lernen.jpg?v=2a8a73e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lernen durch Belohnung · Ein Fahrzeug übt in Sitten">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/labor/">Labor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/lernen</p>
+    <h1>Lernen durch Belohnung: niemand verrät den Weg</h1>
+    <p>Dieses Fahrzeug kennt am Anfang nichts, weder Karte noch Regeln. Es probiert, bekommt Punkte und wird besser. Die Welt dafür sind unsere echten Häuser in Sitten.</p>
+  </section>
+
+  <section class="flug" data-lernen aria-labelledby="zusehen">
+    <h2 id="zusehen">Selbst zusehen</h2>
+    <p>Drücken Sie auf „Lernen starten“. Die Pfeile zeigen, wohin das Fahrzeug an jeder Stelle fahren würde. Mit einem Klick in die Karte setzen Sie das Ziel selbst.</p>
+    <canvas class="welt" width="1280" height="800" role="img" aria-label="Karte von Sitten von oben mit Ziel, Prüfstarts und gelernten Richtungspfeilen"></canvas>
+    <p class="flug-fehler" hidden>Die Vorführung konnte nicht geladen werden. Bitte laden Sie die Seite neu.</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Lernen starten</button>
+      <button type="button" data-tun="halt" hidden disabled>Anhalten</button>
+      <button type="button" data-tun="ziel" disabled>Ziel versetzen</button>
+      <button type="button" data-tun="neu" disabled>Alles vergessen</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-ziel"></i><span>Ziel (Raute)</span></li>
+      <li><i class="z-gut"></i><span>Prüfstart gelöst</span></li>
+      <li><i class="z-offen"></i><span>Prüfstart offen</span></li>
+      <li><i class="z-wert"></i><span>Gelernter Wert</span></li>
+      <li><i class="z-spur"></i><span>Letzte Fahrt</span></li>
+    </ul>
+    <ul class="flug-summe drei">
+      <li><b data-wert="fahrten">0</b> <span>Übungsfahrten</span></li>
+      <li><b><span data-wert="geloest">0</span>/<span data-wert="von">20</span></b> <span>Prüfstarts gelöst</span></li>
+      <li><b data-wert="umweg">–</b> <span>Umweg gegenüber dem kürzesten Weg</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Lernkurve: Anteil der gelösten Prüfstarts über die Zahl der Übungsfahrten"></canvas>
+    <p>Gerechnet wird nur in Ihrem Browser. Nichts wird gespeichert oder gesendet.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>So lernt es: immer dieselbe Schleife</figcaption>
+    <div class="weg">
+      <h2>Probieren</h2>
+      <ol><li>Wo bin ich?</li><li>Eine von vier Richtungen</li><li>Ein Feld weiter oder Wand</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Belohnen</h2>
+      <ol><li>Ziel erreicht: +1</li><li>Jeder Schritt: −0,01</li><li>Wand getroffen: −0,05</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Merken</h2>
+      <ol><li>Wert der Richtung anpassen</li><li>Gutes spricht sich Feld für Feld herum</li><li>Seltener raten, öfter wissen</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="gemessen">
+    <h2 id="gemessen">Gemessen, nicht behauptet</h2>
+    <p>Zwanzig Startpunkte sind reserviert: Von dort darf das Fahrzeug beim Üben nie losfahren. Nur an ihnen wird geprüft, ohne Raten und ohne Lernen. Die Zahlen sind der mittlere Wert aus 30 Läufen mit verschiedenem Zufall.</p>
+  </section>
+  <ul class="zahlen">
+    <li><b>15 %</b><span>nach 100 Fahrten</span></li>
+    <li><b>75 %</b><span>nach 500 Fahrten</span></li>
+    <li><b>95 %</b><span>nach 1000 Fahrten</span></li>
+    <li><b>100 %</b><span>nach 2000 Fahrten</span></li>
+  </ul>
+
+  <section aria-labelledby="forschung">
+    <h2 id="forschung">Was wir aus der Forschung mitnehmen</h2>
+    <p>Der Dokumentarfilm „The Thinking Game“ begleitet DeepMind vom Videospiel bis zur Vorhersage von Proteinformen. Fünf Gedanken daraus passen auf unsere kleine Welt:</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Gedanke</th><th scope="col">Im Film</th><th scope="col">Bei uns</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Im Spiel üben</th><td>Spiele sind das Übungsfeld, nicht das Ziel.</td><td>Die nachgebaute Stadt ist das Übungsfeld. Ein Fehler kostet hier nur Punkte.</td></tr>
+          <tr><th scope="row">Belohnen statt vorschreiben</th><td>Das Programm sah nur Bild und Punktestand und lernte daraus Pong.</td><td>Drei Zahlen genügen: Ziel, Schritt und Wand.</td></tr>
+          <tr><th scope="row">Fremd prüfen lassen</th><td>Im Wettbewerb CASP sind die richtigen Lösungen bekannt, aber noch geheim.</td><td>Reservierte Startpunkte, dazu der kürzeste Weg als Massstab. Das Fahrzeug bekommt ihn nie zu sehen.</td></tr>
+          <tr><th scope="row">Scheitern gehört dazu</th><td>Beim ersten Mal war AlphaFold das beste Team und trotzdem nicht gut genug für die Biologie. Erst der zweite Anlauf gelang.</td><td>Nach 100 Fahrten ist das meiste noch falsch. Wir zeigen auch diese Zahl.</td></tr>
+          <tr><th scope="row">Erst im sicheren Raum</th><td>Neue Technik zuerst unter kontrollierten Bedingungen verstehen.</td><td>Gelernt wird nur in der Simulation. Auf echte Strassen kommt davon nichts.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="grenzen">
+    <h2 id="grenzen">Was es noch nicht kann</h2>
+    <ul>
+      <li>Versetzen Sie das Ziel: Die Prüfung fällt fast auf null. Es hat diesen einen Weg gelernt, nicht das Fahren an sich. Nach 2000 weiteren Fahrten löst es im Mittel wieder alles.</li>
+      <li>Es lernt mit einer Tabelle, nicht mit einem neuronalen Netz. Dafür lässt sich jeder Wert ansehen.</li>
+      <li>Ein Feld misst 12,5 Meter. Lenken, Bremsen und andere Autos fehlen.</li>
+      <li>In unserem Spielkern für Unity lernt schon ein kleiner Regler, wie viel Hintergrund ein Gerät schafft. Fahrende Lernwesen gibt es dort noch nicht.</li>
+    </ul>
+    <p><a href="https://www.youtube.com/watch?v=d95J8yzvjbQ" rel="noopener">Film „The Thinking Game“, Google DeepMind (YouTube, englisch)</a></p>
+    <p>Daten: Gebäude und Höhen © swisstopo · Bäume © BAFU, Landesforstinventar LFI · Strassen und Flächen © OpenStreetMap-Mitwirkende (ODbL). Wir sind nicht mit DeepMind verbunden.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/uebersicht/">Übersicht</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-lernen-kern.js?v=1" defer></script>
+<script src="/assets/labor-lernen.js?v=1" defer></script>
+</body>
+</html>

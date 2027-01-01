@@ -21,6 +21,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css?v=5">
 <link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 19.12.2026 – Linux-VM klonen (Auftrag Kenny 19.12.2026); Freigabe durch Kenny Looser (GB-8). -->
@@ -40,6 +41,24 @@
     <h1>每台电脑一个 Linux 虚拟机：只构建一次，然后克隆</h1>
     <p>我们的每台 Windows 电脑都在虚拟机中运行 Ubuntu。前两台是手动搭建的。自 2026 年 12 月起，虚拟机只创建一次，作为封存的镜像，再从一台电脑分发到其他计算机。</p>
   </section>
+
+  <!-- schaubild -->
+  <figure class="wege">
+    <figcaption>构建一次，处处相同</figcaption>
+    <div class="weg">
+      <h2>制作镜像</h2>
+      <ol><li>复制现成的虚拟机</li><li>封装：移除密钥和标识</li><li>带校验和的镜像</li></ol>
+    </div>
+    <div class="weg">
+      <h2>分发</h2>
+      <ol><li>从一台电脑发往所有电脑</li><li>每台虚拟机获得自己的密钥</li><li>返回固定的检查行</li></ol>
+    </div>
+    <div class="weg">
+      <h2>日常使用</h2>
+      <ol><li>Windows 电脑</li><li>电脑后的独立网络</li><li>带终端和共享文件夹的 Ubuntu</li></ol>
+    </div>
+  </figure>
+  <!-- /schaubild -->
 
   <section aria-labelledby="kapPc">
     <h2 id="kapPc">一台电脑及其虚拟机</h2>

@@ -21,6 +21,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css?v=5">
 <link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 19.12.2026 – Linux-VM klonen (Auftrag Kenny 19.12.2026); Freigabe durch Kenny Looser (GB-8). -->
@@ -40,6 +41,24 @@
     <h1>すべてのPCにLinux VMを：一度作って、あとはクローン</h1>
     <p>当社のWindows PCにはそれぞれ、仮想マシン上のUbuntuが入っています。最初の2台は手作業で構築しました。2026年12月からは、VMを一度だけ封印済みイメージとして作成し、1台のPCから他のコンピューターへ配布しています。</p>
   </section>
+
+  <!-- schaubild -->
+  <figure class="wege">
+    <figcaption>一度作れば、どこでも同じ</figcaption>
+    <div class="weg">
+      <h2>イメージを作る</h2>
+      <ol><li>完成した VM をコピー</li><li>封印：鍵と識別子を取り除く</li><li>チェックサム付きイメージ</li></ol>
+    </div>
+    <div class="weg">
+      <h2>配布する</h2>
+      <ol><li>一台の PC から全台へ</li><li>VM ごとに固有の鍵</li><li>決まった確認行が返る</li></ol>
+    </div>
+    <div class="weg">
+      <h2>日常の利用</h2>
+      <ol><li>Windows PC</li><li>PC の背後の専用ネットワーク</li><li>ターミナルと共有フォルダー付き Ubuntu</li></ol>
+    </div>
+  </figure>
+  <!-- /schaubild -->
 
   <section aria-labelledby="kapPc">
     <h2 id="kapPc">1台のPCとそのVM</h2>

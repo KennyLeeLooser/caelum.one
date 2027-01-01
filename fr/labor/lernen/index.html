@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apprendre par la récompense · Un véhicule s’exerce à Sion · Caelum GmbH</title>
+<meta name="description" content="Au départ, ce véhicule ne sait rien, ni carte ni règles. Il essaie, reçoit des points et s’améliore. Son monde, ce sont nos vraies maisons à Sion.">
+<link rel="canonical" href="https://www.caelum.one/fr/labor/lernen/">
+<meta property="og:title" content="Apprendre par la récompense · Caelum GmbH">
+<meta property="og:description" content="Un véhicule s’exerce à Sion">
+<meta property="og:url" content="https://www.caelum.one/fr/labor/lernen/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-lernen.jpg?v=2a8a73e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Apprendre par la récompense · Un véhicule s’exerce à Sion">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/fr/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/fr/labor/">Labo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/lernen</p>
+    <h1>Apprendre par la récompense : personne ne révèle le chemin</h1>
+    <p>Au départ, ce véhicule ne sait rien, ni carte ni règles. Il essaie, reçoit des points et s’améliore. Son monde, ce sont nos vraies maisons à Sion.</p>
+  </section>
+
+  <section class="flug" data-lernen aria-labelledby="zusehen">
+    <h2 id="zusehen">À vous de voir</h2>
+    <p>Appuyez sur « Lancer l’apprentissage ». Les flèches montrent où irait le véhicule depuis chaque endroit. Cliquez sur la carte pour placer vous-même le but.</p>
+    <canvas class="welt" width="1280" height="800" role="img" aria-label="Carte de Sion vue d’en haut avec but, départs de test et flèches apprises"></canvas>
+    <p class="flug-fehler" hidden>La démonstration n’a pas pu être chargée. Veuillez recharger la page.</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Lancer l’apprentissage</button>
+      <button type="button" data-tun="halt" hidden disabled>Pause</button>
+      <button type="button" data-tun="ziel" disabled>Déplacer le but</button>
+      <button type="button" data-tun="neu" disabled>Tout oublier</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-ziel"></i><span>But (losange)</span></li>
+      <li><i class="z-gut"></i><span>Départ de test réussi</span></li>
+      <li><i class="z-offen"></i><span>Départ de test non réussi</span></li>
+      <li><i class="z-wert"></i><span>Valeur apprise</span></li>
+      <li><i class="z-spur"></i><span>Dernier trajet</span></li>
+    </ul>
+    <ul class="flug-summe drei">
+      <li><b data-wert="fahrten">0</b> <span>trajets d’exercice</span></li>
+      <li><b><span data-wert="geloest">0</span>/<span data-wert="von">20</span></b> <span>départs de test réussis</span></li>
+      <li><b data-wert="umweg">–</b> <span>détour par rapport au chemin le plus court</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Courbe d’apprentissage : part des départs de test réussis selon le nombre de trajets d’exercice"></canvas>
+    <p>Tout est calculé dans votre navigateur. Rien n’est enregistré ni envoyé.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Comment il apprend : toujours la même boucle</figcaption>
+    <div class="weg">
+      <h2>Essayer</h2>
+      <ol><li>Où suis-je ?</li><li>Une direction sur quatre</li><li>Une case plus loin ou un mur</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Récompenser</h2>
+      <ol><li>But atteint : +1</li><li>Chaque pas : −0,01</li><li>Mur touché : −0,05</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Enregistrer</h2>
+      <ol><li>Ajuster la valeur de la direction</li><li>Le bon se transmet de case en case</li><li>Deviner moins, savoir plus</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="gemessen">
+    <h2 id="gemessen">Mesuré, pas affirmé</h2>
+    <p>Vingt points de départ sont réservés : le véhicule ne peut jamais en partir pendant l’exercice. Seuls ces points servent au test, sans hasard et sans apprentissage. Les chiffres sont la médiane de 30 essais avec un hasard différent.</p>
+  </section>
+  <ul class="zahlen">
+    <li><b>15 %</b><span>après 100 trajets</span></li>
+    <li><b>75 %</b><span>après 500 trajets</span></li>
+    <li><b>95 %</b><span>après 1000 trajets</span></li>
+    <li><b>100 %</b><span>après 2000 trajets</span></li>
+  </ul>
+
+  <section aria-labelledby="forschung">
+    <h2 id="forschung">Ce que nous retenons de la recherche</h2>
+    <p>Le documentaire « The Thinking Game » suit DeepMind des jeux vidéo à la prédiction de la forme des protéines. Cinq de ses idées conviennent à notre petit monde :</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Idée</th><th scope="col">Dans le film</th><th scope="col">Chez nous</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">S’exercer dans le jeu</th><td>Les jeux sont le terrain d’exercice, pas le but.</td><td>La ville reconstituée est le terrain d’exercice. Une erreur n’y coûte que des points.</td></tr>
+          <tr><th scope="row">Récompenser au lieu de prescrire</th><td>Le programme ne voyait que l’image et le score, et en a appris Pong.</td><td>Trois nombres suffisent : but, pas et mur.</td></tr>
+          <tr><th scope="row">Se faire évaluer par d’autres</th><td>Au concours CASP, les bonnes solutions sont connues mais encore secrètes.</td><td>Des départs réservés, et le chemin le plus court comme étalon. Le véhicule ne le voit jamais.</td></tr>
+          <tr><th scope="row">L’échec en fait partie</th><td>La première fois, AlphaFold était la meilleure équipe, mais pas encore assez bonne pour la biologie. Seul le deuxième essai a réussi.</td><td>Après 100 trajets, presque tout est encore faux. Nous montrons aussi ce chiffre.</td></tr>
+          <tr><th scope="row">D’abord en lieu sûr</th><td>Comprendre d’abord la nouvelle technique dans des conditions contrôlées.</td><td>L’apprentissage n’a lieu que dans la simulation. Rien ne va sur de vraies routes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="grenzen">
+    <h2 id="grenzen">Ce qu’il ne sait pas encore faire</h2>
+    <ul>
+      <li>Déplacez le but : le résultat tombe presque à zéro. Il a appris ce seul chemin, pas la conduite en soi. Après 2000 trajets de plus, il résout en général à nouveau tout.</li>
+      <li>Il apprend avec un tableau, pas avec un réseau de neurones. En contrepartie, chaque valeur est visible.</li>
+      <li>Une case mesure 12,5 mètres. Il manque la direction, le freinage et les autres voitures.</li>
+      <li>Dans notre noyau de jeu pour Unity, un petit régulateur apprend déjà combien d’arrière-plan un appareil supporte. Il n’y a pas encore de conducteurs qui apprennent.</li>
+    </ul>
+    <p><a href="https://www.youtube.com/watch?v=d95J8yzvjbQ" rel="noopener">Film « The Thinking Game », Google DeepMind (YouTube, en anglais)</a></p>
+    <p>Données : bâtiments et altitudes © swisstopo · arbres © OFEV, Inventaire forestier national IFN · routes et surfaces © contributeurs OpenStreetMap (ODbL). Nous ne sommes pas liés à DeepMind.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suisse</span>
+    <span><a href="/fr/uebersicht/">Plan du site</a> · <a href="/impressum.html">Mentions légales</a> · <a href="/datenschutz.html">Confidentialité</a> · <a href="/agb.html">CGV</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-lernen-kern.js?v=1" defer></script>
+<script src="/assets/labor-lernen.js?v=1" defer></script>
+</body>
+</html>

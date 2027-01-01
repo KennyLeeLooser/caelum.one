@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Обучение через вознаграждение · Машина тренируется в Сьоне · Caelum GmbH</title>
+<meta name="description" content="Вначале эта машина не знает ничего: ни карты, ни правил. Она пробует, получает очки и становится лучше. Её мир — наши настоящие дома в Сьоне.">
+<link rel="canonical" href="https://www.caelum.one/ru/labor/lernen/">
+<meta property="og:title" content="Обучение через вознаграждение · Caelum GmbH">
+<meta property="og:description" content="Машина тренируется в Сьоне">
+<meta property="og:url" content="https://www.caelum.one/ru/labor/lernen/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-lernen.jpg?v=2a8a73e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Обучение через вознаграждение · Машина тренируется в Сьоне">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+<link rel="stylesheet" href="/assets/labor-kacheln.css?v=1">
+<link rel="stylesheet" href="/assets/labor-lernen.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ru/labor/">Лаборатория</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/lernen</p>
+    <h1>Обучение через вознаграждение: никто не подсказывает путь</h1>
+    <p>Вначале эта машина не знает ничего: ни карты, ни правил. Она пробует, получает очки и становится лучше. Её мир — наши настоящие дома в Сьоне.</p>
+  </section>
+
+  <section class="flug" data-lernen aria-labelledby="zusehen">
+    <h2 id="zusehen">Посмотрите сами</h2>
+    <p>Нажмите «Начать обучение». Стрелки показывают, куда машина поедет из каждой точки. Щёлкните по карте, чтобы самому задать цель.</p>
+    <canvas class="welt" width="1280" height="800" role="img" aria-label="Карта Сьона сверху с целью, проверочными стартами и выученными стрелками"></canvas>
+    <p class="flug-fehler" hidden>Не удалось загрузить демонстрацию. Обновите страницу.</p>
+    <div class="lern-knoepfe">
+      <button type="button" data-tun="los" disabled>Начать обучение</button>
+      <button type="button" data-tun="halt" hidden disabled>Пауза</button>
+      <button type="button" data-tun="ziel" disabled>Переместить цель</button>
+      <button type="button" data-tun="neu" disabled>Забыть всё</button>
+    </div>
+    <ul class="lern-zeichen">
+      <li><i class="z-ziel"></i><span>Цель (ромб)</span></li>
+      <li><i class="z-gut"></i><span>Проверочный старт решён</span></li>
+      <li><i class="z-offen"></i><span>Проверочный старт не решён</span></li>
+      <li><i class="z-wert"></i><span>Выученная ценность</span></li>
+      <li><i class="z-spur"></i><span>Последняя поездка</span></li>
+    </ul>
+    <ul class="flug-summe drei">
+      <li><b data-wert="fahrten">0</b> <span>тренировочных поездок</span></li>
+      <li><b><span data-wert="geloest">0</span>/<span data-wert="von">20</span></b> <span>проверочных стартов решено</span></li>
+      <li><b data-wert="umweg">–</b> <span>лишний путь по сравнению с кратчайшим</span></li>
+    </ul>
+    <canvas class="kurve" width="1280" height="240" role="img" aria-label="Кривая обучения: доля решённых проверочных стартов в зависимости от числа поездок"></canvas>
+    <p>Всё рассчитывается в вашем браузере. Ничего не сохраняется и не отправляется.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Как она учится: всегда один и тот же цикл</figcaption>
+    <div class="weg">
+      <h2>Пробовать</h2>
+      <ol><li>Где я?</li><li>Одно из четырёх направлений</li><li>На клетку дальше или стена</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Вознаграждать</h2>
+      <ol><li>Цель достигнута: +1</li><li>Каждый шаг: −0,01</li><li>Удар о стену: −0,05</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Запомнить</h2>
+      <ol><li>Уточнить ценность направления</li><li>Хорошее передаётся от клетки к клетке</li><li>Реже гадать, чаще знать</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="gemessen">
+    <h2 id="gemessen">Измерено, а не заявлено</h2>
+    <p>Двадцать точек старта зарезервированы: во время тренировки машина никогда не начинает с них. Проверка идёт только на них, без случайных ходов и без обучения. Числа — медиана 30 запусков с разной случайностью.</p>
+  </section>
+  <ul class="zahlen">
+    <li><b>15 %</b><span>после 100 поездок</span></li>
+    <li><b>75 %</b><span>после 500 поездок</span></li>
+    <li><b>95 %</b><span>после 1000 поездок</span></li>
+    <li><b>100 %</b><span>после 2000 поездок</span></li>
+  </ul>
+
+  <section aria-labelledby="forschung">
+    <h2 id="forschung">Что мы берём из науки</h2>
+    <p>Документальный фильм «The Thinking Game» рассказывает о пути DeepMind от видеоигр до предсказания формы белков. Пять мыслей из него подходят и к нашему маленькому миру:</p>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Мысль</th><th scope="col">В фильме</th><th scope="col">У нас</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Тренироваться в игре</th><td>Игры — это полигон, а не цель.</td><td>Воссозданный город — наш полигон. Ошибка здесь стоит только очков.</td></tr>
+          <tr><th scope="row">Вознаграждать, а не предписывать</th><td>Программа видела только картинку и счёт и по ним научилась играть в Pong.</td><td>Достаточно трёх чисел: цель, шаг и стена.</td></tr>
+          <tr><th scope="row">Проверка со стороны</th><td>В конкурсе CASP верные решения известны, но ещё держатся в секрете.</td><td>Зарезервированные старты и кратчайший путь как мерило. Машина его никогда не видит.</td></tr>
+          <tr><th scope="row">Неудачи — часть пути</th><td>В первый раз AlphaFold была лучшей командой, но для биологии этого не хватило. Удалась лишь вторая попытка.</td><td>После 100 поездок почти всё ещё неверно. Мы показываем и это число.</td></tr>
+          <tr><th scope="row">Сначала в безопасном месте</th><td>Сначала понять новую технику в контролируемых условиях.</td><td>Обучение идёт только в симуляции. На настоящие дороги это не попадает.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="grenzen">
+    <h2 id="grenzen">Чего она пока не умеет</h2>
+    <ul>
+      <li>Переместите цель: результат падает почти до нуля. Машина выучила один этот путь, а не вождение вообще. После ещё 2000 поездок она обычно снова решает всё.</li>
+      <li>Она учится с помощью таблицы, а не нейронной сети. Зато можно посмотреть каждое значение.</li>
+      <li>Одна клетка — 12,5 метра. Руления, торможения и других машин нет.</li>
+      <li>В нашем игровом ядре для Unity небольшой регулятор уже учится, сколько фона выдерживает устройство. Обучающихся водителей там пока нет.</li>
+    </ul>
+    <p><a href="https://www.youtube.com/watch?v=d95J8yzvjbQ" rel="noopener">Фильм «The Thinking Game», Google DeepMind (YouTube, на английском)</a></p>
+    <p>Данные: здания и высоты © swisstopo · деревья © FOEN, Национальная лесная инвентаризация · дороги и площади © участники OpenStreetMap (ODbL). Мы не связаны с DeepMind.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+<script src="/assets/labor-lernen-kern.js?v=1" defer></script>
+<script src="/assets/labor-lernen.js?v=1" defer></script>
+</body>
+</html>

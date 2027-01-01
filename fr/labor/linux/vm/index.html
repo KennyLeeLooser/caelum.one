@@ -21,6 +21,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css?v=5">
 <link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 19.12.2026 – Linux-VM klonen (Auftrag Kenny 19.12.2026); Freigabe durch Kenny Looser (GB-8). -->
@@ -40,6 +41,24 @@
     <h1>Une VM Linux pour chaque PC : construire une fois, puis cloner</h1>
     <p>Chacun de nos PC Windows héberge Ubuntu dans une machine virtuelle. Nous avons construit les deux premières à la main. Depuis décembre 2026, la VM est créée une seule fois sous forme d’image scellée et part d’un PC vers les autres ordinateurs.</p>
   </section>
+
+  <!-- schaubild -->
+  <figure class="wege">
+    <figcaption>Construire une fois, identique partout</figcaption>
+    <div class="weg">
+      <h2>Créer l’image</h2>
+      <ol><li>Copier une VM prête</li><li>Sceller : retirer clés et identifiants</li><li>Image avec somme de contrôle</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Distribuer</h2>
+      <ol><li>Depuis un PC vers tous</li><li>Chaque VM reçoit ses propres clés</li><li>Une ligne de contrôle fixe revient</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Au quotidien</h2>
+      <ol><li>PC Windows</li><li>Réseau propre derrière le PC</li><li>Ubuntu avec terminal et dossier partagé</li></ol>
+    </div>
+  </figure>
+  <!-- /schaubild -->
 
   <section aria-labelledby="kapPc">
     <h2 id="kapPc">Un PC et sa VM</h2>

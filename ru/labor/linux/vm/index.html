@@ -21,6 +21,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css?v=5">
 <link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 19.12.2026 – Linux-VM klonen (Auftrag Kenny 19.12.2026); Freigabe durch Kenny Looser (GB-8). -->
@@ -40,6 +41,24 @@
     <h1>Linux-ВМ для каждого ПК: собрать один раз, затем клонировать</h1>
     <p>Каждый наш ПК с Windows несёт Ubuntu в виртуальной машине. Первые две мы собрали вручную. С декабря 2026 года ВМ создаётся один раз как запечатанный образ и с одного ПК расходится на остальные компьютеры.</p>
   </section>
+
+  <!-- schaubild -->
+  <figure class="wege">
+    <figcaption>Собрать один раз, везде одинаково</figcaption>
+    <div class="weg">
+      <h2>Создать образ</h2>
+      <ol><li>Скопировать готовую ВМ</li><li>Запечатать: удалить ключи и идентификаторы</li><li>Образ с контрольной суммой</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Распространить</h2>
+      <ol><li>С одного ПК на все</li><li>Каждая ВМ получает свои ключи</li><li>Возвращается проверочная строка</li></ol>
+    </div>
+    <div class="weg">
+      <h2>В работе</h2>
+      <ol><li>ПК с Windows</li><li>Своя сеть за ПК</li><li>Ubuntu с терминалом и общей папкой</li></ol>
+    </div>
+  </figure>
+  <!-- /schaubild -->
 
   <section aria-labelledby="kapPc">
     <h2 id="kapPc">ПК и его ВМ</h2>

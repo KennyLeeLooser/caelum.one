@@ -21,6 +21,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="stylesheet" href="/assets/recht.css?v=5">
 <link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
 </head>
 <body class="dev">
 <!-- Copyright © 2026 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 19.12.2026 – Linux-VM klonen (Auftrag Kenny 19.12.2026); Freigabe durch Kenny Looser (GB-8). -->
@@ -40,6 +41,24 @@
     <h1>A Linux VM for every PC: build once, then clone</h1>
     <p>Each of our Windows PCs carries Ubuntu in a virtual machine. We built the first two by hand. Since December 2026 the VM is created once as a sealed image and goes from one PC to all the other computers.</p>
   </section>
+
+  <!-- schaubild -->
+  <figure class="wege">
+    <figcaption>Build once, the same everywhere</figcaption>
+    <div class="weg">
+      <h2>Build the image</h2>
+      <ol><li>Copy a finished VM</li><li>Seal: remove keys and identifiers</li><li>Image with checksum</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Distribute</h2>
+      <ol><li>From one PC to all</li><li>Each VM gets its own keys</li><li>A fixed check line comes back</li></ol>
+    </div>
+    <div class="weg">
+      <h2>In daily use</h2>
+      <ol><li>Windows PC</li><li>Own network behind the PC</li><li>Ubuntu with terminal and shared folder</li></ol>
+    </div>
+  </figure>
+  <!-- /schaubild -->
 
   <section aria-labelledby="kapPc">
     <h2 id="kapPc">A PC and its VM</h2>
