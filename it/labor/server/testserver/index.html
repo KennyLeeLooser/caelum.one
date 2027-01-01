@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Server di prova e X99: due tipi di server · Caelum GmbH</title>
+<meta name="description" content="Che cos’è un server di prova Node.js, che cosa fa il nostro server X99 e perché questo sito non gira su nessuno dei due.">
+<link rel="canonical" href="https://www.caelum.one/it/labor/server/testserver/">
+<meta property="og:title" content="Server di prova e X99 · Caelum GmbH">
+<meta property="og:description" content="Due tipi di server">
+<meta property="og:url" content="https://www.caelum.one/it/labor/server/testserver/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-server-testserver.jpg?v=a169256">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Server di prova e X99: due tipi di server">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/it/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/it/labor/server/">Server</a>
+      <a href="/it/labor/">Laboratorio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/server/testserver</p>
+    <h1>Server di prova e X99: due tipi di server</h1>
+    <p>Da noi server indica due cose: un piccolo programma per provare e un computer a sé che lavora per tutti.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Tre vie attraverso cui una pagina o un servizio arriva a te</figcaption>
+    <div class="weg">
+      <h2>Server di prova</h2>
+      <ol><li>Browser sul PC</li><li>Node.js sullo stesso PC</li><li>File nella cartella del progetto</li></ol>
+    </div>
+    <div class="weg">
+      <h2>X99-Server</h2>
+      <ol><li>I nostri computer</li><li>Rete privata</li><li>X99 con Linux</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Questo sito</h2>
+      <ol><li>Il tuo browser</li><li>Internet</li><li>GitHub Pages</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="kapKurz">
+    <h2 id="kapKurz">In breve</h2>
+    <ul>
+      <li>Il server di prova è un programma. Gira sul PC su cui stiamo sviluppando, e solo finché ci serve.</li>
+      <li>L’X99 è un computer. Si trova da noi e svolge i lavori pesanti per gli altri computer.</li>
+      <li>Questo sito non gira su nessuno dei due. È ospitato da GitHub Pages e resta raggiungibile anche quando da noi è tutto spento.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapNode">
+    <h2 id="kapNode">Che cos’è un server di prova Node.js?</h2>
+    <p>Node.js esegue JavaScript fuori dal browser. Da solo non è ancora un server. È un piccolo programma a renderlo tale: aspetta le richieste del browser e restituisce il file giusto.</p>
+    <p>Se si apre una pagina web direttamente come file, il browser blocca alcune cose, per esempio il caricamento di dati. Con il server di prova si comporta quasi come su Internet. Così controlliamo per esempio la nostra mappa del mondo 3D prima che vada online.</p>
+
+    <div class="box">
+      <h3>Come lo avviamo</h3>
+      <pre translate="no"><code>node web/server.mjs 8080</code></pre>
+      <dl class="befehl">
+        <dt translate="no"><code>node</code></dt><dd>Avvia Node.js.</dd>
+        <dt translate="no"><code>web/server.mjs</code></dt><dd>Il programma che fornisce i file.</dd>
+        <dt translate="no"><code>8080</code></dt><dd>La porta, una specie di numero civico sul PC. Questo numero è un esempio.</dd>
+      </dl>
+      <p>Poi apriamo la pagina nel browser a questo indirizzo:</p>
+      <pre translate="no"><code>http://localhost:8080/</code></pre>
+      <p>Localhost significa: questo computer. Il nostro server di prova risponde solo al proprio PC, gli altri dispositivi non lo raggiungono direttamente. Con Ctrl+C si spegne.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapX99">
+    <h2 id="kapX99">Che cos’è il nostro server X99?</h2>
+    <p>X99 è il nome del chipset sulla sua scheda madre, e così chiamiamo l’intero computer. Prima era una postazione Windows; da dicembre 2026 lavora come server con Linux.</p>
+    <ul>
+      <li>Esegue il rendering di immagini con Blender e compila progetti Unity.</li>
+      <li>Fa girare modelli linguistici in locale, senza cloud.</li>
+      <li>Ospita il server di gioco della nostra gara online. Questo servizio è raggiungibile anche da Internet tramite un tunnel.</li>
+    </ul>
+    <p>Quando l’X99 è spento, questi compiti si fermano. Si può comunque correre senza server.</p>
+    <p><a href="/it/labor/linux/server/">Al progetto server</a></p>
+  </section>
+
+  <section aria-labelledby="kapVergleich">
+    <h2 id="kapVergleich">La differenza in breve</h2>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Domanda</th><th scope="col">Server di prova</th><th scope="col">X99-Server</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Che cos’è?</th><td>Un programma</td><td>Un intero computer</td></tr>
+          <tr><th scope="row">Dove gira?</th><td>Sul PC su cui sviluppiamo</td><td>Su hardware proprio con Linux</td></tr>
+          <tr><th scope="row">Per quanto tempo?</th><td>Da minuti a ore, solo per provare</td><td>Pensato per il funzionamento continuo</td></tr>
+          <tr><th scope="row">Chi lo raggiunge?</th><td>Solo questo PC</td><td>Alcuni nostri dispositivi; il server di gioco, tutti</td></tr>
+          <tr><th scope="row">A che cosa serve?</th><td>Vedere una pagina prima di pubblicarla</td><td>Rendering, compilazione, modelli linguistici, gara online</td></tr>
+          <tr><th scope="row">E se è spento?</th><td>Si riavvia, non si perde nulla</td><td>I lavori e il server di gioco aspettano</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Una cosa non esclude l’altra: anche sull’X99 potrebbe girare un server Node.js. Per una rapida occhiata, però, il proprio PC è più semplice.</p>
+  </section>
+
+  <section aria-labelledby="kapWeg">
+    <h2 id="kapWeg">Il percorso di una modifica</h2>
+    <ol>
+      <li>Modifichiamo la pagina su un PC di lavoro.</li>
+      <li>Il server di prova la mostra lì nel browser, anche alla larghezza di un telefono.</li>
+      <li>Strumenti di controllo cercano link interrotti, traduzioni mancanti e ostacoli all’uso.</li>
+      <li>Una persona approva. Solo allora la modifica va su GitHub Pages ed è visibile a tutti.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Svizzera</span>
+    <span><a href="/it/uebersicht/">Panoramica</a> · <a href="/impressum.html">Note legali</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Condizioni generali</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

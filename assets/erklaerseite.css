@@ -1,0 +1,51 @@
+/* Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten.
+   Erklärseiten: Wege-Schaubild, Befehl, Vergleichstabelle, Zahlen und Zeitstrahl (/labor/server/testserver/, /rueckblick/2026/).
+   KI-Beitrag (Claude, GB-7), 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. */
+main.wrap { padding-top: 40px; padding-bottom: 32px; }
+main > section { margin-bottom: 40px; }
+.box h3 { margin-top: 0; }
+
+/* ---- Wege-Schaubild: eine Kette je Zeile, am Handy untereinander ---- */
+.wege { margin: 0 0 40px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.wege figcaption { color: var(--text-soft); margin: 0 0 16px; }
+.weg { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.weg h2 { margin: 0; font-size: 17px; }
+.weg ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+.weg li { position: relative; margin: 0; padding: 12px; text-align: center; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); overflow-wrap: anywhere; }
+.weg li:last-child { border-color: var(--accent); }
+.weg li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 36px; border-top: 2px solid var(--accent); }
+
+/* ---- Befehl ---- */
+.box pre { margin: 0 0 14px; padding: 12px 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-deep); }
+.befehl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0 0 16px; }
+.befehl dt, .befehl dd { margin: 0; }
+
+/* ---- Vergleich ---- */
+.tabelle { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 12px; }
+.tabelle table { width: 100%; min-width: 520px; border-collapse: collapse; }
+.tabelle th, .tabelle td { padding: 10px 14px; text-align: left; vertical-align: top; }
+.tabelle tbody tr { border-top: 1px solid var(--line); }
+.tabelle thead { background: var(--surface); }
+
+/* ---- Zahlen ---- */
+.zahlen { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.zahlen li { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.zahlen b { display: block; font-size: 24px; line-height: 1.3; }
+.zahlen span { color: var(--text-soft); font-size: 14px; }
+
+/* ---- Zeitstrahl ---- */
+.zeitstrahl { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 2px solid var(--line); max-width: 46em; }
+.zeitstrahl li { position: relative; margin: 0 0 28px; }
+.zeitstrahl li::before { content: ""; position: absolute; left: -31px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.zeitstrahl h3 { margin: 0 0 6px; }
+.zeitstrahl p { margin: 0 0 6px; }
+
+@media (max-width: 720px) {
+  .wege { padding: 16px; }
+  .weg { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .weg ol { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .weg li + li::before { right: auto; left: 50%; top: -18px; width: 0; height: 18px; border-top: 0; border-left: 2px solid var(--accent); }
+  .tabelle table { min-width: 0; font-size: 14px; }
+  .tabelle th, .tabelle td { padding: 8px; hyphens: auto; overflow-wrap: break-word; }
+  .zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

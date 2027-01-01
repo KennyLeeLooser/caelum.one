@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>测试服务器与 X99：两种服务器 · Caelum GmbH</title>
+<meta name="description" content="什么是 Node.js 测试服务器，我们的 X99 服务器做什么，以及本网站为什么不在两者上运行。">
+<link rel="canonical" href="https://www.caelum.one/zh/labor/server/testserver/">
+<meta property="og:title" content="测试服务器与 X99 · Caelum GmbH">
+<meta property="og:description" content="两种服务器">
+<meta property="og:url" content="https://www.caelum.one/zh/labor/server/testserver/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-server-testserver.jpg?v=a169256">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="测试服务器与 X99：两种服务器">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/zh/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/zh/labor/server/">服务器</a>
+      <a href="/zh/labor/">实验室</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/server/testserver</p>
+    <h1>测试服务器与 X99：两种服务器</h1>
+    <p>我们所说的服务器有两种：一个用来试验的小程序，和一台为大家工作的独立计算机。</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>网页或服务到达你的三条路径</figcaption>
+    <div class="weg">
+      <h2>测试服务器</h2>
+      <ol><li>电脑上的浏览器</li><li>同一台电脑上的 Node.js</li><li>项目文件夹中的文件</li></ol>
+    </div>
+    <div class="weg">
+      <h2>X99-Server</h2>
+      <ol><li>我们的计算机</li><li>私有网络</li><li>运行 Linux 的 X99</li></ol>
+    </div>
+    <div class="weg">
+      <h2>本网站</h2>
+      <ol><li>你的浏览器</li><li>互联网</li><li>GitHub Pages</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="kapKurz">
+    <h2 id="kapKurz">简而言之</h2>
+    <ul>
+      <li>测试服务器是一个程序。它在我们当前开发用的电脑上运行，而且只在需要时运行。</li>
+      <li>X99 是一台计算机。它放在我们这里，为其他计算机承担繁重的任务。</li>
+      <li>本网站不在这两者上运行。它托管在 GitHub Pages，即使我们这里全部关机也能访问。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapNode">
+    <h2 id="kapNode">什么是 Node.js 测试服务器？</h2>
+    <p>Node.js 在浏览器之外运行 JavaScript。它本身还不是服务器，需要一个小程序才能成为服务器：程序等待浏览器的请求，并返回相应的文件。</p>
+    <p>如果直接以文件形式打开网页，浏览器会限制某些功能，例如加载数据。通过测试服务器，网页的表现几乎和在互联网上一样。例如，我们的 3D 世界地图上线前就是这样检查的。</p>
+
+    <div class="box">
+      <h3>我们如何启动它</h3>
+      <pre translate="no"><code>node web/server.mjs 8080</code></pre>
+      <dl class="befehl">
+        <dt translate="no"><code>node</code></dt><dd>启动 Node.js。</dd>
+        <dt translate="no"><code>web/server.mjs</code></dt><dd>负责提供文件的程序。</dd>
+        <dt translate="no"><code>8080</code></dt><dd>端口，相当于电脑上的门牌号。这个数字只是示例。</dd>
+      </dl>
+      <p>然后在浏览器中用这个地址打开页面：</p>
+      <pre translate="no"><code>http://localhost:8080/</code></pre>
+      <p>Localhost 的意思是：这台计算机。我们的测试服务器只响应本机，其他设备无法直接访问。按 Ctrl+C 即可关闭。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapX99">
+    <h2 id="kapX99">我们的 X99 服务器是什么？</h2>
+    <p>X99 是其主板芯片组的名称，我们用它来称呼整台计算机。它以前是 Windows 工作站，自 2026 年 12 月起在 Linux 下作为服务器工作。</p>
+    <ul>
+      <li>它用 Blender 渲染图像，并构建 Unity 项目。</li>
+      <li>它在本地运行语言模型，不依赖云。</li>
+      <li>它承载我们在线竞速的游戏服务器。这项服务也可以通过隧道从互联网访问。</li>
+    </ul>
+    <p>X99 关机时，这些任务会暂停。不过仍然可以在没有服务器的情况下比赛。</p>
+    <p><a href="/zh/labor/linux/server/">查看服务器项目</a></p>
+  </section>
+
+  <section aria-labelledby="kapVergleich">
+    <h2 id="kapVergleich">差别一览</h2>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">问题</th><th scope="col">测试服务器</th><th scope="col">X99-Server</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">它是什么？</th><td>一个程序</td><td>一整台计算机</td></tr>
+          <tr><th scope="row">在哪里运行？</th><td>在我们开发用的电脑上</td><td>在自有的 Linux 硬件上</td></tr>
+          <tr><th scope="row">运行多久？</th><td>几分钟到几小时，仅用于测试</td><td>面向持续运行</td></tr>
+          <tr><th scope="row">谁能访问？</th><td>仅限这台电脑</td><td>我们选定的设备；游戏服务器则对所有人开放</td></tr>
+          <tr><th scope="row">用途是什么？</th><td>在发布前查看页面</td><td>渲染、构建、语言模型、在线竞速</td></tr>
+          <tr><th scope="row">如果关闭了呢？</th><td>重新启动即可，不会丢失任何内容</td><td>任务和游戏服务器等待恢复</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>两者并不互斥：X99 上也可以运行 Node.js 服务器。不过只想快速看一眼时，用自己的电脑更简单。</p>
+  </section>
+
+  <section aria-labelledby="kapWeg">
+    <h2 id="kapWeg">一次改动的流程</h2>
+    <ol>
+      <li>我们在工作电脑上修改页面。</li>
+      <li>测试服务器在那台电脑的浏览器中显示它，也包括手机宽度。</li>
+      <li>检查工具会查找失效链接、缺失的翻译和使用障碍。</li>
+      <li>由人批准。之后改动才会发布到 GitHub Pages，让所有人看到。</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · 瑞士雷根斯多夫</span>
+    <span><a href="/zh/uebersicht/">网站地图</a> · <a href="/impressum.html">法律信息</a> · <a href="/datenschutz.html">隐私</a> · <a href="/agb.html">条款</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

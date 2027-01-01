@@ -743,6 +743,7 @@
       "kartenTitel": "Was dahinter steckt",
       "kartenId": "kern",
       "karten": [
+        { "pikto": "terminal", "titel": "Testserver und X99", "untertitel": "Zwei Arten Server", "text": "Was ein Node.js-Testserver ist, was unser X99-Server macht und warum diese Webseite auf keinem von beiden läuft.", "status": "Live", "tags": ["Node.js", "X99"], "link": "/labor/server/testserver/", "knopf": "Unterschied ansehen" },
         { "pikto": "funk", "titel": "Anbieter zum Wählen", "untertitel": "Nur der Name wechselt", "text": "Die Zentrale liest den Anbieter aus der eingelegten SIM. Wechselt der Vertrag, bleiben Messung und Auswertung gleich.", "status": "Vorschau", "tags": ["SIM"], "knopf": "Folgt bald" },
         { "pikto": "messen", "titel": "Jede Minute gemessen", "untertitel": "Vom Arbeitsplatz aus", "text": "Caelum Pandora prüft die Leitung jede Minute und zeigt hier nur Zustand, Laufzeit, Verfügbarkeit und Ausfälle.", "status": "Vorschau", "tags": ["Pandora"], "knopf": "Folgt bald" },
         { "pikto": "pruefen", "titel": "Nichts Internes", "untertitel": "Keine Adressen, keine Namen", "text": "Bevor etwas auf diese Seite kommt, prüft Pandora, dass keine Adressen, Gerätenamen oder Kennungen darin stehen.", "status": "Vorschau", "tags": ["Datenschutz"], "knopf": "Folgt bald" },

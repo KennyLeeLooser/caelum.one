@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Servidor de testes e X99: dois tipos de servidor · Caelum GmbH</title>
+<meta name="description" content="O que é um servidor de testes Node.js, o que faz o nosso servidor X99 e porque é que este site não corre em nenhum dos dois.">
+<link rel="canonical" href="https://www.caelum.one/pt/labor/server/testserver/">
+<meta property="og:title" content="Servidor de testes e X99 · Caelum GmbH">
+<meta property="og:description" content="Dois tipos de servidor">
+<meta property="og:url" content="https://www.caelum.one/pt/labor/server/testserver/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-server-testserver.jpg?v=a169256">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Servidor de testes e X99: dois tipos de servidor">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/pt/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/pt/labor/server/">Servidor</a>
+      <a href="/pt/labor/">Laboratório</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/server/testserver</p>
+    <h1>Servidor de testes e X99: dois tipos de servidor</h1>
+    <p>Para nós, servidor significa duas coisas: um pequeno programa para experimentar e um computador próprio que trabalha para todos.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Três caminhos pelos quais uma página ou um serviço chega até ti</figcaption>
+    <div class="weg">
+      <h2>Servidor de testes</h2>
+      <ol><li>Navegador no PC</li><li>Node.js no mesmo PC</li><li>Ficheiros na pasta do projeto</li></ol>
+    </div>
+    <div class="weg">
+      <h2>X99-Server</h2>
+      <ol><li>Os nossos computadores</li><li>Rede privada</li><li>X99 com Linux</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Este site</h2>
+      <ol><li>O teu navegador</li><li>Internet</li><li>GitHub Pages</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="kapKurz">
+    <h2 id="kapKurz">Em resumo</h2>
+    <ul>
+      <li>O servidor de testes é um programa. Corre no PC em que estamos a desenvolver, e só enquanto precisamos dele.</li>
+      <li>O X99 é um computador. Está nas nossas instalações e faz o trabalho pesado para os outros computadores.</li>
+      <li>Este site não corre em nenhum dos dois. Está alojado no GitHub Pages e continua acessível mesmo quando aqui está tudo desligado.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapNode">
+    <h2 id="kapNode">O que é um servidor de testes Node.js?</h2>
+    <p>O Node.js executa JavaScript fora do navegador. Sozinho, ainda não é um servidor. É um pequeno programa que o torna um: espera pelos pedidos do navegador e devolve o ficheiro certo.</p>
+    <p>Se abrirmos uma página web diretamente como ficheiro, o navegador bloqueia algumas coisas, por exemplo o carregamento de dados. Com o servidor de testes, comporta-se quase como na internet. É assim que verificamos, por exemplo, o nosso mapa-múndi em 3D antes de ficar online.</p>
+
+    <div class="box">
+      <h3>Como o iniciamos</h3>
+      <pre translate="no"><code>node web/server.mjs 8080</code></pre>
+      <dl class="befehl">
+        <dt translate="no"><code>node</code></dt><dd>Inicia o Node.js.</dd>
+        <dt translate="no"><code>web/server.mjs</code></dt><dd>O programa que entrega os ficheiros.</dd>
+        <dt translate="no"><code>8080</code></dt><dd>A porta, uma espécie de número de porta no PC. Este número é um exemplo.</dd>
+      </dl>
+      <p>Depois abrimos a página no navegador neste endereço:</p>
+      <pre translate="no"><code>http://localhost:8080/</code></pre>
+      <p>Localhost significa: este computador. O nosso servidor de testes só responde ao próprio PC; outros dispositivos não chegam a ele diretamente. Com Ctrl+C desliga-se.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapX99">
+    <h2 id="kapX99">O que é o nosso servidor X99?</h2>
+    <p>X99 é o nome do chipset da sua placa-mãe, e é assim que chamamos a todo o computador. Antes era um posto de trabalho Windows; desde dezembro de 2026 trabalha como servidor com Linux.</p>
+    <ul>
+      <li>Renderiza imagens com o Blender e compila projetos Unity.</li>
+      <li>Executa modelos de linguagem localmente, sem nuvem.</li>
+      <li>Aloja o servidor de jogo da nossa corrida online. Este serviço também é acessível a partir da internet através de um túnel.</li>
+    </ul>
+    <p>Quando o X99 está desligado, estas tarefas param. Mesmo assim, é possível correr sem servidor.</p>
+    <p><a href="/pt/labor/linux/server/">Ver o projeto do servidor</a></p>
+  </section>
+
+  <section aria-labelledby="kapVergleich">
+    <h2 id="kapVergleich">A diferença num relance</h2>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Pergunta</th><th scope="col">Servidor de testes</th><th scope="col">X99-Server</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">O que é?</th><td>Um programa</td><td>Um computador inteiro</td></tr>
+          <tr><th scope="row">Onde corre?</th><td>No PC em que desenvolvemos</td><td>Em hardware próprio com Linux</td></tr>
+          <tr><th scope="row">Durante quanto tempo?</th><td>De minutos a horas, só para testar</td><td>Pensado para funcionamento contínuo</td></tr>
+          <tr><th scope="row">Quem lhe acede?</th><td>Só este PC</td><td>Alguns dos nossos dispositivos; ao servidor de jogo, todos</td></tr>
+          <tr><th scope="row">Para quê?</th><td>Ver uma página antes de a publicar</td><td>Renderização, compilação, modelos de linguagem, corrida online</td></tr>
+          <tr><th scope="row">E se estiver desligado?</th><td>Reinicia-se, nada se perde</td><td>As tarefas e o servidor de jogo ficam à espera</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Uma coisa não exclui a outra: no X99 também poderia correr um servidor Node.js. Mas, para uma vista rápida, o próprio PC é mais simples.</p>
+  </section>
+
+  <section aria-labelledby="kapWeg">
+    <h2 id="kapWeg">O percurso de uma alteração</h2>
+    <ol>
+      <li>Alteramos a página num PC de trabalho.</li>
+      <li>O servidor de testes mostra-a aí no navegador, também na largura de um telemóvel.</li>
+      <li>Ferramentas de verificação procuram ligações quebradas, traduções em falta e obstáculos à utilização.</li>
+      <li>Uma pessoa aprova. Só então a alteração vai para o GitHub Pages e fica visível para todos.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suíça</span>
+    <span><a href="/pt/uebersicht/">Mapa do site</a> · <a href="/impressum.html">Ficha técnica</a> · <a href="/datenschutz.html">Privacidade</a> · <a href="/agb.html">Termos e condições</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

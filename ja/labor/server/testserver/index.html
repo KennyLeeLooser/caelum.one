@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>テストサーバーとX99：2種類のサーバー · Caelum GmbH</title>
+<meta name="description" content="Node.jsテストサーバーとは何か、X99サーバーは何をするのか、そしてこのサイトがどちらの上でも動いていない理由。">
+<link rel="canonical" href="https://www.caelum.one/ja/labor/server/testserver/">
+<meta property="og:title" content="テストサーバーとX99 · Caelum GmbH">
+<meta property="og:description" content="2種類のサーバー">
+<meta property="og:url" content="https://www.caelum.one/ja/labor/server/testserver/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-server-testserver.jpg?v=a169256">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="テストサーバーとX99：2種類のサーバー">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ja/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ja/labor/server/">サーバー</a>
+      <a href="/ja/labor/">ラボ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/server/testserver</p>
+    <h1>テストサーバーとX99：2種類のサーバー</h1>
+    <p>私たちの言う「サーバー」には2つあります。試すための小さなプログラムと、みんなのために働く専用コンピューターです。</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>ページやサービスが届く3つの経路</figcaption>
+    <div class="weg">
+      <h2>テストサーバー</h2>
+      <ol><li>PCのブラウザー</li><li>同じPCのNode.js</li><li>プロジェクトフォルダーのファイル</li></ol>
+    </div>
+    <div class="weg">
+      <h2>X99-Server</h2>
+      <ol><li>自社のコンピューター</li><li>プライベートネットワーク</li><li>Linux搭載のX99</li></ol>
+    </div>
+    <div class="weg">
+      <h2>このウェブサイト</h2>
+      <ol><li>あなたのブラウザー</li><li>インターネット</li><li>GitHub Pages</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="kapKurz">
+    <h2 id="kapKurz">要点</h2>
+    <ul>
+      <li>テストサーバーはプログラムです。いま開発しているPC上で、必要な間だけ動きます。</li>
+      <li>X99はコンピューターです。社内にあり、ほかのコンピューターのために重い処理を引き受けます。</li>
+      <li>このウェブサイトは、どちらの上でも動いていません。GitHub Pagesにあり、社内の機器がすべて止まっていても閲覧できます。</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapNode">
+    <h2 id="kapNode">Node.jsテストサーバーとは？</h2>
+    <p>Node.jsは、ブラウザーの外でJavaScriptを実行します。それだけではまだサーバーではありません。小さなプログラムがサーバーの役目を果たし、ブラウザーからの要求を待って、該当するファイルを返します。</p>
+    <p>ウェブページをファイルとして直接開くと、データの読み込みなど一部の動作がブラウザーに制限されます。テストサーバーを通すと、インターネット上とほぼ同じように動きます。たとえば3D世界地図も、公開前にこの方法で確認しています。</p>
+
+    <div class="box">
+      <h3>起動のしかた</h3>
+      <pre translate="no"><code>node web/server.mjs 8080</code></pre>
+      <dl class="befehl">
+        <dt translate="no"><code>node</code></dt><dd>Node.jsを起動します。</dd>
+        <dt translate="no"><code>web/server.mjs</code></dt><dd>ファイルを配信するプログラムです。</dd>
+        <dt translate="no"><code>8080</code></dt><dd>ポート、つまりPCのドア番号です。この数字は一例です。</dd>
+      </dl>
+      <p>次に、ブラウザーでこのアドレスを開きます：</p>
+      <pre translate="no"><code>http://localhost:8080/</code></pre>
+      <p>localhostは「このコンピューター」という意味です。テストサーバーは自分のPCにだけ応答し、ほかの端末からは直接つながりません。Ctrl+Cで終了します。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapX99">
+    <h2 id="kapX99">私たちのX99サーバーとは？</h2>
+    <p>X99はマザーボードのチップセットの名前で、コンピューター全体をそう呼んでいます。以前はWindowsのワークステーションでしたが、2026年12月からはLinuxサーバーとして働いています。</p>
+    <ul>
+      <li>Blenderで画像をレンダリングし、Unityプロジェクトをビルドします。</li>
+      <li>クラウドを使わず、言語モデルをローカルで動かします。</li>
+      <li>オンラインレースのゲームサーバーを動かします。このサービスには、トンネルを通じてインターネットからも接続できます。</li>
+    </ul>
+    <p>X99の電源が切れている間、これらの処理は止まります。それでもレースはサーバーなしで走れます。</p>
+    <p><a href="/ja/labor/linux/server/">サーバープロジェクトへ</a></p>
+  </section>
+
+  <section aria-labelledby="kapVergleich">
+    <h2 id="kapVergleich">違いがひと目でわかる表</h2>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">質問</th><th scope="col">テストサーバー</th><th scope="col">X99-Server</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">何か？</th><td>プログラム</td><td>1台のコンピューター</td></tr>
+          <tr><th scope="row">どこで動く？</th><td>開発中のPC上</td><td>Linuxを載せた専用ハードウェア上</td></tr>
+          <tr><th scope="row">どのくらいの間？</th><td>数分から数時間、テストの間だけ</td><td>常時稼働を想定</td></tr>
+          <tr><th scope="row">誰が接続できる？</th><td>このPCだけ</td><td>許可した自社の端末。ゲームサーバーは誰でも</td></tr>
+          <tr><th scope="row">何のため？</th><td>公開前のページを確認する</td><td>レンダリング、ビルド、言語モデル、オンラインレース</td></tr>
+          <tr><th scope="row">止まっているときは？</th><td>再起動するだけ。何も失われません</td><td>ジョブとゲームサーバーは待機</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>両者は両立します。X99でもNode.jsサーバーは動かせます。ただ、さっと確認するだけなら自分のPCのほうが手軽です。</p>
+  </section>
+
+  <section aria-labelledby="kapWeg">
+    <h2 id="kapWeg">変更が公開されるまで</h2>
+    <ol>
+      <li>作業用PCでページを変更します。</li>
+      <li>テストサーバーが、そのPCのブラウザーに表示します。スマートフォンの幅でも確認します。</li>
+      <li>検査プログラムが、リンク切れ、翻訳漏れ、操作の妨げになる箇所を探します。</li>
+      <li>人が承認します。そのあとで初めて変更がGitHub Pagesに送られ、誰でも見られるようになります。</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · スイス・レーゲンスドルフ</span>
+    <span><a href="/ja/uebersicht/">サイトマップ</a> · <a href="/impressum.html">会社情報</a> · <a href="/datenschutz.html">プライバシー</a> · <a href="/agb.html">利用規約</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

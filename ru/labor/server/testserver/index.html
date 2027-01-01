@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тестовый сервер и X99: два вида серверов · Caelum GmbH</title>
+<meta name="description" content="Что такое тестовый сервер Node.js, что делает наш сервер X99 и почему этот сайт не работает ни на одном из них.">
+<link rel="canonical" href="https://www.caelum.one/ru/labor/server/testserver/">
+<meta property="og:title" content="Тестовый сервер и X99 · Caelum GmbH">
+<meta property="og:description" content="Два вида серверов">
+<meta property="og:url" content="https://www.caelum.one/ru/labor/server/testserver/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-server-testserver.jpg?v=a169256">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Тестовый сервер и X99: два вида серверов">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ru/labor/server/">Сервер</a>
+      <a href="/ru/labor/">Лаборатория</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/server/testserver</p>
+    <h1>Тестовый сервер и X99: два вида серверов</h1>
+    <p>Сервером мы называем две вещи: небольшую программу для проб и отдельный компьютер, который работает на всех.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Три пути, по которым к тебе попадает страница или сервис</figcaption>
+    <div class="weg">
+      <h2>Тестовый сервер</h2>
+      <ol><li>Браузер на ПК</li><li>Node.js на том же ПК</li><li>Файлы в папке проекта</li></ol>
+    </div>
+    <div class="weg">
+      <h2>X99-Server</h2>
+      <ol><li>Наши компьютеры</li><li>Частная сеть</li><li>X99 с Linux</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Этот сайт</h2>
+      <ol><li>Твой браузер</li><li>Интернет</li><li>GitHub Pages</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="kapKurz">
+    <h2 id="kapKurz">Коротко</h2>
+    <ul>
+      <li>Тестовый сервер — это программа. Он работает на ПК, где мы сейчас ведём разработку, и только пока он нужен.</li>
+      <li>X99 — это компьютер. Он стоит у нас и выполняет тяжёлые задачи для остальных компьютеров.</li>
+      <li>Этот сайт не работает ни на одном из них. Он размещён на GitHub Pages и доступен, даже когда у нас всё выключено.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapNode">
+    <h2 id="kapNode">Что такое тестовый сервер Node.js?</h2>
+    <p>Node.js выполняет JavaScript вне браузера. Сам по себе это ещё не сервер. Сервером его делает небольшая программа: она ждёт запросов браузера и отправляет в ответ нужный файл.</p>
+    <p>Если открыть веб-страницу прямо как файл, браузер кое-что блокирует, например подгрузку данных. Через тестовый сервер она ведёт себя почти как в интернете. Так мы проверяем, например, нашу 3D-карту мира перед публикацией.</p>
+
+    <div class="box">
+      <h3>Как мы его запускаем</h3>
+      <pre translate="no"><code>node web/server.mjs 8080</code></pre>
+      <dl class="befehl">
+        <dt translate="no"><code>node</code></dt><dd>Запускает Node.js.</dd>
+        <dt translate="no"><code>web/server.mjs</code></dt><dd>Программа, которая отдаёт файлы.</dd>
+        <dt translate="no"><code>8080</code></dt><dd>Порт, то есть номер двери на ПК. Это число — пример.</dd>
+      </dl>
+      <p>Затем открываем страницу в браузере по этому адресу:</p>
+      <pre translate="no"><code>http://localhost:8080/</code></pre>
+      <p>Localhost означает: этот компьютер. Наш тестовый сервер отвечает только своему ПК, другие устройства напрямую к нему не подключатся. Ctrl+C его останавливает.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapX99">
+    <h2 id="kapX99">Что такое наш сервер X99?</h2>
+    <p>X99 — название чипсета на его материнской плате, и так мы называем весь компьютер. Раньше это была рабочая станция с Windows, а с декабря 2026 года он работает как сервер под Linux.</p>
+    <ul>
+      <li>Он рендерит изображения в Blender и собирает проекты Unity.</li>
+      <li>Он запускает языковые модели локально, без облака.</li>
+      <li>На нём работает игровой сервер нашей онлайн-гонки. Этот сервис доступен через туннель и из интернета.</li>
+    </ul>
+    <p>Когда X99 выключен, эти задачи приостановлены. Но ездить можно и без сервера.</p>
+    <p><a href="/ru/labor/linux/server/">К серверному проекту</a></p>
+  </section>
+
+  <section aria-labelledby="kapVergleich">
+    <h2 id="kapVergleich">Разница с первого взгляда</h2>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Вопрос</th><th scope="col">Тестовый сервер</th><th scope="col">X99-Server</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Что это?</th><td>Программа</td><td>Целый компьютер</td></tr>
+          <tr><th scope="row">Где он работает?</th><td>На ПК, где мы ведём разработку</td><td>На отдельном оборудовании с Linux</td></tr>
+          <tr><th scope="row">Как долго?</th><td>От минут до часов, только для проверки</td><td>Рассчитан на постоянную работу</td></tr>
+          <tr><th scope="row">Кому он доступен?</th><td>Только этот ПК</td><td>Выбранные наши устройства, а игровой сервер — все</td></tr>
+          <tr><th scope="row">Для чего?</th><td>Посмотреть страницу перед публикацией</td><td>Рендеринг, сборка, языковые модели, онлайн-гонка</td></tr>
+          <tr><th scope="row">А если он выключен?</th><td>Запустить снова, ничего не теряется</td><td>Задания и игровой сервер ждут</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Одно не исключает другого: сервер Node.js мог бы работать и на X99. Но для быстрого просмотра свой ПК проще.</p>
+  </section>
+
+  <section aria-labelledby="kapWeg">
+    <h2 id="kapWeg">Путь одного изменения</h2>
+    <ol>
+      <li>Мы меняем страницу на рабочем ПК.</li>
+      <li>Тестовый сервер показывает её там же в браузере, в том числе в ширину телефона.</li>
+      <li>Программы проверки ищут битые ссылки, недостающие переводы и препятствия в управлении.</li>
+      <li>Человек даёт разрешение. Только после этого изменение попадает на GitHub Pages и видно всем.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Servidor de pruebas y X99: dos tipos de servidor · Caelum GmbH</title>
+<meta name="description" content="Qué es un servidor de pruebas Node.js, qué hace nuestro servidor X99 y por qué este sitio web no funciona en ninguno de los dos.">
+<link rel="canonical" href="https://www.caelum.one/es/labor/server/testserver/">
+<meta property="og:title" content="Servidor de pruebas y X99 · Caelum GmbH">
+<meta property="og:description" content="Dos tipos de servidor">
+<meta property="og:url" content="https://www.caelum.one/es/labor/server/testserver/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-server-testserver.jpg?v=a169256">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Servidor de pruebas y X99: dos tipos de servidor">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/es/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/es/labor/server/">Servidor</a>
+      <a href="/es/labor/">Laboratorio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/server/testserver</p>
+    <h1>Servidor de pruebas y X99: dos tipos de servidor</h1>
+    <p>Para nosotros, servidor significa dos cosas: un pequeño programa para probar y un ordenador propio que trabaja para todos.</p>
+  </section>
+
+  <figure class="wege">
+    <figcaption>Tres caminos por los que una página o un servicio llega hasta ti</figcaption>
+    <div class="weg">
+      <h2>Servidor de pruebas</h2>
+      <ol><li>Navegador en el PC</li><li>Node.js en el mismo PC</li><li>Archivos en la carpeta del proyecto</li></ol>
+    </div>
+    <div class="weg">
+      <h2>X99-Server</h2>
+      <ol><li>Nuestros ordenadores</li><li>Red privada</li><li>X99 con Linux</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Este sitio web</h2>
+      <ol><li>Tu navegador</li><li>Internet</li><li>GitHub Pages</li></ol>
+    </div>
+  </figure>
+
+  <section aria-labelledby="kapKurz">
+    <h2 id="kapKurz">En resumen</h2>
+    <ul>
+      <li>El servidor de pruebas es un programa. Funciona en el PC en el que estamos desarrollando, y solo mientras lo necesitamos.</li>
+      <li>El X99 es un ordenador. Está en nuestras instalaciones y hace el trabajo pesado para los demás ordenadores.</li>
+      <li>Este sitio web no funciona en ninguno de los dos. Está alojado en GitHub Pages y sigue accesible aunque aquí esté todo apagado.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kapNode">
+    <h2 id="kapNode">¿Qué es un servidor de pruebas Node.js?</h2>
+    <p>Node.js ejecuta JavaScript fuera del navegador. Por sí solo aún no es un servidor. Lo convierte en uno un pequeño programa: espera las peticiones del navegador y devuelve el archivo correspondiente.</p>
+    <p>Si se abre una página web directamente como archivo, el navegador bloquea algunas cosas, por ejemplo la carga de datos. Con el servidor de pruebas se comporta casi como en internet. Así comprobamos, por ejemplo, nuestro mapa del mundo en 3D antes de publicarlo.</p>
+
+    <div class="box">
+      <h3>Así lo iniciamos</h3>
+      <pre translate="no"><code>node web/server.mjs 8080</code></pre>
+      <dl class="befehl">
+        <dt translate="no"><code>node</code></dt><dd>Inicia Node.js.</dd>
+        <dt translate="no"><code>web/server.mjs</code></dt><dd>El programa que entrega los archivos.</dd>
+        <dt translate="no"><code>8080</code></dt><dd>El puerto, una especie de número de puerta en el PC. Este número es un ejemplo.</dd>
+      </dl>
+      <p>Después abrimos la página en el navegador con esta dirección:</p>
+      <pre translate="no"><code>http://localhost:8080/</code></pre>
+      <p>Localhost significa: este ordenador. Nuestro servidor de pruebas solo responde a su propio PC; otros dispositivos no llegan a él directamente. Con Ctrl+C se apaga.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kapX99">
+    <h2 id="kapX99">¿Qué es nuestro servidor X99?</h2>
+    <p>X99 es el nombre del chipset de su placa base, y así llamamos a todo el ordenador. Antes era un puesto de trabajo con Windows; desde diciembre de 2026 trabaja como servidor con Linux.</p>
+    <ul>
+      <li>Renderiza imágenes con Blender y compila proyectos de Unity.</li>
+      <li>Ejecuta modelos de lenguaje en local, sin nube.</li>
+      <li>Aloja el servidor de juego de nuestra carrera en línea. A este servicio también se llega desde internet a través de un túnel.</li>
+    </ul>
+    <p>Cuando el X99 está apagado, estas tareas se detienen. Aun así, se puede correr sin servidor.</p>
+    <p><a href="/es/labor/linux/server/">Ir al proyecto del servidor</a></p>
+  </section>
+
+  <section aria-labelledby="kapVergleich">
+    <h2 id="kapVergleich">La diferencia de un vistazo</h2>
+    <div class="tabelle">
+      <table>
+        <thead><tr><th scope="col">Pregunta</th><th scope="col">Servidor de pruebas</th><th scope="col">X99-Server</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">¿Qué es?</th><td>Un programa</td><td>Un ordenador entero</td></tr>
+          <tr><th scope="row">¿Dónde funciona?</th><td>En el PC en el que desarrollamos</td><td>En hardware propio con Linux</td></tr>
+          <tr><th scope="row">¿Cuánto tiempo?</th><td>De minutos a horas, solo para probar</td><td>Pensado para funcionar de forma continua</td></tr>
+          <tr><th scope="row">¿Quién puede acceder?</th><td>Solo este PC</td><td>Algunos de nuestros dispositivos; al servidor de juego, todos</td></tr>
+          <tr><th scope="row">¿Para qué?</th><td>Ver una página antes de publicarla</td><td>Renderizado, compilación, modelos de lenguaje, carrera en línea</td></tr>
+          <tr><th scope="row">¿Y si está apagado?</th><td>Se reinicia y no se pierde nada</td><td>Las tareas y el servidor de juego esperan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Lo uno no excluye lo otro: en el X99 también podría funcionar un servidor Node.js. Pero para un vistazo rápido, el propio PC es más sencillo.</p>
+  </section>
+
+  <section aria-labelledby="kapWeg">
+    <h2 id="kapWeg">El camino de un cambio</h2>
+    <ol>
+      <li>Cambiamos la página en un PC de trabajo.</li>
+      <li>El servidor de pruebas la muestra allí en el navegador, también con el ancho de un móvil.</li>
+      <li>Herramientas de comprobación buscan enlaces rotos, traducciones que faltan y obstáculos de uso.</li>
+      <li>Una persona da el visto bueno. Solo entonces el cambio pasa a GitHub Pages y es visible para todos.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Suiza</span>
+    <span><a href="/es/uebersicht/">Mapa del sitio</a> · <a href="/impressum.html">Aviso legal</a> · <a href="/datenschutz.html">Privacidad</a> · <a href="/agb.html">Condiciones generales</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>
