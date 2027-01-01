@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geokern · Aus Geodaten wird eine Welt · Caelum GmbH</title>
+<meta name="description" content="Der Geokern baut echte Strecken mit ihrer Umgebung nach. Jeder Baustein nimmt Daten, macht genau eine Sache und gibt das Ergebnis weiter.">
+<link rel="canonical" href="https://www.caelum.one/labor/geokern/">
+<meta property="og:title" content="Geokern · Caelum GmbH">
+<meta property="og:description" content="Aus Geodaten wird eine Welt">
+<meta property="og:url" content="https://www.caelum.one/labor/geokern/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg?v=49eee4a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Geokern · Aus Geodaten wird eine Welt">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/labor/">Labor</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/geokern</p>
+    <h1>Der Geokern: aus Geodaten wird eine Welt zum Fahren</h1>
+    <p>Der Geokern baut echte Strecken mit ihrer Umgebung nach. Jeder Baustein nimmt Daten, macht genau eine Sache und gibt das Ergebnis weiter.</p>
+  </section>
+
+  <figure class="wege reihen">
+    <figcaption>Der Weg von den Daten bis zum Spiel</figcaption>
+    <div class="weg">
+      <h2>Daten</h2>
+      <ol><li>Strassen und Häuser</li><li>Höhen und Seegrund</li><li>Baumhöhen</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Geokern</h2>
+      <ol><li>Strecke und Terrain-Kern</li><li>Wasser, Wald und Wiese</li><li>Strasse und Häuser</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Ergebnis</h2>
+      <ol><li>3D-Strasse als GLB</li><li>Fahren im Browser</li><li>Spielwelt in Unity</li></ol>
+    </div>
+  </figure>
+
+  <p>Alle Bilder zeigen denselben Ausschnitt am Katzensee bei Regensdorf: 3 mal 2 Kilometer, von Süden gesehen. Die Höhen sind doppelt so stark gezeichnet, damit man sie erkennt.</p>
+
+  <section class="baustein" aria-labelledby="strecke">
+    <h2 id="strecke">1 · Strecke</h2>
+    <figure><img src="/assets/labor-geokern/strecke.webp" width="1400" height="596" alt="Leere Platte mit der Strassenlinie und hellen Punkten an den Abschnittsgrenzen"><figcaption>Am Anfang steht nur eine Linie. Jeder helle Punkt beginnt einen neuen Abschnitt, blass gezeichnet ist der Tunnel.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Das geht hinein</dt><dd>Ein paar Wegpunkte auf der Karte</dd></div>
+      <div><dt>Das macht der Baustein</dt><dd>Er sucht den Weg über echte Strassen, holt die Höhen und teilt alles in Stücke von etwa 400 Metern.</dd></div>
+      <div><dt>Das kommt heraus</dt><dd>Eine Linie mit Höhenprofil. Diese hier ist 14,9 km lang und hat 38 Abschnitte.</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="terrain">
+    <h2 id="terrain">2 · Terrain-Kern</h2>
+    <figure><img src="/assets/labor-geokern/gelaende.webp" width="1400" height="596" alt="Kahles Gelände mit Hügeln, Böschungen und dem Einschnitt der Autobahn" loading="lazy"><figcaption>Das nackte Gelände. Man erkennt Hügel, Böschungen und den Verlauf der Autobahn.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Das geht hinein</dt><dd>Gemessene Höhen von swisstopo, alle 2 Meter ein Wert</dd></div>
+      <div><dt>Das macht der Baustein</dt><dd>Er schneidet das Land in Kacheln von 1 Kilometer: nah fein, fern grob. Unter der Strasse senkt er den Boden leicht ab, damit nichts durch die Fahrbahn stösst.</dd></div>
+      <div><dt>Das kommt heraus</dt><dd>Gelände, das beim Fahren stückweise nachlädt</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="wasser">
+    <h2 id="wasser">3 · Wasser</h2>
+    <figure><img src="/assets/labor-geokern/wasser.webp" width="1400" height="596" alt="Gelände mit zwei leeren Seebecken, von hellblau am Ufer bis dunkelblau in der Tiefe" loading="lazy"><figcaption>Hier ist das Wasser weggelassen, damit man den Grund sieht. Je dunkler, desto tiefer.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Das geht hinein</dt><dd>Umrisse der Gewässer, dazu der vermessene Grund von 22 grossen Schweizer Seen</dd></div>
+      <div><dt>Das macht der Baustein</dt><dd>Er gibt jedem See und breiten Fluss einen Grund. Fehlt eine Messung, schätzt er die Tiefe aus Fläche oder Breite. So ist es hier beim Katzensee.</dd></div>
+      <div><dt>Das kommt heraus</dt><dd>Seegrund und Wasseroberfläche als zwei getrennte Flächen</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="natur">
+    <h2 id="natur">4 · Wald und Wiese</h2>
+    <figure><img src="/assets/labor-geokern/natur.webp" width="1400" height="596" alt="Landschaft mit dichtem Wald um zwei blaue Seen, mit Feldern und einzelnen Bäumen" loading="lazy"><figcaption>In diesem Ausschnitt stehen rund 12 600 Bäume, jeder an seinem gemessenen Platz.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Das geht hinein</dt><dd>Baumhöhen aus Lasermessungen vom Flugzeug, dazu die Bodennutzung aus der Karte</dd></div>
+      <div><dt>Das macht der Baustein</dt><dd>Er sucht jede Baumspitze, unterscheidet Laub- und Nadelbaum und färbt Wiese, Acker, Ried und Siedlung verschieden.</dd></div>
+      <div><dt>Das kommt heraus</dt><dd>Ein Platz, eine Höhe und eine Art für jeden Baum</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="bau">
+    <h2 id="bau">5 · Strasse und Häuser</h2>
+    <figure><img src="/assets/labor-geokern/zusammen.webp" width="1400" height="596" alt="Dieselbe Landschaft mit orange markierter Strasse und einfachen hellen Häusern" loading="lazy"><figcaption>Alles zusammen. Die Strecke ist zur Übersicht breiter und farbig gezeichnet.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Das geht hinein</dt><dd>Die Strecke aus Schritt 1, dazu Umriss und Höhe der Häuser</dd></div>
+      <div><dt>Das macht der Baustein</dt><dd>Blender baut aus jedem Abschnitt ein Stück Strasse mit Fahrbahn, Rand und Leitplanken. Die Häuser stehen als einfache Körper daneben.</dd></div>
+      <div><dt>Das kommt heraus</dt><dd>Je Abschnitt eine 3D-Datei im Format GLB, rund 200 KB klein</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="spiel">
+    <h2 id="spiel">6 · Fahren und spielen</h2>
+    <p>Zum Schluss legt der Geokern ein Spiel auf die Strecke. Dieselben Daten laufen im Browser und in Unity.</p>
+    <ul>
+      <li>Start, Ziel und etwa jeden Kilometer ein Kontrollpunkt mit Zwischenzeit</li>
+      <li>Auf den meisten Strecken eine Bergwertung am steilsten Anstieg</li>
+      <li>Aussichtspunkte auf langen Brücken</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">Wo wir stehen</h2>
+    <ul>
+      <li>29 Strecken in der Schweiz sind gerechnet, mit zusammen 3,4 Millionen Bäumen.</li>
+      <li>Häuser mit Dächern, Fenstern und Läden sind in Arbeit. Heute sind es noch einfache Körper.</li>
+      <li>Der Geokern läuft bei uns intern. Zum Ausprobieren ist er noch nicht online.</li>
+    </ul>
+    <p>Daten: Höhen und Seegrund © swisstopo · Baumhöhen © BAFU, Landesforstinventar LFI · Strassen, Häuser und Flächen © OpenStreetMap-Mitwirkende (ODbL)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf</span>
+    <span><a href="/uebersicht/">Übersicht</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

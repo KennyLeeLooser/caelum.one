@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geokern · Dai geodati nasce un mondo · Caelum GmbH</title>
+<meta name="description" content="Il Geokern ricostruisce percorsi reali e i loro dintorni. Ogni modulo prende dei dati, fa una sola cosa e passa avanti il risultato.">
+<link rel="canonical" href="https://www.caelum.one/it/labor/geokern/">
+<meta property="og:title" content="Geokern · Caelum GmbH">
+<meta property="og:description" content="Dai geodati nasce un mondo">
+<meta property="og:url" content="https://www.caelum.one/it/labor/geokern/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg?v=49eee4a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Geokern · Dai geodati nasce un mondo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/it/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/it/labor/">Laboratorio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/geokern</p>
+    <h1>Il Geokern: dai geodati nasce un mondo da percorrere in auto</h1>
+    <p>Il Geokern ricostruisce percorsi reali e i loro dintorni. Ogni modulo prende dei dati, fa una sola cosa e passa avanti il risultato.</p>
+  </section>
+
+  <figure class="wege reihen">
+    <figcaption>Il percorso dai dati al gioco</figcaption>
+    <div class="weg">
+      <h2>Dati</h2>
+      <ol><li>Strade ed edifici</li><li>Quote e fondali dei laghi</li><li>Altezze degli alberi</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Geokern</h2>
+      <ol><li>Percorso e nucleo del terreno</li><li>Acqua, bosco e prato</li><li>Strada ed edifici</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Risultato</h2>
+      <ol><li>Strada 3D in GLB</li><li>Guida nel browser</li><li>Mondo di gioco in Unity</li></ol>
+    </div>
+  </figure>
+
+  <p>Tutte le immagini mostrano la stessa zona del lago Katzensee presso Regensdorf: 3 per 2 chilometri, vista da sud. Le altezze sono raddoppiate per renderle visibili.</p>
+
+  <section class="baustein" aria-labelledby="strecke">
+    <h2 id="strecke">1 · Percorso</h2>
+    <figure><img src="/assets/labor-geokern/strecke.webp" width="1400" height="596" alt="Piastra vuota con la linea della strada e punti chiari ai confini dei tratti"><figcaption>All’inizio c’è solo una linea. Ogni punto chiaro apre un nuovo tratto; la galleria è disegnata più tenue.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Cosa entra</dt><dd>Alcuni punti di passaggio sulla mappa</dd></div>
+      <div><dt>Cosa fa il modulo</dt><dd>Cerca il percorso su strade reali, recupera le quote e divide tutto in tratti di circa 400 metri.</dd></div>
+      <div><dt>Cosa esce</dt><dd>Una linea con profilo altimetrico. Questa è lunga 14,9 km e ha 38 tratti.</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="terrain">
+    <h2 id="terrain">2 · Nucleo del terreno</h2>
+    <figure><img src="/assets/labor-geokern/gelaende.webp" width="1400" height="596" alt="Terreno spoglio con colline, scarpate e la trincea dell’autostrada" loading="lazy"><figcaption>Il terreno nudo. Si riconoscono colline, scarpate e il tracciato dell’autostrada.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Cosa entra</dt><dd>Quote misurate da swisstopo, un valore ogni 2 metri</dd></div>
+      <div><dt>Cosa fa il modulo</dt><dd>Divide il territorio in tasselli di 1 chilometro: fini da vicino, grossolani da lontano. Sotto la strada abbassa un po’ il suolo, così nulla buca la carreggiata.</dd></div>
+      <div><dt>Cosa esce</dt><dd>Un terreno che si carica a pezzi durante la guida</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="wasser">
+    <h2 id="wasser">3 · Acqua</h2>
+    <figure><img src="/assets/labor-geokern/wasser.webp" width="1400" height="596" alt="Terreno con due bacini lacustri vuoti, dall’azzurro a riva al blu scuro in profondità" loading="lazy"><figcaption>Qui l’acqua è stata tolta per mostrare il fondo. Più è scuro, più è profondo.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Cosa entra</dt><dd>I contorni delle acque e il fondale misurato di 22 grandi laghi svizzeri</dd></div>
+      <div><dt>Cosa fa il modulo</dt><dd>Dà un fondo a ogni lago e a ogni fiume largo. Se manca una misura, stima la profondità dalla superficie o dalla larghezza. È il caso del Katzensee.</dd></div>
+      <div><dt>Cosa esce</dt><dd>Fondale e superficie dell’acqua come due superfici separate</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="natur">
+    <h2 id="natur">4 · Bosco e prato</h2>
+    <figure><img src="/assets/labor-geokern/natur.webp" width="1400" height="596" alt="Paesaggio con fitto bosco attorno a due laghi blu, campi e alberi isolati" loading="lazy"><figcaption>In questa zona ci sono circa 12 600 alberi, ognuno nella posizione misurata.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Cosa entra</dt><dd>Altezze degli alberi da rilievi laser aerei, più l’uso del suolo dalla mappa</dd></div>
+      <div><dt>Cosa fa il modulo</dt><dd>Trova ogni cima, distingue latifoglie e conifere e colora in modo diverso prato, campo, palude e abitato.</dd></div>
+      <div><dt>Cosa esce</dt><dd>Una posizione, un’altezza e un tipo per ogni albero</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="bau">
+    <h2 id="bau">5 · Strada ed edifici</h2>
+    <figure><img src="/assets/labor-geokern/zusammen.webp" width="1400" height="596" alt="Lo stesso paesaggio con la strada evidenziata in arancione e semplici edifici chiari" loading="lazy"><figcaption>Tutto insieme. Il percorso è disegnato più largo e a colori per chiarezza.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Cosa entra</dt><dd>Il percorso del passo 1, più contorno e altezza degli edifici</dd></div>
+      <div><dt>Cosa fa il modulo</dt><dd>Blender costruisce per ogni tratto un pezzo di strada con carreggiata, bordo e guardrail. Gli edifici stanno accanto come volumi semplici.</dd></div>
+      <div><dt>Cosa esce</dt><dd>Un file 3D in formato GLB per tratto, di soli 200 KB circa</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="spiel">
+    <h2 id="spiel">6 · Guidare e giocare</h2>
+    <p>Alla fine il Geokern aggiunge un gioco al percorso. Gli stessi dati funzionano nel browser e in Unity.</p>
+    <ul>
+      <li>Partenza, arrivo e circa ogni chilometro un punto di controllo con tempo intermedio</li>
+      <li>Sulla maggior parte dei percorsi, un traguardo della montagna sulla salita più ripida</li>
+      <li>Punti panoramici sui ponti lunghi</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">A che punto siamo</h2>
+    <ul>
+      <li>Sono stati calcolati 29 percorsi in Svizzera, con 3,4 milioni di alberi in totale.</li>
+      <li>Gli edifici con tetti, finestre e persiane sono in lavorazione. Oggi sono ancora volumi semplici.</li>
+      <li>Il Geokern gira internamente. Non è ancora online per una prova.</li>
+    </ul>
+    <p>Dati: quote e fondali © swisstopo · altezze degli alberi © UFAM, Inventario forestale nazionale IFN · strade, edifici e superfici © contributori OpenStreetMap (ODbL)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Regensdorf, Svizzera</span>
+    <span><a href="/it/uebersicht/">Panoramica</a> · <a href="/impressum.html">Note legali</a> · <a href="/datenschutz.html">Privacy</a> · <a href="/agb.html">Condizioni generali</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>

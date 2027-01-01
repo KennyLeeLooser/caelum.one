@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Erzeugt von WEBSEITE-APP/sprachseiten.mjs aus der deutschen Seite. Nicht von Hand ändern. -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geokern · Из геоданных возникает мир · Caelum GmbH</title>
+<meta name="description" content="Geokern воссоздаёт реальные маршруты и их окрестности. Каждый модуль берёт данные, делает ровно одно дело и передаёт результат дальше.">
+<link rel="canonical" href="https://www.caelum.one/ru/labor/geokern/">
+<meta property="og:title" content="Geokern · Caelum GmbH">
+<meta property="og:description" content="Из геоданных возникает мир">
+<meta property="og:url" content="https://www.caelum.one/ru/labor/geokern/">
+<meta property="og:image" content="https://www.caelum.one/assets/teilen/labor-geokern.jpg?v=49eee4a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Geokern · Из геоданных возникает мир">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-linie.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="stylesheet" href="/assets/recht.css?v=5">
+<link rel="stylesheet" href="/assets/developer.css?v=4">
+<link rel="stylesheet" href="/assets/erklaerseite.css?v=1">
+<link rel="stylesheet" href="/assets/labor-geokern.css?v=1">
+</head>
+<body class="dev">
+<!-- Copyright © 2027 Caelum GmbH, Kenny Looser. Alle Rechte vorbehalten. KI-Beitrag (Claude, GB-7), 01.01.2027 – Auftrag Kenny 01.01.2027; Freigabe durch Kenny Looser (GB-8) offen. -->
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ru/" aria-label="Caelum GmbH"><img src="/assets/logo-linie-hell.svg" alt=""><span>Caelum GmbH</span></a>
+    <nav>
+      <a href="/ru/labor/">Лаборатория</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kopf">
+    <p class="ueber">/labor/geokern</p>
+    <h1>Geokern: из геоданных возникает мир, по которому можно ездить</h1>
+    <p>Geokern воссоздаёт реальные маршруты и их окрестности. Каждый модуль берёт данные, делает ровно одно дело и передаёт результат дальше.</p>
+  </section>
+
+  <figure class="wege reihen">
+    <figcaption>Путь от данных до игры</figcaption>
+    <div class="weg">
+      <h2>Данные</h2>
+      <ol><li>Дороги и здания</li><li>Высоты и дно озёр</li><li>Высота деревьев</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Geokern</h2>
+      <ol><li>Маршрут и ядро рельефа</li><li>Вода, лес и луг</li><li>Дорога и здания</li></ol>
+    </div>
+    <div class="weg">
+      <h2>Результат</h2>
+      <ol><li>3D-дорога в GLB</li><li>Езда в браузере</li><li>Игровой мир в Unity</li></ol>
+    </div>
+  </figure>
+
+  <p>На всех изображениях один и тот же участок у озера Катцензее близ Регенсдорфа: 3 на 2 километра, вид с юга. Высоты удвоены, чтобы их было видно.</p>
+
+  <section class="baustein" aria-labelledby="strecke">
+    <h2 id="strecke">1 · Маршрут</h2>
+    <figure><img src="/assets/labor-geokern/strecke.webp" width="1400" height="596" alt="Пустая плита с линией дороги и светлыми точками на границах участков"><figcaption>Вначале есть только линия. Каждая светлая точка начинает новый участок, туннель показан бледно.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Что на входе</dt><dd>Несколько точек маршрута на карте</dd></div>
+      <div><dt>Что делает модуль</dt><dd>Он находит путь по реальным дорогам, получает высоты и делит всё на участки примерно по 400 метров.</dd></div>
+      <div><dt>Что на выходе</dt><dd>Линия с профилем высот. Эта имеет длину 14,9 км и 38 участков.</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="terrain">
+    <h2 id="terrain">2 · Ядро рельефа</h2>
+    <figure><img src="/assets/labor-geokern/gelaende.webp" width="1400" height="596" alt="Голый рельеф с холмами, насыпями и выемкой автострады" loading="lazy"><figcaption>Голый рельеф. Видны холмы, насыпи и линия автострады.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Что на входе</dt><dd>Измеренные высоты swisstopo, значение через каждые 2 метра</dd></div>
+      <div><dt>Что делает модуль</dt><dd>Он делит местность на плитки по 1 километру: вблизи подробные, вдали грубые. Под дорогой он слегка опускает грунт, чтобы ничего не выступало сквозь полотно.</dd></div>
+      <div><dt>Что на выходе</dt><dd>Рельеф, который подгружается по частям во время езды</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="wasser">
+    <h2 id="wasser">3 · Вода</h2>
+    <figure><img src="/assets/labor-geokern/wasser.webp" width="1400" height="596" alt="Рельеф с двумя пустыми чашами озёр, от голубого у берега до тёмно-синего на глубине" loading="lazy"><figcaption>Здесь вода убрана, чтобы было видно дно. Чем темнее, тем глубже.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Что на входе</dt><dd>Контуры водоёмов и измеренное дно 22 крупных озёр Швейцарии</dd></div>
+      <div><dt>Что делает модуль</dt><dd>Он задаёт дно каждому озеру и широкой реке. Если измерений нет, глубина оценивается по площади или ширине. Так сделано и здесь, для Катцензее.</dd></div>
+      <div><dt>Что на выходе</dt><dd>Дно и поверхность воды как две отдельные поверхности</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="natur">
+    <h2 id="natur">4 · Лес и луг</h2>
+    <figure><img src="/assets/labor-geokern/natur.webp" width="1400" height="596" alt="Ландшафт с густым лесом вокруг двух синих озёр, с полями и отдельными деревьями" loading="lazy"><figcaption>На этом участке около 12 600 деревьев, каждое на своём измеренном месте.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Что на входе</dt><dd>Высоты деревьев по лазерной съёмке с самолёта и использование земель по карте</dd></div>
+      <div><dt>Что делает модуль</dt><dd>Он находит каждую верхушку, различает лиственные и хвойные деревья и по-разному окрашивает луг, пашню, болото и застройку.</dd></div>
+      <div><dt>Что на выходе</dt><dd>Место, высота и вид для каждого дерева</dd></div>
+    </dl>
+  </section>
+
+  <section class="baustein" aria-labelledby="bau">
+    <h2 id="bau">5 · Дорога и здания</h2>
+    <figure><img src="/assets/labor-geokern/zusammen.webp" width="1400" height="596" alt="Тот же ландшафт с дорогой, выделенной оранжевым, и простыми светлыми зданиями" loading="lazy"><figcaption>Всё вместе. Для наглядности маршрут нарисован шире и выделен цветом.</figcaption></figure>
+    <dl class="dreier">
+      <div><dt>Что на входе</dt><dd>Маршрут из шага 1, а также контуры и высота зданий</dd></div>
+      <div><dt>Что делает модуль</dt><dd>Blender строит из каждого участка отрезок дороги с полотном, обочиной и ограждениями. Здания стоят рядом как простые объёмы.</dd></div>
+      <div><dt>Что на выходе</dt><dd>По одному 3D-файлу GLB на участок, всего около 200 КБ</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="spiel">
+    <h2 id="spiel">6 · Ездить и играть</h2>
+    <p>В конце Geokern накладывает на маршрут игру. Одни и те же данные работают в браузере и в Unity.</p>
+    <ul>
+      <li>Старт, финиш и примерно на каждом километре контрольная точка с промежуточным временем</li>
+      <li>На большинстве маршрутов горный зачёт на самом крутом подъёме</li>
+      <li>Смотровые точки на длинных мостах</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="stand">
+    <h2 id="stand">Где мы сейчас</h2>
+    <ul>
+      <li>Рассчитано 29 маршрутов в Швейцарии, всего 3,4 миллиона деревьев.</li>
+      <li>Здания с крышами, окнами и ставнями в работе. Пока это простые объёмы.</li>
+      <li>Geokern работает у нас внутри компании. Попробовать его онлайн пока нельзя.</li>
+    </ul>
+    <p>Данные: высоты и дно озёр © swisstopo · высота деревьев © BAFU, национальная инвентаризация лесов LFI · дороги, здания и площади © участники OpenStreetMap (ODbL)</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Caelum GmbH · Регенсдорф, Швейцария</span>
+    <span><a href="/ru/uebersicht/">Обзор сайта</a> · <a href="/impressum.html">Выходные данные</a> · <a href="/datenschutz.html">Конфиденциальность</a> · <a href="/agb.html">Условия</a></span>
+  </div>
+</footer>
+<script src="/assets/sprache.js?v=12" defer></script>
+</body>
+</html>
